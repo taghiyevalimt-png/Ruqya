@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-mFI1Kez2OPBvIUrlAPhFI582HR1sgxbVSO52MmlPVYA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-tPV0vD4pH5ZI4g6WOkyzpyDn2aTJOkj8Vq++UCAYf7c='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1285,6 +1285,81 @@ html .pminus{width:24px!important;height:24px!important;border-radius:12px!impor
 .catmv{display:inline-flex;gap:2px;flex:none}.catmv .ico{min-width:32px!important;min-height:32px!important;padding:0!important;font-size:17px;font-weight:700}
 .catmv .ico:disabled{opacity:.25}
 .catmv .ico,.catrow .ico{text-decoration:none!important}
+
+/* ---------- 28.11 (owner): seven bottom buttons — taller and easier to press; the open one also shows its name ---------- */
+.tabs{margin:0 6px 8px!important;padding:4px!important}
+.tabs button{min-height:60px;padding:6px 1px!important;justify-content:center;gap:3px;flex:1 1 0!important;min-width:0!important;position:relative}
+.tabs button svg{width:26px!important;height:26px!important}
+.tabs button[aria-current="page"]{flex-grow:1.75!important;font-size:10.5px!important;letter-spacing:-.01em;white-space:nowrap}
+body.withfab .tabs button[data-tab]{margin-left:0!important}
+body.withfab .tabs button.fabgap{margin-left:66px!important}
+.tabs .tbadge{position:absolute;top:3px;left:calc(50% + 5px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E5484D;color:#fff;font-size:11.5px!important;font-weight:800;line-height:20px;text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--surface,#fff);pointer-events:none;z-index:2}
+.tabs .tbadge[hidden]{display:none}
+.tabs button[aria-current="page"] .tbadge{left:calc(50% + 7px)}
+body.inchat .tabs{display:none!important}
+@media (min-width:1000px){.fab{min-width:0!important;width:60px!important}.tabs{max-width:760px;margin-left:auto!important;margin-right:auto!important;width:100%}}   /* 28.11: on a computer the + was a wide oval over a tab (also before) */
+@media (max-width:345px){.tabs{margin:0 4px 6px!important;padding:3px!important}.tabs button[aria-current="page"]{flex-grow:1!important;font-size:0!important}.tabs button svg{width:24px!important;height:24px!important}body.withfab .tabs button.fabgap{margin-left:60px!important}}
+/* Qeydiyyat */
+.regsub{margin:-8px 0 0;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.regadd{display:flex;gap:8px;align-items:stretch}
+.regadd #reg-phone{flex:1;min-width:0;font-size:19px;letter-spacing:.02em;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:50px;font-variant-numeric:tabular-nums}
+.regadd .primary{flex:none;min-height:50px;padding:0 18px;white-space:nowrap}
+#reg-err{margin:0}
+.regday{display:flex;justify-content:space-between;align-items:baseline}
+.card.regrow{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;text-align:left}
+.regrow .who{flex:1;min-width:0}
+.regph{font-size:18px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.regrow .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.regrow.sending{opacity:.6}
+.regdel{flex:none;font-size:22px}
+.regtot{grid-template-columns:1fr!important}
+/* Mesajlar — a list like Telegram */
+.clist{display:flex;flex-direction:column;margin:0 -6px}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;color:inherit;font:inherit;border-radius:14px;min-height:68px}
+.crow:active{background:var(--accent-soft)}
+.cav{width:50px;height:50px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em}
+.cav.big{width:40px;height:40px;font-size:15px}
+.cmid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cname{font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cprev{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cprev i{font-style:normal;color:var(--ink);opacity:.8}.cprev i.crole{opacity:.7;color:var(--muted)}
+.cend{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:40px}
+.ctime{font-size:12px;color:var(--muted)}
+.cun{background:#E5484D;color:#fff;min-width:22px;height:22px;border-radius:11px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.chatask{margin:0}
+.note.chatask{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px}
+.note.chatask p{margin:0}
+.note.chatask .primary{margin:0;width:100%}
+/* Mesajlar — one talk */
+.chathead{display:flex;align-items:center;gap:10px;min-width:0}
+.chathead .icon-btn{font-size:30px;line-height:1;flex:none}
+.chn{min-width:0;display:flex;flex-direction:column}
+.chn b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn small{color:var(--muted);font-size:12.5px}
+main.chatmode{padding:0;gap:0;overflow:hidden}
+.chat{flex:1;display:flex;flex-direction:column;min-height:0}
+#chat-note:empty{display:none}
+#chat-note{padding:6px 12px 0}
+.msgs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px 8px;display:flex;flex-direction:column}
+.chatempty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.chatempty p{margin:0;background:var(--accent-soft);color:var(--ink);padding:12px 16px;border-radius:16px;max-width:300px;line-height:1.4}
+.dsep{display:flex;justify-content:center;margin:10px 0 6px}
+.dsep span{background:var(--accent-soft);color:var(--ink);padding:3px 11px;border-radius:11px;font-size:12px;font-weight:600}
+.bub{max-width:80%;margin:2px 0;padding:7px 11px 5px;border-radius:18px;position:relative;flex:none}
+.bub p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:15.5px;line-height:1.38}
+.bub.me{align-self:flex-end;background:var(--btn);color:var(--btn-ink);border-bottom-right-radius:6px}
+.bub.them{align-self:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub+.bub.me,.bub+.bub.them{margin-top:3px}
+.bt{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:11px;opacity:.75;margin-top:2px;font-variant-numeric:tabular-nums}
+.tk{width:15px;height:11px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rd{display:inline-flex}.rd .tk{width:19px;stroke-width:2.1}
+.bub.fail{cursor:pointer;outline:2px solid var(--bad,#c0392b);outline-offset:1px}
+.bfail{color:var(--bad,#c0392b);font-weight:900;font-size:13px}
+.bferr{display:block;font-size:12px;margin-top:3px;opacity:.95}
+.composer{flex:none;display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
+#chat-in{flex:1;min-width:0;resize:none;min-height:44px;max-height:140px;border-radius:22px;padding:11px 15px;font:inherit;font-size:16px;line-height:1.35;border:1px solid var(--line);background:var(--bg);color:var(--ink);overflow-y:auto}
+.send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
+.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-left:-2px}
 </style>
 </head>
 <body>
@@ -1302,6 +1377,8 @@ html .pminus{width:24px!important;height:24px!important;border-radius:12px!impor
     <button data-act="tab" data-tab="cash"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.7 0-2.9.8-2.9 2.1 0 3 5.9 1.3 5.9 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6v12"/></svg>Kassa</button>
     <button data-act="tab" data-tab="patients"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20.5H6z"/><path d="M9.5 12h6M9.5 16h6M9.5 8h3"/></svg>Pasiyentlər</button>
     <button data-act="tab" data-tab="readers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.400M18.5 14.6c1.7.8 2.7 2.5 3 4.900"/></svg>Ayarlar</button>
+    <button data-act="tab" data-tab="reg"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.5-3.6 3.1-5.8 6.5-5.8 1.3 0 2.5.3 3.5.9M18.5 13v7M15 16.5h7"/></svg>Qeydiyyat</button>
+    <button data-act="tab" data-tab="msg"><svg viewBox="0 0 24 24"><path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M7.5 10h9M7.5 13.5h6"/></svg>Mesajlar<span class="tbadge num" hidden></span></button>
   </nav>
 </div>
 <div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -1328,6 +1405,7 @@ if(window.Element&&!Element.prototype.closest){Element.prototype.closest=functio
 "use strict";
 /* Russian texts: each Azerbaijani text in L("...") below is looked up here when the language is Russian. */
 var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik hesabat":"Отчёт за неделю","dövr hələ bitməyib":"период ещё не закончился","Hazırlanıb: {d}":"Подготовлено: {d}","{n} səhifə":"страниц: {n}","PDF hesabat":"Отчёт PDF","PDF üçün tətbiqin yeni versiyasını quraşdırın və ya proqramı brauzerdə açın.":"Для PDF установите новую версию приложения или откройте программу в браузере.","Faylı hazırlamaq olmadı.":"Не удалось подготовить файл.","Axşam hesabatı (22:00)":"Вечерний отчёт (22:00)","Hər axşam saat 22:00-da günün qısa hesabatı: yazılan qəbullar, seanslar, ləğvlər, satış.":"Каждый вечер в 22:00 — короткий отчёт за день: записи, сеансы, отмены, продажи.","Keçən dövr":"Прошлый период","↑↓ — keçən dövrlə müqayisə: {p}":"↑↓ — сравнение с прошлым периодом: {p}","eyni sayda gün":"столько же дней","Keçən dövr yüklənir…":"Загружается прошлый период…","Keçən dövr üçün məlumat yoxdur.":"За прошлый период данных нет.","Yeni pasiyent":"Новые пациенты","Qayıdan":"Вернувшиеся","Qayıdanların payı":"Доля вернувшихся","{n} seans":"сеансов: {n}","{n} ləğv":"отмен: {n}","son":"последний","əsasən":"чаще к","Pasiyentin kartı":"Карточка пациента","Eyni nömrə, fərqli ad":"Один номер, разные имена","Eyni adamdırsa (ad səhv yazılıb), saxlanacaq adı seçin — bütün qəbullar o adla olacaq. Ailə üzvləridirsə (bir nömrə ilə), toxunmayın.":"Если это один человек (имя записано с ошибкой), выберите имя, которое оставить, — все записи будут с этим именем. Если это члены семьи с одним номером — не трогайте.","Dublikat yoxdur.":"Дубликатов нет.","{n} qəbul":"записей: {n}","Bu adı saxla":"Оставить это имя","Hamısı «{n}» olacaq — bir də basın":"Все станут «{n}» — нажмите ещё раз","Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql).":"Для этого обновите базу (sql/2026-11-wave2.sql).","Birləşdirildi: {n} qəbul":"Объединено записей: {n}","Qəbul yoxdur":"Записей нет","Günün siyahısı":"Список на день","Hər mütəxəssisə öz siyahısını WhatsApp-da göndərin: söhbəti orada seçirsiniz.":"Отправьте каждому специалисту его список в WhatsApp: чат выбирается там.","Mənim":"Мои","Eyni nömrə, fərqli ad: {n}":"Один номер, разные имена: {n}","Sizin yazdığınız pasiyent hələ yoxdur.":"Пациентов, которых записали вы, пока нет.","Sizin yazdığınız pasiyentlər: {n}":"Пациенты, которых записали вы: {n}","Sabahın siyahısı (WhatsApp)":"Список на завтра (WhatsApp)","İstirahət günləri":"Выходные дни","Səbəb":"Причина","Səbəb, məsələn: Məzuniyyət":"Причина, например: Отпуск","İlk gün":"Первый день","Son gün":"Последний день","Bütün mərkəz":"Весь центр","Bu günlərdə təqvim zolaqlı görünür və qəbul yazmaq olmur. Artıq yazılmış qəbullar yerində qalır.":"В эти дни календарь заштрихован и записать нельзя. Уже сделанные записи остаются.","İstirahət günü":"Выходной","Kim boşdur":"Кто свободен","Təqvimdə hələ mütəxəssis yoxdur.":"В календаре пока нет специалистов.","İndi iş vaxtı deyil (08:00–00:00).":"Сейчас нерабочее время (08:00–00:00).","{t}-dək boşdur":"свободен до {t}","Bugün daha qəbul yoxdur":"Сегодня больше записей нет","{n}, bütün gün":"{n}, весь день","Fasilə: {n}, {t}-dək":"Перерыв: {n}, до {t}","{t}-dək məşğuldur":"занят до {t}","İndi boşdur":"Свободны сейчас","Məşğuldur":"Заняты","Fasilədədir":"На перерыве","Geri al":"Отменить","Qəbul ləğv olundu.":"Запись отменена.","Qəbul silindi.":"Запись удалена.","Satış silindi.":"Продажа удалена.","İstirahət günləri (məzuniyyət, bayram)":"Выходные дни (отпуск, праздник)","{r}: {d} günü artıq {n} seans var (limit gündə {l}). Yenə də yazmaq üçün bir də basın.":"{r}: на {d} уже сеансов: {n} (лимит {l} в день). Чтобы всё равно записать, нажмите ещё раз.","Bu nömrəyə artıq qəbul var: {d}, {t}, {r}{w}. Yenə də yazmaq üçün bir də basın.":"На этот номер уже есть запись: {d}, {t}, {r}{w}. Чтобы всё равно записать, нажмите ещё раз.","yazan":"записал(а)","Gündə ən çox seans":"Максимум сеансов в день","Çox olanda yazarkən xəbərdarlıq çıxır, yenə də yazmaq olar.":"Если больше — при записи появится предупреждение, записать всё равно можно.","Yeni qəbul: müddət, gündəlik limit":"Новая запись: длительность, лимит в день","gün bitib":"день закончился","Ədəd":"Шт.","12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.":"Приложением не пользовались 12 часов, поэтому выполнен выход. Войдите снова.","Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin.":"Предыдущее изменение не сохранено — закройте это окно и повторите.","Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…":"Не удалось загрузить старых пациентов — список неполный. Пробуем снова…","Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi.":"Изменение не сохранено: этой записи уже нет или у вас нет прав. Список обновлён.","Yadda saxlanmayan satış: {n} məhsul":"Несохранённая продажа: {n} шт.",
+"Qeydiyyat":"Регистрации","Mesajlar":"Сообщения","Mobil nömrəni yazın.":"Введите мобильный номер.","Nömrədə yalnız rəqəmlər olmalıdır.":"В номере должны быть только цифры.","Bu mobil nömrə deyil. Məsələn: 050 123 45 67":"Это не мобильный номер. Например: 050 123 45 67","Nömrə düzgün deyil. Məsələn: 050 123 45 67":"Неверный номер. Например: 050 123 45 67","Mobil nömrə":"Мобильный номер","Qeydiyyat bölməsi serverdə hələ qoşulmayıb.":"Раздел регистраций ещё не подключён на сервере.","Sizin bugün":"Ваши сегодня","Siz hələ qeydiyyat yazmamısınız.":"Вы ещё не записали ни одной регистрации.","Hələ qeydiyyat yoxdur. Uğurlu qeydiyyatdan sonra müştərinin mobil nömrəsini yuxarıda yazın.":"Регистраций пока нет. После успешной регистрации впишите мобильный номер клиента вверху.","göndərilir…":"отправляется…","Son {n} yazı göstərilir. Hamısı — Statistika və Excel-də.":"Показаны последние {n}. Все — в Статистике и Excel.","Bu nömrə artıq qeydiyyatdadır: {who}, {when}.":"Этот номер уже зарегистрирован: {who}, {when}.","Qeydiyyat yazıldı ✓":"Регистрация записана ✓","Bu nömrə artıq qeydiyyatdadır (başqa telefondan yazılıb).":"Этот номер уже зарегистрирован (записан с другого телефона).","Bu yazı artıq yoxdur.":"Этой записи уже нет.","Qeydiyyatı silmək?":"Удалить регистрацию?","Qeydiyyat Raqiherb":"Регистрации Raqiherb","Bu dövrdə qeydiyyat yoxdur.":"За этот период регистраций нет.","Siz:":"Вы:","Heç kim tapılmadı.":"Никого не найдено.","Hələ başqa istifadəçi yoxdur.":"Других пользователей пока нет.","Siz bu istifadəçi ilə hələ söhbətə başlamamısınız.":"Вы ещё не начали разговор с этим пользователем.","Göndərilmədi. Yenidən göndərmək üçün toxunun.":"Не отправлено. Нажмите, чтобы отправить ещё раз.","Yeni mesaj gələndə bildiriş almaq üçün icazə verin.":"Разрешите уведомления, чтобы узнавать о новых сообщениях.","Bildirişləri aç":"Включить уведомления","iPhone-da mesaj bildirişləri üçün: Safari-də «Paylaş» → «Ana ekrana» ilə tətbiqi əlavə edin və onu ekrandakı nişandan açın.":"Для уведомлений о сообщениях на iPhone: в Safari «Поделиться» → «На экран Домой», затем открывайте приложение со значка.","Ad ilə axtar":"Поиск по имени","Mesajlar bölməsi serverdə hələ qoşulmayıb.":"Раздел сообщений ещё не подключён на сервере.","Mesaj yazın…":"Напишите сообщение…","Mesaj":"Сообщение","Göndər":"Отправить","Çox tez-tez yazırsınız. Bir dəqiqə sonra yenidən cəhd edin.":"Вы пишете слишком часто. Попробуйте через минуту.","Girişin vaxtı bitib. Yenidən daxil olun.":"Сессия истекла. Войдите снова.","İnternet yoxdur. Göndərmək üçün toxunun.":"Нет интернета. Нажмите, чтобы отправить.","Yeni mesaj gələndə xəbər ver":"Сообщать о новых сообщениях",
 "Sizə kim neçə seans yazıb":"Кто сколько сеансов вам записал","Bu dövrdə sizə qəbul yazılmayıb.":"За этот период вам никто не записал сеансов.","Yazdı — dövrdə sizə yazılan bütün qəbullar (sonra ləğv olunanlar da daxil, seansın hansı günə yazılmasından asılı olmayaraq). Uğurlu və Ləğv — günü bu dövrdə olan seanslar.":"«Записал» — все записи к вам, сделанные за период (и отменённые потом, на какой бы день ни был сеанс). «Успешные» и «Отмена» — сеансы, чей день в этом периоде.","Onlayn seanslar":"Онлайн-сеансы","Yalnız onlayn seanslar":"Только онлайн-сеансы","Bu tarixdə onlayn seans yoxdur.":"На эту дату онлайн-сеансов нет.",
 "Diqqət: tarix bugün deyil — {d}.":"Внимание: дата не сегодня — {d}.",
 "Faiz və ya məbləğ":"Процент или сумма",
@@ -1420,7 +1498,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Mütəxəssislərin faizi":"Проценты специалистов",
 "Hər xidmətdən mütəxəssisə neçə faiz qalır. Boş və ya 0 — faiz yoxdur.":"Сколько процентов от каждой услуги остаётся специалисту. Пусто или 0 — без процента.",
 "Dövr hələ bitməyib — rəqəmlər artır.":"Период ещё не закончился — числа растут.",
-"Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul.":"В файле таблицы из статистики: Эта неделя, Прошлая неделя, Этот месяц, Прошлый месяц, Товары.",
+"Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul, Qeydiyyat.":"В файле таблицы из статистики: Эта неделя, Прошлая неделя, Этот месяц, Прошлый месяц, Товары, Регистрации.",
 "Payı":"Доля",
 "Sizin payınız":"Ваша доля",
 "«Payı» — satdığınız məhsullardan sizə qalan hissə (admin hər məhsul üçün faizi yazır).":"«Доля» — часть от проданных вами товаров, которая остаётся вам (процент для каждого товара задаёт админ).",
@@ -2407,9 +2485,9 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 function L(s){return RUD&&RUD.hasOwnProperty(s)?RUD[s]:s}
 /* The fixed bottom bar and "+" button are written in the page itself; switch their words too. */
 if(RUD)(function(){
-  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки"};
+  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки",reg:"Регистрации",msg:"Сообщения"};
   var bs=document.querySelectorAll("#tabs button");
-  for(var i=0;i<bs.length;i++){var t=tl[bs[i].getAttribute("data-tab")],n=bs[i].lastChild;if(t&&n&&n.nodeType===3)n.nodeValue=t}
+  for(var i=0;i<bs.length;i++){var t=tl[bs[i].getAttribute("data-tab")],cn=bs[i].childNodes;for(var j=0;t&&j<cn.length;j++)if(cn[j].nodeType===3&&/\S/.test(cn[j].nodeValue)){cn[j].nodeValue=t;break}}
   var f=document.getElementById("fab"),ft=f&&f.querySelector(".fabt");if(ft)ft.textContent="+ Записать";if(f)f.setAttribute("aria-label","Записать");   /* 24.11: only the hidden label — the round button keeps its «+» */
   var nv=document.getElementById("tabs");if(nv)nv.setAttribute("aria-label","Разделы");
   var mn=document.getElementById("main");if(mn)mn.setAttribute("aria-label","Содержимое");
@@ -2424,7 +2502,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261128163417";
+var APP_VERSION="20261128180117";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2555,10 +2633,10 @@ function fail(id,msg){var e=byId(id);if(e){e.textContent=msg;e.hidden=false}}
 
 /* ---------- state ---------- */
 var today=bk().d;
-var ui={tab:"day",date:today,sel:[],q:"",view:"grid",stOff:0,stMOff:0,stDOff:0,stAOff:0,stSec:"cweek",stPer:"cweek",stTOff:0};
+var ui={tab:"day",date:today,sel:[],q:"",view:"grid",chat:null,cq:"",regMine:false,stOff:0,stMOff:0,stDOff:0,stAOff:0,stSec:"cweek",stPer:"cweek",stTOff:0};
 ui.psec="all";try{var ps0=localStorage.getItem("ruqya.psec");if(/^(cancel|conf|lost|mine)$/.test(ps0||""))ui.psec=ps0}catch(e){}
 ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
-try{var ss0=localStorage.getItem("ruqya.stsec");if(/^(today|week|month|cweek|cmonth|prod)$/.test(ss0||""))ui.stSec=ss0;var sp0=localStorage.getItem("ruqya.stper");if(/^(today|week|month|cweek|cmonth)$/.test(sp0||""))ui.stPer=sp0}catch(e){}
+try{var ss0=localStorage.getItem("ruqya.stsec");if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(ss0||""))ui.stSec=ss0;var sp0=localStorage.getItem("ruqya.stper");if(/^(today|week|month|cweek|cmonth)$/.test(sp0||""))ui.stPer=sp0}catch(e){}
 try{var pv=localStorage.getItem("ruqya.view");if(pv==="list"||pv==="grid")ui.view=pv}catch(e){}
 /* Specialists picked at the top of the calendar (none picked = all); several can be picked, kept on this phone. */
 try{var ps=JSON.parse(localStorage.getItem("ruqya.sel")||"[]");if(ps&&ps.length)ui.sel=ps.filter(function(x){return typeof x==="string"}).slice(0,50)}catch(e){}
@@ -2664,7 +2742,7 @@ function tfetch(u,o){
   return fetch(u,o).then(function(r){clearTimeout(t);return authFix(u,r)},function(e){clearTimeout(t);throw e});
 }
 var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch}}):null;
-function blank(){return{wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true}}
+function blank(){return{wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:"",msgs:[],hasChat:false}}   /* 28.11: Qeydiyyat, Mesajlar */
 var state=blank();
 var auth={user:null,ready:false,loaded:false,msg:""};
 var offline=navigator.onLine===false,seq=0,rt=null,rtTimer=null,msgTimer=null;
@@ -3237,7 +3315,7 @@ function redrawCard(){
 function uniq(rows){var seen={};return rows.filter(function(x){if(seen[x.id])return false;seen[x.id]=1;return true})}
 /* Safety net for a realtime line that died without saying so: every few minutes ask only for rows changed
    since the last one seen and compare the row count (a deleted row changes it). Costs a few hundred bytes. */
-function catchUp(){if(state.hasUpd&&auth.loaded&&Date.now()-lastFull<6*3600000)poll();else refresh()}
+function catchUp(){if(state.hasUpd&&auth.loaded&&Date.now()-lastFull<6*3600000)poll();else refresh();regLoad(true);chatLoad(true)}
 function cnt(t,from){var q=sb.from(t).select("id",{count:"exact",head:true});return from?q.gte("date",from):q}
 function poll(){
   if(!sb||!auth.user||!auth.loaded||!state.hasUpd||pending||offline)return;
@@ -3464,7 +3542,7 @@ function dropDraft(){try{localStorage.removeItem(DK)}catch(e){}}
 /* The phone may close the app while it is in the background (e.g. the user went to WhatsApp): the typing of an open
    booking form is kept as a draft each time the app goes to the background (B-05). */
 function keepTyping(){try{if(sheet&&sheet.type==="appt"&&!sheet.saved&&auth.user&&formTouched())keepDraft(sheet,formVals())}catch(e){}}
-document.addEventListener("visibilitychange",function(){if(document.hidden){keepTyping();pdelFlush()}});
+document.addEventListener("visibilitychange",function(){if(document.hidden){keepTyping();pdelFlush()}else{try{chatMarkRead();chatLoad()}catch(e){}}});
 window.addEventListener("pagehide",function(){keepTyping();pdelFlush()});
 pdelLoad();
 /* Closing a booking form (× or the phone's "back") with something typed in it keeps the typing. */
@@ -3515,6 +3593,10 @@ function onChange(pl){
   else if(t==="breaks"&&!del&&row.start_time!=null){upsertBy(state.breaks,mapBreak(row));state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)})}
   else if(t==="breaks"&&del){removeBy(state.breaks,row.id)}
   else if(t==="stat_edits"){if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
+  else if(t==="registrations"){if(del)removeBy(state.regs,row.id);else if(row.phone!=null){var rg=mapReg(row),rx=null;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
+  else if(t==="chat_messages"){if(del)removeBy(state.msgs,row.id);else if(row.body!=null){var mm=mapMsg(row),mx=null;state.msgs.forEach(function(y){if(y.id===mm.id)mx=y});
+    if(mx){mx.read=mm.read||mx.read;if(mx.at!==mm.at){mx.at=mm.at;chatSort()}if(mx.st==="sending"||mx.st==="fail")mx.st=""}else{state.msgs.push(mm);chatSort();if(pl.eventType==="INSERT"&&auth.user&&mm.to===auth.user.id&&!mm.read)chatIncoming(mm)}
+    chatBadge();clearTimeout(rtRender);rtRender=setTimeout(function(){if(ui.tab==="msg")render();chatMarkRead()},60);return}}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   clearTimeout(rtRender);rtRender=setTimeout(function(){render();redrawCard()},120);
@@ -3593,13 +3675,13 @@ window.addEventListener("storage",function(e){
 /* Everything that must happen on sign-out, with or without internet. */
 function signedOut(){
   if(!idled)keepTyping();   /* 25.11: the sign-in ran out with a booking form open: its typing is kept (it was lost) */
-  dropCache();myC=null;auth.user=null;auth.provisional=false;
+  dropCache();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;state.msgs=[];state.hasChat=false;regT=0;chatT=0;ui.chat=null;chatDrafts={};ntfAutoDone=false;try{chatBadge()}catch(e){}
   wLast="";if(NATIVE){try{NATIVE.setWidgetData('{"out":1,"l":"'+LANG+'"}');wLast='{"out":1,"l":"'+LANG+'"}'}catch(e){}}
   stopSync();hideSheet();auth.msg="";byId("main").innerHTML="";byId("top").innerHTML="";render();
 }
 function stopSync(){
   if(rt&&sb){try{sb.removeChannel(rt)}catch(e){}rt=null}
-  state=blank();lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;
+  state=blank();regT=0;chatT=0;regWant="";ui.chat=null;chatDrafts={};ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;
 }
 
 function reader(id){for(var i=0;i<state.readers.length;i++)if(state.readers[i].id===id)return state.readers[i];return null}
@@ -3776,13 +3858,18 @@ function renderScreen(){
   if(document.documentElement.classList.contains("gate")!==gate){if(gate)document.documentElement.classList.add("gate");else document.documentElement.classList.remove("gate")}
   byId("tabs").hidden=gate;
   /* specialists: no statistics and no Kassa; a person still waiting for a role: only Qəbullar (a notice) and Ayarlar */
-  var noTab={stats:pendingMe(),   /* owner 28.11: specialists always see Statistika (who wrote them how many) */cash:pendingMe()||(specMe()&&!state.hasProducts),patients:pendingMe()};   /* owner 22.11: specialists sell products too */
+  var noTab={stats:pendingMe(),   /* owner 28.11: specialists always see Statistika (who wrote them how many) */cash:pendingMe()||(specMe()&&!state.hasProducts),patients:pendingMe(),reg:pendingMe(),msg:pendingMe()};   /* owner 28.11: Qeydiyyat and Mesajlar for everyone with a role */   /* owner 22.11: specialists sell products too */
   if(!gate&&noTab[ui.tab])ui.tab="day";
   var tb0=document.querySelectorAll("#tabs button");for(var ti=0;ti<tb0.length;ti++){var hid=!!noTab[tb0[ti].dataset.tab];if(tb0[ti].hidden!==hid)tb0[ti].hidden=hid}
   byId("fab").hidden=gate||ui.tab!=="day"||!activeReaders().length||pendingMe();
   document.body.classList.toggle("withfab",!byId("fab").hidden);
+  /* 28.11: the + stands in the gap in the middle of the visible tabs (7 tabs: 3 on its left, 4 on its right) */
+  (function(){var vis=[].filter.call(tb0,function(b){return !b.hidden}),mid=vis.length>1?vis[Math.floor(vis.length/2)]:null;
+    for(var i=0;i<tb0.length;i++){var on=tb0[i]===mid;if(tb0[i].classList.contains("fabgap")!==on)tb0[i].classList.toggle("fabgap",on)}})();
   spBar(!byId("fab").hidden&&(ui.view!=="grid"||ui.sel.length>0));
-  if(gate||ui.tab==="patients")main.classList.remove("gridmode");
+  if(gate||ui.tab==="patients"||ui.tab==="reg"||ui.tab==="msg")main.classList.remove("gridmode");
+  if(gate||ui.tab!=="msg"||!ui.chat){main.classList.remove("chatmode");document.body.classList.remove("inchat")}
+  if(!gate&&auth.loaded){setTimeout(regLoad,0);setTimeout(chatLoad,0);if(!ntf.loaded&&!ntf.loading&&!ntf.err&&!pendingMe())setTimeout(ntfLoad,0)}
   if(gate){
     if(byId("l-mail")&&auth.ready&&sb){var le=byId("l-err");le.textContent=auth.msg;le.hidden=!auth.msg;return}
     top.innerHTML='<div class="brand"><picture><source srcset="logo-hq.webp" type="image/webp"><img src="logo-hq.png" width="112" height="112" alt=""></picture><h1>Mərkəz</h1></div>';
@@ -3796,6 +3883,7 @@ function renderScreen(){
   }
   var tabs=document.querySelectorAll("#tabs button");
   for(var i=0;i<tabs.length;i++){if(tabs[i].dataset.tab===ui.tab)tabs[i].setAttribute("aria-current","page");else tabs[i].removeAttribute("aria-current")}
+  chatBadge();placeFab();
   var note=offline?L("İnternet yoxdur. Dəyişikliklər yadda saxlanmayacaq."):auth.msg;
   if(!note&&loadingOlder)note=L("Köhnə məlumatlar yüklənir…");
   if(!note&&histLoading&&ui.tab==="patients")note=L("Köhnə pasiyentlər yüklənir…");
@@ -3808,6 +3896,8 @@ function renderScreen(){
       '<div id="plist">'+plistHtml()+'</div>';
     return;
   }
+  if(ui.tab==="reg"){if(!byId("reg-phone"))top.innerHTML=regTop();main.innerHTML=banner+regMain();return}
+  if(ui.tab==="msg"){chatRender(top,main,banner);return}
   var cal=byId("cal"),keep=cal?{t:cal.scrollTop,l:cal.scrollLeft,d:cal.dataset.d}:null;
   var grid=ui.tab==="day"&&ui.view==="grid"&&activeReaders().length>0&&!pendingMe();
   main.classList.toggle("gridmode",grid);
@@ -3849,6 +3939,14 @@ function fitNav(top){fitTop(top);var lb=top.querySelector(".withsw .label"),dt=l
   var f=parseFloat(getComputedStyle(dt).fontSize)||27;while(f>13&&over()){f-=1;dt.style.fontSize=f+"px"}}
 /* 24.11 (owner: «some words are not fully seen on the buttons»): a chip or a date line too long for its place gets a
    smaller font (down to 10 px), never «…»; the spaced-out weekday first loses its spacing */
+var fabKey="";
+function placeFab(force){var f=byId("fab");if(!f||f.hidden)return;
+  var g=document.querySelector("#tabs button.fabgap"),sh=f.parentNode;if(!g||!sh)return;
+  var cur=document.querySelector('#tabs [aria-current="page"]'),key=window.innerWidth+"|"+[].filter.call(document.querySelectorAll("#tabs button"),function(b){return !b.hidden}).length+"|"+(cur?cur.dataset.tab:"")+"|"+g.dataset.tab;
+  if(!force&&key===fabKey&&f.style.left)return;fabKey=key;
+  var r=g.getBoundingClientRect(),s0=sh.getBoundingClientRect();if(!r.width)return;
+  var gw=parseFloat(getComputedStyle(g).marginLeft)||66;f.style.left=Math.round(r.left-gw/2-s0.left)+"px"}
+window.addEventListener("resize",function(){placeFab(true)});
 function fitTop(top){if(!top)return;
   /* the weekday line on its own: only when the weekday itself is wider than its place */
   var wks=top.querySelectorAll(".daynav .label .wk");
@@ -4250,10 +4348,12 @@ function statNav(act,r,title,small){
    money and products stay apart (money: admins; products: admins and sales agents) */
 var ST_PERS=[["cweek","Bu həftə"],["week","Keçən həftə"],["cmonth","Bu ay"],["month","Keçən ay"]];
 /* owner 28.11: a specialist also sees, for each period, which agent wrote how many sessions to him (specTable) */
-function stSecs(){if(specMe())return [["today","Bugün"]].concat(ST_PERS).concat(state.hasProducts?[["prod","Məhsul"]]:[]);   /* owner 22.11: a specialist sees his own product sales and his part */
+function stSecs(){if(specMe())return [["today","Bugün"]].concat(ST_PERS).concat(state.hasProducts?[["prod","Məhsul"]]:[]).concat(state.hasRegs?[["reg","Qeydiyyat"]]:[]);   /* owner 22.11: a specialist sees his own product sales and his part */
   var x=[["today","Bugün"]].concat(ST_PERS);   /* owner 22.11: «Bugün» first — only today, on the screen (not in Excel) */
   /* owner 23.11 (late evening): «Pul statistikasını tamamilə sil» — the money section is gone */
-  if(state.hasProducts)x.push(["prod","Məhsul"]);return x}
+  if(state.hasProducts)x.push(["prod","Məhsul"]);
+  if(state.hasRegs)x.push(["reg","Qeydiyyat"]);   /* owner 28.11: «Qeydiyyat Raqiherb», like «Məhsul» */
+  return x}
 function statSecBar(){
   var ss=stSecs();if(!ss.some(function(x){return x[0]===ui.stSec}))ui.stSec=ss[0][0];
   return '<div class="chips stsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="st-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.stSec===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>';
@@ -4480,7 +4580,7 @@ function pdfSheet(){
   if(x.err)return h+'<p class="err" role="alert">'+L("Faylı hazırlamaq olmadı. İnterneti yoxlayın və yenidən cəhd edin.")+'</p><button class="primary" data-act="pdf">'+L("Yenidən cəhd et")+'</button>';
   if(!x.url)return h+'<p class="hint">'+L("Dövrün məlumatları yüklənir və fayl hazırlanır…")+'</p>';
   h+='<p class="hint"><b>'+tf(L("Fayl hazırdır: {n} səhifə, {q} qəbul."),{n:x.n,q:x.q})+'</b></p>'+
-    '<p class="hint">'+L("Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul.")+'</p>'+
+    '<p class="hint">'+L("Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul, Qeydiyyat.")+'</p>'+
     '<p class="hint small">'+tf(L("Rəqəmlər {t} vəziyyətinə görədir; statistikada nə dəyişsə, fayl dərhal yenidən hazırlanır. Yüklənmiş fayl öz-özünə dəyişmir — yeni rəqəmlər üçün yenidən yükləyin."),{t:x.at?hhmm(x.at.m):""})+'</p>';
   if(NATIVE&&typeof NATIVE.saveFile==="function")return h+'<button class="primary" data-act="pdf-save">'+L("Telefona yüklə")+'</button>';
   if(NATIVE)return h+'<p class="hint">'+L("Bu tətbiq versiyası faylı yükləyə bilmir. Yeni versiyanı quraşdırın və ya proqramı brauzerdə açın.")+'</p><a class="ghost" href="https://github.com/taghiyevalimt-png/Ruqya/releases/latest/download/Ruqya.apk">'+L("Yeni versiyanı yüklə")+'</a>';
@@ -4512,6 +4612,7 @@ function statsMain(){
     var pk=ui.stPer==="today"?"day":ui.stPer;
     return h+prodStats(pr,pk);
   }
+  if(sec==="reg"){var rr=perRange(ui.stPer);return perSeg()+perHead(ui.stPer,rr)+regStats(rr,ui.stPer==="today"?"day":ui.stPer)}
   if(specMe()){var sr=sec==="today"?tdRange():perRange(sec);return (sec==="today"?tdHead(sr):perHead(sec,sr))+specTable(sr,sec)}
   if(sec==="today"){
     /* owner 22.11: only today — the same one table for today, and today's sessions */
@@ -4781,14 +4882,15 @@ function xlsxBlob(sheets){
 function xTables(html){var d=document.createElement("div");d.innerHTML=html;
   return [].map.call(d.querySelectorAll("table"),function(t){var p=t.closest(".pay"),h=p&&p.querySelector(".head b");return {title:h?h.textContent.trim():"",el:t}})}
 function xlsSheets(all){
-  var keep={appts:state.appts,products:state.products};
-  state.appts=all.appts;state.products=all.products;pcache=null;vcache=null;edIdx=null;
+  var keep={appts:state.appts,products:state.products,regs:state.regs,regFrom:state.regFrom};
+  state.appts=all.appts;state.products=all.products;if(all.regs){state.regs=all.regs;state.regFrom=all.from}pcache=null;vcache=null;edIdx=null;
   try{
     var P=xlsPers(),sh=[];
     P.forEach(function(p){sh.push({name:p.name,b:[{title:p.name+" — "+p.label,sub:p.r.full===false?L("Dövr hələ bitməyib — rəqəmlər artır."):"",tables:xTables(sessTable(p.r,p.k,true)+bigTable(p.r,p.k))}]})});
     if(state.hasProducts)sh.push({name:L("Məhsul"),b:P.map(function(p){return {title:p.name+" — "+p.label,tables:xTables(prodStats(p.r,p.k))}})});   /* owner 23.11: two tables, each with its title */
+    if(all.regs)sh.push({name:L("Qeydiyyat"),b:P.map(function(p){return {title:L("Qeydiyyat Raqiherb")+" — "+p.name+" — "+p.label,tables:xTables(regStats(p.r,p.k))}})});   /* owner 28.11 */
     return sh.map(function(x){var b=xBuild(x.b);b.name=x.name;return b});
-  }finally{state.appts=keep.appts;state.products=keep.products;pcache=null;vcache=null;edIdx=null}
+  }finally{state.appts=keep.appts;state.products=keep.products;state.regs=keep.regs;state.regFrom=keep.regFrom;pcache=null;vcache=null;edIdx=null}
 }
 var XLS_COLS="id,reader_id,date,time,duration,name,phone,price,status,note,confirmed,created_by,created_at,place,service,follow";
 function xlsFetch(){
@@ -4797,15 +4899,16 @@ function xlsFetch(){
     fetchAll(function(){return sb.from("appts").select(cols).gte("date",from).order("date").order("id")}),
     /* written inside the periods for an earlier day: the "written" counts need them */
     soft(function(){return sb.from("appts").select(cols).gte("created_at",bakuStart(from)).lt("date",from).order("created_at").order("id")   /* A5-13: read along the created_at index (5,4 s → 0,1 s on the 10-year copy) */}),
-    state.hasProducts?fetchAll(function(){return sb.from("product_sales").select("*").gte("date",from).order("date").order("id")}):Promise.resolve([])
-  ]).then(function(r){return{from:from,appts:uniq(r[0].concat(r[1]||[])).map(mapAppt),products:r[2].map(mapProd)}});
+    state.hasProducts?fetchAll(function(){return sb.from("product_sales").select("*").gte("date",from).order("date").order("id")}):Promise.resolve([]),
+    state.hasRegs?soft(function(){return sb.from("registrations").select("id,phone,created_by,created_at").gte("created_at",bakuStart(from)).order("created_at",{ascending:false}).order("id")}):Promise.resolve(null)
+  ]).then(function(r){var rg=r[3]?r[3].map(mapReg):null;if(rg)rg.sort(function(a,b){return b.at-a.at});return{from:from,appts:uniq(r[0].concat(r[1]||[])).map(mapAppt),products:r[2].map(mapProd),regs:rg}});
 }
 function xlsSheet(){
   var x=sheet,h='<h2>Excel'+CLOSE+'</h2>';
   if(x.err)return h+'<p class="err" role="alert">'+L("Faylı hazırlamaq olmadı. İnterneti yoxlayın və yenidən cəhd edin.")+'</p><button class="primary" data-act="xls">'+L("Yenidən cəhd et")+'</button>';
   if(!x.url)return h+'<p class="hint">'+L("Dövrün məlumatları yüklənir və fayl hazırlanır…")+'</p>';
   h+='<p class="hint"><b>'+tf(L("Fayl hazırdır: {n} vərəq, {q} qəbul."),{n:x.n,q:x.q})+'</b></p>'+   /* 24.11: the backup drill reads this line */
-    '<p class="hint">'+L("Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul.")+'</p>'+
+    '<p class="hint">'+L("Faylda Statistikadakı cədvəllər var: Bu həftə, Keçən həftə, Bu ay, Keçən ay, Məhsul, Qeydiyyat.")+'</p>'+
     '<p class="hint small">'+tf(L("Rəqəmlər {t} vəziyyətinə görədir; statistikada nə dəyişsə, fayl dərhal yenidən hazırlanır. Yüklənmiş fayl öz-özünə dəyişmir — yeni rəqəmlər üçün yenidən yükləyin."),{t:x.at?hhmm(x.at.m):""})+'</p>';
   if(NATIVE&&typeof NATIVE.saveFile==="function")return h+'<button class="primary" data-act="xls-save">'+L("Telefona yüklə")+'</button>';
   if(NATIVE)return h+'<p class="hint">'+L("Bu tətbiq versiyası faylı yükləyə bilmir. Yeni versiyanı quraşdırın və ya proqramı brauzerdə açın.")+'</p><a class="ghost" href="https://github.com/taghiyevalimt-png/Ruqya/releases/latest/download/Ruqya.apk">'+L("Yeni versiyanı yüklə")+'</a>';
@@ -5269,8 +5372,246 @@ function patientSheet(){
   return h;
 }
 
+/* ---------- 28.11 (owner): «Qeydiyyat» — every successful registration in the Raqiherb marketplace is written down by
+   the employee who got it: only the mobile number. Everybody sees the list at once (realtime); «Statistika →
+   Qeydiyyat» counts them per employee by the day they were written (Bugün, Bu həftə, Keçən həftə, Bu ay, Keçən ay,
+   also in Excel and PDF). One number only once (the database keeps the last 9 digits unique). ---------- */
+var regT=0,regBusy=false,regWant="";
+var REG_CODES=/^0(10|50|51|55|60|70|77|99)/;
+function regDigits(p){return String(p||"").replace(/\D/g,"")}
+function regKey(p){return regDigits(p).slice(-9)}
+/* the number as people say it: 050 123 45 67 (a foreign one: +…) */
+function regFmt(p){var d=regDigits(p);if(d.length===12&&d.indexOf("994")===0)d="0"+d.slice(3);else if(d.length===9)d="0"+d;
+  if(d.length===10&&d.charAt(0)==="0")return d.slice(0,3)+" "+d.slice(3,6)+" "+d.slice(6,8)+" "+d.slice(8);return String(p||"").trim()}
+/* what was typed → the number to save, or an error */
+function regNorm(v){var t=String(v||"").trim(),d=regDigits(t);
+  if(!t)return {err:L("Mobil nömrəni yazın.")};
+  if(/[^\d\s()+.\-]/.test(t)||!d)return {err:L("Nömrədə yalnız rəqəmlər olmalıdır.")};
+  if(d.length===12&&d.indexOf("994")===0)d="0"+d.slice(3);else if(d.length===9)d="0"+d;
+  if(d.length===10&&d.charAt(0)==="0"){if(!REG_CODES.test(d))return {err:L("Bu mobil nömrə deyil. Məsələn: 050 123 45 67")};return {phone:regFmt(d)}}
+  if(t.charAt(0)==="+"&&d.length>=11&&d.length<=15)return {phone:"+"+d};
+  return {err:L("Nömrə düzgün deyil. Məsələn: 050 123 45 67")}}
+function mapReg(x){var t=+new Date(x.created_at),b=bk(t);return {id:x.id,phone:x.phone||"",k:regKey(x.phone),by:x.created_by||"",at:t,d:b.d,m:b.m}}
+function regSort(){state.regs.sort(function(a,b){return b.at-a.at||(a.id<b.id?1:-1)})}
+function regFromDefault(){var f=addDays(today,-75);return regWant&&regWant<f?regWant:f}
+function regLoad(force){
+  if(!sb||!auth.user||!auth.loaded||pendingMe()||regBusy)return;
+  if(!force&&Date.now()-regT<(rtDown?60000:300000))return;
+  regBusy=true;var from=regFromDefault(),my=auth.user.id;
+  soft(function(){return sb.from("registrations").select("id,phone,created_by,created_at").gte("created_at",bakuStart(from)).order("created_at",{ascending:false}).order("id")})
+    .then(function(r){regBusy=false;regT=Date.now();if(!auth.user||auth.user.id!==my)return;
+      var keep=state.regs.filter(function(x){return x.st});   /* still on its way to the server */
+      state.hasRegs=!!r;state.regFrom=from;state.regs=(r||[]).map(mapReg);
+      keep.forEach(function(x){if(!state.regs.some(function(y){return y.id===x.id}))state.regs.push(x)});regSort();
+      if(ui.tab==="reg"||ui.tab==="stats")render()},
+      function(){regBusy=false})}
+/* a period older than what is loaded: load back to it (Statistika) */
+function regNeed(s){if(state.hasRegs&&state.regFrom&&s<state.regFrom&&regWant!==s){regWant=s;regLoad(true)}}
+function regCanDel(x){return !!(auth.user&&(isAdmin()||(x.by===auth.user.id&&Date.now()-x.at<864e5-60000)))}
+function regTop(){return '<h1>'+L("Qeydiyyat")+'</h1><p class="regsub">Raqiherb</p>'+
+  '<div class="regadd"><input id="reg-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="050 123 45 67" aria-label="'+esc(L("Mobil nömrə"))+'">'+
+  '<button class="primary" data-act="reg-add">'+L("Əlavə et")+'</button></div><p class="err" id="reg-err" role="alert" hidden></p>'}
+function regMain(){
+  if(!state.hasRegs)return '<div class="empty">'+(regBusy||!regT?L("Yüklənir…"):L("Qeydiyyat bölməsi serverdə hələ qoşulmayıb."))+'</div>';
+  var me=auth.user.id,td=0,mine=0,week=0,cw=perRange("cweek");
+  state.regs.forEach(function(x){if(x.d===today){td++;if(x.by===me)mine++}if(x.d>=cw.s&&x.d<=cw.end)week++});
+  var h='<div class="pay todaysum regsum"><div><b class="num">'+td+'</b><span>'+L("Bugün")+'</span></div><div><b class="num">'+mine+'</b><span>'+L("Sizin bugün")+'</span></div><div><b class="num">'+week+'</b><span>'+L("Bu həftə")+'</span></div></div>';
+  h+='<div class="chips stsec" role="group"><button class="chip" data-act="reg-who" data-id="all" aria-pressed="'+!ui.regMine+'">'+L("Hamısı")+'</button><button class="chip" data-act="reg-who" data-id="mine" aria-pressed="'+!!ui.regMine+'">'+L("Mənim")+'</button></div>';
+  var list=state.regs.filter(function(x){return !ui.regMine||x.by===me});
+  if(!list.length)return h+'<div class="empty">'+(ui.regMine?L("Siz hələ qeydiyyat yazmamısınız."):L("Hələ qeydiyyat yoxdur. Uğurlu qeydiyyatdan sonra müştərinin mobil nömrəsini yuxarıda yazın."))+'</div>';
+  var last="",n=0;
+  list.slice(0,400).forEach(function(x){
+    if(x.d!==last){last=x.d;var c=0;list.forEach(function(y){if(y.d===x.d)c++});
+      h+='<h3 class="sec regday"><span>'+esc(x.d===today?L("Bugün"):x.d===addDays(today,-1)?L("Dünən"):fmtDay(x.d,"w"))+'</span><b class="num">'+c+'</b></h3>'}
+    n++;
+    h+='<div class="card regrow'+(x.st?' sending':'')+'"><div class="who"><b class="num regph">'+esc(regFmt(x.phone))+'</b><div class="sub">'+esc(state.staff[x.by]||L("Adsız"))+' · '+hhmm(x.m)+(x.st?' · '+L("göndərilir…"):'')+'</div></div>'+
+      (regCanDel(x)&&!x.st?'<button class="icon-btn regdel" data-act="reg-del" data-id="'+esc(x.id)+'" aria-label="'+esc(L("Sil"))+'">×</button>':'')+'</div>'});
+  if(list.length>400)h+='<p class="hint">'+tf(L("Son {n} yazı göstərilir. Hamısı — Statistika və Excel-də."),{n:400})+'</p>';
+  return h}
+function regAdd(){
+  var inp=byId("reg-phone"),er=byId("reg-err");if(!inp)return;
+  var say=function(m){if(er){er.textContent=m;er.hidden=!m}};
+  var v=regNorm(inp.value);if(v.err){say(v.err);try{inp.focus()}catch(e){}return}
+  var k=regKey(v.phone),dup=null;state.regs.forEach(function(x){if(x.k===k)dup=x});
+  if(dup){say(tf(L("Bu nömrə artıq qeydiyyatdadır: {who}, {when}."),{who:state.staff[dup.by]||L("Adsız"),when:(dup.d===today?L("bugün"):fmtDayShort(dup.d))+" "+hhmm(dup.m)}));return}
+  if(!state.hasRegs){say(L("Qeydiyyat bölməsi serverdə hələ qoşulmayıb."));return}
+  say("");var now=Date.now()+skew,b=bk(now),row={id:uuid(),phone:v.phone,k:k,by:auth.user.id,at:now,d:b.d,m:b.m,st:1};
+  state.regs.unshift(row);inp.value="";render();
+  pending++;writes++;
+  sb.from("registrations").insert({id:row.id,phone:row.phone}).then(function(r){pending--;
+    if(r.error){removeBy(state.regs,row.id);
+      var dupE=r.error.code==="23505";
+      if(dupE||(!authGone(r)&&r.status!==0)){var ie=byId("reg-phone");if(ie&&!ie.value)ie.value=row.phone}
+      if(dupE){regLoad(true);say(L("Bu nömrə artıq qeydiyyatdadır (başqa telefondan yazılıb)."))}
+      else if(authGone(r)){render();authLost()}
+      else if(r.status===0){render();unsaved()}
+      else{say(dbMsg(r.error));render()}
+      render();return}
+    delete row.st;render();toast(L("Qeydiyyat yazıldı ✓"))},
+  function(){pending--;removeBy(state.regs,row.id);var ie=byId("reg-phone");if(ie&&!ie.value)ie.value=row.phone;render();unsaved()})}
+function regDelSheet(){var x=null;state.regs.forEach(function(y){if(y.id===sheet.id)x=y});
+  if(!x)return '<h2>'+L("Qeydiyyat")+CLOSE+'</h2><p class="hint">'+L("Bu yazı artıq yoxdur.")+'</p>';
+  return '<h2>'+L("Qeydiyyatı silmək?")+CLOSE+'</h2><p class="hint"><b class="num">'+esc(regFmt(x.phone))+'</b> · '+esc(state.staff[x.by]||L("Adsız"))+' · '+esc(x.d===today?L("bugün"):fmtDayShort(x.d))+' '+hhmm(x.m)+'</p>'+
+    '<div class="btns"><button class="danger" data-act="reg-del-go" data-id="'+esc(x.id)+'">'+L("Sil")+'</button><button class="ghost" data-act="close">'+L("Ləğv et")+'</button></div>'}
+function regDel(id){var x=null,i0=-1;state.regs.forEach(function(y,i){if(y.id===id){x=y;i0=i}});if(!x)return;
+  closeSheet();state.regs.splice(i0,1);render();
+  db(sb.from("registrations").delete().eq("id",id).select("id"),function(){if(!state.regs.some(function(y){return y.id===id})){state.regs.push(x);regSort();render()}})}
+/* Statistika → Qeydiyyat: per employee (and per day for a longer period) */
+function regStats(r,per){
+  regNeed(r.s);
+  var by={},T=0,days={},hid=0;
+  var row=function(k){return by[k]||(by[k]={k:k,name:k==="-"?L("Adsız"):(state.staff[k]||L("Adsız")),n:0})};
+  state.regs.forEach(function(x){if(x.d<r.s||x.d>r.end)return;if(stHidden(x.by)){hid++;return}var k=x.by&&state.staff[x.by]!=null?x.by:"-";row(k).n++;T++;days[x.d]=(days[x.d]||0)+1});
+  Object.keys(state.staff).forEach(function(k){if(isAgent(k)&&!stHidden(k))row(k)});
+  var rows=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.n-a.n||String(a.name).localeCompare(String(b.name))});
+  var loading=state.regFrom&&r.s<state.regFrom;
+  var h=(loading?'<p class="hint" role="status">'+L("Köhnə məlumatlar yüklənir…")+'</p>':'')+
+    '<div class="pay todaysum regtot"><div><b class="num">'+T+'</b><span>'+L("Qeydiyyat")+'</span></div></div>'+
+    '<div class="pay sess" data-st="reg-'+per+'"><div class="head"><b>'+L("Qeydiyyat Raqiherb")+'</b>'+copyB()+'</div><div class="sttw"><table class="stt"><thead><tr><th>'+L("Kim")+'</th><th class="num">'+L("Qeydiyyat")+'</th></tr></thead><tbody>'+
+    (rows.length?rows.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="num"><b>'+x.n+'</b></td></tr>'}).join(""):'<tr><td colspan="2" class="hint">'+L("Bu dövrdə qeydiyyat yoxdur.")+'</td></tr>')+
+    '</tbody><tfoot><tr><td>'+L("Cəmi")+'</td><td class="num">'+T+'</td></tr></tfoot></table></div></div>';
+  if(per!=="day"){var dl=[],d=r.s,e=r.end<today?r.end:today;while(d<=e&&dl.length<62){dl.push(d);d=addDays(d,1)}
+    h+='<div class="pay sess" data-st="regd-'+per+'"><div class="head"><b>'+L("Günlər üzrə")+'</b>'+copyB()+'</div><div class="sttw"><table class="stt"><thead><tr><th>'+L("Gün")+'</th><th class="num">'+L("Qeydiyyat")+'</th></tr></thead><tbody>'+
+      dl.map(function(x){return '<tr><td>'+esc(fmtDay(x,"w"))+'</td><td class="num">'+(days[x]||0)+'</td></tr>'}).join("")+
+      '</tbody><tfoot><tr><td>'+L("Cəmi")+'</td><td class="num">'+T+'</td></tr></tfoot></table></div></div>'}
+  return h}
+
+/* ---------- 28.11 (owner): «Mesajlar» — the users write to each other, like Telegram. Every user sees all the others
+   at once; an empty talk says so until the first message. Unread messages: a red number on the button. Notices of new
+   messages are on by default on every phone (Ayarlar → Bildirişlər turns them off). ---------- */
+var chatT=0,chatBusy=false;
+function mapMsg(x){return {id:x.id,from:x.sender,to:x.recipient,body:String(x.body||""),at:+new Date(x.created_at),read:x.read_at?+new Date(x.read_at):0}}
+function chatSort(){state.msgs.sort(function(a,b){return a.at-b.at||(a.id<b.id?-1:1)})}
+function chatLoad(force){
+  if(!sb||!auth.user||!auth.loaded||pendingMe()||chatBusy)return;
+  if(!force&&Date.now()-chatT<(rtDown?60000:300000))return;
+  chatBusy=true;var my=auth.user.id;
+  soft(function(){return sb.from("chat_messages").select("id,sender,recipient,body,created_at,read_at").gte("created_at",new Date(Date.now()-400*864e5).toISOString()).order("created_at").order("id")})
+    .then(function(r){chatBusy=false;chatT=Date.now();if(!auth.user||auth.user.id!==my)return;
+      var keep=state.msgs.filter(function(m){return m.st});
+      state.hasChat=!!r;state.msgs=(r||[]).map(mapMsg);
+      keep.forEach(function(m){if(!state.msgs.some(function(x){return x.id===m.id}))state.msgs.push(m)});chatSort();
+      chatBadge();if(ui.tab==="msg")render();chatMarkRead()},
+      function(){chatBusy=false})}
+function chatUsers(){var me=auth.user&&auth.user.id,out=[];
+  Object.keys(state.staff).forEach(function(k){if(k!==me&&(k===ADMIN||state.roles[k]))out.push(k)});return out}
+function chatUnread(k){var n=0,me=auth.user&&auth.user.id;state.msgs.forEach(function(m){if(m.to===me&&!m.read&&(!k||m.from===k))n++});return n}
+function chatBadge(){var n=auth.user?chatUnread():0,b=document.querySelector('#tabs [data-tab="msg"] .tbadge');
+  if(b){var t=n>99?"99+":String(n);if(b.textContent!==t)b.textContent=t;b.hidden=!n}
+  var tb=document.querySelector('#tabs [data-tab="msg"]');if(tb)tb.setAttribute("aria-label",L("Mesajlar")+(n?" ("+n+")":""));
+  try{if(navigator.setAppBadge){if(n)navigator.setAppBadge(n);else navigator.clearAppBadge()}}catch(e){}}
+var AV_COL=["#C0785A","#7B8F5A","#5A7FA8","#9A6FA8","#B8913A","#5E9C96","#A85A6F","#6F6FA8"];
+function chatAv(k,big){var n=String(state.staff[k]||"?").trim(),p=n.split(/\s+/),ini=(p[0]||"?").charAt(0)+(p[1]?p[1].charAt(0):"");
+  var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
+  return '<span class="cav'+(big?' big':'')+'" style="background:'+AV_COL[h%AV_COL.length]+'" aria-hidden="true">'+esc(ini.toUpperCase())+'</span>'}
+function chatWhen(t){var b=bk(t);return b.d===today?hhmm(b.m):b.d===addDays(today,-1)?L("Dünən"):fmtDayShort(b.d)}
+function chatListHtml(){
+  var me=auth.user.id,last={},Q=qPrep(ui.cq||"");
+  state.msgs.forEach(function(m){var k=m.from===me?m.to:m.from;last[k]=m});
+  var us=chatUsers().filter(function(k){return !Q||qMatch(Q,state.staff[k]||"","")});
+  us.sort(function(a,b){var x=last[a],y=last[b];if(x&&y)return y.at-x.at;if(x)return -1;if(y)return 1;return String(state.staff[a]||"").localeCompare(String(state.staff[b]||""))});
+  if(!us.length)return '<div class="empty">'+(Q?L("Heç kim tapılmadı."):L("Hələ başqa istifadəçi yoxdur."))+'</div>';
+  return '<div class="clist">'+us.map(function(k){var m=last[k],u=chatUnread(k);
+    return '<button type="button" class="crow" data-act="chat-open" data-id="'+esc(k)+'">'+chatAv(k)+
+      '<span class="cmid"><span class="cname">'+esc(state.staff[k]||L("Adsız"))+'</span><span class="cprev">'+
+      (m?(m.from===me?'<i>'+L("Siz:")+'</i> ':'')+esc(m.body.replace(/\s+/g," ").slice(0,90)):'<i class="crole">'+esc(roleLabel(k))+'</i>')+'</span></span>'+
+      '<span class="cend">'+(m?'<span class="ctime">'+esc(chatWhen(m.at))+'</span>':'')+(u?'<span class="cun num">'+(u>99?"99+":u)+'</span>':'')+'</span></button>'}).join("")+'</div>'}
+var TICK1='<svg class="tk" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L14 1.5"/></svg>',
+    TICK2='<svg class="tk" viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L14 1.5M8.5 9.5l1 .8L18.5 1.5"/></svg>',
+    CLOCK='<svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.4V6l1.8 1.2"/></svg>';
+function chatMsgsHtml(k){
+  var me=auth.user.id,list=state.msgs.filter(function(m){return (m.from===me&&m.to===k)||(m.from===k&&m.to===me)});
+  if(!list.length)return '<div class="chatempty"><p>'+L("Siz bu istifadəçi ilə hələ söhbətə başlamamısınız.")+'</p></div>';
+  var h="",day="";
+  list.forEach(function(m){var b=bk(m.at);
+    if(b.d!==day){day=b.d;h+='<div class="dsep"><span>'+esc(b.d===today?L("Bugün"):b.d===addDays(today,-1)?L("Dünən"):fmtDay(b.d,"w"))+'</span></div>'}
+    var mine=m.from===me;
+    h+='<div class="bub '+(mine?'me':'them')+(m.st==="fail"?' fail':'')+'"'+(m.st==="fail"?' data-act="chat-retry" data-id="'+esc(m.id)+'" role="button" tabindex="0"':'')+'><p>'+esc(m.body)+'</p><span class="bt">'+hhmm(b.m)+
+      (mine?(m.st==="sending"?CLOCK:m.st==="fail"?'<b class="bfail">!</b>':m.read?'<span class="rd">'+TICK2+'</span>':TICK1):'')+'</span>'+
+      (m.st==="fail"?'<span class="bferr">'+esc(m.err||L("Göndərilmədi. Yenidən göndərmək üçün toxunun."))+'</span>':'')+'</div>'});
+  return h}
+function chatHead(k){return '<div class="chathead"><button class="icon-btn" data-act="chat-back" aria-label="'+esc(L("Geri"))+'">‹</button>'+chatAv(k,1)+
+  '<div class="chn"><b>'+esc(state.staff[k]||L("Adsız"))+'</b><small>'+esc(roleLabel(k))+'</small></div></div>'}
+function chatAsk(){
+  if(!ntf.loaded||ntf.missing||!ntf.msgOn)return "";
+  var k=ntfKind();
+  if(k==="web"&&ntfPerm()==="default")return '<div class="note chatask" role="status"><p>'+L("Yeni mesaj gələndə bildiriş almaq üçün icazə verin.")+'</p><button class="primary" data-act="ntf-allow">'+L("Bildirişləri aç")+'</button></div>';
+  if(k==="ios")return '<p class="hint small chatask">'+L("iPhone-da mesaj bildirişləri üçün: Safari-də «Paylaş» → «Ana ekrana» ilə tətbiqi əlavə edin və onu ekrandakı nişandan açın.")+'</p>';
+  return ""}
+function chatRender(top,main,banner){
+  var k=ui.chat;
+  if(k&&(state.staff[k]==null||k===auth.user.id)){ui.chat=null;k=null}
+  document.body.classList.toggle("inchat",!!k);main.classList.toggle("chatmode",!!k);
+  if(!k){main.removeAttribute("data-chat");
+    if(!byId("cq"))top.innerHTML='<h1>'+L("Mesajlar")+'</h1><input class="search" id="cq" type="search" aria-label="'+esc(L("Ad ilə axtar"))+'" placeholder="'+esc(L("Ad ilə axtar"))+'" value="'+esc(ui.cq||"")+'">';
+    main.innerHTML=banner+chatAsk()+(!state.hasChat?'<div class="empty">'+(chatBusy||!chatT?L("Yüklənir…"):L("Mesajlar bölməsi serverdə hələ qoşulmayıb."))+'</div>':chatListHtml());
+    return}
+  var box=byId("msgs");
+  if(!(byId("chat-in")&&main.getAttribute("data-chat")===k&&box)){
+    top.innerHTML=chatHead(k);
+    main.setAttribute("data-chat",k);
+    main.innerHTML='<div class="chat"><div id="chat-note"></div><div class="msgs" id="msgs" role="log" aria-live="polite"></div>'+
+      '<div class="composer"><textarea id="chat-in" rows="1" maxlength="4000" placeholder="'+esc(L("Mesaj yazın…"))+'" aria-label="'+esc(L("Mesaj"))+'"></textarea>'+
+      '<button type="button" class="send" data-act="chat-send" aria-label="'+esc(L("Göndər"))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></button></div></div>';
+    box=byId("msgs");var html0=chatMsgsHtml(k);box.innerHTML=html0;box.__h=html0;box.scrollTop=box.scrollHeight;
+    var dr=chatDrafts[k];if(dr){var ta=byId("chat-in");ta.value=dr;chatGrow(ta)}
+  }else{
+    var atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<90,html=chatMsgsHtml(k);
+    if(box.__h!==html){box.innerHTML=html;if(atEnd)box.scrollTop=box.scrollHeight}
+    box.__h=html}
+  var cn=byId("chat-note");if(cn&&cn.innerHTML!==banner)cn.innerHTML=banner;
+  chatMarkRead()}
+var chatDrafts={};
+function chatGrow(ta){if(!ta)return;ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight+2)+"px"}
+function chatOpen(k){if(!k||state.staff[k]==null)return;ui.chat=k;
+  try{if(!(history.state&&history.state.chat))history.pushState({chat:1},"")}catch(e){}
+  render();setTimeout(function(){var b=byId("msgs");if(b)b.scrollTop=b.scrollHeight},30)}
+function chatClose(){var ta=byId("chat-in");if(ta&&ui.chat)chatDrafts[ui.chat]=ta.value;ui.chat=null;render()}
+function chatSend(){
+  var ta=byId("chat-in"),k=ui.chat;if(!ta||!k||!auth.user)return;
+  var t=ta.value.replace(/^\s+|\s+$/g,"");if(!t)return;
+  if(!state.hasChat){flash(L("Mesajlar bölməsi serverdə hələ qoşulmayıb."),true);return}
+  var m={id:uuid(),from:auth.user.id,to:k,body:t.slice(0,4000),at:Date.now()+skew,read:0,st:"sending"};
+  state.msgs.push(m);ta.value="";delete chatDrafts[k];chatGrow(ta);render();
+  var b=byId("msgs");if(b)b.scrollTop=b.scrollHeight;try{ta.focus()}catch(e){}
+  chatPost(m)}
+function chatPost(m){m.st="sending";m.err="";
+  sb.from("chat_messages").insert({id:m.id,recipient:m.to,body:m.body}).then(function(r){
+    if(r.error&&r.error.code!=="23505"){m.st="fail";m.err=/Cox tez-tez/.test(String(r.error.message||""))?L("Çox tez-tez yazırsınız. Bir dəqiqə sonra yenidən cəhd edin."):authGone(r)?L("Girişin vaxtı bitib. Yenidən daxil olun."):r.status===0?L("İnternet yoxdur. Göndərmək üçün toxunun."):L("Göndərilmədi. Yenidən göndərmək üçün toxunun.");if(authGone(r))authLost()}
+    else m.st="";
+    if(ui.tab==="msg")render()},
+  function(){m.st="fail";m.err=L("İnternet yoxdur. Göndərmək üçün toxunun.");if(ui.tab==="msg")render()})}
+function chatMarkRead(){
+  if(!ui.chat||ui.tab!=="msg"||document.hidden||!auth.user||!state.hasChat)return;
+  var me=auth.user.id,k=ui.chat,ids=[],hit=[];
+  state.msgs.forEach(function(m){if(m.to===me&&m.from===k&&!m.read){m.read=Date.now();ids.push(m.id);hit.push(m)}});
+  if(!ids.length)return;chatBadge();
+  sb.from("chat_messages").update({read_at:new Date().toISOString()}).in("id",ids).then(function(r){if(r.error){hit.forEach(function(m){m.read=0});chatBadge()}},function(){hit.forEach(function(m){m.read=0});chatBadge()})}
+/* a new message for me: a short note on the screen; with the app in the background a notice on the phone */
+function chatIncoming(m){
+  if(ui.tab==="msg"&&ui.chat===m.from&&!document.hidden)return;
+  var who=state.staff[m.from]||L("Adsız"),txt=who+": "+m.body.replace(/\s+/g," ").slice(0,160);
+  if(!document.hidden){if(!(ui.tab==="msg"&&!ui.chat))toast(txt);return}
+  if(ntf.loaded&&!ntf.msgOn)return;
+  try{if(NATIVE&&typeof NATIVE.notifyMsg==="function"){NATIVE.notifyMsg(m.id,txt);return}}catch(e){}
+  try{if(ntfKind()==="web"&&ntfPerm()==="granted"&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(g){if(g)return g.showNotification("Mərkəz",{body:txt,tag:"m:"+m.id,icon:"icon-192.png",badge:"icon-192.png"})}).then(null,function(){})}catch(e){}}
+/* message notices are on by default: this device starts receiving by itself (a browser only when it already allowed
+   notices; asking needs a tap — the «Bildirişləri aç» note in Mesajlar) */
+var ntfAutoDone=false;
+function ntfAuto(){
+  if(ntfAutoDone||!ntf.loaded||ntf.missing||!ntf.msgOn||!auth.user||pendingMe())return;ntfAutoDone=true;
+  var k=ntfKind();
+  if(k==="app"||(k==="web"&&ntfPerm()==="granted"&&ntf.vapid))ntfDevice(true).then(null,function(){})}
+function ntfMsgSet(on){
+  var was=ntf.msgOn;ntf.busy=true;ntf.msg="";ntf.msgOn=on;render();
+  var back=function(m){ntf.busy=false;ntf.msgOn=was;ntf.msg=m;render()};
+  ntfDevice(!!(on||ntf.rem||ntf.nw||ntf.rep)).then(function(ok){
+    if(on&&!ok){back(ntfKind()==="web"?L("Bildirişlərə icazə verilmədi."):L("Bu cihaz bildiriş göstərə bilmir."));return}
+    return sb.rpc("ruqya_notify_msg",{p_on:!!on,p_lang:LANG}).then(function(r){if(r.error)throw r.error;ntf.busy=false;ntf.msg=L("Yadda saxlanıldı ✓");render()})
+  }).then(null,function(){back(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))})}
+
 /* Ayarlar: one section at a time, chosen with the buttons on top (like Statistika) */
-function setSecs(){var x=[["spec","Mütəxəssislər"]];if(state.hasBreaks&&!pendingMe())x.push(["breaks","Fasilələr"]);if(isAdmin())x.push(["staff","İşçilər"]);x.push(["view","Görünüş"]);if(myCols().length||isAdmin())x.push(["notify","Bildirişlər"]);x.push(["acc","Hesab"]);return x}
+function setSecs(){var x=[["spec","Mütəxəssislər"]];if(state.hasBreaks&&!pendingMe())x.push(["breaks","Fasilələr"]);if(isAdmin())x.push(["staff","İşçilər"]);x.push(["view","Görünüş"]);if(!pendingMe())x.push(["notify","Bildirişlər"]);   /* 28.11: message notices — for everybody */x.push(["acc","Hesab"]);return x}
 function curSetSec(){var ss=setSecs();if(pendingMe()&&!ui.setSecPicked)return "acc";return ss.some(function(x){return x[0]===ui.setSec})?ui.setSec:"spec"}
 function setSecBar(){var ss=setSecs(),cur=curSetSec();
   return '<div class="chips stsec setsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="set-sec" data-id="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>'}
@@ -5291,8 +5632,9 @@ function ntfLoad(){if(ntf.loading)return;ntf.loading=true;
   sb.rpc("ruqya_notify_get").then(function(r){ntf.loading=false;
     /* the server without the notification functions yet (sql/2026-11-notify.sql not applied): say so, nothing to choose */
     if(r.error&&(r.error.code==="PGRST202"||r.error.code==="42883"||r.status===404)){ntf.missing=true;ntf.loaded=true;ntf.err=false}
-    else if(r.error||!r.data){ntf.err=true}else{ntf.missing=false;var d=r.data;ntf.loaded=true;ntf.err=false;ntf.rem=d.remind_min;ntf.nw=!!d.on_new;ntf.rep=!!d.report;ntf.admin=!!d.admin;ntf.linked=!!d.linked;ntf.vapid=d.vapid||""}
-    if(ui.tab==="readers"&&curSetSec()==="notify")render()},function(){ntf.loading=false;ntf.err=true;if(ui.tab==="readers")render()})}
+    else if(r.error||!r.data){ntf.err=true}else{ntf.missing=false;var d=r.data;ntf.loaded=true;ntf.err=false;ntf.rem=d.remind_min;ntf.nw=!!d.on_new;ntf.rep=!!d.report;ntf.msgOn=d.on_msg!==false;ntf.admin=!!d.admin;ntf.linked=!!d.linked;ntf.vapid=d.vapid||""}
+    ntfAuto();
+    if((ui.tab==="readers"&&curSetSec()==="notify")||ui.tab==="msg")render()},function(){ntf.loading=false;ntf.err=true;if(ui.tab==="readers")render()})}
 function ntfPerm(){try{return "Notification" in window?window.Notification.permission:""}catch(e){return ""}}
 function notifyMain(){
   if(!ntf.loaded){if(!ntf.err)ntfLoad();return '<p class="hint">'+(ntf.err?L("Yüklənmədi. İnterneti yoxlayın."):L("Yüklənir…"))+'</p>'}
@@ -5308,6 +5650,10 @@ function notifyMain(){
   h+='<h3 class="sec">'+L("Mənə seans yazılanda xəbər ver")+'</h3><div class="seg ntf" style="grid-template-columns:1fr 1fr">'+
     '<button data-act="ntf-new" data-id="0" aria-pressed="'+!ntf.nw+'" aria-label="'+L("Bağlı")+'"'+(dis?' disabled':'')+'>✕</button>'+
     '<button data-act="ntf-new" data-id="1" aria-pressed="'+ntf.nw+'" aria-label="'+L("Bəli")+'"'+(dis?' disabled':'')+'>✓</button></div>';}
+  /* 28.11 (owner): new messages — on by default */
+  h+='<h3 class="sec">'+L("Yeni mesaj gələndə xəbər ver")+'</h3><div class="seg ntf" style="grid-template-columns:1fr 1fr">'+
+    '<button data-act="ntf-msg" data-id="0" aria-pressed="'+!ntf.msgOn+'" aria-label="'+L("Bağlı")+'"'+(dis?' disabled':'')+'>✕</button>'+
+    '<button data-act="ntf-msg" data-id="1" aria-pressed="'+!!ntf.msgOn+'" aria-label="'+L("Bəli")+'"'+(dis?' disabled':'')+'>✓</button></div>';
   var st="";
   if(ntf.missing)st=L("Bildirişlər serverdə hələ qoşulmayıb — tezliklə işləyəcək.");
   else if(k==="ios")st=L("iPhone-da bildirişlər üçün: Safari-də «Paylaş» → «Ana ekrana» ilə tətbiqi əlavə edin və onu ekrandakı nişandan açın.");
@@ -5316,7 +5662,8 @@ function notifyMain(){
   else if(k==="web"&&ntfPerm()==="denied")st=L("Bu cihazda bildirişlərə icazə verilməyib — brauzerin və ya telefonun ayarlarında «Mərkəz» üçün bildirişləri açın.");
   if(ntf.msg)st=(st?st+" ":"")+ntf.msg;
   if(st)h+='<p class="hint" role="status">'+st+'</p>';
-  if((ntf.rem||ntf.nw||ntf.rep)&&(k==="web"||k==="app"))h+='<button class="ghost" data-act="ntf-test">'+L("Sınaq bildirişi")+'</button>';
+  if(k==="web"&&ntf.msgOn&&ntfPerm()==="default")h+='<button class="primary" data-act="ntf-allow">'+L("Bildirişləri aç")+'</button>';
+  if((ntf.rem||ntf.nw||ntf.rep||ntf.msgOn)&&(k==="web"||k==="app"))h+='<button class="ghost" data-act="ntf-test">'+L("Sınaq bildirişi")+'</button>';
   if(k==="app")h+='<p class="hint small">'+L("Telefonda: seans yazılandan sonra xəbər 15 dəqiqəyə qədər gecikə bilər; xatırlatma isə vaxtında gəlir.")+'</p>';
   return h}
 /* «Çıxış» on this device: its notices stop (the Android app forgets its token; the browser drops its subscription) */
@@ -5343,14 +5690,14 @@ function ntfDevice(on){var k=ntfKind();
 function ntfRep(on){
   var was=!!ntf.rep;ntf.busy=true;ntf.msg="";ntf.rep=on;render();
   var back=function(m){ntf.busy=false;ntf.rep=was;ntf.msg=m;render()};
-  ntfDevice(!!(on||ntf.rem||ntf.nw)).then(function(ok){
+  ntfDevice(!!(on||ntf.rem||ntf.nw||ntf.msgOn)).then(function(ok){
     if(on&&!ok){back(ntfKind()==="web"?L("Bildirişlərə icazə verilmədi."):L("Bu cihaz bildiriş göstərə bilmir."));return}
     return sb.rpc("ruqya_notify_report",{p_on:!!on,p_lang:LANG}).then(function(r){if(r.error)throw r.error;ntf.busy=false;ntf.msg=on?L("Yadda saxlanıldı ✓"):"";render()})
   }).then(null,function(){back(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))})}
 function ntfSave(rem,nw){
   var was={rem:ntf.rem,nw:ntf.nw},any=!!(rem||nw);ntf.busy=true;ntf.msg="";ntf.rem=rem;ntf.nw=nw;render();
   var back=function(m){ntf.busy=false;ntf.rem=was.rem;ntf.nw=was.nw;ntf.msg=m;render()};
-  ntfDevice(any||!!ntf.rep).then(function(ok){
+  ntfDevice(any||!!ntf.rep||!!ntf.msgOn).then(function(ok){
     if(any&&!ok){back(ntfKind()==="web"?L("Bildirişlərə icazə verilmədi."):L("Bu cihaz bildiriş göstərə bilmir."));return}
     return sb.rpc("ruqya_notify_set",{p_remind:rem||null,p_new:!!nw,p_lang:LANG}).then(function(r){if(r.error)throw r.error;ntf.busy=false;ntf.msg=any?L("Yadda saxlanıldı ✓"):"";render()})
   }).then(null,function(){back(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))})}
@@ -5671,7 +6018,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet}}
+function sheetFns(){return {month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -5985,6 +6332,16 @@ document.addEventListener("click",function(e){
   if(act==="ntf-rem"){ntfSave(+id||null,ntf.nw);return}
   if(act==="ntf-new"){ntfSave(ntf.rem,id==="1");return}
   if(act==="ntf-rep"){if(isAdmin())ntfRep(id==="1");return}
+  if(act==="ntf-msg"){ntfMsgSet(id==="1");return}
+  if(act==="ntf-allow"){ntfDevice(true).then(function(ok){if(!ok)flash(L("Bildirişlərə icazə verilmədi."),true);render()},function(){flash(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."),true)});return}
+  if(act==="reg-add"){regAdd();return}
+  if(act==="reg-who"){ui.regMine=id==="mine";render();return}
+  if(act==="reg-del"){openSheet({type:"regdel",id:id});return}
+  if(act==="reg-del-go"){regDel(id);return}
+  if(act==="chat-open"){chatOpen(id);return}
+  if(act==="chat-back"){if(history.state&&history.state.chat){try{history.back();return}catch(err){}}chatClose();return}
+  if(act==="chat-send"){chatSend();return}
+  if(act==="chat-retry"){for(var cr=0;cr<state.msgs.length;cr++)if(state.msgs[cr].id===id&&state.msgs[cr].st==="fail"){chatPost(state.msgs[cr]);render()}return}
   if(act==="ntf-test"){var tk=ntfKind(),tt=L("Bildirişlər işləyir ✓");
     if(tk==="app"){try{NATIVE.notifyTest(tt)}catch(err){}}
     else if(tk==="web")navigator.serviceWorker.ready.then(function(g){return g.showNotification("Mərkəz",{body:tt,icon:"icon-192.png",tag:"test"})}).then(null,function(){});
@@ -6016,7 +6373,7 @@ document.addEventListener("click",function(e){
   if(offline&&navigator.onLine!==false){offline=false;refresh()}
   if(offline&&/^(save-|del-|status$|pick-color$|conf$|st-edit-(save|reset)$|restore$|xls$)/.test(act)){flash(L("İnternet yoxdur. Dəyişiklik etmək üçün internetə qoşulun."));return}
   if(act==="tab"){
-    if(ui.tab!==b.dataset.tab){ui.tab=/^(day|stats|cash|patients|readers)$/.test(b.dataset.tab)?b.dataset.tab:"day";
+    if(ui.tab!==b.dataset.tab){ui.tab=/^(day|stats|cash|patients|readers|reg|msg)$/.test(b.dataset.tab)?b.dataset.tab:"day";
       var tb1=document.querySelectorAll("#tabs button");for(var t1=0;t1<tb1.length;t1++){if(tb1[t1]===b)tb1[t1].setAttribute("aria-current","page");else tb1[t1].removeAttribute("aria-current")}
       byId("top").innerHTML="";var mm=byId("main");mm.innerHTML="";mm.scrollTop=0;mm.classList.remove("enter");
       afterPaint(function(){mm.classList.add("enter");render();playNext([mm]);clearTimeout(enterT);enterT=setTimeout(function(){mm.classList.remove("enter")},800)});return}
@@ -6028,7 +6385,7 @@ document.addEventListener("click",function(e){
   }
   else if(act==="today"){ui.date=today}
   else if(act==="st-week"){ui.stOff=Math.max(0,(ui.stOff|0)-(+b.dataset.n||0))}
-  else if(act==="st-sec"){if(/^(today|week|month|cweek|cmonth|prod)$/.test(id)){ui.stSec=id;try{localStorage.setItem("ruqya.stsec",id)}catch(err){}var mm2=byId("main");if(mm2)mm2.scrollTop=0}}
+  else if(act==="st-sec"){if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(id)){ui.stSec=id;try{localStorage.setItem("ruqya.stsec",id)}catch(err){}var mm2=byId("main");if(mm2)mm2.scrollTop=0}}
   else if(act==="st-per"){if(/^(today|week|month|cweek|cmonth)$/.test(id)){ui.stPer=id;try{localStorage.setItem("ruqya.stper",id)}catch(err){}}}
   else if(act==="st-all"){ui.stAOff=Math.max(0,(ui.stAOff|0)-(+b.dataset.n||0));dayAllRange()}
   else if(act==="st-tday"){ui.stTOff=Math.max(0,Math.min(1,(ui.stTOff|0)-(+b.dataset.n||0)))}   /* owner 23.11: «Bugün» ↔ «Dünən» */
@@ -6512,6 +6869,10 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("input",function(e){
   if(e.target.id==="q"){ui.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(function(){var pl=byId("plist");if(pl)pl.innerHTML=plistHtml()},120)}
+  /* 28.11 Mesajlar: the name search; the message box grows with the text and keeps an unsent text per person */
+  if(e.target.id==="cq"){ui.cq=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(function(){if(ui.tab==="msg"&&!ui.chat)render()},120)}
+  if(e.target.id==="chat-in"){chatGrow(e.target);if(ui.chat)chatDrafts[ui.chat]=e.target.value}
+  if(e.target.id==="reg-phone"){var re0=byId("reg-err");if(re0&&!re0.hidden){re0.hidden=true;re0.textContent=""}}
 });
 document.addEventListener("input",function(e){var k=e.target&&e.target.dataset&&e.target.dataset.pct;if(!k||!sheet||sheet.type!=="catalog")return;
   pvShow(k)});
@@ -6540,6 +6901,9 @@ function timeDefault(el){
 ["touchstart","mousedown","focusin"].forEach(function(t){document.addEventListener(t,function(e){timeDefault(e.target)},true)});
 document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&(e.target.id==="l-mail"||e.target.id==="l-pass")){var lb=document.querySelector('[data-act="login"]');if(lb)lb.click()}
+  if(e.key==="Enter"&&e.target.id==="reg-phone"){e.preventDefault();regAdd()}
+  /* a computer: Enter sends, Shift+Enter is a new line; a phone keeps Enter for a new line (the button sends) */
+  if(e.key==="Enter"&&e.target.id==="chat-in"&&!e.shiftKey&&!e.isComposing&&!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)){e.preventDefault();chatSend()}
   if(e.key==="Escape"&&sheet)closeSheet();
   /* Tab stays inside an open window */
   if(e.key==="Tab"&&sheet&&!byId("overlay").hidden){
@@ -6608,6 +6972,7 @@ document.addEventListener("touchend",function(e){
 window.addEventListener("popstate",function(){
   /* Our own "back" after closing a sheet: if another sheet was opened meanwhile, keep it and give it its own history entry. */
   if(backing){backing=false;if(sheet){try{history.pushState({sheet:1},"")}catch(e){}}return}
+  if(!sheet&&ui.chat){chatClose();return}   /* 28.11: the phone's «back» leaves a talk for the list */
   hideSheet();
 });
 window.addEventListener("offline",function(){offline=true;render()});

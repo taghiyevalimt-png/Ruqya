@@ -30,7 +30,7 @@ module.exports = async () => {
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click("a[download]")]);
     const x = unzip(require("fs").readFileSync(await dl.path()));
     const names = [...x["xl/workbook.xml"].matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1]);
-    check(JSON.stringify(names) === JSON.stringify(["Bu həftə", "Keçən həftə", "Bu ay", "Keçən ay", "Məhsul"]), "five sheets like the sections (no «Pul» since 23.11): " + names.join(" | "));
+    check(JSON.stringify(names) === JSON.stringify(["Bu həftə", "Keçən həftə", "Bu ay", "Keçən ay", "Məhsul", "Qeydiyyat"]), "six sheets like the sections (no «Pul» since 23.11; «Qeydiyyat» since 28.11): " + names.join(" | "));
     const rows = (n) => [...(x["xl/worksheets/sheet" + (names.indexOf(n) + 1) + ".xml"] || "").matchAll(/<row [^>]*>(.*?)<\/row>/g)].map((r) => [...r[1].matchAll(/<c [^>]*?(?:\/>|>(?:<v>([^<]*)<\/v>|<is><t[^>]*>([^<]*)<\/t><\/is>)<\/c>)/g)].map((m) => m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : ""));
     const bw0 = rows("Bu həftə"), bw = bw0.slice(bw0.findIndex((r) => r[0] === "Ümumi cədvəl")), all = bw.map((r) => r.join("|")).join("\n");
     check(!/Köhnə Pasiyent/.test(all), "no booking list in the file");

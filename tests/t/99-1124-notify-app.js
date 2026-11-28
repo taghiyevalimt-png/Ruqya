@@ -15,7 +15,7 @@ const state = (p) => p.evaluate(() => ({ rem: [...document.querySelectorAll('[da
   dis: [...document.querySelectorAll('[data-act="ntf-rem"]')].every((b) => b.disabled), hint: (document.querySelector('#main [role="status"]') || {}).textContent || "", test: !!document.querySelector('[data-act="ntf-test"]') }));
 module.exports = async () => {
   // who sees the section
-  for (const [who, name, want] of [[AGENT, "agent", false], [OWNER, "admin without a column (24.11 wave 3: the evening report)", true], [SPEC, "specialist", true]]) {
+  for (const [who, name, want] of [[AGENT, "agent (28.11: message notices — the section is for everybody)", true], [OWNER, "admin without a column (24.11 wave 3: the evening report)", true], [SPEC, "specialist", true]]) {
     const s = await open(who, { db: seed() });
     try { await go(s.page); check((await s.page.locator('#top [data-act="set-sec"][data-id="notify"]').count() > 0) === want, name + ": «Bildirişlər» " + (want ? "shown" : "not shown")); }
     finally { await s.close(); }
@@ -47,7 +47,9 @@ module.exports = async () => {
       check(N().prefs[SPEC].on_new === true && st.rem.join() === "15" && st.nw.join() === "1" && st.test, "web: «tell me about new bookings» on; a test button: " + JSON.stringify(st));
       await p.click('[data-act="ntf-test"]'); await p.waitForTimeout(500);
       await p.click('[data-act="ntf-rem"][data-id="0"]'); await p.waitForTimeout(800); await p.click('[data-act="ntf-new"][data-id="0"]'); await p.waitForTimeout(1200);
-      check(N().prefs[SPEC].remind_min === null && N().prefs[SPEC].on_new === false && N().subs.length === 0 && await p.evaluate(() => window.__unsub === 1), "web: all off → saved, the browser's subscription dropped");
+      check(N().prefs[SPEC].remind_min === null && N().prefs[SPEC].on_new === false && N().subs.length === 1, "web: both off → saved; the browser stays subscribed for messages (28.11: on by default)");
+      await p.click('[data-act="ntf-msg"][data-id="0"]'); await p.waitForTimeout(1200);
+      check(N().prefs[SPEC].on_msg === false && N().subs.length === 0 && await p.evaluate(() => window.__unsub === 1), "web: messages off too → all off, the browser's subscription dropped");
       check(!s.errors.length, "web: no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }
@@ -79,11 +81,11 @@ module.exports = async () => {
       if (!fresh) { const st = await state(p); check(st.dis && /yeni versiya/.test(st.hint), "an older Android app: «install the new version»: " + JSON.stringify(st)); continue; }
       await p.click('[data-act="ntf-rem"][data-id="30"]'); await p.waitForTimeout(1200);
       const cfg = await p.evaluate(() => window.__cfg);
-      check(cfg.length === 1 && cfg[0].on === true && /^d0000000-/.test(cfg[0].token) && /supabase\.co$/.test(cfg[0].url) && cfg[0].key, "Android: a device token, its own check started: " + JSON.stringify(cfg));
+      check(cfg.length >= 1 && cfg.every((c) => c.on === true && c.token === cfg[0].token) && /^d0000000-/.test(cfg[0].token) && /supabase\.co$/.test(cfg[0].url) && cfg[0].key, "Android: one device token, its own check started (28.11: armed already at the start for messages): " + JSON.stringify(cfg));
       check(s.db.notify.prefs[SPEC].remind_min === 30, "Android: saved");
       await p.click('[data-act="ntf-test"]'); check(await p.evaluate(() => window.__tested === 1), "Android: the test notice is shown by the app");
-      await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(800);
-      check(await p.evaluate(() => window.__cfg.length === 1 && window.__cfg[0].on === true), "Android: at the next start the check is armed again");
+      await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
+      check(await p.evaluate(() => window.__cfg.length >= 1 && window.__cfg.every((c) => c.on === true)), "Android: at the next start the check is armed again: " + JSON.stringify(await p.evaluate(() => window.__cfg)));
     } finally { await s.close(); }
   }
 };

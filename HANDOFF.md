@@ -45,12 +45,14 @@
 | Kassa | продажи товаров (с правкой) и расходы по дням |
 | Pasiyentlər | пациенты (по телефону), история визитов; «Ləğv olunanlar» — отменённые с напоминаниями (1, 2, «Satış edildi» → ✅…✅✅✅) и кнопками Yeni qəbul yaz / Zəng / Wp; удаление данных пациента (админ) |
 | Ayarlar | специалисты и цвета, перерывы (для всех или отдельных специалистов), сотрудники и роли, журнал изменений с восстановлением, вид (ширина/высота блоков, тема), язык, аккаунт |
+| Qeydiyyat (28.11) | регистрации клиентов в маркетплейсе Raqiherb: сотрудник пишет только мобильный номер; список у всех сразу (realtime), один номер — один раз; статистика «Qeydiyyat» (Bugün…Keçən ay, по дню записи) и лист «Qeydiyyat» в Excel/PDF |
+| Mesajlar (28.11) | чат между пользователями с ролью (как Telegram): список всех, переписка, ✓/✓✓, красный счётчик непрочитанных на кнопке; уведомления о сообщениях включены по умолчанию (Ayarlar → Bildirişlər) |
 | Android-виджет | месяц с именами пациентов |
 
 Языки: азербайджанский (по умолчанию) и русский. Часовой пояс всегда Asia/Baku.
 
 ## 2. Данные
-См. DATA_MAP.md (этап 1). Таблицы: `appts`, `readers`, `staff`, `breaks`, `expenses`, `product_sales`, `stat_edits`, `services` (не используется), `audit_log`; Supabase Auth `auth.users`, `auth.identities`. На устройстве (localStorage): сессия Supabase, `ruqya.cache.v1` (копия данных для быстрого старта), `ruqya.draft.v1` (несохранённая форма записи, 2 дня), `ruqya.seen` (автовыход через 12 ч), настройки вида.
+См. DATA_MAP.md (этап 1). Таблицы: `appts`, `readers`, `staff`, `breaks`, `expenses`, `product_sales`, `stat_edits`, `services` (не используется), `audit_log`, с 28.11 — `registrations` (phone, created_by, created_at; уникальны последние 9 цифр) и `chat_messages` (sender, recipient, body, read_at; читают только участники переписки; в журнал не пишется), `notify_prefs.on_msg` (по умолчанию true); Supabase Auth `auth.users`, `auth.identities`. На устройстве (localStorage): сессия Supabase, `ruqya.cache.v1` (копия данных для быстрого старта), `ruqya.draft.v1` (несохранённая форма записи, 2 дня), `ruqya.seen` (автовыход через 12 ч), настройки вида.
 
 ## 3. Технологии и версии
 - Веб: один файл `index.html`, ES5 без сборки (проверяется тестом `11-es5`). `vendor/supabase-2.45.4.js` (MIT). Шрифты Golos Text, Onest (SIL OFL 1.1) в `vendor/fonts`.

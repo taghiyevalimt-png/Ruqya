@@ -185,6 +185,19 @@ public final class Notify {
         prefs(c).edit().putString("alarms", "[]").apply();
     }
 
+    /** 28.11: a message came while the app was open in the background: shown at once, and marked like the server's
+     *  «news» item with the same id ("n" + id), so the 15-minute check does not show it a second time */
+    static void message(Context c, String id, String text) {
+        if (id == null || id.isEmpty()) return;
+        String key = "n" + id;
+        JSONArray shown = shown(c);
+        if (has(shown, key)) return;
+        show(c, key.hashCode(), text);
+        shown.put(key);
+        while (shown.length() > 300) shown.remove(0);
+        prefs(c).edit().putString("shown", shown.toString()).apply();
+    }
+
     /** a reminder's alarm went off: show it once */
     static void reminded(Context c, String id, String text) {
         JSONArray shown = shown(c);

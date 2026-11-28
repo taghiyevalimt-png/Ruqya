@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public int version() {
-            return 3;
+            return 4;
         }
 
         /** [[name, phone], …] from the patients' list: added straight into the phone's contacts (after permission). */
@@ -281,6 +281,13 @@ public class MainActivity extends Activity {
                     && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 31); } });
             }
+        }
+
+        /** 28.11 «Mesajlar»: a new message while the app is in the background */
+        @JavascriptInterface
+        public void notifyMsg(String id, String text) {
+            if (id == null || text == null || id.length() > 64 || text.length() > 1000) return;
+            Notify.message(MainActivity.this, id.replaceAll("[^0-9a-fA-F-]", ""), text);
         }
 
         @JavascriptInterface

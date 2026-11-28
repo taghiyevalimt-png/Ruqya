@@ -18,6 +18,7 @@ module.exports = async () => {
   const add = (date, rid, name, st) => db.appts.push({ id: uuid(), reader_id: rid, date, time: "10:00", duration: 60, name, phone: "050 200 00 0" + db.appts.length, price: 0, share: 0, status: st || "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: date + "T06:00:00Z", updated_at: date + "T06:00:00Z" });
   for (let i = 1; i <= 9; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); add(d, i % 2 ? R1 : R2, "Pasiyent " + i, i === 4 ? "cancel" : "wait"); }
   db.products = [{ id: uuid(), name: "Ruqyalı su", price: 5, archived: false, sort: 1, created_at: t + "T06:00:00Z" }];
+  db.registrations = [{ id: uuid(), phone: "050 300 00 01", created_by: AGENT, created_at: new Date(Date.now() - 864e5).toISOString() }];   // 28.11: the «Qeydiyyat» sheet too
   db.product_sales = [{ id: uuid(), date: t, amount: 15, qty: 3, price: 5, names: "Ruqyalı su", product_id: db.products[0].id, created_by: AGENT, created_at: t + "T06:00:00Z" }];
   const s = await open(OWNER, { db, viewport: { width: 390, height: 844 } });
   try {
@@ -39,7 +40,7 @@ module.exports = async () => {
     const pdfText = await p.$eval("#sheet", (x) => x.innerText);
     const D = await p.evaluate(() => { const cvs = []; window.__drawn.forEach((d) => { if (cvs.indexOf(d[0]) < 0) cvs.push(d[0]); }); return { pages: cvs.length, list: window.__drawn.map((d) => [cvs.indexOf(d[0]), d[1]]), deco: window.__deco }; });
     // the sheets come in the same order, each from a new page, every cell drawn in order (a long cell may be cut with …)
-    check(X.length === 5 && X.map((x) => x.name).join(",") === "Bu həftə,Keçən həftə,Bu ay,Keçən ay,Məhsul", "Excel sheets: " + X.map((x) => x.name));
+    check(X.length === 6 && X.map((x) => x.name).join(",") === "Bu həftə,Keçən həftə,Bu ay,Keçən ay,Məhsul,Qeydiyyat", "Excel sheets: " + X.map((x) => x.name));
     const drawn = D.list;   // the page head and foot, the tiles and a table head repeated on a new page are drawn apart (g.__deco)
     let k = 0, page = -1;
     for (const sh of X) {
@@ -53,6 +54,7 @@ module.exports = async () => {
     }
     check(k === drawn.length, "nothing more than the Excel file: " + JSON.stringify(drawn.slice(k, k + 5)));
     check(/Ruqyalı su/.test(drawn.map((d) => d[1]).join("|")), "the products sheet is there");
+    check(/Qeydiyyat Raqiherb/.test(drawn.map((d) => d[1]).join("|")), "the Qeydiyyat sheet is there");
     // the same window
     const same = (x) => x.replace(/^(Excel|PDF)/, "").replace(/(\d+) (vərəq|səhifə)/, "N").replace(/«Fayllar» və ya Excel ilə/, "«Fayllar» ilə");
     check(same(xlsText) === same(pdfText), "the window says the same:\nXLS " + xlsText + "\nPDF " + pdfText);
