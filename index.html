@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-7pBwjhICuwDq6YIsEhlcGhL/M2aFVbJYTCd1ff3x3a4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-ZTTuVrqDUsoleekhSFWfVbjRqSf2X6YTVdJjCqCucRY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1434,8 +1434,8 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "sabah":"завтра",
 "{a} qəbuldan {b}-i təsdiqlənib. «Təsdiq» WhatsApp-da hazır mesajı açır; cavab gələndə «Təsdiq aldı» basın.":"Подтверждено {b} из {a}. «Подтверждение» открывает готовое сообщение в WhatsApp; когда пациент ответит, нажмите «Получил подтверждение».",
 "Təsdiqləyənlər":"Подтвердили",
-"14–90 gün əvvəl gəlib, sonra yazılmayan pasiyent yoxdur.":"Нет пациентов, которые были 14–90 дней назад и больше не записались.",
-"{n} pasiyent 14–90 gün əvvəl gəlib və heç yerə yazılmayıb.":"{n} пациентов были 14–90 дней назад и больше не записаны.",
+"90 gündən çox gəlməyən və sonra yazılmayan pasiyent yoxdur.":"Нет пациентов, которых не было больше 90 дней и которые с тех пор не записались.",
+"{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb.":"{n} пациентов не было больше 90 дней, и они с тех пор не записаны.",
 "gün":"дн.",
 "Son gəliş: ":"Последний визит: ",
 "{n} dəfə gəlib":"был(а) {n} раз",
@@ -2424,7 +2424,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261128131534";
+var APP_VERSION="20261128154556";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -5126,19 +5126,19 @@ function confList(){
   return '<p class="hint small">'+tf(L("{a} qəbuldan {b}-i təsdiqlənib. «Təsdiq» WhatsApp-da hazır mesajı açır; cavab gələndə «Təsdiq aldı» basın."),{a:all.length,b:yes.length})+'</p>'+
     no.map(card).join("")+(yes.length?'<h3 class="sec">'+L("Təsdiqləyənlər")+'</h3>'+yes.map(card).join(""):"");
 }
-/* «Qayıtmayanlar»: came at least once, the last visit 14–90 days ago, nothing booked ahead — a call or a WhatsApp
+/* «Qayıtmayanlar» (owner 28.11: only those who have not come for MORE than 90 days): came at least once, the last visit more than 90 days ago, nothing booked ahead — a call or a WhatsApp
    «we are waiting for you» brings them back (91% of patients came only once) */
 function backText(p){return LANG==="ru"?"Здравствуйте, доброго вам времени!\nДавно вас не видели. Если хотите продолжить сеансы, напишите — подберём удобное время.":"Salam, hər vaxtınız xeyir!\nÇoxdandır sizi görmürük. Seanslara davam etmək istəsəniz, yazın — sizə uyğun vaxt tapaq."}
 function lostList(){
-  var Q=qPrep(ui.q),m=patients(),from=addDays(today,-90),to=addDays(today,-14),arr=[];
+  var Q=qPrep(ui.q),m=patients(),to=addDays(today,-91),arr=[];   /* owner 28.11: last visit more than 90 days ago (was 14–90) */
   Object.keys(m).forEach(function(k){var p=m[k],lastOk=p.oldOk||"",ahead=false;   /* 28.11: a visit older than the loaded weeks counts too */
     p.list.forEach(function(a){if(done(a)&&a.date>lastOk)lastOk=a.date;if(a.date>=today&&!gone(a)&&!done(a))ahead=true});
-    if(ahead||!lastOk||lastOk<from||lastOk>to||p.wait)return;
+    if(ahead||!lastOk||lastOk>to||p.wait)return;
     if(!qMatch(Q,p.name,p.phone))return;
     arr.push({p:p,last:lastOk})});
   arr.sort(function(a,b){return b.last.localeCompare(a.last)});
-  if(!arr.length)return '<div class="empty">'+L("14–90 gün əvvəl gəlib, sonra yazılmayan pasiyent yoxdur.")+'</div>';
-  return '<p class="hint small">'+tf(L("{n} pasiyent 14–90 gün əvvəl gəlib və heç yerə yazılmayıb."),{n:arr.length})+'</p>'+arr.slice(0,300).map(function(x){var p=x.p,tel=String(p.phone||"").replace(/[^\d+]/g,""),wa=waLink(p.phone,backText(p));
+  if(!arr.length)return '<div class="empty">'+L("90 gündən çox gəlməyən və sonra yazılmayan pasiyent yoxdur.")+'</div>';
+  return '<p class="hint small">'+tf(L("{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb."),{n:arr.length})+'</p>'+arr.slice(0,300).map(function(x){var p=x.p,tel=String(p.phone||"").replace(/[^\d+]/g,""),wa=waLink(p.phone,backText(p));
     return '<div class="card compact"><div class="row"><div class="time num">'+dDiff(x.last,today)+'<small>'+L("gün")+'</small></div>'+
       '<button class="who" data-act="patient" data-id="'+esc(p.key)+'"><b>'+esc(p.name)+'</b><span class="num">'+esc([p.phone,L("Son gəliş: ")+fmtDay(x.last),tf(L("{n} dəfə gəlib"),{n:p.paid})].filter(function(z){return z}).join(" · "))+'</span></button></div>'+
       '<div class="links">'+(tel.replace(/\D/g,"").length>=5?'<a class="link" href="tel:'+esc(tel)+'">'+L("Zəng")+'</a>':'')+(wa?'<a class="link" href="'+esc(wa)+'" target="_blank" rel="noopener">'+L("Wp: dəvət")+'</a>':'')+

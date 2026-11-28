@@ -1,11 +1,11 @@
 // Owner 22.11 (new functions after the analysis of the live data): Pasiyentlər → «Təsdiq» — today's and tomorrow's
-// bookings still to be confirmed, with the WhatsApp message and «Təsdiq aldı»; «Qayıtmayanlar» — came 14–90 days ago
+// bookings still to be confirmed, with the WhatsApp message and «Təsdiq aldı»; «Qayıtmayanlar» — (owner 28.11) last came more than 90 days ago
 // and booked nothing since; the booking window finds the nearest free times.
 const { open, check, OWNER, AGENT, seed, R1, R2, bakuToday, uuid } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
   const mk = (off, name, phone, o) => Object.assign({ id: uuid(), reader_id: R1, date: bakuToday(off), time: "21:00", duration: 90, name, phone, price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now }, o || {});
-  db.appts = [mk(1, "Sabahkı", "0501110001"), mk(1, "Təsdiqli", "0501110002", { confirmed: true }), mk(-30, "Köhnə pasiyent", "0501110003", { time: "10:00" }), mk(-30, "Qayıdan", "0501110004", { time: "12:00" }), mk(5, "Qayıdan", "0501110004", { time: "12:00" })];
+  db.appts = [mk(1, "Sabahkı", "0501110001"), mk(1, "Təsdiqli", "0501110002", { confirmed: true }), mk(-100, "Köhnə pasiyent", "0501110003", { time: "10:00" }), mk(-100, "Qayıdan", "0501110004", { time: "12:00" }), mk(5, "Qayıdan", "0501110004", { time: "12:00" })];
   const s = await open(OWNER, { db });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3000);
