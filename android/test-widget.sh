@@ -139,6 +139,8 @@ cat "notify-$API.txt"
 # (2) The real Supabase Realtime: the service opens wss:// (TLS, host check) and its join on the public channel is accepted.
 [ "$API" -ge 23 ] && adb shell dumpsys deviceidle whitelist +$P > /dev/null 2>&1 || true   # as after «allow» in the battery question
 LT="e2000000-0000-4000-8000-00$(date +%s)"
+adb shell input keyevent KEYCODE_HOME > /dev/null 2>&1 || true   # the app off the screen (it shows messages itself while open)
+sleep 2
 python3 android/test-live.py 8765 live-server-$API.log 6 &
 LSP=$!
 sleep 1
