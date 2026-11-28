@@ -2,13 +2,22 @@
    it shows the notices the server sends (Web Push) and opens the app when one is tapped. */
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+/* 28.11 (owner): «тихие уведомления» — d.silent: no sound, no vibration. A message for a person who is looking at the
+   app right now (a focused window) is shown inside the app, not as a notice — except on iPhone, where every push must
+   show a notice (Safari takes the permission back otherwise). */
 self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Mərkəz", {
-    body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png",
-    data: { url: d.url || "./" }
-  }));
+  var ios = /iP(hone|ad|od)|Macintosh/.test(self.navigator && self.navigator.userAgent || "");
+  var show = function () {
+    var o = { body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./" }, silent: !!d.silent };
+    if (!d.silent) o.vibrate = [150, 80, 150];
+    return self.registration.showNotification(d.title || "Mərkəz", o);
+  };
+  e.waitUntil(ios || !/^m:/.test(d.tag || "") ? show() : self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) if (cs[i].focused && cs[i].visibilityState === "visible") return null;
+    return show();
+  }, show));
 });
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();

@@ -42,9 +42,9 @@ module.exports = async () => {
       check(N().subs.length === 1 && N().subs[0].endpoint === "https://push.example/x1", "web: this browser is subscribed: " + JSON.stringify(N().subs));
       check(N().prefs[SPEC] && N().prefs[SPEC].remind_min === 15 && N().prefs[SPEC].on_new === false, "web: «15 minutes before» saved: " + JSON.stringify(N().prefs));
       check(await p.evaluate(() => navigator.serviceWorker.getRegistration().then((g) => !!g && /sw\.js$/.test((g.active || g.waiting || g.installing).scriptURL))), "web: the notification worker (sw.js) is registered");
-      await p.click('[data-act="ntf-new"][data-id="1"]'); await p.waitForTimeout(1000);
+      await p.click('[data-act="ntf-new"][data-id="2"]'); await p.waitForTimeout(1000);
       st = await state(p);
-      check(N().prefs[SPEC].on_new === true && st.rem.join() === "15" && st.nw.join() === "1" && st.test, "web: «tell me about new bookings» on; a test button: " + JSON.stringify(st));
+      check(N().prefs[SPEC].on_new === true && st.rem.join() === "15" && st.nw.join() === "2" && st.test, "web: «tell me about new bookings» on; a test button: " + JSON.stringify(st));
       await p.click('[data-act="ntf-test"]'); await p.waitForTimeout(500);
       await p.click('[data-act="ntf-rem"][data-id="0"]'); await p.waitForTimeout(800); await p.click('[data-act="ntf-new"][data-id="0"]'); await p.waitForTimeout(1200);
       check(N().prefs[SPEC].remind_min === null && N().prefs[SPEC].on_new === false && N().subs.length === 1, "web: both off → saved; the browser stays subscribed for messages (28.11: on by default)");

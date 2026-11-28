@@ -133,6 +133,39 @@ NE=$(adb shell "run-as $P sh -c 'cat files/notify_test.txt 2>/dev/null'" | tr -d
      && [ "$J1" -ge 1 ] && [ "$J2" = "0" ] && [ -z "$NE" ]; then echo "PASS: a new booking at once, the reminder on time by its alarm, nothing for a past session; gone stops the check"; else echo "FAIL"; fi
 } > "notify-$API.txt"
 cat "notify-$API.txt"
+# 28.11 (owner): notices at once with the app closed. LiveService keeps a WebSocket to the server and shows each broadcast
+# on the device's channel at once. (1) A stand-in server on this computer (android/test-live.py, reached from the
+# emulator as 10.0.2.2) answers the join and broadcasts a notice, the same one again (shown once) and a quiet one.
+# (2) The real Supabase Realtime: the service opens wss:// (TLS, host check) and its join on the public channel is accepted.
+[ "$API" -ge 23 ] && adb shell dumpsys deviceidle whitelist +$P > /dev/null 2>&1 || true   # as after «allow» in the battery question
+LT="e2000000-0000-4000-8000-00$(date +%s)"
+python3 android/test-live.py 8765 live-server-$API.log 6 &
+LSP=$!
+sleep 1
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.LIVE_TEST --es token $LT --es url https://invalid.example --es key test-key-xx --es live 'ws://10.0.2.2:8765/realtime/v1/websocket?apikey=k&vsn=1.0.0'" > /dev/null
+sleep 16
+LD=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r')
+LN=$(echo "$LD" | grep -c "TEST CANLI MESAJ" || true)
+LQ=$(echo "$LD" | grep -c "TEST SAKIT MESAJ" || true)
+LCH=$(echo "$LD" | grep -oE "channel=(sakit|fon|seans)" | sort | uniq -c | tr '\n' ' ')
+LS=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -o 'e1000000-0000-4000-8000-00000000000[12]' | sort | uniq -c | tr '\n' ' ')
+kill $LSP 2>/dev/null || true
+SBK=$(grep -o 'SB_KEY="[^"]*"' index.html | head -1 | cut -d'"' -f2)
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.LIVE_TEST --es token e3000000-0000-4000-8000-000000000000 --es url https://ldkhdeehrrajvgrtieal.supabase.co --es key $SBK" > /dev/null
+RK=""
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 3; RK=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -o 'name="live_ok"' || true); [ -n "$RK" ] && break; done
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)'" > /dev/null
+{ echo "instant notices (API $API)"
+  echo "stand-in server: $(tr '\n' '|' < live-server-$API.log)"
+  echo "shown: canli=$LN sakit=$LQ; channels: $LCH; marked once: $LS"
+  echo "real Supabase Realtime join: ${RK:-no}"
+  QOK=1; if [ "$API" -ge 26 ]; then echo "$LCH" | grep -q "channel=sakit" && echo "$LCH" | grep -q "channel=fon" || QOK=0; fi
+  if [ "$LN" -ge 1 ] && [ "$LQ" -ge 1 ] && [ "$QOK" = 1 ] && grep -q "join realtime:ntf:$LT private=False" live-server-$API.log && grep -q "^sent" live-server-$API.log \
+     && ! grep -q "UNMASKED" live-server-$API.log && echo "$LS" | grep -q "1 e1000000-0000-4000-8000-000000000001" && [ -n "$RK" ]; then
+    echo "PASS: a broadcast is shown at once with the app closed, once, the quiet one on the quiet channel, a permanent notice keeps the line; the real server accepts the join over TLS"
+  else echo "FAIL"; fi
+} > "live-$API.txt"
+cat "live-$API.txt"
 # 24.11 (owner, evening): two looks — night (#303147, default) and sand (#CEBBA0), chosen in the app (Ayarlar →
 # Görünüş → Vidcetin rəngi) and sent as "t". "sand" draws sand; "night", an old "dark", or nothing draws night.
 JL=$(sed 's/"u":/"t":"sand","u":/' android/test-widget.json | base64 -w0)

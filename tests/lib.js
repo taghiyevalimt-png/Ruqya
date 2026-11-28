@@ -159,8 +159,9 @@ async function attach(context, db, ctl) {
         const N = (db.notify = db.notify || { prefs: {}, subs: [], devices: [] }), me = N.prefs[uid] || { remind_min: null, on_new: false };
         const staffMe = (db.staff || []).find((x) => x.id === uid), nm = staffMe && staffMe.role !== "agent" ? String(staffMe.name || "").trim().toLowerCase() : "";
         if (fn === "ruqya_notify_msg") { N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { on_msg: a.p_on !== false, lang: a.p_lang }); return send(route, 200, null); }
-        if (fn === "ruqya_notify_get") return send(route, 200, { on_msg: me.on_msg !== false, remind_min: me.remind_min, on_new: me.on_new, linked: !!nm && db.readers.some((r) => String(r.name).trim().toLowerCase() === nm), vapid: "BPmockVapidKey_" + "A".repeat(72), subs: N.subs.filter((x) => x.user === uid).length, report: !!me.report, admin: uid === OWNER || !!(staffMe && staffMe.role === "admin") });
-        if (fn === "ruqya_notify_set") { N.prefs[uid] = { remind_min: a.p_remind, on_new: !!a.p_new, lang: a.p_lang, report: !!me.report }; return send(route, 200, null); }
+        if (fn === "ruqya_notify_quiet") { if (["msg", "new", "rep"].indexOf(a.p_kind) < 0) return send(route, 400, { code: "22023", message: "kind" }); N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { ["quiet_" + a.p_kind]: !!a.p_quiet }); return send(route, 200, null); }
+        if (fn === "ruqya_notify_get") return send(route, 200, { on_msg: me.on_msg !== false, quiet_msg: !!me.quiet_msg, quiet_new: !!me.quiet_new, quiet_rep: !!me.quiet_rep, remind_min: me.remind_min, on_new: me.on_new, linked: !!nm && db.readers.some((r) => String(r.name).trim().toLowerCase() === nm), vapid: "BPmockVapidKey_" + "A".repeat(72), subs: N.subs.filter((x) => x.user === uid).length, report: !!me.report, admin: uid === OWNER || !!(staffMe && staffMe.role === "admin") });
+        if (fn === "ruqya_notify_set") { N.prefs[uid] = Object.assign({}, me, { remind_min: a.p_remind, on_new: !!a.p_new, lang: a.p_lang, report: !!me.report }); return send(route, 200, null); }
         if (fn === "ruqya_notify_report") { if (!(uid === OWNER || (staffMe && staffMe.role === "admin"))) return send(route, 403, { code: "42501", message: "Yalniz admin" }); N.prefs[uid] = Object.assign({}, me, { report: !!a.p_on, lang: a.p_lang }); return send(route, 200, null); }
         if (fn === "ruqya_push_sub") { N.subs = N.subs.filter((x) => x.endpoint !== a.p_endpoint).concat({ user: uid, endpoint: a.p_endpoint, p256dh: a.p_p256dh, auth: a.p_auth }); return send(route, 200, null); }
         if (fn === "ruqya_push_unsub") { N.subs = N.subs.filter((x) => x.endpoint !== a.p_endpoint); return send(route, 200, null); }
@@ -241,6 +242,8 @@ async function open(who = OWNER, opt = {}) {
     const s = session(who);
     await context.addInitScript(([k, v, lang]) => { try { if (location.protocol !== "http:") return; } catch (e) { return; } if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, v); if (lang) localStorage.setItem("ruqya.lang", lang); sessionStorage.setItem("seeded", "1"); } }, [tokenKey, JSON.stringify(s), opt.lang || ""]);
   }
+  // 28.11: the start-up window asking for notification permission is put off, unless a test wants it
+  if (!opt.ntfAsk) await context.addInitScript(() => { try { localStorage.setItem("ruqya.ntfask", "9999-12-31"); } catch (e) {} });   // «not before» that day
   if (opt.init) await context.addInitScript(opt.init[0], opt.init[1]);
   if (opt.clock) {
     // the app corrects its clock by the server's Date header: answer without one so the fake time stands

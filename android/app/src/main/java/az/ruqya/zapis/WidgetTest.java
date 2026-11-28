@@ -32,6 +32,16 @@ public class WidgetTest extends BroadcastReceiver {
             }
             return;
         }
+        if ("az.ruqya.zapis.LIVE_TEST".equals(a)) {
+            // 28.11 check: the open line (LiveService) — the token, the server (https://… and its key) and, for the
+            // stand-in server on the computer, a ws:// address; then the service starts as it does in the app
+            String tok = intent.getStringExtra("token"), url = intent.getStringExtra("url"), key = intent.getStringExtra("key"), live = intent.getStringExtra("live");
+            Notify.prefs(ctx).edit().putString("token", tok == null ? "" : tok).putString("url", url == null ? "" : url).putString("key", key == null ? "" : key)
+                    .putString("live_url", live == null ? "" : live).remove("live_ok").apply();
+            LiveService.stopIt(ctx);
+            LiveService.start(ctx);
+            return;
+        }
         if ("az.ruqya.zapis.CONTACTS_TEST".equals(a)) {
             // owner 18.11 check: the same import the app runs (permissions granted by adb), result into a file
             String out;

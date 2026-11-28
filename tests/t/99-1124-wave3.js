@@ -49,12 +49,12 @@ module.exports = async () => {
     await p.click('[data-act="close"]'); await p.waitForTimeout(300);
     // evening report
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="notify"]'); await p.waitForTimeout(800);
-    check(await p.isVisible('[data-act="ntf-rep"][data-id="1"]') && !(await p.$('[data-act="ntf-rem"]')), "the admin without a column: only the evening report");
+    check(await p.isVisible('[data-act="ntf-rep"][data-id="2"]') && !(await p.$('[data-act="ntf-rem"]')), "the admin without a column: only the evening report");
     check(await p.getAttribute('[data-act="ntf-rep"][data-id="0"]', "aria-pressed") === "true", "off by default");
-    await p.click('[data-act="ntf-rep"][data-id="1"]'); await p.waitForTimeout(1500);
+    await p.click('[data-act="ntf-rep"][data-id="2"]'); await p.waitForTimeout(1500);
     const N = s.db.notify || {};
     check(N.prefs && N.prefs[OWNER] && N.prefs[OWNER].report === true && N.subs.some((x) => x.user === OWNER), "saved and this browser subscribed: " + JSON.stringify(N.prefs));
-    check(await p.getAttribute('[data-act="ntf-rep"][data-id="1"]', "aria-pressed") === "true", "shown on");
+    check(await p.getAttribute('[data-act="ntf-rep"][data-id="2"]', "aria-pressed") === "true", "shown on");
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
   // an agent: no PDF, no report

@@ -57,6 +57,27 @@ public class MainActivity extends Activity {
 
     private WebView web;
 
+    /** 28.11: the line must live with the screen off — ask once to leave «Mərkəz» out of battery saving */
+    void askBattery() {
+        if (Build.VERSION.SDK_INT < 23) return;
+        android.content.SharedPreferences p = Notify.prefs(this);
+        if (p.getBoolean("asked_battery", false)) return;
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (pm == null || pm.isIgnoringBatteryOptimizations(getPackageName())) return;
+            p.edit().putBoolean("asked_battery", true).apply();
+            startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) { }
+    }
+    /** 28.11: the app is on the screen — it shows new messages itself (LiveService then only marks them) */
+    static volatile boolean onScreen;
+
+    @Override
+    protected void onResume() { super.onResume(); onScreen = true; }
+
+    @Override
+    protected void onPause() { onScreen = false; super.onPause(); }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -192,6 +213,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == 31) askBattery();   // after «allow notifications»: keep the line alive with the screen off
         if (code != CONTACTS_REQ) return;
         boolean ok = res.length > 0;
         for (int r : res) ok = ok && r == android.content.pm.PackageManager.PERMISSION_GRANTED;
@@ -206,7 +228,7 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public int version() {
-            return 4;
+            return 5;
         }
 
         /** [[name, phone], …] from the patients' list: added straight into the phone's contacts (after permission). */
@@ -280,7 +302,16 @@ public class MainActivity extends Activity {
             if (json != null && json.contains("\"on\":true") && Build.VERSION.SDK_INT >= 33
                     && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 31); } });
+            } else if (json != null && json.contains("\"on\":true")) {
+                runOnUiThread(new Runnable() { public void run() { askBattery(); } });
             }
+        }
+
+        /** 28.11: a message in the background, quiet or not (the server's line usually shows it first; the same id is shown once) */
+        @JavascriptInterface
+        public void notifyMsgQ(String id, String text, boolean quiet) {
+            if (id == null || text == null || id.length() > 64 || text.length() > 1000) return;
+            Notify.message(MainActivity.this, id.replaceAll("[^0-9a-fA-F-]", ""), text, quiet);
         }
 
         /** 28.11 «Mesajlar»: a new message while the app is in the background */

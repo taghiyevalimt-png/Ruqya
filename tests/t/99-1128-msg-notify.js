@@ -22,7 +22,7 @@ module.exports = async () => {
     try { const p = s.page; await s.context.grantPermissions(["notifications"]); await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
       check(s.db.notify && s.db.notify.subs.length === 1 && s.db.notify.subs[0].user === AGENT, "web, allowed before: subscribed without a tap: " + JSON.stringify(s.db.notify && s.db.notify.subs));
       await p.click('#tabs [data-tab="msg"]'); await p.waitForTimeout(400);
-      check(await p.locator('[data-act="ntf-allow"]').count() === 0, "nothing to ask then");
+      check(await p.locator('#main [data-act="ntf-allow"]').count() === 0, "nothing to ask then");
     } finally { await s.close(); }
   }
   // a browser never asked: the note in Mesajlar, one tap turns it on
@@ -32,15 +32,15 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="msg"]'); await p.waitForTimeout(500);
       const perm = await p.evaluate(() => Notification.permission);
       if (perm === "default") {
-        check(await p.locator('[data-act="ntf-allow"]').isVisible(), "never asked: «Bildirişləri aç» in Mesajlar");
-        await s.context.grantPermissions(["notifications"]); await p.click('[data-act="ntf-allow"]'); await p.waitForTimeout(1500);
+        check(await p.locator('#main [data-act="ntf-allow"]').isVisible(), "never asked: «Bildirişləri aç» in Mesajlar");
+        await s.context.grantPermissions(["notifications"]); await p.click('#main [data-act="ntf-allow"]'); await p.waitForTimeout(1500);
         check(s.db.notify.subs.length === 1, "one tap: subscribed");
       } else check(true, "this browser answers «" + perm + "» without asking (headless) — the note is not needed");
       // Ayarlar → Bildirişlər: the message choice, on at first; ✕ turns it off
       await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(300);
       await p.click('#top [data-act="set-sec"][data-id="notify"]'); await p.waitForTimeout(800);
       check(/Yeni mesaj gələndə xəbər ver/.test(await p.textContent("#main")), "the message choice is there");
-      check(await p.getAttribute('[data-act="ntf-msg"][data-id="1"]', "aria-pressed") === "true", "on at first (✓)");
+      check(await p.getAttribute('[data-act="ntf-msg"][data-id="2"]', "aria-pressed") === "true", "on at first (✓)");
       await p.click('[data-act="ntf-msg"][data-id="0"]'); await p.waitForTimeout(1200);
       check(s.db.notify.prefs[SPEC] && s.db.notify.prefs[SPEC].on_msg === false, "✕: saved on the server");
       check(await p.getAttribute('[data-act="ntf-msg"][data-id="0"]', "aria-pressed") === "true", "✕ stays chosen");

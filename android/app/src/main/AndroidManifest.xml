@@ -10,6 +10,11 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 28.11 (owner): notices at once with the app closed — an open line to the server in a background service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:allowBackup="false"
@@ -92,6 +97,14 @@
             android:name=".NotifyJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name=".LiveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Instant delivery of the team's own messages and booking notices without Google push" />
+        </service>
         <receiver
             android:name=".NotifyAlarm"
             android:exported="false">
@@ -110,6 +123,7 @@
                 <action android:name="az.ruqya.zapis.WIDGET_BIND_TEST" />
                 <action android:name="az.ruqya.zapis.CONTACTS_TEST" />
                 <action android:name="az.ruqya.zapis.NOTIFY_TEST" />
+                <action android:name="az.ruqya.zapis.LIVE_TEST" />
             </intent-filter>
         </receiver>
     </application>

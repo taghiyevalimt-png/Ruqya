@@ -23,7 +23,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * 24.11 (owner): notifications for a specialist, off by default (Ayarlar → Bildirişlər in the page).
+ * 24.11 (owner): notifications (Ayarlar → Bildirişlər in the page). 28.11: messages are on by default for everybody,
+ * and arrive at once over an open line (LiveService); this check stays as the safety net.
  * The page gives a device token (public.ruqya_notify_device) and the server address; this class then asks the server
  * every 15 minutes, also with the app closed (JobScheduler, kept over a restart), what is new
  * (public.ruqya_notify_poll): a notice for each session booked for him, and his next sessions — for each an exact alarm
@@ -31,7 +32,7 @@ import java.net.URL;
  * When both are off on the server, the check stops by itself.
  */
 public final class Notify {
-    static final String PREFS = "ruqya.notify", CHANNEL = "seans";
+    static final String PREFS = "ruqya.notify", CHANNEL = "seans", QUIET = "sakit";
     static final int JOB = 4711;
 
     private Notify() {}
@@ -48,6 +49,7 @@ public final class Notify {
             prefs(c).edit().putString("token", tok).putString("url", url).putString("key", key).apply();
             schedule(c);
             pollSoon(c);
+            LiveService.start(c);   // 28.11: the open line for instant notices
         } catch (Exception ignored) {
         }
     }
@@ -67,6 +69,7 @@ public final class Notify {
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (js != null) js.cancel(JOB);
         cancelAlarms(c);
+        LiveService.stopIt(c);
         if (forget) prefs(c).edit().remove("token").remove("shown").apply();
     }
 
@@ -118,10 +121,11 @@ public final class Notify {
             if (x == null) continue;
             String id = "n" + x.optString("id");
             if (has(shown, id)) continue;
-            show(c, id.hashCode(), x.optString("text"));
+            show(c, id.hashCode(), x.optString("text"), x.optBoolean("quiet", false));
             shown.put(id);
         }
         cancelAlarms(c);
+        if (nw && !LiveService.running) LiveService.start(c);   // Android stopped the line: start it again (when allowed)
         JSONArray set = new JSONArray();
         if (rem) {
             long before = r.optInt("remind_min") * 60000L, now = System.currentTimeMillis();
@@ -187,15 +191,29 @@ public final class Notify {
 
     /** 28.11: a message came while the app was open in the background: shown at once, and marked like the server's
      *  «news» item with the same id ("n" + id), so the 15-minute check does not show it a second time */
-    static void message(Context c, String id, String text) {
+    static void message(Context c, String id, String text) { message(c, id, text, false); }
+
+    static synchronized void message(Context c, String id, String text, boolean quiet) {
         if (id == null || id.isEmpty()) return;
         String key = "n" + id;
         JSONArray shown = shown(c);
         if (has(shown, key)) return;
-        show(c, key.hashCode(), text);
+        show(c, key.hashCode(), text, quiet);
         shown.put(key);
         while (shown.length() > 300) shown.remove(0);
         prefs(c).edit().putString("shown", shown.toString()).apply();
+    }
+
+    /** 28.11: a notice that came over the open line (LiveService) — at once, once (the same id as the check's «news»).
+     *  When the app is on the screen it shows it itself, so only the mark is kept. */
+    static synchronized void live(Context c, String id, String text, boolean quiet) {
+        if (MainActivity.onScreen) {
+            String key = "n" + id;
+            JSONArray shown = shown(c);
+            if (!has(shown, key)) { shown.put(key); while (shown.length() > 300) shown.remove(0); prefs(c).edit().putString("shown", shown.toString()).apply(); }
+            return;
+        }
+        message(c, id, text, quiet);
     }
 
     /** a reminder's alarm went off: show it once */
@@ -207,7 +225,10 @@ public final class Notify {
         prefs(c).edit().putString("shown", shown.toString()).apply();
     }
 
-    static void show(Context c, int id, String text) {
+    static void show(Context c, int id, String text) { show(c, id, text, false); }
+
+    /** 28.11 (owner): «тихие уведомления» — a quiet notice goes to its own channel without sound and vibration */
+    static void show(Context c, int id, String text, boolean quiet) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Notification.Builder b;
@@ -217,7 +238,15 @@ public final class Notify {
                 ch.enableVibration(true);
                 nm.createNotificationChannel(ch);
             }
-            b = new Notification.Builder(c, CHANNEL);
+            if (quiet && nm.getNotificationChannel(QUIET) == null) {
+                NotificationChannel ch = new NotificationChannel(QUIET, "Səssiz · Тихие", NotificationManager.IMPORTANCE_LOW);
+                ch.setSound(null, null);
+                ch.enableVibration(false);
+                nm.createNotificationChannel(ch);
+            }
+            b = new Notification.Builder(c, quiet ? QUIET : CHANNEL);
+        } else if (quiet) {
+            b = new Notification.Builder(c).setPriority(Notification.PRIORITY_LOW);
         } else {
             b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         }
