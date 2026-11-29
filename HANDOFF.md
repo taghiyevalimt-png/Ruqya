@@ -278,4 +278,7 @@
 - Кэш картинок вкладок (`tabStash/tabUnstash`, 30 мин) и заготовка непосещённых вкладок в простое (`prerenderSoon`; не во время касаний, окон, набора текста).
 - `saveCache` — раз в 20 с в простое (`cacheIdle`), сразу при `visibilitychange: hidden`.
 - `fitMem` — размеры верхней полосы по ключу «ширина | шрифты | HTML»; `fitNav` применяет их без измерений.
-- Замер: `cd tests && WAIT=15000 node out/smooth.js` (процессор ×6), профиль дня — `node out/dayprof.js`.
+- Картинки дней: `dayKeep` (ключ «дата|вид»), `dayStashCur` / `daySwap` (по совпадению HTML) / `dayFast` (без построения HTML, если `dataGen` и `dayCtx()` не менялись; потом сверка в простое). `dataGen` растёт при любом изменении данных (upsertBy/removeBy, db(), загрузки). Заготовка соседних дней и другого вида — `dayPreOne` (в простое).
+- Листание пальцем: `touchmove` (пассивный) → `pgSet`, `pgEnd`; въезд нового дня — классы `inR/inL` (`slideIn`).
+- `apOn(date)` — записи по дням для `overlap()`; сбрасывается вместе с `pcache` и при любом изменении записи.
+- Замер: `cd tests && WAIT=15000 node out/smooth.js` (процессор ×6), задержка нажатие→кадр — `node out/lat.js` (`PROF="day next"` — профиль), профиль дня — `node out/dayprof.js`.

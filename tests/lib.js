@@ -244,7 +244,7 @@ const tokenKey = "sb-ldkhdeehrrajvgrtieal-auth-token";
 // Open the app signed in as `who` (OWNER / AGENT / SPEC). Returns { browser, page, db, ctl, close }.
 async function open(who = OWNER, opt = {}) {
   const srv = await serve();
-  const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED });
+  const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
   const ctl = { uid: who };

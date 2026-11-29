@@ -29,8 +29,10 @@ module.exports = async () => {
     await p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(Element.prototype, "scrollWidth"), g = Element.prototype.getBoundingClientRect; window.__m = 0;
       Object.defineProperty(Element.prototype, "scrollWidth", { configurable: true, get() { if (this.closest && this.closest("#top")) { window.__m++; (window.__st = window.__st || []).push(new Error().stack.split("\n").slice(1, 4).join("|")); } return d.get.call(this); } });
       Element.prototype.getBoundingClientRect = function () { if (this.closest && this.closest("#top")) { window.__m++; (window.__st = window.__st || []).push(new Error().stack.split("\n").slice(1, 4).join("|")); } return g.call(this); }; });
-    for (let i = 6; i > 0; i--) { await step(-1); check((await sizes()) === fresh[i - 1], "back on day -" + (7 - i) + ": the sizes from memory are the measured ones"); }
-    const meas = await p.evaluate(() => window.__m);
+    // only what the tap itself measures (the days ahead are drawn and measured later, when the phone is idle)
+    let meas = 0;
+    for (let i = 6; i > 0; i--) { meas += await p.evaluate(() => { window.__m = 0; document.querySelector('[data-act="shift"][data-n="-1"]').click(); return window.__m; }); await p.waitForTimeout(250);
+      check((await sizes()) === fresh[i - 1], "back on day -" + (7 - i) + ": the sizes from memory are the measured ones"); }
     check(meas === 0, "days already seen: the top bar is not measured again (" + meas + " measurings) " + await p.evaluate(() => (window.__st || []).slice(0, 2).join(" ## ")));
     // the remembered sizes are right ones: nothing cut on the bar
     const cut = await p.evaluate(() => { const lb = document.querySelector("#top .withsw .label"), cv = lb && (lb.querySelector(".cv") || lb.querySelector(".dt")); return cv ? cv.getBoundingClientRect().right > lb.getBoundingClientRect().right - 1 : false; });

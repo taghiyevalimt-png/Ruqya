@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-67zTaIgSxuyXyqDiVsyZ6LTsfOQRkFlFdjDWaFs0gSM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-uty8tENE3rXMKxd9rywaYSYf2sNOIBE11yeFL8sinHo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -613,6 +613,14 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.65}
 @keyframes up{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 main.enter{animation:fadein .2s var(--ease)}
+/* 29.11: days page like a photo feed — the calendar follows the finger, slides out and in (transform/opacity only) */
+html,body,#cal{overscroll-behavior-x:none}   /* a sideways swipe never turns into the browser's «back» */
+#cal.pg{will-change:transform;transition:none}
+#cal.pgback{transition:transform .26s cubic-bezier(.2,.9,.25,1),opacity .26s ease}
+#cal.pgout{transition:transform .12s cubic-bezier(.4,0,1,1),opacity .12s linear}
+@keyframes dayIn{from{-webkit-transform:translate3d(var(--din,26px),0,0);transform:translate3d(var(--din,26px),0,0);opacity:.25}to{-webkit-transform:none;transform:none;opacity:1}}
+html main #cal.inR,html main #cal.inL,html.lite main #cal.inR,html.lite main #cal.inL{-webkit-animation:dayIn .26s cubic-bezier(.16,.84,.3,1) both!important;animation:dayIn .26s cubic-bezier(.16,.84,.3,1) both!important}
+@media (prefers-reduced-motion: reduce){html main #cal.inR,html main #cal.inL{-webkit-animation:none!important;animation:none!important}}
 .prep,.prep>*,.prep>*>*{animation-play-state:paused!important}
 /* 23.11 smoothness: statistics tables below the screen are laid out only when scrolled to */
 main>.pay.big{content-visibility:auto;contain-intrinsic-size:auto 420px}
@@ -1172,8 +1180,8 @@ button:active,.chip:active,.wd:active,.pbtn:active,a.link:active{transform:scale
 .daynav.withsw .dlab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .daynav.withsw .dlab .label{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .daynav.withsw .dsub{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:2px}
-.daynav.withsw .dsub small{font-size:12.5px;font-weight:600;color:var(--muted)}
-.daynav.withsw .tdy{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:18px}
+.daynav.withsw .dsub{flex-wrap:wrap;row-gap:2px}.daynav.withsw .dsub small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}.daynav.withsw .dsub small:empty{display:none}
+.daynav.withsw .tdy{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:18px}.daynav.withsw .tdy{max-width:100%;white-space:nowrap;overflow:hidden;min-width:0}@media (max-width:340px){.daynav.withsw .tdy{padding:2px 7px}}
 .vsw2{flex:none;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:16px;background:var(--surface2);border:1px solid var(--line-soft)}
 .vsw2 button{min-width:80px;min-height:33px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em}
 .vsw2 button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);box-shadow:0 2px 6px rgba(90,60,40,.25)}
@@ -1218,6 +1226,7 @@ html .overlay.parked,html .overlay.parked .sheet{-webkit-animation:none!importan
 .vsw2 button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:340px){.daynav.withsw .label .cv{display:none}}
 @media (max-width:374px){.vsw2{gap:2px;padding:2px}.vsw2 button{min-width:40px!important;padding:0 5px!important}.vsw2 button svg{width:20px;height:20px}}
+@media (max-width:340px){.vsw2 button{min-width:35px!important;padding:0 4px!important}.vsw2 button svg{width:19px;height:19px}.daynav.withsw{gap:6px}}   /* 29.11: 320 px — the date gets 15 px more */
 .onlh{display:flex;align-items:center;gap:6px;margin:2px 2px 8px}.onlh svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chip{text-overflow:clip}
 .chip.two{text-align:center;white-space:normal!important;line-height:1.08;overflow-wrap:normal;word-break:normal;padding-top:4px;padding-bottom:4px}
@@ -2462,7 +2471,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261129062852";
+var APP_VERSION="20261129074105";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2677,9 +2686,13 @@ function evVars(hex){if(evVarC[hex])return evVarC[hex];var m=/^#?([0-9a-f]{2})([
   var r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16),mx=function(c,t,k){return Math.round(c+(t-c)*k)};
   var v="--ec:"+hex+";--et:rgba("+r+","+g+","+b+",.17);--etd:rgba("+r+","+g+","+b+",.30);--ek:rgb("+mx(r,0,.5)+","+mx(g,0,.5)+","+mx(b,0,.5)+");--el:rgb("+mx(r,255,.55)+","+mx(g,255,.55)+","+mx(b,255,.55)+")";
   evVarC[hex]=v;return v}
+/* 29.11 (smoothness): bookings by day — «does it overlap» looked through every booking of the year for every card of
+   the list and every slot of «Kim boşdur»; now only that day's. Rebuilt whenever the list or any booking changes. */
+var apIdx=null;
+function apOn(date){var A=state.appts;if(!apIdx||apIdx.src!==A||apIdx.n!==A.length){var m={};for(var i=0;i<A.length;i++){var d=A[i].date;(m[d]||(m[d]=[])).push(A[i])}apIdx={src:A,n:A.length,m:m}}return apIdx.m[date]||[]}
 function overlap(rid,date,start,dur,skip){
   var s1=mins(start),e1=s1+dur;
-  return state.appts.filter(function(x){if(x.readerId!==rid||x.date!==date||x.status==="cancel"||x.sold||x.id===skip)return false;
+  return apOn(date).filter(function(x){if(x.readerId!==rid||x.date!==date||x.status==="cancel"||x.sold||x.id===skip)return false;
     var s2=mins(x.time),e2=s2+(x.dur||90);return s1<e2&&s2<e1})[0];
 }
 function inBreak(start,dur,rid,date){
@@ -3106,7 +3119,7 @@ function dupMerge(i,k,btn){
     if(r.error){btn.disabled=false;var miss=r.error.code==="PGRST202"||r.status===404;fail("dup-err",miss?L("Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql)."):dbMsg(r.error));return}
     var keys=g.map(function(p){return p.key});
     state.appts.concat(state.hist||[]).forEach(function(a){if(keys.indexOf(pkey(a))>=0)a.name=keep.name});
-    state.histLoaded=false;state.histP=[];state.hist=[];pcache=null;vcache=null;marksT=0;
+    state.histLoaded=false;state.histP=[];state.hist=[];pcache=null;vcache=null;apIdx=null;dataGen++;marksT=0;
     toast(tf(L("Birləşdirildi: {n} qəbul"),{n:+r.data||0}));refresh();render();if(sheet&&sheet.type==="dups")byId("sheet").innerHTML=dupSheet();
   },function(){btn.disabled=false;fail("dup-err",L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))});
 }
@@ -3169,8 +3182,8 @@ function sellers(){return Object.keys(state.staff).filter(function(k){return sta
 /* a specialist sees his own sales and (owner 23.11) every sale of a product he has a share in */
 function myProds(){return specMe()?state.products.filter(function(x){return x.by===auth.user.id||patOf(x)===auth.user.id}):state.products}
 function mapLite(x){return{id:x.id,readerId:x.reader_id,date:x.date,time:"",name:x.name||"",phone:x.phone||"",price:0,status:ST[x.status]?x.status:"wait",dur:90,by:x.created_by||"",created:"",lite:true}}
-function upsertBy(list,row){edIdx=null;for(var i=0;i<list.length;i++)if(list[i].id===row.id){list[i]=row;return}list.push(row)}
-function removeBy(list,id){edIdx=null;for(var i=list.length-1;i>=0;i--)if(list[i].id===id)list.splice(i,1)}
+function upsertBy(list,row){edIdx=null;apIdx=null;dataGen++;for(var i=0;i<list.length;i++)if(list[i].id===row.id){list[i]=row;return}list.push(row)}
+function removeBy(list,id){edIdx=null;apIdx=null;dataGen++;for(var i=list.length-1;i>=0;i--)if(list[i].id===id)list.splice(i,1)}
 /* Checks for which database updates were run: asked again every 30 minutes, not on every load. */
 /* 23.11: the live database has had every column the app knows about since 18.11 (db/schema_live_20261116.sql and later
    migrations), so the twelve "is this column there?" requests at every load are gone. HAS stands in for their answer at
@@ -3260,7 +3273,7 @@ function refresh(){
 }
 /* Cards that only show data are redrawn when data changes elsewhere; forms with typing in them are left alone. */
 function redrawCard(){
-  pcache=null;vcache=null;
+  pcache=null;vcache=null;apIdx=null;dataGen++;
   if(!sheet)return;
   if(sheet.type==="brkview"){byId("sheet").innerHTML=brkSheet();return}
   if(sheet.type==="brkone"){byId("sheet").innerHTML=brkOneSheet();return}   /* a break deleted or added on another phone */
@@ -3455,7 +3468,7 @@ function sameName(n,except,role){
 /* S-05 (stability audit 18.11): a cash line whose write failed is taken back and its form opens again with what was
    typed (when no other window is open), so nothing looks saved when it is not and nothing typed is lost */
 function reopenForm(sh,vals){setTimeout(function(){if(sheet){flash(L("Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin."),true);return}openSheet(sh);afterPaint(function(){Object.keys(vals).forEach(function(k){var e=byId(k);if(e&&vals[k]!=null)e.value=vals[k]})})},0)}
-function db(q,onFail){
+function db(q,onFail){dataGen++;apIdx=null;
   /* The local copy is already updated; realtime confirms the change on every phone.
      onFail (bookings) puts the local copy back and keeps what was typed as a draft, so nothing looks saved
      when it is not and nothing typed is lost. */
@@ -3668,7 +3681,7 @@ function pkey(a){if(a.__pk&&a.__pkn===a.name&&a.__pkp===a.phone)return a.__pk;  
   try{if(!("__pk" in a)){Object.defineProperty(a,"__pk",{writable:true,value:""});Object.defineProperty(a,"__pkn",{writable:true,value:""});Object.defineProperty(a,"__pkp",{writable:true,value:""})}   /* not enumerable: never saved with the copy */
     a.__pk=k;a.__pkn=a.name;a.__pkp=a.phone}catch(e){}return k}
 /* Grouping a year of visits by patient is the heaviest step; it is reused until the next redraw. */
-var pcache=null;vcache=null;
+var pcache=null;vcache=null;apIdx=null;
 function patients(){
   if(pcache)return pcache;
   var m={},seen={};
@@ -3835,7 +3848,54 @@ function tabUnstash(t){var c=tabKeep[t];delete tabKeep[t];if(!c||Date.now()-c.at
   tp.__h=c.th;tp.__n=tp.firstChild;tp.__c=tp.childNodes.length;mm.__h=c.mh;mm.__n=mm.firstChild;mm.__c=mm.childNodes.length;
   mm.classList.toggle("gridmode",c.grid);mm.scrollTop=c.st;var cal=byId("cal");if(cal&&c.cal&&cal.dataset.d===c.cal.d){cal.scrollTop=c.cal.t;cal.scrollLeft=c.cal.l}
   return true}
-function tabForget(){tabKeep={};preDone={}}
+function tabForget(){tabKeep={};preDone={};dayKeep={}}
+/* 29.11 (owner, again: «в сто раз плавнее… мирового уровня»): the same for days. A day already drawn and measured (the
+   previous one, the next one, list or calendar) keeps its picture; ‹ › puts it back at once when its HTML is exactly
+   the HTML the day would get now — nothing old is ever shown: a changed day is drawn afresh. The neighbour days are
+   drawn ahead while the phone is idle, so ‹ › is only a swap. */
+var dayKeep={},dayKeepN=0,dayTried={},dataGen=0;
+/* what else a day's picture depends on besides the data (dataGen) and its HTML: filters, view, language, sizes, the minute */
+function dayCtx(){return [ui.sel.join(","),ui.view,today,LANG,FIT?1:0,PXM,auth.user&&auth.user.id,Math.floor(Date.now()/60000)].join("|")}
+function dayStashCur(){var tp=byId("top"),mm=byId("main"),cal=byId("cal");if(!tp||!mm||!mm.firstChild)return;
+  var ok=function(e){return e.__h!=null&&e.__n===e.firstChild&&e.childNodes.length===e.__c};if(!ok(tp)||!ok(mm))return;
+  if(mm.__dayh!==mm.__h||!mm.__day)return;var d=mm.__day;if(cal){pgClear(cal);cal.style.removeProperty("--din")}
+  var c={th:tp.__h,mh:mm.__h,w:window.innerWidth,cl:cal?cal.scrollLeft:0,gen:mm.__gen,ctx:mm.__ctx,bn:mm.__bn,top:document.createDocumentFragment(),main:document.createDocumentFragment(),at:++dayKeepN};
+  while(tp.firstChild)c.top.appendChild(tp.firstChild);while(mm.firstChild)c.main.appendChild(mm.firstChild);
+  tp.__h=mm.__h=null;mm.__dayh=null;dayKeep[d+"|"+mm.__v]=c;
+  var ks=Object.keys(dayKeep);if(ks.length>8){ks.sort(function(a,b){return dayKeep[a].at-dayKeep[b].at});delete dayKeep[ks[0]]}}
+/* puts back the kept picture of this day if it is exactly what would be drawn now; true = done */
+function dayV(grid){return grid?"g":ui.view||"list"}
+/* the same, without even building the day's HTML: the picture was made after the last change of any data, in this
+   minute, with these filters — then it is the picture; a check redraws it a moment later anyway (idle) */
+function dayFast(th,bn,grid){var c=dayKeep[ui.date+"|"+dayV(grid)];
+  if(!c||c.gen!==dataGen||c.ctx!==dayCtx()||c.bn!==bn||c.th!==th||c.w!==window.innerWidth)return false;
+  var ok=daySwap(th,c.mh,grid);if(ok){var d=ui.date,v=dayV(grid);if(window.requestIdleCallback)window.requestIdleCallback(function(){if(ui.tab==="day"&&ui.date===d&&byId("main").__v===v)render()},{timeout:900});else setTimeout(render,150)}return ok}
+function daySwap(th,mh,grid){var k=ui.date+"|"+dayV(grid),c=dayKeep[k];if(!c)return false;
+  if(c.th!==th||c.mh!==mh||c.w!==window.innerWidth){delete dayKeep[k];return false}
+  var tp=byId("top"),mm=byId("main"),cal0=byId("cal"),cl=cal0?cal0.scrollLeft:c.cl;
+  dayStashCur();
+  delete dayKeep[k];tp.textContent="";mm.textContent="";tp.appendChild(c.top);mm.appendChild(c.main);
+  tp.__h=th;tp.__n=tp.firstChild;tp.__c=tp.childNodes.length;mm.__h=mh;mm.__n=mm.firstChild;mm.__c=mm.childNodes.length;mm.__day=ui.date;mm.__dayh=mh;mm.__v=dayV(grid);mm.__gen=c.gen;mm.__ctx=c.ctx;mm.__bn=c.bn;
+  var cal=byId("cal");if(cal)cal.scrollLeft=cl;return true}
+/* the neighbour days, drawn ahead when the phone is idle (one per idle moment; never during a tap or in a window) */
+var dayPreOn=false,dayDir=1;
+function dayPreSoon(){if(!window.requestIdleCallback||dayPreOn)return;dayPreOn=true;setTimeout(function(){window.requestIdleCallback(dayPreOne,{timeout:1500})},150)}
+function dayPreOne(dl){dayPreOn=false;
+  if(ui.tab!=="day"||!auth.user||!auth.loaded||sheet||lp||document.hidden||byId("ntfask")||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+  if(Date.now()-touchAt<200){dayPreSoon();return}   /* a finger is on the screen: a moment later */
+  if(dl&&dl.timeRemaining&&dl.timeRemaining()<8&&!dl.didTimeout){dayPreSoon();return}
+  var mm0=byId("main"),v=mm0.__v,cur=ui.date,cv=ui.view;if(!v||mm0.__day!==cur)return;
+  /* the next and the previous day in this view, then this day in the other view (calendar ↔ list) */
+  /* [day, view to set, key it is kept under] */
+  var want=[[addDays(cur,dayDir),cv,v],[addDays(cur,-dayDir),cv,v]];if(v==="g")want.push([cur,"list","list"]);else if(v==="list"&&activeReaders().length&&!pendingMe())want.push([cur,"grid","g"]);
+  var t=want.filter(function(x){return !dayKeep[x[0]+"|"+x[2]]&&!dayTried[x[0]+"|"+x[2]+"|"+dayKeepN]})[0];if(!t)return;
+  dayTried[t[0]+"|"+t[2]+"|"+dayKeepN]=1;   /* never the same try twice in a row (a picture that cannot be kept) */
+  var cal=byId("cal"),sc=cal?{t:cal.scrollTop,l:cal.scrollLeft}:null,mm=byId("main"),ms=mm.scrollTop;
+  dayPreBusy=true;
+  try{ui.date=t[0];ui.view=t[1];renderScreen();if(mm.__v==="g"&&byId("cal"))fitBlocks();dayStashCur()}
+  finally{ui.date=cur;ui.view=cv;dayPreBusy=false;renderScreen();cal=byId("cal");if(cal&&sc){cal.scrollTop=sc.t;cal.scrollLeft=sc.l}mm.scrollTop=ms}
+  dayPreSoon()}
+var dayPreBusy=false,slideIn=0,slideT=null;
 /* 29.11: a few seconds after the start, while nobody touches the screen, the other tabs are drawn once in the
    background (one at a time, when the phone is idle), so even the first visit of a tab opens at once. The calendar
    is not drawn this way (it is the first screen anyway, and its names are measured after drawing). */
@@ -3860,7 +3920,7 @@ function render(){
   }
 }
 function renderScreen(){
-  pcache=null;vcache=null;edIdx=null;
+  pcache=null;vcache=null;apIdx=null;edIdx=null;
   if(auth.ready&&(!auth.user||auth.loaded||!sb))appReady();
   if(lp&&Date.now()-lp.t<8000){lpRender=true;return}   /* a finger is holding a block: redraw after it lifts */
   setTimeout(ensureLoaded,0);setTimeout(ensureHist,0);setTimeout(marksLoad,0);widgetSoon();cacheSoon();if(auth.user&&auth.loaded)fontsSoon();
@@ -3912,16 +3972,30 @@ function renderScreen(){
   var grid=ui.tab==="day"&&ui.view==="grid"&&activeReaders().length>0&&!pendingMe();
   main.classList.toggle("gridmode",grid);
   var mch;
-  if(ui.tab==="day"){if(putHTML(top,dayTop()))fitNav(top);mch=putHTML(main,banner+(grid?gridMain():dayMain()))}
+  var swapped=false;
+  if(ui.tab==="day"){var th=dayTop(),fast=!dayPreBusy&&(main.__day!==ui.date||main.__v!==dayV(grid))&&dayFast(th,banner,grid),mh=fast?main.__h:banner+(grid?gridMain():dayMain());
+    if(fast){swapped=true;mch=true}
+    else if(main.__h!==mh&&daySwap(th,mh,grid)){swapped=true;mch=true}
+    else{
+      /* leaving a day for another one (or the other view): keep its picture for coming back */
+      if(main.__h!==mh&&main.__dayh===main.__h&&(main.__day!==ui.date||main.__v!==dayV(grid)))dayStashCur();
+      main.classList.toggle("gridmode",grid);
+      if(putHTML(top,th))fitNav(top);mch=putHTML(main,mh);main.__day=ui.date;main.__dayh=mh;main.__v=dayV(grid)}
+    if(!fast){main.__gen=dataGen;main.__ctx=dayCtx();main.__bn=banner}   /* checked against the data of now */
+    if(!dayPreBusy)dayPreSoon()}
   else if(ui.tab==="stats"){if(putHTML(top,'<div class="sthead"><h1>'+L("Statistika")+'</h1>'+(isAdmin()?'<span class="xlsg"><button class="ghost xlsb" data-act="pdf" aria-label="'+esc(L("PDF hesabat"))+'">⬇ PDF</button><button class="ghost xlsb" data-act="xls">⬇ Excel</button></span>':'')+'</div>'+statSecBar()))fitNav(top);mch=putHTML(main,banner+statsMain())}
   else if(ui.tab==="cash"){if(putHTML(top,cashTop()))fitNav(top);mch=putHTML(main,banner+cashMain())}
   else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+setSecBar()))fitNav(top);mch=putHTML(main,banner+readersMain())}
   if(grid)nowPos();
+  /* the new day slides in from the side it comes from (‹ › a little, a swipe from farther) */
+  if(slideIn&&!dayPreBusy){var sd=slideIn;slideIn=0;var sc0=grid?byId("cal"):null;
+    if(sc0&&mch&&!REDUCED){pgClear(sc0);sc0.style.setProperty("--din",(sd>0?1:-1)*(Math.abs(sd)>1?Math.min(160,(sc0.clientWidth||360)*.4):26)+"px");
+      sc0.classList.add(sd>0?"inR":"inL");clearTimeout(slideT);slideT=setTimeout(function(){var c2=byId("cal");if(c2){c2.classList.remove("inR","inL");c2.style.removeProperty("--din")}},360)}}
   if(grid&&mch){
-    setTimeout(fitBlocks,0);
+    if(!swapped&&!dayPreBusy)setTimeout(fitBlocks,0);
     cal=byId("cal");
     if(cal){
-      if(FIT){if(fitDay(cal))return;cal.scrollTop=Math.round((FIT0-DAY0)*PXM);cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
+      if(FIT){if(!swapped&&fitDay(cal))return;cal.scrollTop=Math.round((FIT0-DAY0)*PXM);cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
       else if(keep&&keep.d===ui.date){cal.scrollTop=keep.t;cal.scrollLeft=keep.l}
       else{var nowM=bk().m;
         cal.scrollTop=Math.max(0,((ui.date===today?nowM-60:9*60)-DAY0)*PXM);
@@ -3950,7 +4024,7 @@ function navHtml(title,small,sw){
    again (back to a day, a tab) gets them without any measuring */
 var fitMem={},fitMemN=0;
 function fitKey(top){return top.__h==null?"":window.innerWidth+"|"+(document.fonts&&document.fonts.status||"")+"|"+top.__h}
-function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.withsw .label .dt"))}
+function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.withsw .label .dt"))}
 function fitNav(top){if(!top)return;var key=fitKey(top),m=key&&fitMem[key];
   if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two")});return}}
   fitNav0(top);
@@ -3975,10 +4049,10 @@ function fitTop(top){if(!top)return;
   /* the weekday line on its own: only when the weekday itself is wider than its place */
   var wks=top.querySelectorAll(".daynav .label .wk");
   for(var i=0;i<wks.length;i++){var w=wks[i];w.style.letterSpacing="";w.style.fontSize="";if(w.scrollWidth<=w.clientWidth+1)continue;w.style.letterSpacing=".03em";
-    var wf=parseFloat(getComputedStyle(w).fontSize)||11,k=0;while(k++<8&&wf>8.5&&w.scrollWidth>w.clientWidth+1){wf-=0.5;w.style.fontSize=wf+"px"}}
+    var wf=parseFloat(getComputedStyle(w).fontSize)||11,k=0;while(k++<10&&wf>7.5&&w.scrollWidth>w.clientWidth+1){wf-=0.5;w.style.fontSize=wf+"px"}if(w.scrollWidth>w.clientWidth+1)w.style.letterSpacing="0"}
   /* a chip: first on two lines («Прошлая / неделя»), then a little smaller if a word is still too long */
   /* 29.11 (smoothness): all chips reset, then measured together; only the ones still too long are made smaller */
-  var cs=[].slice.call(top.querySelectorAll(".chip"));
+  var cs=[].slice.call(top.querySelectorAll(".chip,.tdy"));
   cs.forEach(function(c){c.style.fontSize="";c.classList.remove("two")});
   var ov=cs.filter(function(c){return c.scrollWidth>c.clientWidth+1});
   ov.forEach(function(c){c.classList.add("two")});
@@ -3993,7 +4067,9 @@ function viewSw(){var g=ui.view==="grid",ls=ui.view==="list";
   return '<div class="vsw2" role="group" aria-label="'+L("Görünüş")+'"><button type="button" data-act="view" data-id="grid" aria-pressed="'+g+'" aria-label="'+L("Təqvim")+'" title="'+L("Təqvim")+'">'+ICO.grid+'</button><button type="button" data-act="view" data-id="list" aria-pressed="'+ls+'" aria-label="'+L("Siyahı")+'" title="'+L("Siyahı")+'">'+ICO.list+'</button><button type="button" class="vonl" data-act="view" data-id="online" aria-pressed="'+(ui.view==="online")+'" aria-label="'+L("Onlayn seanslar")+'" title="'+L("Onlayn seanslar")+'">'+ICO.online+'</button></div>'}
 /* owner 24.11: the row of week days with their numbers is gone — the calendar gets that height; days: ‹ › and the month */
 function dayTop(){
-  return navHtml(fmtDay(ui.date,"w"),ui.date===today?L("Bugün"):parse(ui.date).getFullYear()+L("-ci il"),viewSw());
+  /* 29.11: the year only when it is not this year (as calendar apps do) — «2026-ci il» beside «Bugün» broke in two lines */
+  var yr=parse(ui.date).getFullYear();
+  return navHtml(fmtDay(ui.date,"w"),ui.date===today?L("Bugün"):yr!==parse(today).getFullYear()?yr+L("-ci il"):"",viewSw());
 }
 
 /* «Bütün gün»: measure the drawn calendar; if 09:00–22:00 does not fill it exactly, set the hour height and draw again
@@ -4926,14 +5002,14 @@ function xTables(html){var d=document.createElement("div");d.innerHTML=html;
   return [].map.call(d.querySelectorAll("table"),function(t){var p=t.closest(".pay"),h=p&&p.querySelector(".head b");return {title:h?h.textContent.trim():"",el:t}})}
 function xlsSheets(all){
   var keep={appts:state.appts,products:state.products,regs:state.regs,regFrom:state.regFrom};
-  state.appts=all.appts;state.products=all.products;if(all.regs){state.regs=all.regs;state.regFrom=all.from}pcache=null;vcache=null;edIdx=null;
+  state.appts=all.appts;state.products=all.products;if(all.regs){state.regs=all.regs;state.regFrom=all.from}pcache=null;vcache=null;apIdx=null;dataGen++;edIdx=null;
   try{
     var P=xlsPers(),sh=[];
     P.forEach(function(p){sh.push({name:p.name,b:[{title:p.name+" — "+p.label,sub:p.r.full===false?L("Dövr hələ bitməyib — rəqəmlər artır."):"",tables:xTables(sessTable(p.r,p.k,true)+bigTable(p.r,p.k))}]})});
     if(state.hasProducts)sh.push({name:L("Məhsul"),b:P.map(function(p){return {title:p.name+" — "+p.label,tables:xTables(prodStats(p.r,p.k))}})});   /* owner 23.11: two tables, each with its title */
     if(all.regs)sh.push({name:L("Qeydiyyat"),b:P.map(function(p){return {title:L("Qeydiyyat Raqiherb")+" — "+p.name+" — "+p.label,tables:xTables(regStats(p.r,p.k))}})});   /* owner 28.11 */
     return sh.map(function(x){var b=xBuild(x.b);b.name=x.name;return b});
-  }finally{state.appts=keep.appts;state.products=keep.products;state.regs=keep.regs;state.regFrom=keep.regFrom;pcache=null;vcache=null;edIdx=null}
+  }finally{state.appts=keep.appts;state.products=keep.products;state.regs=keep.regs;state.regFrom=keep.regFrom;pcache=null;vcache=null;apIdx=null;dataGen++;edIdx=null}
 }
 var XLS_COLS="id,reader_id,date,time,duration,name,phone,price,status,note,confirmed,created_by,created_at,place,service,follow";
 function xlsFetch(){
@@ -6204,6 +6280,7 @@ function saveAppt(){
     if(up.reader_id||up.date||up.time||up.duration){up.reader_id=a.readerId=rid;up.date=a.date=date;up.time=a.time=time;if(state.hasDur){up.duration=dur;a.dur=dur}}
     if(ST[status]){a.status=status;up.status=status}
     if(svcName(o.service)!==service){a.service=service;up.service=service}
+    apIdx=null;dataGen++;   /* the booking may have moved to another day */
     if(Object.keys(up).length)db(sb.from("appts").update(up).eq("id",a.id).select("id"),undo());
   }else{
     /* A5-03: a new booking keeps one id while it is retried (the server may have stored it although its answer was
@@ -6329,7 +6406,7 @@ document.addEventListener("click",function(e){
   else if(act==="goto"){ui.date=b.dataset.d}
   else if(act==="shift"){
     var n=+b.dataset.n;
-    ui.date=addDays(ui.date,n);
+    ui.date=addDays(ui.date,n);dayDir=n<0?-1:1;slideIn=dayDir;
   }
   else if(act==="today"){ui.date=today}
   else if(act==="st-week"){ui.stOff=Math.max(0,(ui.stOff|0)-(+b.dataset.n||0))}
@@ -6913,16 +6990,42 @@ document.addEventListener("mouseup",function(e){if(lp)lpEnd(e)});
 /* the tap that ends a long press does not also open the session */
 document.addEventListener("click",function(e){if(Date.now()-lpDone<700&&e.target.closest&&e.target.closest("#cal .ev")){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest("#cal .ev"))e.preventDefault()});
-document.addEventListener("touchstart",function(e){var c=e.target.closest&&e.target.closest("#cal");sw=c&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,c:c,sl:c.scrollLeft}:null},{passive:true});
+/* 29.11 (owner: «как инста, мирового уровня»): the day follows the finger. A sideways swipe on the calendar moves it
+   with the finger; let go far enough (or quickly) and it slides away while the next day slides in from that side;
+   a short swipe springs back. Only transform and opacity move (the graphics chip does it, the processor is free).
+   A wide calendar (scrolls sideways) pages only from the edge it is pushed past, as before; a held block, two
+   fingers or a mostly vertical move never page. With «reduce motion» the day just changes. */
+var pgRaf=0;
+function pgCan(sw0,dx){var c=sw0.c;if(c.scrollWidth>c.clientWidth+2){var maxL=c.scrollWidth-c.clientWidth;if(dx<0?sw0.sl<maxL-2:sw0.sl>2)return false}return true}
+function pgSet(c,dx){c.style.transform="translate3d("+Math.round(dx)+"px,0,0)";c.style.opacity=String(Math.max(.55,1-Math.abs(dx)/(c.clientWidth||360)*.6))}
+function pgClear(c){if(!c)return;c.classList.remove("pg","pgback","pgout","inR","inL");c.style.transform="";c.style.opacity=""}
+document.addEventListener("touchstart",function(e){var c=e.target.closest&&e.target.closest("#cal");
+  sw=c&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,c:c,sl:c.scrollLeft,t:Date.now(),mode:"",dx:0,lx:e.touches[0].clientX,lt:Date.now(),v:0}:null},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!sw||e.touches.length!==1)return;var x=e.touches[0].clientX,y=e.touches[0].clientY,dx=x-sw.x,dy=y-sw.y,now=Date.now();
+  if(!sw.mode){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+    sw.mode=!REDUCED&&!lp&&Math.abs(dx)>Math.abs(dy)*1.4&&pgCan(sw,dx)?"pg":"no";
+    if(sw.mode==="pg"){sw.x=x-(dx>0?1:-1)*2;sw.c.classList.remove("inR","inL");sw.c.classList.add("pg")}}
+  if(sw.mode!=="pg")return;
+  if(now>sw.lt){sw.v=(x-sw.lx)/(now-sw.lt);sw.lx=x;sw.lt=now}
+  sw.dx=x-sw.x;if(!pgRaf)pgRaf=requestAnimationFrame(function(){pgRaf=0;if(sw&&sw.mode==="pg")pgSet(sw.c,sw.dx)})},{passive:true});
+function pgEnd(cancel){var sw0=sw;sw=null;if(!sw0||sw0.mode!=="pg")return false;
+  if(pgRaf){cancelAnimationFrame(pgRaf);pgRaf=0}
+  var c=sw0.c,dx=sw0.dx,w=c.clientWidth||360,go=!cancel&&(Math.abs(dx)>Math.min(110,w*.28)||Math.abs(dx)>36&&Math.abs(sw0.v)>.45&&(sw0.v>0)===(dx>0));
+  c.classList.remove("pg");
+  if(!go){c.classList.add("pgback");c.style.transform="";c.style.opacity="";setTimeout(function(){c.classList.remove("pgback")},260);return true}
+  var n=dx<0?1:-1;c.classList.add("pgout");pgSet(c,n<0?w*.45:-w*.45);c.style.opacity="0";
+  setTimeout(function(){pgClear(c);if(ui.tab!=="day"||sheet)return;ui.date=addDays(ui.date,n);dayDir=n;slideIn=n*2;render()},120);
+  return true}
 document.addEventListener("touchend",function(e){
   if(!sw||!e.changedTouches.length||e.touches.length)return;
-  var sw0=sw,dx=e.changedTouches[0].clientX-sw.x,dy=e.changedTouches[0].clientY-sw.y,c=sw.c;sw=null;
-  if(Math.abs(dx)<70||Math.abs(dy)>45)return;
-  /* wide calendar (scrolls sideways): a swipe changes the day only when it started at the edge it pushes past,
-     so ordinary sideways scrolling never jumps to another day */
-  if(c.scrollWidth>c.clientWidth+2){var maxL=c.scrollWidth-c.clientWidth;if(dx<0?sw0.sl<maxL-2:sw0.sl>2)return}
-  ui.date=addDays(ui.date,dx<0?1:-1);render();
+  if(sw.mode==="pg"){pgEnd(false);return}
+  var sw0=sw,dx=e.changedTouches[0].clientX-sw.x,dy=e.changedTouches[0].clientY-sw.y;sw=null;
+  /* reduce motion / an old phone that sent no touchmove: the day changes at the end of a long enough swipe */
+  if(Math.abs(dx)<70||Math.abs(dy)>45||!pgCan(sw0,dx))return;
+  ui.date=addDays(ui.date,dx<0?1:-1);dayDir=dx<0?1:-1;render();
 },{passive:true});
+document.addEventListener("touchcancel",function(){if(sw&&sw.mode==="pg")pgEnd(true);else sw=null},{passive:true});
 window.addEventListener("popstate",function(){
   /* Our own "back" after closing a sheet: if another sheet was opened meanwhile, keep it and give it its own history entry. */
   if(backing){backing=false;if(sheet){try{history.pushState({sheet:1},"")}catch(e){}}return}
