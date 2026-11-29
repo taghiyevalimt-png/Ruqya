@@ -212,6 +212,9 @@ async function attach(context, db, ctl) {
       const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(req.headers()["prefer"] || "");
       if (oc) { const ks = oc.split(","), same = (x, r) => ks.every((k) => String(x[k]) === String(r[k])); if (ign) b = b.filter((r) => !db[t].some((x) => same(x, r))); else db[t] = db[t].filter((x) => !b.some((r) => same(x, r))); }
       const noId = t === "product_shares" || t === "service_shares";   // composite primary key, no id column (as live)
+      // 29.11: as the live check app_settings_id_check (sql/2026-11-reg-hide.sql): only these rows exist
+      if (t === "app_settings" && b.some((r) => ["presets", "reg_hide"].indexOf(r.id) < 0)) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
+      if (t === "app_settings" && ctl.onlyPresets && b.some((r) => r.id !== "presets")) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
       // 28.11: one registration per number (the last 9 digits), as the unique index; messages are sent as oneself, unread
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); } if (b.some((r) => db[t].some((x) => k9(x) === k9(r)))) return send(route, 409, { code: "23505", message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); b = b.map((r) => ({ ...r, created_by: uid })); }
       for (const r of b) db[t].push(noId ? { ...r } : { id: uuid(), created_at: now, updated_at: now, created_by: uid, ...def, ...r });

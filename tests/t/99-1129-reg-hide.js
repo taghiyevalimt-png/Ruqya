@@ -80,3 +80,25 @@ module.exports = async () => {
     } finally { await s.close(); }
   }
 };
+// 29.11 (owner: «Не работают эти вещи»): when the server refuses the choice (as before sql/2026-11-reg-hide.sql), the app
+// says so and puts the table back — it never looks saved when it is not
+module.exports.refused = true;
+const __orig = module.exports;
+module.exports = async () => {
+  await __orig();
+  const { open, check, OWNER, AGENT, seed, uuid } = require("../lib");
+  const A2 = uuid(), now = new Date().toISOString();
+  const db = seed(); db.staff.push({ id: A2, name: "Tahirə", role: "agent", want: null, created_at: now, hide_stats: false });
+  db.registrations = [{ id: uuid(), phone: "050 111 11 13", created_by: A2, created_at: now }]; db.app_settings = [];
+  const s = await open(OWNER, { db, viewport: { width: 390, height: 844 } });
+  try {
+    const p = s.page; s.ctl.onlyPresets = true;
+    await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
+    await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(400); await p.click('#top [data-act="st-sec"][data-id="reg"]'); await p.waitForTimeout(500);
+    await p.click('#main [data-act="reg-vis"]'); await p.locator("#sheet .rhlist").waitFor();
+    await p.uncheck('#sheet input[data-k="' + A2 + '"]'); await p.click('#sheet [data-act="reg-vis-save"]'); await p.waitForTimeout(1200);
+    const txt = await p.textContent("body");
+    check(/Tahirə/.test(await p.textContent("#main")), "refused by the server: Tahirə is back in the table");
+    check(/yadda saxlanmadı|alınmadı|xəta|Xəta|olmadı/i.test(txt), "and the app says it was not saved: " + (await p.evaluate(() => [...document.querySelectorAll(".toast,.flash,#flash,[role=alert],[role=status]")].map((e) => e.textContent).join(" | "))));
+  } finally { await s.close(); }
+};
