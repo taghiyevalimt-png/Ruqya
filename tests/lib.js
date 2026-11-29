@@ -101,6 +101,30 @@ function pick(row, sel) {
 }
 
 // Attach the fake backend to a browser context. `ctl` lets a test break the network or the session.
+
+// 29.11: the live database's check constraints (pg_constraint, 29.11) — a write the real server would refuse is refused
+// here too (HTTP 400, code 23514), so a test catches it (the «reg_hide» refusal of 29.11 slipped through)
+const HHMM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/, HHMMS = /^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/;
+const len = (x) => String(x == null ? "" : x).length, nn = (x) => x === null || x === undefined, inR = (x, a, b) => nn(x) || (+x >= a && +x <= b);
+const DBCHECK = {
+  appts: (r) => (["wait", "paid", "cancel", "noshow"].includes(r.status) || nn(r.status) ? "" : "appts_status_check") || (!r.date || (r.date >= "2020-01-01" && r.date <= "2099-12-31") ? "" : "ruqya_appts_date") ||
+    (inR(r.duration, 5, 960) ? "" : "ruqya_appts_duration") || (inR(r.follow, 0, 3) ? "" : "ruqya_appts_follow") || (nn(r.place) || ["ofis", "onlayn", "unvan"].includes(r.place) ? "" : "ruqya_appts_place") ||
+    (inR(r.price, 0, 1000000) ? "" : "ruqya_appts_price") || (len(r.service) <= 100 ? "" : "ruqya_appts_service") || (len(r.name) <= 200 && len(r.phone) <= 60 && len(r.note) <= 2000 ? "" : "ruqya_appts_text") ||
+    (nn(r.time) || HHMM.test(r.time) ? "" : "ruqya_appts_time"),
+  staff: (r) => (len(r.name) <= 60 ? "" : "ruqya_staff_name_len") || (nn(r.role) || ["agent", "specialist", "admin"].includes(r.role) ? "" : "ruqya_staff_role") || (nn(r.want) || ["agent", "specialist"].includes(r.want) ? "" : "ruqya_staff_want"),
+  expenses: (r) => (inR(r.amount, 0, 1000000) ? "" : "ruqya_expenses_amount") || (len(r.title) <= 300 ? "" : "ruqya_expenses_text"),
+  product_sales: (r) => (inR(r.amount, 0, 1000000) ? "" : "ruqya_products_amount") || (len(r.names) <= 2000 ? "" : "ruqya_products_names") || (inR(r.price, 0, 1000000) ? "" : "ruqya_psales_price") || (inR(r.qty, 1, 1000) ? "" : "ruqya_psales_qty"),
+  breaks: (r) => (!r.date_from || !r.date_to || r.date_to >= r.date_from ? "" : "breaks_dates_ok") || (nn(r.days) || (Array.isArray(r.days) && r.days.length >= 1 && r.days.length <= 7 && r.days.every((d) => d >= 1 && d <= 7)) ? "" : "breaks_days_ok") ||
+    (inR(r.mday, 1, 31) ? "" : "ruqya_breaks_mday") || (nn(r.skip) || r.skip.length <= 400 ? "" : "ruqya_breaks_skip") || (len(r.title) <= 100 && (nn(r.start_time) || HHMMS.test(r.start_time)) && (nn(r.end_time) || HHMMS.test(r.end_time)) ? "" : "ruqya_breaks_text"),
+  stat_edits: (r) => (len(r.agent_id) >= 1 && len(r.agent_id) <= 64 ? "" : "stat_edits_agent_id_check") || (["r", "w", "s", "a", "b"].includes(r.col) ? "" : "stat_edits_col_check") || (r.kind === "sales" ? "" : "stat_edits_kind_check") ||
+    (["day", "week", "month"].includes(r.per) ? "" : "stat_edits_per_check") || (+r.value >= 0 && +r.value <= 100000 ? "" : "stat_edits_value_check"),
+  products: (r) => (String(r.name || "").trim().length >= 1 && String(r.name || "").trim().length <= 60 ? "" : "products_name_check") || (inR(r.price, 0, 1000000) ? "" : "products_price_check") || (inR(r.sort, -100000, 100000) ? "" : "products_sort_check"),
+  product_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "product_shares_rule"),
+  service_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "service_shares_rule") || (len(r.service) >= 1 && len(r.service) <= 100 ? "" : "service_shares_service_check"),
+  app_settings: (r) => (["presets", "reg_hide"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 16000 ? "" : "app_settings_value_check"),
+  registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
+};
+const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
 async function attach(context, db, ctl) {
   ctl.log = [];
   const send = (route, status, body, headers = {}) =>
@@ -209,11 +233,12 @@ async function attach(context, db, ctl) {
         : t === "breaks" ? { reader_id: null, days: null, date_from: null, date_to: null } : t === "app_errors" ? { at: now, uid } : {};
       // upsert (on_conflict=a,b): a row with the same key is replaced, like PostgREST with merge-duplicates
       // ignoreDuplicates (Prefer: resolution=ignore-duplicates) keeps the stored row and skips the new one
+      // checks first: a refused write changes nothing (the upsert below takes the old row out)
+      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, b.map((r) => ({ ...def, ...r }))); if (refused) return refused; }
       const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(req.headers()["prefer"] || "");
       if (oc) { const ks = oc.split(","), same = (x, r) => ks.every((k) => String(x[k]) === String(r[k])); if (ign) b = b.filter((r) => !db[t].some((x) => same(x, r))); else db[t] = db[t].filter((x) => !b.some((r) => same(x, r))); }
       const noId = t === "product_shares" || t === "service_shares";   // composite primary key, no id column (as live)
       // 29.11: as the live check app_settings_id_check (sql/2026-11-reg-hide.sql): only these rows exist
-      if (t === "app_settings" && b.some((r) => ["presets", "reg_hide"].indexOf(r.id) < 0)) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
       if (t === "app_settings" && ctl.onlyPresets && b.some((r) => r.id !== "presets")) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
       // 28.11: one registration per number (the last 9 digits), as the unique index; messages are sent as oneself, unread
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); } if (b.some((r) => db[t].some((x) => k9(x) === k9(r)))) return send(route, 409, { code: "23505", message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); b = b.map((r) => ({ ...r, created_by: uid })); }
@@ -226,6 +251,7 @@ async function attach(context, db, ctl) {
     if (m === "PATCH") {
       const b = JSON.parse(req.postData() || "{}");
       const hit = db[t].filter((r) => fl.every((f) => test(r, f)));
+      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, hit.map((r) => ({ ...r, ...b }))); if (refused) return refused; }
       hit.forEach((r) => Object.assign(r, b, { updated_at: new Date().toISOString() }));
       return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204);
     }
