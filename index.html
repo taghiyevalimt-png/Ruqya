@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-UQYk9FY8lPJQb5moOX1zW/sWMVrKv0i9Jnw2Inbg/bM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-t/BNyO9iE2BesnbRMz9qZKgECFSMEJJlnVXo5bUbX6o='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2474,7 +2474,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261129185313";
+var APP_VERSION="20261129195250";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4014,14 +4014,16 @@ function renderScreen(){
   }
 }
 
-function navHtml(title,small,sw){
+function navHtml(title,small,sw,noTdy){
   return '<div class="daynav'+(sw?' withsw':'')+'">'+
     '<button class="icon-btn" data-act="shift" data-n="-1" aria-label="'+L("Geri")+'">‹</button>'+(sw?'<div class="dlab">':'')+
     /* Design 3.0: «ÇƏRŞƏNBƏ AXŞAMI» small and gold above, «24 noyabr» big (the text stays «Çərşənbə axşamı, 24 noyabr») */
     L('<button class="label" data-act="month" aria-label="Ayı aç, tarix seç">').replace('class="label"','class="label"'+(sw?' data-d="'+ui.date+'"':''))+(function(){var k=String(title).indexOf(", ");return k>0?'<span class="wk">'+esc(title.slice(0,k))+'<span class="cm">, </span></span><span class="dt">'+esc(title.slice(k+2))+'</span>':esc(title)})()+'<span class="cv">▼</span>'+(sw?'':'<small>'+esc(small)+'</small>')+'</button>'+
     /* owner 24.11: on the calendar the Təqvim / Siyahı switch stands on the right of the date; «Bugün» goes under the date */
-    (sw?'<div class="dsub"><small>'+esc(small)+'</small>'+(ui.date===today?'':('<button type="button" class="tdy" data-act="today">'+L("Bugün")+'</button>'))+'</div></div>'+sw:
-    (ui.date===today?'':L('<button class="ghost" data-act="today">Bugün</button>')))+
+    /* owner 29.11: on the bookings screen no «Bugün» at all — neither the word under today's date nor the button;
+       the year of another year stays (small); the month window (▼) leads back to today */
+    (sw?(noTdy?(small?'<div class="dsub"><small>'+esc(small)+'</small></div>':'')+'</div>'+sw:'<div class="dsub"><small>'+esc(small)+'</small>'+(ui.date===today?'':('<button type="button" class="tdy" data-act="today">'+L("Bugün")+'</button>'))+'</div></div>'+sw):
+    (ui.date===today||noTdy?'':L('<button class="ghost" data-act="today">Bugün</button>')))+
     L('<button class="icon-btn" data-act="shift" data-n="1" aria-label="İrəli">›</button></div>');
 }
 
@@ -4088,7 +4090,7 @@ function yearWord(y){return LANG==="ru"?y+" "+L("il").replace(/^\s+/,""):y+"-"+a
 function dayTop(){
   /* 29.11: the year only when it is not this year (as calendar apps do) — «2026-ci il» beside «Bugün» broke in two lines */
   var yr=parse(ui.date).getFullYear();
-  return navHtml(fmtDay(ui.date,"w"),ui.date===today?L("Bugün"):yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw());
+  return navHtml(fmtDay(ui.date,"w"),yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw(),true);
 }
 
 /* «Bütün gün»: measure the drawn calendar; if 09:00–22:00 does not fill it exactly, set the hour height and draw again

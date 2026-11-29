@@ -11,8 +11,9 @@ module.exports = async () => {
   const s = await open(OWNER, { db: seed() });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
+    // owner 29.11: no «Bugün» on the calendar head any more (99-1129-no-bugun.js); here only: no «Bu gün» either
     const top = await p.textContent("#top");
-    check(/Bugün/.test(top) && !/Bu gün/.test(top), "calendar head says «Bugün»: " + top);
+    check(!/Bu gün/.test(top), "calendar head has no «Bu gün»: " + top);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(600);
     const chips = await p.$$eval('#top [data-act="st-sec"]', (xs) => xs.map((x) => x.textContent.trim()));
     check(chips[0] === "Bugün", "first chip «Bugün»: " + chips);

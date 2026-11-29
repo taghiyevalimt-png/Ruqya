@@ -57,12 +57,9 @@ module.exports = async () => {
       check(!list.cal && list.on === "true", tag + "«Siyahı» from the top opens the list");
       await p.click('#top .vsw2 [data-id="grid"]'); await p.waitForTimeout(500);
       check(await p.evaluate(() => !!document.querySelector("#cal .ev")), tag + "«Təqvim» brings the calendar back");
-      // «Bu gün» under the date on another day
+      // owner 29.11: no «Bugün» on the bookings screen any more (see 99-1129-no-bugun.js)
       await p.click('#top [data-act=shift][data-n="1"]'); await p.waitForTimeout(400);
-      const tb = await p.evaluate(() => { const b = document.querySelector("#top .dsub [data-act=today]"); return b ? Math.round(b.getBoundingClientRect().height) : 0; });
-      check(tb > 0, tag + "on another day «Bu gün» is under the date");
-      await p.click("#top .dsub [data-act=today]"); await p.waitForTimeout(400);
-      check(await p.evaluate((d) => document.querySelector("#cal").getAttribute("data-d") === d, t), tag + "«Bu gün» returns to today");
+      check(await p.evaluate(() => !document.querySelector("#top [data-act=today]")), tag + "on another day there is no «Bugün» in the top bar");
       check(!s.errors.length, tag + "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }
