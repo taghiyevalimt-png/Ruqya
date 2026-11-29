@@ -69,15 +69,6 @@ public class MainActivity extends Activity {
             startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
         } catch (Exception ignored) { }
     }
-    /** 28.11: the app is on the screen — it shows new messages itself (LiveService then only marks them) */
-    static volatile boolean onScreen;
-
-    @Override
-    protected void onResume() { super.onResume(); onScreen = true; }
-
-    @Override
-    protected void onPause() { onScreen = false; super.onPause(); }
-
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -164,7 +155,6 @@ public class MainActivity extends Activity {
         String what = i.getStringExtra("what");
         String date = i.getStringExtra("date");
         if (date != null && !date.matches("\\d{4}-\\d{2}-\\d{2}")) date = null;
-        if ("msg".equals(what)) return "msg=";   // 29.11: from a message notice
         if ("new".equals(what)) return "new=" + (date == null ? "" : date);
         if ("day".equals(what) && date != null) return "d=" + date;
         return null;
@@ -177,11 +167,10 @@ public class MainActivity extends Activity {
         String j = jump(intent);
         if (j == null || web == null) return;
         String[] kv = j.split("=", 2);
-        String js = "msg".equals(kv[0]) ? "window.ruqyaOpenMsg&&window.ruqyaOpenMsg()"
-                : "window.ruqyaOpen&&window.ruqyaOpen('" + (kv.length > 1 ? kv[1] : "") + "'," + ("new".equals(kv[0]) ? "true" : "false") + ")";
+        String js = "window.ruqyaOpen&&window.ruqyaOpen('" + (kv.length > 1 ? kv[1] : "") + "'," + ("new".equals(kv[0]) ? "true" : "false") + ")";
         final String url = HOME + "#" + j;
         // If the page is not ready to take the jump (still loading, or the offline page), load it with the jump.
-        web.evaluateJavascript("(function(){if(window.ruqyaOpen&&window.ruqyaOpenMsg){" + js + ";return 'ok'}return 'no'})()", v -> {
+        web.evaluateJavascript("(function(){if(window.ruqyaOpen){" + js + ";return 'ok'}return 'no'})()", v -> {
             if (v == null || !v.contains("ok")) {
                 if (web != null) web.loadUrl(url);
             }
@@ -307,20 +296,6 @@ public class MainActivity extends Activity {
             } else if (json != null && json.contains("\"on\":true")) {
                 runOnUiThread(new Runnable() { public void run() { askBattery(); } });
             }
-        }
-
-        /** 28.11: a message in the background, quiet or not (the server's line usually shows it first; the same id is shown once) */
-        @JavascriptInterface
-        public void notifyMsgQ(String id, String text, boolean quiet) {
-            if (id == null || text == null || id.length() > 64 || text.length() > 1000) return;
-            Notify.message(MainActivity.this, id.replaceAll("[^0-9a-fA-F-]", ""), text, quiet);
-        }
-
-        /** 28.11 «Mesajlar»: a new message while the app is in the background */
-        @JavascriptInterface
-        public void notifyMsg(String id, String text) {
-            if (id == null || text == null || id.length() > 64 || text.length() > 1000) return;
-            Notify.message(MainActivity.this, id.replaceAll("[^0-9a-fA-F-]", ""), text);
         }
 
         @JavascriptInterface

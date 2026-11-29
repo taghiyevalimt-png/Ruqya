@@ -64,8 +64,6 @@ module.exports = async () => {
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(500);
     check(!(await p.$('[data-act="pdf"]')), "an agent has no PDF button");
     await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(300);
-    // 28.11: an agent has «Bildirişlər» (message notices), but not the admins' evening report
-    await p.click('#top [data-act="set-sec"][data-id="notify"]'); await p.waitForTimeout(800);
-    check(!(await p.$('[data-act="ntf-rep"]')) && !!(await p.$('[data-act="ntf-msg"]')), "an agent: only the message choice, no evening report");
+    check(!(await p.$('#top [data-act="set-sec"][data-id="notify"]')), "an agent has no Bildirişlər (29.11: no message notices any more)");
   } finally { await a.close(); }
 };

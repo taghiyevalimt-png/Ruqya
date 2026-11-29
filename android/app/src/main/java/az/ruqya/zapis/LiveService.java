@@ -21,7 +21,7 @@ import java.net.Socket;
  * 28.11 (owner): «уведомления должны приходить даже когда приложение полностью закрыто … сразу … ЭТО ВАЖНО».
  * The app has no Google push, so it keeps one open line to the server itself: a background service (with the small
  * permanent notice Android requires) holds a WebSocket to Supabase Realtime and listens on this device's own channel
- * «ntf:<device token>». The database broadcasts on it the moment a message or a booking is written
+ * «ntf:<device token>». The database broadcasts on it the moment a booking for this person is written
  * (sql/2026-11-instant-notify.sql), so the notice shows within a second, with the app closed or the screen off.
  * Each device has its own token, so every phone of the same account gets it. After a break of the line it reconnects
  * (2 s … 60 s) and asks the server once (Notify.poll) what it missed; the 15-minute check stays as a safety net.
@@ -181,7 +181,7 @@ public class LiveService extends Service {
                     JSONObject q = p.optJSONObject("payload");
                     if (q == null) q = p;
                     String id = q.optString("id", "").replaceAll("[^0-9a-fA-F-]", "");
-                    if (!id.isEmpty()) Notify.live(this, id, q.optString("text", ""), q.optBoolean("quiet", false), "m".equals(q.optString("kind", "m")));
+                    if (!id.isEmpty()) Notify.live(this, id, q.optString("text", ""), q.optBoolean("quiet", false));
                 } else if ("phx_error".equals(ev) || "phx_close".equals(ev)) {
                     throw new IOException(ev);
                 }

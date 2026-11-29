@@ -1,10 +1,11 @@
 -- Rollback of 2026-11-instant-notify.sql: no instant kick (the minute job and the 15-minute check again), no quiet notices.
+-- If sql/2026-11-drop-chat.sql was applied, run sql/rollback-2026-11-drop-chat.sql first (these older functions read the chat table).
 begin;
 drop trigger if exists ruqya_zkick on public.chat_messages;
 drop trigger if exists ruqya_zkick on public.appts;
 drop function if exists private.ruqya_msg_kick();
 drop function if exists private.ruqya_appt_kick();
-drop function if exists private.ruqya_notify_kick(uuid, uuid, text, boolean, text);
+drop function if exists private.ruqya_notify_kick(uuid, uuid, text, boolean);
 drop function if exists public.ruqya_notify_quiet(text, boolean);
 create or replace function public.ruqya_notify_get()
  returns jsonb language sql stable security definer set search_path to ''

@@ -1,6 +1,6 @@
-// Owner 28.11: «А сами эти семь кнопок сделай побольше в длину, чтобы удобнее было нажимать». Seven bottom buttons,
-// each at least 56 px tall and wide enough for a thumb, the open one with its name; the round + stays in the gap in the
-// middle (3 buttons on its left, 4 on its right) on every phone width, covering none of them.
+// Owner 28.11: «кнопки сделай побольше в длину, чтобы удобнее было нажимать»; 29.11: «Mesajlar» removed — six bottom
+// buttons, each at least 56 px tall and wide enough for a thumb, the open one with its name; the round + stays in the
+// gap in the middle (3 buttons on each side) on every phone width, covering none of them.
 const { open, check, OWNER, SPEC, seed } = require("../lib");
 module.exports = async () => {
   for (const [w, lang] of [[320, ""], [360, "ru"], [390, ""], [430, "ru"], [1024, ""]]) {
@@ -10,13 +10,13 @@ module.exports = async () => {
       const r = await p.evaluate(() => { const bs = [...document.querySelectorAll("#tabs button")].filter((b) => !b.hidden).map((b) => { const q = b.getBoundingClientRect(); return { t: b.dataset.tab, l: q.left, r: q.right, w: q.width, h: q.height }; });
         const f = document.getElementById("fab").getBoundingClientRect(); return { bs, fab: { l: f.left, r: f.right, c: (f.left + f.right) / 2 } }; });
       const tag = w + (lang || "az") + ": ";
-      check(r.bs.length === 7 && r.bs.map((b) => b.t).join() === "day,stats,cash,patients,readers,reg,msg", tag + "seven buttons: " + r.bs.map((b) => b.t));
+      check(r.bs.length === 6 && r.bs.map((b) => b.t).join() === "day,stats,cash,patients,readers,reg", tag + "six buttons: " + r.bs.map((b) => b.t));
       check(r.bs.every((b) => b.h >= 56 && b.w >= 34), tag + "each ≥ 56 px tall, ≥ 34 px wide: " + JSON.stringify(r.bs.map((b) => [b.t, Math.round(b.w), Math.round(b.h)])));
       const left = r.bs[2], right = r.bs[3];
       check(r.fab.l >= left.r - 1 && r.fab.r <= right.l + 1, tag + "the + is in the gap between the 3rd and the 4th: " + JSON.stringify([left.r, r.fab.l, r.fab.r, right.l]));
       const act = await p.evaluate(() => { const b = document.querySelector('#tabs [aria-current="page"]'); return b.scrollWidth <= b.clientWidth + 1; });
       check(act, tag + "the open button's name is not cut");
-      for (const t of ["stats", "reg", "msg", "patients"]) { await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(500);
+      for (const t of ["stats", "reg", "readers", "patients"]) { await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(500);
         const ok = await p.evaluate(() => { const b = document.querySelector('#tabs [aria-current="page"]'); return b.scrollWidth <= b.clientWidth + 1; });
         check(ok, tag + t + ": the open button's name is not cut"); }
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));

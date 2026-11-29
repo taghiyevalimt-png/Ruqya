@@ -53,7 +53,7 @@ function seed() {
       { id: uuid(), reader_id: R1, date: t, time: "10:00", duration: 90, name: "Test Pasiyent", phone: "050 111 22 33", price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now },
     ],
     breaks: [], expenses: [], product_sales: [], products: [], product_shares: [], service_shares: [], stat_edits: [], services: [], audit_log: [{ id: 1 }], app_errors: [],
-    registrations: [], chat_messages: [],   // 28.11 (sql/2026-11-reg-chat.sql)
+    registrations: [],   // 28.11 (sql/2026-11-reg-chat.sql); the chat was removed 29.11
   };
 }
 
@@ -169,9 +169,8 @@ async function attach(context, db, ctl) {
       if (/^ruqya_(notify|push)_/.test(fn)) {
         const N = (db.notify = db.notify || { prefs: {}, subs: [], devices: [] }), me = N.prefs[uid] || { remind_min: null, on_new: false };
         const staffMe = (db.staff || []).find((x) => x.id === uid), nm = staffMe && staffMe.role !== "agent" ? String(staffMe.name || "").trim().toLowerCase() : "";
-        if (fn === "ruqya_notify_msg") { N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { on_msg: a.p_on !== false, lang: a.p_lang }); return send(route, 200, null); }
-        if (fn === "ruqya_notify_quiet") { if (["msg", "new", "rep"].indexOf(a.p_kind) < 0) return send(route, 400, { code: "22023", message: "kind" }); N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { ["quiet_" + a.p_kind]: !!a.p_quiet }); return send(route, 200, null); }
-        if (fn === "ruqya_notify_get") return send(route, 200, { on_msg: me.on_msg !== false, quiet_msg: !!me.quiet_msg, quiet_new: !!me.quiet_new, quiet_rep: !!me.quiet_rep, remind_min: me.remind_min, on_new: me.on_new, linked: !!nm && db.readers.some((r) => String(r.name).trim().toLowerCase() === nm), vapid: "BPmockVapidKey_" + "A".repeat(72), subs: N.subs.filter((x) => x.user === uid).length, report: !!me.report, admin: uid === OWNER || !!(staffMe && staffMe.role === "admin") });
+        if (fn === "ruqya_notify_quiet") { if (["new", "rep"].indexOf(a.p_kind) < 0) return send(route, 400, { code: "22023", message: "kind" }); N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { ["quiet_" + a.p_kind]: !!a.p_quiet }); return send(route, 200, null); }
+        if (fn === "ruqya_notify_get") return send(route, 200, { quiet_new: !!me.quiet_new, quiet_rep: !!me.quiet_rep, remind_min: me.remind_min, on_new: me.on_new, linked: !!nm && db.readers.some((r) => String(r.name).trim().toLowerCase() === nm), vapid: "BPmockVapidKey_" + "A".repeat(72), subs: N.subs.filter((x) => x.user === uid).length, report: !!me.report, admin: uid === OWNER || !!(staffMe && staffMe.role === "admin") });
         if (fn === "ruqya_notify_set") { N.prefs[uid] = Object.assign({}, me, { remind_min: a.p_remind, on_new: !!a.p_new, lang: a.p_lang, report: !!me.report }); return send(route, 200, null); }
         if (fn === "ruqya_notify_report") { if (!(uid === OWNER || (staffMe && staffMe.role === "admin"))) return send(route, 403, { code: "42501", message: "Yalniz admin" }); N.prefs[uid] = Object.assign({}, me, { report: !!a.p_on, lang: a.p_lang }); return send(route, 200, null); }
         if (fn === "ruqya_push_sub") { N.subs = N.subs.filter((x) => x.endpoint !== a.p_endpoint).concat({ user: uid, endpoint: a.p_endpoint, p256dh: a.p_p256dh, auth: a.p_auth }); return send(route, 200, null); }
@@ -189,7 +188,6 @@ async function attach(context, db, ctl) {
     const fl = parseFilters(url);
     if (m === "GET" || m === "HEAD") {
       let rows = db[t].filter((r) => fl.every((f) => test(r, f)));
-      if (t === "chat_messages") rows = rows.filter((r) => r.sender === uid || r.recipient === uid);   // RLS: only one's own talks
       const sel = url.searchParams.get("select");
       rows = rows.map((r) => pick(r, sel));
       if (rows.some((r) => r === null)) return send(route, 400, { code: "42703", message: "column does not exist" });
@@ -213,7 +211,6 @@ async function attach(context, db, ctl) {
       const noId = t === "product_shares" || t === "service_shares";   // composite primary key, no id column (as live)
       // 28.11: one registration per number (the last 9 digits), as the unique index; messages are sent as oneself, unread
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); } if (b.some((r) => db[t].some((x) => k9(x) === k9(r)))) return send(route, 409, { code: "23505", message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); b = b.map((r) => ({ ...r, created_by: uid })); }
-      if (t === "chat_messages") { if (ctl.failChat) { const f = ctl.failChat; ctl.failChat = null; return f === "net" ? route.abort("connectionreset") : send(route, f.status, f.body); } b = b.map((r) => ({ ...r, sender: uid, read_at: null })); }
       for (const r of b) db[t].push(noId ? { ...r } : { id: uuid(), created_at: now, updated_at: now, created_by: uid, ...def, ...r });
       return send(route, 201);
     }
@@ -222,8 +219,8 @@ async function attach(context, db, ctl) {
     if ((m === "PATCH" || m === "DELETE") && rep() && url.searchParams.get("select") && db[t].length && pick(db[t][0], url.searchParams.get("select")) === null) return send(route, 400, { code: "42703", message: "column does not exist" });
     if (m === "PATCH") {
       const b = JSON.parse(req.postData() || "{}");
-      let hit = db[t].filter((r) => fl.every((f) => test(r, f)));
-      if (t === "chat_messages") { hit = hit.filter((r) => r.recipient === uid && !r.read_at); Object.keys(b).forEach((k) => { if (k !== "read_at") delete b[k]; }); ctl.readMarks = (ctl.readMarks || 0) + hit.length; } hit.forEach((r) => Object.assign(r, b, { updated_at: new Date().toISOString() }));
+      const hit = db[t].filter((r) => fl.every((f) => test(r, f)));
+      hit.forEach((r) => Object.assign(r, b, { updated_at: new Date().toISOString() }));
       return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204);
     }
     // like PostgREST: .select() after update/delete (Prefer: return=representation) answers with the rows it touched —

@@ -1,18 +1,16 @@
--- 28.11.2026 (owner): «уведомления должны приходить даже когда приложение полностью закрыто … сразу … всем устройствам,
--- где открыт аккаунт» and «тихие уведомления» between off and on.
---  1) Quiet: notify_prefs.quiet_msg / quiet_new / quiet_rep — the notice comes without sound and vibration.
+-- 28.11–29.11.2026 (owner): notices at once, also with the app closed, on every device of the person, and «quiet»
+-- notices (between off and on). 29.11: «Mesajlar» (the chat) is removed — see sql/2026-11-drop-chat.sql, applied
+-- right after this file.
+--  1) Quiet: notify_prefs.quiet_new / quiet_rep — the notice comes without sound and vibration.
 --     public.ruqya_notify_quiet(kind, quiet) sets one; ruqya_notify_get returns them.
---  2) At once: a new message (and a new booking for a specialist who asked for it) wakes the delivery right after the
---     row is written, not on the next minute:
+--  2) At once: a new booking for a specialist who asked for it wakes the delivery right after the row is written:
 --       • the Android app — a broadcast on the device's own Realtime channel «ntf:<device token>» (realtime.send),
 --         which the app's background service listens to (the 15-minute check stays as a safety net);
 --       • browsers / the iPhone home-screen app — the «notify» function is called at once (pg_net), Web Push to every
---         subscribed browser of the person. No 15-second wait any more.
+--         subscribed browser of the person.
 --     Every device of the person gets it: each Android token has its own channel, each browser its own subscription.
---  3) The minute job no longer skips people who only have message notices (the default for everybody).
 -- Rollback: sql/rollback-2026-11-instant-notify.sql.
 
-alter table public.notify_prefs add column if not exists quiet_msg boolean not null default false;
 alter table public.notify_prefs add column if not exists quiet_new boolean not null default false;
 alter table public.notify_prefs add column if not exists quiet_rep boolean not null default false;
 
@@ -21,10 +19,9 @@ create or replace function public.ruqya_notify_quiet(p_kind text, p_quiet boolea
 as $$
 begin
   if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
-  if p_kind not in ('msg', 'new', 'rep') then raise exception 'kind' using errcode = '22023'; end if;
+  if p_kind not in ('new', 'rep') then raise exception 'kind' using errcode = '22023'; end if;
   insert into public.notify_prefs as p (user_id, updated_at) values (auth.uid(), now()) on conflict (user_id) do nothing;
   update public.notify_prefs set
-    quiet_msg = case when p_kind = 'msg' then coalesce(p_quiet, false) else quiet_msg end,
     quiet_new = case when p_kind = 'new' then coalesce(p_quiet, false) else quiet_new end,
     quiet_rep = case when p_kind = 'rep' then coalesce(p_quiet, false) else quiet_rep end,
     updated_at = now()
@@ -38,8 +35,7 @@ create or replace function public.ruqya_notify_get()
 as $$
   select jsonb_build_object(
     'remind_min', p.remind_min, 'on_new', coalesce(p.on_new, false), 'report', coalesce(p.report, false),
-    'on_msg', coalesce(p.on_msg, true),
-    'quiet_msg', coalesce(p.quiet_msg, false), 'quiet_new', coalesce(p.quiet_new, false), 'quiet_rep', coalesce(p.quiet_rep, false),
+    'quiet_new', coalesce(p.quiet_new, false), 'quiet_rep', coalesce(p.quiet_rep, false),
     'admin', private.ruqya_admin_id(auth.uid()),
     'linked', exists (select 1 from private.ruqya_readers_of(auth.uid())),
     'vapid', (select c.vapid_public from private.notify_cfg c where c.id = 1),
@@ -48,14 +44,14 @@ as $$
 $$;
 
 -- wakes the delivery for one person now: each Android device on its own channel, then Web Push for the browsers
-create or replace function private.ruqya_notify_kick(p_user uuid, p_id uuid, p_text text, p_quiet boolean, p_kind text default 'n')
+create or replace function private.ruqya_notify_kick(p_user uuid, p_id uuid, p_text text, p_quiet boolean)
  returns void language plpgsql security definer set search_path to ''
 as $$
 declare d record;
 begin
   for d in select token from public.notify_devices where user_id = p_user order by created_at desc limit 10 loop
     begin
-      perform realtime.send(jsonb_build_object('id', p_id, 'text', p_text, 'quiet', coalesce(p_quiet, false), 'kind', p_kind), 'n', 'ntf:' || d.token::text, false);
+      perform realtime.send(jsonb_build_object('id', p_id, 'text', p_text, 'quiet', coalesce(p_quiet, false)), 'n', 'ntf:' || d.token::text, false);
     exception when others then null;   -- no Realtime here (a copy of the database): the 15-minute check still delivers
     end;
   end loop;
@@ -69,23 +65,7 @@ begin
     end;
   end if;
 end $$;
-revoke all on function private.ruqya_notify_kick(uuid, uuid, text, boolean, text) from public, anon, authenticated;
-
-create or replace function private.ruqya_msg_kick()
- returns trigger language plpgsql security definer set search_path to ''
-as $$
-declare p public.notify_prefs;
-begin
-  select * into p from public.notify_prefs where user_id = new.recipient;
-  if coalesce(p.on_msg, true) and new.read_at is null then
-    perform private.ruqya_notify_kick(new.recipient, new.id, private.ruqya_msg_text(new.sender, new.body), coalesce(p.quiet_msg, false), 'm');
-  end if;
-  return null;
-exception when others then return null;   -- a notice never stops a message
-end $$;
-revoke all on function private.ruqya_msg_kick() from public, anon, authenticated;
-drop trigger if exists ruqya_zkick on public.chat_messages;
-create trigger ruqya_zkick after insert on public.chat_messages for each row execute function private.ruqya_msg_kick();
+revoke all on function private.ruqya_notify_kick(uuid, uuid, text, boolean) from public, anon, authenticated;
 
 create or replace function private.ruqya_appt_kick()
  returns trigger language plpgsql security definer set search_path to ''
@@ -105,7 +85,7 @@ revoke all on function private.ruqya_appt_kick() from public, anon, authenticate
 drop trigger if exists ruqya_zkick on public.appts;
 create trigger ruqya_zkick after insert on public.appts for each row execute function private.ruqya_appt_kick();
 
--- Web Push: messages at once (no 15 s wait), the quiet flag goes with each notice
+-- Web Push: the quiet flag goes with each notice; no messages any more
 create or replace function public.ruqya_notify_due(p_secret text)
  returns jsonb language plpgsql security definer set search_path to ''
 as $$
@@ -136,12 +116,6 @@ begin
       from prefs p
      where p.report and private.ruqya_admin_id(p.user_id)
        and (private.ruqya_now() at time zone 'Asia/Baku')::time >= time '22:00' and (private.ruqya_now() at time zone 'Asia/Baku')::time < time '22:30'
-    union all
-    select m.recipient, m.id, 'm'::"char", private.ruqya_msg_text(m.sender, m.body), coalesce(p.quiet_msg, false)
-      from public.chat_messages m left join public.notify_prefs p on p.user_id = m.recipient
-     where coalesce(p.on_msg, true) and m.read_at is null
-       and m.created_at > now() - interval '30 minutes'
-       and exists (select 1 from public.push_subs s where s.user_id = m.recipient)
   ), claimed as (
     insert into private.notify_sent (user_id, appt_id, kind) select user_id, appt_id, kind from due
     on conflict do nothing returning user_id, appt_id, kind
@@ -154,11 +128,11 @@ begin
   return jsonb_build_object('vapid', jsonb_build_object('public', c.vapid_public, 'private', c.vapid_private, 'subject', c.vapid_subject), 'msgs', msgs);
 end $$;
 
--- the Android check: each «news» item says whether it is quiet
+-- the Android check: each «news» item says whether it is quiet; no messages any more
 create or replace function public.ruqya_notify_poll(p_token uuid)
  returns jsonb language plpgsql security definer set search_path to ''
 as $$
-declare dv public.notify_devices; p public.notify_prefs; has_p boolean; since timestamptz; up jsonb := '[]'; nw jsonb := '[]'; ms jsonb := '[]';
+declare dv public.notify_devices; p public.notify_prefs; has_p boolean; since timestamptz; up jsonb := '[]'; nw jsonb := '[]';
   bd date := (private.ruqya_now() at time zone 'Asia/Baku')::date; rid uuid;
 begin
   select * into dv from public.notify_devices where token = p_token;
@@ -186,21 +160,13 @@ begin
     insert into private.notify_sent (user_id, appt_id, kind) values (dv.user_id, rid, 'D') on conflict do nothing;
     if found then nw := nw || jsonb_build_array(jsonb_build_object('id', rid, 'text', private.ruqya_day_report(p.lang, bd), 'quiet', p.quiet_rep)); end if;
   end if;
-  if not has_p or coalesce(p.on_msg, true) then
-    select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'text', private.ruqya_msg_text(m.sender, m.body), 'quiet', coalesce(p.quiet_msg, false), 'kind', 'm') order by m.created_at), '[]')
-      into ms from (select * from public.chat_messages m0
-                     where m0.recipient = dv.user_id and m0.read_at is null
-                       and m0.created_at > greatest(coalesce(dv.last_poll, now() - interval '20 minutes') - interval '2 minutes', now() - interval '1 day')
-                     order by m0.created_at desc limit 20) m;
-    nw := nw || ms;
-  end if;
   update public.notify_devices set last_poll = now() where token = p_token;
   return jsonb_build_object('remind_min', p.remind_min,
-    'on_new', coalesce(p.on_new, false) or coalesce(p.report, false) or (not has_p or coalesce(p.on_msg, true)),
+    'on_new', coalesce(p.on_new, false) or coalesce(p.report, false),
     'upcoming', up, 'news', nw);
 end $$;
 
--- the minute job: also for people who only have message notices (everybody by default)
+-- the minute job (as before: only while somebody has notices and a browser)
 do $$ declare jid bigint; begin
   if to_regclass('cron.job') is not null then execute 'select jobid from cron.job where jobname = ''ruqya-notify''' into jid; end if;
   if jid is not null then
@@ -209,7 +175,7 @@ do $$ declare jid bigint; begin
     url := 'https://ldkhdeehrrajvgrtieal.supabase.co/functions/v1/notify',
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-ruqya-cron', (select cron_secret from private.notify_cfg where id = 1)),
     body := '{}'::jsonb, timeout_milliseconds := 20000)
-  where exists (select 1 from public.push_subs s)
+  where exists (select 1 from public.notify_prefs p join public.push_subs s on s.user_id = p.user_id where p.remind_min is not null or p.on_new or p.report)
     and exists (select 1 from private.notify_cfg where id = 1)
 $c$;
   end if;

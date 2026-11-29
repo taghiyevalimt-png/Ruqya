@@ -15,7 +15,7 @@ const state = (p) => p.evaluate(() => ({ rem: [...document.querySelectorAll('[da
   dis: [...document.querySelectorAll('[data-act="ntf-rem"]')].every((b) => b.disabled), hint: (document.querySelector('#main [role="status"]') || {}).textContent || "", test: !!document.querySelector('[data-act="ntf-test"]') }));
 module.exports = async () => {
   // who sees the section
-  for (const [who, name, want] of [[AGENT, "agent (28.11: message notices — the section is for everybody)", true], [OWNER, "admin without a column (24.11 wave 3: the evening report)", true], [SPEC, "specialist", true]]) {
+  for (const [who, name, want] of [[AGENT, "agent (29.11: no messages any more — nothing to set)", false], [OWNER, "admin without a column (24.11 wave 3: the evening report)", true], [SPEC, "specialist", true]]) {
     const s = await open(who, { db: seed() });
     try { await go(s.page); check((await s.page.locator('#top [data-act="set-sec"][data-id="notify"]').count() > 0) === want, name + ": «Bildirişlər» " + (want ? "shown" : "not shown")); }
     finally { await s.close(); }
@@ -47,9 +47,7 @@ module.exports = async () => {
       check(N().prefs[SPEC].on_new === true && st.rem.join() === "15" && st.nw.join() === "2" && st.test, "web: «tell me about new bookings» on; a test button: " + JSON.stringify(st));
       await p.click('[data-act="ntf-test"]'); await p.waitForTimeout(500);
       await p.click('[data-act="ntf-rem"][data-id="0"]'); await p.waitForTimeout(800); await p.click('[data-act="ntf-new"][data-id="0"]'); await p.waitForTimeout(1200);
-      check(N().prefs[SPEC].remind_min === null && N().prefs[SPEC].on_new === false && N().subs.length === 1, "web: both off → saved; the browser stays subscribed for messages (28.11: on by default)");
-      await p.click('[data-act="ntf-msg"][data-id="0"]'); await p.waitForTimeout(1200);
-      check(N().prefs[SPEC].on_msg === false && N().subs.length === 0 && await p.evaluate(() => window.__unsub === 1), "web: messages off too → all off, the browser's subscription dropped");
+      check(N().prefs[SPEC].remind_min === null && N().prefs[SPEC].on_new === false && N().subs.length === 0 && await p.evaluate(() => window.__unsub === 1), "web: both off → saved; the browser's subscription dropped (29.11: no messages any more)");
       check(!s.errors.length, "web: no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

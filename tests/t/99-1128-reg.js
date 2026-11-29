@@ -54,14 +54,14 @@ module.exports = async () => {
   const db2 = seed(); db2.staff.push({ id: "a0000000-0000-4000-8000-0000000000d1", name: "Gözləyən", role: null, want: null, created_at: new Date().toISOString(), hide_stats: false });
   const s2 = await open(SPEC, { db: db2 });
   try { const p = s2.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
-    check(await p.locator('#tabs [data-tab="reg"]').isVisible() && await p.locator('#tabs [data-tab="msg"]').isVisible(), "a specialist has Qeydiyyat and Mesajlar");
+    check(await p.locator('#tabs [data-tab="reg"]').isVisible() && !(await p.locator('#tabs [data-tab="msg"]').count()), "a specialist has Qeydiyyat (29.11: no Mesajlar)");
   } finally { await s2.close(); }
   // Russian
   const s3 = await open(OWNER, { db: seed(), lang: "ru" });
   try { const p = s3.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
     await p.click('#tabs [data-tab="reg"]'); await p.locator("#reg-phone").waitFor();
     check(/Регистрации/.test(await p.textContent("#top")) && /Добавить/.test(await p.textContent("#top")), "Russian: «Регистрации», «Добавить»");
-    check(/Регистрации/.test(await p.textContent('#tabs [data-tab="reg"]')) && /Сообщения/.test(await p.textContent('#tabs [data-tab="msg"]')), "Russian tab names");
+    check(/Регистрации/.test(await p.textContent('#tabs [data-tab="reg"]')), "Russian tab name");
     check(!s3.errors.length, "no page errors (ru): " + s3.errors.join(" | "));
   } finally { await s3.close(); }
 };

@@ -46,13 +46,12 @@
 | Pasiyentlər | пациенты (по телефону), история визитов; «Ləğv olunanlar» — отменённые с напоминаниями (1, 2, «Satış edildi» → ✅…✅✅✅) и кнопками Yeni qəbul yaz / Zəng / Wp; удаление данных пациента (админ) |
 | Ayarlar | специалисты и цвета, перерывы (для всех или отдельных специалистов), сотрудники и роли, журнал изменений с восстановлением, вид (ширина/высота блоков, тема), язык, аккаунт |
 | Qeydiyyat (28.11) | регистрации клиентов в маркетплейсе Raqiherb: сотрудник пишет только мобильный номер; список у всех сразу (realtime), один номер — один раз; статистика «Qeydiyyat» (Bugün…Keçən ay, по дню записи) и лист «Qeydiyyat» в Excel/PDF |
-| Mesajlar (28.11) | чат между пользователями с ролью (как Telegram): список всех, переписка, ✓/✓✓, красный счётчик непрочитанных на кнопке; уведомления о сообщениях включены по умолчанию (Ayarlar → Bildirişlər) |
 | Android-виджет | месяц с именами пациентов |
 
 Языки: азербайджанский (по умолчанию) и русский. Часовой пояс всегда Asia/Baku.
 
 ## 2. Данные
-См. DATA_MAP.md (этап 1). Таблицы: `appts`, `readers`, `staff`, `breaks`, `expenses`, `product_sales`, `stat_edits`, `services` (не используется), `audit_log`, с 28.11 — `registrations` (phone, created_by, created_at; уникальны последние 9 цифр) и `chat_messages` (sender, recipient, body, read_at; читают только участники переписки; в журнал не пишется), `notify_prefs.on_msg` (по умолчанию true); с 28.11 (поздно) — `notify_prefs.quiet_msg/quiet_new/quiet_rep` («Səssiz»), триггеры `ruqya_zkick` на `chat_messages`/`appts` → `private.ruqya_notify_kick` (Android: `realtime.send` на публичный канал `ntf:<токен устройства>`, который слушает `LiveService` приложения; браузеры: немедленный вызов функции `notify` через pg_net); Supabase Auth `auth.users`, `auth.identities`. На устройстве (localStorage): сессия Supabase, `ruqya.cache.v1` (копия данных для быстрого старта), `ruqya.draft.v1` (несохранённая форма записи, 2 дня), `ruqya.seen` (автовыход через 12 ч), настройки вида.
+См. DATA_MAP.md (этап 1). Таблицы: `appts`, `readers`, `staff`, `breaks`, `expenses`, `product_sales`, `stat_edits`, `services` (не используется), `audit_log`, с 28.11 — `registrations` (phone, created_by, created_at; уникальны последние 9 цифр) (чат `chat_messages` удалён 29.11 — `sql/2026-11-drop-chat.sql`); с 28.11 (поздно) — `notify_prefs.quiet_new/quiet_rep` («Səssiz»), триггер `ruqya_zkick` на `appts` → `private.ruqya_notify_kick` (Android: `realtime.send` на публичный канал `ntf:<токен устройства>`, который слушает `LiveService` приложения; браузеры: немедленный вызов функции `notify` через pg_net); Supabase Auth `auth.users`, `auth.identities`. На устройстве (localStorage): сессия Supabase, `ruqya.cache.v1` (копия данных для быстрого старта), `ruqya.draft.v1` (несохранённая форма записи, 2 дня), `ruqya.seen` (автовыход через 12 ч), настройки вида.
 
 ## 3. Технологии и версии
 - Веб: один файл `index.html`, ES5 без сборки (проверяется тестом `11-es5`). `vendor/supabase-2.45.4.js` (MIT). Шрифты Golos Text, Onest (SIL OFL 1.1) в `vendor/fonts`.
@@ -272,3 +271,11 @@
 | `vendor/fonts/fonts.css` | 235 | описания вшитых шрифтов |
 | `vendor/supabase-2.45.4.js` | 1 | клиент Supabase (MIT), локальная копия |
 | `version.txt` | 1 | номер опубликованной версии |
+
+
+## Плавность (29.11)
+- `putHTML(el,h)` — экран (#top, #main) пересобирается только если HTML изменился; подгонка размеров — только после настоящей смены.
+- Кэш картинок вкладок (`tabStash/tabUnstash`, 30 мин) и заготовка непосещённых вкладок в простое (`prerenderSoon`; не во время касаний, окон, набора текста).
+- `saveCache` — раз в 20 с в простое (`cacheIdle`), сразу при `visibilitychange: hidden`.
+- `fitMem` — размеры верхней полосы по ключу «ширина | шрифты | HTML»; `fitNav` применяет их без измерений.
+- Замер: `cd tests && WAIT=15000 node out/smooth.js` (процессор ×6), профиль дня — `node out/dayprof.js`.

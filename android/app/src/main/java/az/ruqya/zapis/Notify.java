@@ -23,8 +23,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * 24.11 (owner): notifications (Ayarlar → Bildirişlər in the page). 28.11: messages are on by default for everybody,
- * and arrive at once over an open line (LiveService); this check stays as the safety net.
+ * 24.11 (owner): notifications (Ayarlar → Bildirişlər in the page). 28.11: they arrive at once over an open line
+ * (LiveService); this check stays as the safety net.
  * The page gives a device token (public.ruqya_notify_device) and the server address; this class then asks the server
  * every 15 minutes, also with the app closed (JobScheduler, kept over a restart), what is new
  * (public.ruqya_notify_poll): a notice for each session booked for him, and his next sessions — for each an exact alarm
@@ -121,7 +121,7 @@ public final class Notify {
             if (x == null) continue;
             String id = "n" + x.optString("id");
             if (has(shown, id)) continue;
-            show(c, id.hashCode(), x.optString("text"), x.optBoolean("quiet", false), "m".equals(x.optString("kind")));
+            show(c, id.hashCode(), x.optString("text"), x.optBoolean("quiet", false));
             shown.put(id);
         }
         cancelAlarms(c);
@@ -189,34 +189,17 @@ public final class Notify {
         prefs(c).edit().putString("alarms", "[]").apply();
     }
 
-    /** 28.11: a message came while the app was open in the background: shown at once, and marked like the server's
-     *  «news» item with the same id ("n" + id), so the 15-minute check does not show it a second time */
-    static void message(Context c, String id, String text) { message(c, id, text, false); }
-
-    static void message(Context c, String id, String text, boolean quiet) { message(c, id, text, quiet, true); }
-
-    /** msg: a message (a tap opens Mesajlar) */
-    static synchronized void message(Context c, String id, String text, boolean quiet, boolean msg) {
+    /** 28.11: a notice that came over the open line (LiveService) — at once, once: marked like the check's «news» item
+     *  with the same id ("n" + id), so the 15-minute check does not show it a second time */
+    static synchronized void live(Context c, String id, String text, boolean quiet) {
         if (id == null || id.isEmpty()) return;
         String key = "n" + id;
         JSONArray shown = shown(c);
         if (has(shown, key)) return;
-        show(c, key.hashCode(), text, quiet, msg);
+        show(c, key.hashCode(), text, quiet);
         shown.put(key);
         while (shown.length() > 300) shown.remove(0);
         prefs(c).edit().putString("shown", shown.toString()).apply();
-    }
-
-    /** 28.11: a notice that came over the open line (LiveService) — at once, once (the same id as the check's «news»).
-     *  A message while the app is on the screen: the page shows it itself, so only the mark is kept. */
-    static synchronized void live(Context c, String id, String text, boolean quiet, boolean msg) {
-        if (msg && MainActivity.onScreen) {   // 29.11: only a message — the page shows no notice of a new booking itself
-            String key = "n" + id;
-            JSONArray shown = shown(c);
-            if (!has(shown, key)) { shown.put(key); while (shown.length() > 300) shown.remove(0); prefs(c).edit().putString("shown", shown.toString()).apply(); }
-            return;
-        }
-        message(c, id, text, quiet, msg);
     }
 
     /** a reminder's alarm went off: show it once */
@@ -228,10 +211,10 @@ public final class Notify {
         prefs(c).edit().putString("shown", shown.toString()).apply();
     }
 
-    static void show(Context c, int id, String text) { show(c, id, text, false, false); }
+    static void show(Context c, int id, String text) { show(c, id, text, false); }
 
     /** 28.11 (owner): «тихие уведомления» — a quiet notice goes to its own channel without sound and vibration */
-    static void show(Context c, int id, String text, boolean quiet, boolean msg) {
+    static void show(Context c, int id, String text, boolean quiet) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Notification.Builder b;
@@ -254,8 +237,7 @@ public final class Notify {
             b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         }
         Intent open = new Intent(c, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (msg) open.setAction("az.ruqya.zapis.OPEN").putExtra("what", "msg");   // 29.11: a message opens Mesajlar
-        PendingIntent pi = PendingIntent.getActivity(c, msg ? 9 : 7, open, piFlags());
+        PendingIntent pi = PendingIntent.getActivity(c, 7, open, piFlags());
         b.setSmallIcon(R.drawable.ic_stat).setContentTitle("Mərkəz").setContentText(text).setAutoCancel(true).setContentIntent(pi)
                 .setStyle(new Notification.BigTextStyle().bigText(text)).setWhen(System.currentTimeMillis()).setShowWhen(true);
         if (Build.VERSION.SDK_INT >= 21) b.setCategory(Notification.CATEGORY_REMINDER).setColor(0xFF405577);
