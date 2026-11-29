@@ -1,5 +1,5 @@
 // «notify» — called every minute by pg_cron (sql/2026-11-notify-cron.sql) with the header x-ruqya-cron, and at once
-// when a message or a booking is written (private.ruqya_notify_kick, sql/2026-11-instant-notify.sql).
+// when a booking is written (private.ruqya_notify_kick, sql/2026-11-instant-notify.sql).
 // It asks the database what to send now (public.ruqya_notify_due checks the secret; each notice is claimed once),
 // sends each message to the browser's push service (Web Push, encrypted), and forgets browsers that are gone.
 // No secret lives here: the database holds the keys; this function only passes the header through.
