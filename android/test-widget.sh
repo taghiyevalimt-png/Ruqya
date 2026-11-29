@@ -149,6 +149,7 @@ sleep 16
 LD=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r')
 LN=$(echo "$LD" | grep -c "TEST CANLI MESAJ" || true)
 LQ=$(echo "$LD" | grep -c "TEST SAKIT MESAJ" || true)
+LB=$(echo "$LD" | grep -c "TEST YENI SEANS" || true)
 LCH=$(echo "$LD" | grep -oE "channel=(sakit|fon|seans)" | sort | uniq -c | tr '\n' ' ')
 LS=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -o 'e1000000-0000-4000-8000-00000000000[12]' | sort | uniq -c | tr '\n' ' ')
 kill $LSP 2>/dev/null || true
@@ -159,10 +160,10 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 3; RK=$(adb shell "run-as $P sh -c
 adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)'" > /dev/null
 { echo "instant notices (API $API)"
   echo "stand-in server: $(tr '\n' '|' < live-server-$API.log)"
-  echo "shown: canli=$LN sakit=$LQ; channels: $LCH; marked once: $LS"
+  echo "shown: canli=$LN sakit=$LQ seans=$LB; channels: $LCH; marked once: $LS"
   echo "real Supabase Realtime join: ${RK:-no}"
   QOK=1; if [ "$API" -ge 26 ]; then echo "$LCH" | grep -q "channel=sakit" && echo "$LCH" | grep -q "channel=fon" || QOK=0; fi
-  if [ "$LN" -ge 1 ] && [ "$LQ" -ge 1 ] && [ "$QOK" = 1 ] && grep -q "join realtime:ntf:$LT private=False" live-server-$API.log && grep -q "^sent" live-server-$API.log \
+  if [ "$LN" -ge 1 ] && [ "$LQ" -ge 1 ] && [ "$LB" -ge 1 ] && [ "$QOK" = 1 ] && grep -q "join realtime:ntf:$LT private=False" live-server-$API.log && grep -q "^sent" live-server-$API.log \
      && ! grep -q "UNMASKED" live-server-$API.log && echo "$LS" | grep -q "1 e1000000-0000-4000-8000-000000000001" && [ -n "$RK" ]; then
     echo "PASS: a broadcast is shown at once with the app closed, once, the quiet one on the quiet channel, a permanent notice keeps the line; the real server accepts the join over TLS"
   else echo "FAIL"; fi

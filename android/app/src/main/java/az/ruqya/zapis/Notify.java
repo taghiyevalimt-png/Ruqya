@@ -208,9 +208,9 @@ public final class Notify {
     }
 
     /** 28.11: a notice that came over the open line (LiveService) — at once, once (the same id as the check's «news»).
-     *  When the app is on the screen it shows it itself, so only the mark is kept. */
+     *  A message while the app is on the screen: the page shows it itself, so only the mark is kept. */
     static synchronized void live(Context c, String id, String text, boolean quiet, boolean msg) {
-        if (MainActivity.onScreen) {
+        if (msg && MainActivity.onScreen) {   // 29.11: only a message — the page shows no notice of a new booking itself
             String key = "n" + id;
             JSONArray shown = shown(c);
             if (!has(shown, key)) { shown.put(key); while (shown.length() > 300) shown.remove(0); prefs(c).edit().putString("shown", shown.toString()).apply(); }

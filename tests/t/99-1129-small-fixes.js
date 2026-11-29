@@ -28,6 +28,12 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(300);
       await p.evaluate(() => window.ruqyaOpenMsg()); await p.waitForTimeout(300);
       check(await p.getAttribute('#tabs [data-tab="msg"]', "aria-current") === "page", "the app's tap (ruqyaOpenMsg) opens Mesajlar too");
+      await p.click('.crow:has-text("Nurlana")'); await p.locator("#chat-in").waitFor(); await p.fill("#chat-in", "yarımçıq");
+      await p.evaluate(() => window.ruqyaOpenMsg()); await p.waitForTimeout(600);
+      check(await p.locator(".clist").count() === 1 && !(await p.evaluate(() => history.state && history.state.chat)), "a notice tapped inside a talk: the list, and no hidden «back» step left");
+      await p.click('.crow:has-text("Nurlana")'); await p.locator("#chat-in").waitFor();
+      check(await p.inputValue("#chat-in") === "yarımçıq", "…the unfinished text is kept");
+      await p.click('[data-act="chat-back"]'); await p.waitForTimeout(400);
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

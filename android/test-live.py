@@ -41,9 +41,10 @@ def serve(c):
     def later():
         time.sleep(DELAY)
         try:
-            for n in [{"id": "e1000000-0000-4000-8000-000000000001", "text": "Agent A: TEST CANLI MESAJ", "quiet": False},
-                      {"id": "e1000000-0000-4000-8000-000000000001", "text": "Agent A: TEST CANLI MESAJ", "quiet": False},
-                      {"id": "e1000000-0000-4000-8000-000000000002", "text": "Agent A: TEST SAKIT MESAJ", "quiet": True}]:
+            for n in [{"id": "e1000000-0000-4000-8000-000000000001", "text": "Agent A: TEST CANLI MESAJ", "quiet": False, "kind": "m"},
+                      {"id": "e1000000-0000-4000-8000-000000000001", "text": "Agent A: TEST CANLI MESAJ", "quiet": False, "kind": "m"},
+                      {"id": "e1000000-0000-4000-8000-000000000002", "text": "Agent A: TEST SAKIT MESAJ", "quiet": True, "kind": "m"},
+                      {"id": "e1000000-0000-4000-8000-000000000003", "text": "Yeni seans: TEST YENI SEANS 16:00", "quiet": False, "kind": "n"}]:
                 c.sendall(frame(json.dumps({"topic": topic, "event": "broadcast", "ref": None, "payload": {"type": "broadcast", "event": "n", "payload": n}})))
             log.write("sent\n")
         except Exception as e:
