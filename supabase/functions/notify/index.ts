@@ -6,14 +6,29 @@
 import { send } from "./webpush.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
-const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// 29.11 («errors that may come in the future»): Supabase ends the legacy service_role key at the end of 2026. The new
+// secret key (SUPABASE_SECRET_KEYS, a JSON map, key «default») is used when the project has it; the legacy one only as
+// a fallback. A new key is not a JWT: it goes on «apikey» only (on «Authorization: Bearer» it is refused as an invalid JWT).
+function serverKey(): { key: string; legacy: boolean } {
+  try {
+    const m = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    const k = m && (m["default"] || Object.values(m)[0]);
+    if (typeof k === "string" && k) return { key: k, legacy: false };
+  } catch (_) { /* not set: the legacy key */ }
+  return { key: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "", legacy: true };
+}
+const SK = serverKey();
 
+const LEGACY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+const hdr = (k: string, legacy: boolean): Record<string, string> =>
+  legacy ? { "apikey": k, "Authorization": "Bearer " + k, "Content-Type": "application/json" } : { "apikey": k, "Content-Type": "application/json" };
 async function rpc(fn: string, args: Record<string, unknown>) {
-  const r = await fetch(URL_ + "/rest/v1/rpc/" + fn, {
-    method: "POST",
-    headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
-    body: JSON.stringify(args),
-  });
+  let r = await fetch(URL_ + "/rest/v1/rpc/" + fn, { method: "POST", headers: hdr(SK.key, SK.legacy), body: JSON.stringify(args) });
+  // the new key refused (401/403) while the legacy one still works: use it, so a key change never stops the notices
+  if ((r.status === 401 || r.status === 403) && !SK.legacy && LEGACY) {
+    try { await r.text(); } catch (_) { /* drained */ }
+    r = await fetch(URL_ + "/rest/v1/rpc/" + fn, { method: "POST", headers: hdr(LEGACY, true), body: JSON.stringify(args) });
+  }
   const t = await r.text();
   if (!r.ok) throw new Error(fn + " " + r.status);
   return t ? JSON.parse(t) : null;
@@ -36,5 +51,5 @@ Deno.serve(async (req: Request) => {
     } catch (_) { fail++; }
   }));
   if (gone.length) { try { await rpc("ruqya_push_gone", { p_secret: secret, p_endpoints: gone }); } catch (_) { /* next time */ } }
-  return new Response(JSON.stringify({ sent: ok, failed: fail, gone: gone.length }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ sent: ok, failed: fail, gone: gone.length, key: SK.legacy ? "legacy" : "new" }), { headers: { "Content-Type": "application/json" } });
 });

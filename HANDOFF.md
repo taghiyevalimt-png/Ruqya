@@ -282,3 +282,7 @@
 - Листание пальцем: `touchmove` (пассивный) → `pgSet`, `pgEnd`; въезд нового дня — классы `inR/inL` (`slideIn`).
 - `apOn(date)` — записи по дням для `overlap()`; сбрасывается вместе с `pcache` и при любом изменении записи.
 - Замер: `cd tests && WAIT=15000 node out/smooth.js` (процессор ×6), задержка нажатие→кадр — `node out/lat.js` (`PROF="day next"` — профиль), профиль дня — `node out/dayprof.js`.
+
+## Ключи Supabase (29.11)
+- Веб, Android, workflow — публичный ключ `sb_publishable_…`. Функция `notify` — новый секретный ключ из `SUPABASE_SECRET_KEYS["default"]` (только заголовок `apikey`), старый `SUPABASE_SERVICE_ROLE_KEY` — запасной; ответ функции содержит `"key":"new"|"legacy"` (видно в `net._http_response`). Старые ключи Supabase отключает в конце 2026 — проекту это уже не мешает.
+- Журнал минутной задачи (`cron.job_run_details`) чистится каждую ночь (задача `ruqya-cron-cleanup`, хранит 3 дня).
