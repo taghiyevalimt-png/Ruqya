@@ -114,6 +114,9 @@ async function attach(context, db, ctl) {
     const p = url.pathname;
     ctl.log.push(m + " " + p + url.search);
     if (ctl.offline) return route.abort("internetdisconnected");
+    // a bad mobile network (out/monkey.js CHAOS=1): random delays; some writes fail (server error or the line drops)
+    if (ctl.chaos && !/\/auth\/v1\//.test(p)) { const c = ctl.chaos, rnd = c.rnd || Math.random; await new Promise((r) => setTimeout(r, Math.floor(rnd() * (c.delay || 0))));
+      if (/^(POST|PATCH|DELETE)$/.test(m) && !/\/rpc\/ruqya_(notify|push)_/.test(p)) { const x = rnd(); if (x < (c.fail || 0)) { ctl.chaosHits = (ctl.chaosHits || 0) + 1; return send(route, 500, { code: "XX000", message: "chaos" }); } if (x < (c.fail || 0) + (c.drop || 0)) { ctl.chaosHits = (ctl.chaosHits || 0) + 1; return route.abort("connectionreset"); } } }
     const uid = ctl.uid;
     if (p === "/auth/v1/settings") return send(route, 200, { disable_signup: true, external: { anonymous_users: false } });
     if (p === "/auth/v1/token") {
