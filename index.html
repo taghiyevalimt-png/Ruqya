@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-+xVkX5in5NtjcJiB+E+R6ab8vKHDRIRwbR6PzpbkpRI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-0oRx73DIv+gqtCFynn5Z4dTZrnQUd4ABov5a3JsFD8M='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1180,6 +1180,8 @@ button:active,.chip:active,.wd:active,.pbtn:active,a.link:active{transform:scale
 .daynav.withsw .dlab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .daynav.withsw .dlab .label{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .daynav.withsw .dsub{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:2px}
+.regvis{display:block;width:100%;margin-top:10px;font-size:14px}   /* 29.11: «Kimlər görünsün» under the Qeydiyyat table */
+.rhlist{margin:4px 0 14px}.rhlist .chkrow{padding:9px 0;border-bottom:1px solid var(--line-soft)}.rhlist .chkrow small{display:block;margin-top:1px}.rhlist input:disabled+span{opacity:.6}
 .daynav.withsw .dsub{flex-wrap:wrap;row-gap:2px}.daynav.withsw .dsub small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}.daynav.withsw .dsub small:empty{display:none}
 .daynav.withsw .tdy{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:18px}.daynav.withsw .tdy{max-width:100%;white-space:nowrap;overflow:hidden;min-width:0}@media (max-width:340px){.daynav.withsw .tdy{padding:2px 7px}}
 .vsw2{flex:none;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:16px;background:var(--surface2);border:1px solid var(--line-soft)}
@@ -2398,6 +2400,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Öz sütununuzu seçin.":"Выберите свою колонку.",
 "<p class=\"hint\">Fasilə seçilən günlərdə seçilən mütəxəssislərin təqvimində göstərilir və bu vaxta onlara qəbul yazmaq olmur. «Hamısı» — bütün mütəxəssislər üçün.</p>":"<p class=\"hint\">Перерыв показывается в выбранные дни в календаре выбранных специалистов, и на это время к ним нельзя записать. «Hamısı» — для всех специалистов.</p>",
 "Statistikada göstərmə":"Не показывать в статистике",
+"Kimlər görünsün":"Кого показывать","Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.":"В статистике регистраций видны только отмеченные (в Excel и PDF тоже). Регистрации тех, с кого снята отметка, не входят и в «Итого».","bütün statistikada gizlədilib":"скрыт во всей статистике","{n} nəfər gizlədilib":"скрыто: {n}","Qeydiyyat statistikasında göstərmə":"Не показывать в статистике регистраций","Bu işçi yalnız Qeydiyyat statistikasında görünməyəcək (Excel və PDF-də də); qalan statistikada qalır.":"Этот сотрудник не будет виден только в статистике регистраций (в Excel и PDF тоже); в остальной статистике он остаётся.",
 "Bu işçinin sətirləri satış statistikasında, «Bugün yazılan qəbullar»da və «Agentlər üzrə xidmətlər»də görünməyəcək (Excel-də də).":"Строки этого сотрудника не будут видны в статистике продаж, в «Записано сегодня» и в «Услугах по агентам» (и в Excel).",
 "xidmət":"услуги",
 "agent×xidmət":"агент×услуга",
@@ -2471,7 +2474,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261129111526";
+var APP_VERSION="20261129122953";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2715,7 +2718,7 @@ function tfetch(u,o){
   return fetch(u,o).then(function(r){clearTimeout(t);return authFix(u,r)},function(e){clearTimeout(t);throw e});
 }
 var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch}}):null;
-function blank(){return{wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:""}}   /* 28.11: Qeydiyyat */
+function blank(){return{regHide:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:""}}   /* 28.11: Qeydiyyat */
 var state=blank();
 var auth={user:null,ready:false,loaded:false,msg:""};
 var offline=navigator.onLine===false,seq=0,rt=null,rtTimer=null,msgTimer=null;
@@ -3567,6 +3570,7 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   else if(t==="breaks"&&del){removeBy(state.breaks,row.id)}
   else if(t==="stat_edits"){if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
   else if(t==="registrations"){if(del)removeBy(state.regs,row.id);else if(row.phone!=null){var rg=mapReg(row),rx=null;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
+  else if(t==="app_settings"&&row.id==="reg_hide"){setRegHide(del?null:row.value)}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   clearTimeout(rtRender);rtRender=setTimeout(function(){render();redrawCard()},120);
@@ -3585,7 +3589,7 @@ function startSync(){
 /* Instant start: the last data seen is kept on this phone and drawn at once on the next opening,
    while the fresh copy loads from the internet a moment later and replaces it. */
 var CK="ruqya.cache.v1",cacheT=null,dirty=false;
-var CFIELDS=["presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
+var CFIELDS=["regHide","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
 function saveCache(){
   cacheT=null;if(!auth.user||!auth.loaded||auth.provisional||dirty||pending||!lastFull)return;   /* only a copy the server confirmed */
   var o={u:auth.user.id,t:lastFull,s:{}};CFIELDS.forEach(function(k){o.s[k]=state[k]});
@@ -5148,10 +5152,11 @@ function sellEdit(){
 }
 /* the admin's product list */
 /* 23.11: Ayarlar → Qiymətlər — what a NEW booking starts with. null = the table is not in this database (built-in values) */
-function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets]);
+function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide]);
+  if(rows)setRegHide((rows.filter(function(x){return x&&x.id==="reg_hide"})[0]||{}).value);
   state.hasPresets=rows!==null;var r=(rows||[]).filter(function(x){return x&&x.id==="presets"})[0];
   state.presets=r&&r.value&&typeof r.value==="object"?r.value:null;
-  if(JSON.stringify([state.hasPresets,state.presets])!==was){cacheSoon();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
+  if(JSON.stringify([state.hasPresets,state.presets,state.regHide])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy)byId("sheet").innerHTML=regHideSheet();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
 function durName(d){return d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):""))}
 function psRow(kind,key,label,ps){ps=ps||[];var d=ps[0],ds=DURS.concat(d&&DURS.indexOf(d)<0?[d]:[]);
   return '<div class="pctrow psrow"><span>'+esc(label)+'</span><span class="pin"><select data-ps="'+kind+'" data-k="'+esc(key)+'" data-f="d" aria-label="'+esc(label)+': '+L("Müddət")+'"><option value="">—</option>'+
@@ -5595,20 +5600,39 @@ function regDelSheet(){var x=null;state.regs.forEach(function(y){if(y.id===sheet
 function regDel(id){var x=null,i0=-1;state.regs.forEach(function(y,i){if(y.id===id){x=y;i0=i}});if(!x)return;
   closeSheet();state.regs.splice(i0,1);render();
   db(sb.from("registrations").delete().eq("id",id).select("id"),function(){if(!state.regs.some(function(y){return y.id===id})){state.regs.push(x);regSort();render()}})}
+/* 29.11 (owner): «Qeydiyyat statistikasında bütün satış agentləri görsənməli deyil» — who is left out of THIS
+   statistic only (app_settings «reg_hide»: {ids:[…]}); «Statistikada göstərmə» of a person still hides him everywhere.
+   As with that one, a person left out is not in the rows and not in «Cəmi» (Excel and PDF too). Admins change it from
+   the card («Kimlər görünsün») or in the person's window (Ayarlar → İşçilər). */
+function setRegHide(v){var m={};if(v&&Array.isArray(v.ids))v.ids.forEach(function(k){if(typeof k==="string"&&k)m[k]=1});state.regHide=m}
+function regHidden(k){return stHidden(k)||!!(k&&state.regHide&&state.regHide[k])}
+function regHideSave(m){var prev=state.regHide,ids=Object.keys(m).filter(function(k){return m[k]}).sort();
+  if(ids.join()===Object.keys(prev||{}).sort().join())return;
+  state.regHide={};ids.forEach(function(k){state.regHide[k]=1});cacheSoon();
+  db(sb.from("app_settings").upsert({id:"reg_hide",value:{ids:ids}},{onConflict:"id"}).select("id"),function(){state.regHide=prev;render()})}
+/* the people the window lists: everyone with a role and anyone who wrote a registration */
+function regPeople(){var ks={};Object.keys(state.staff).forEach(function(k){if(state.roleSet[k])ks[k]=1});state.regs.forEach(function(x){if(x.by&&state.staff[x.by]!=null)ks[x.by]=1});
+  return Object.keys(ks).sort(function(a,b){var ra=isAgent(a)?0:1,rb=isAgent(b)?0:1;return ra-rb||String(state.staff[a]||"").localeCompare(String(state.staff[b]||""))})}
+function regHideSheet(){var ks=regPeople(),m=sheet.m||state.regHide||{};
+  return '<h2>'+L("Kimlər görünsün")+CLOSE+'</h2><p class="hint">'+L("Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.")+'</p>'+
+    '<div class="rhlist">'+(ks.length?ks.map(function(k,i){var all=stHidden(k);
+      return '<label class="chkrow"><input type="checkbox" id="rh-'+i+'" data-k="'+esc(k)+'"'+(!all&&!m[k]?' checked':'')+(all?' disabled':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+(all?' · '+L("bütün statistikada gizlədilib"):'')+'</small></span></label>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>'+
+    '<p class="err" id="rh-err" hidden></p><button class="primary" data-act="reg-vis-save">'+L("Yadda saxla")+'</button>'}
 /* Statistika → Qeydiyyat: per employee (and per day for a longer period) */
 function regStats(r,per){
   regNeed(r.s);
   var by={},T=0,days={},hid=0;
   var row=function(k){return by[k]||(by[k]={k:k,name:k==="-"?L("Adsız"):(state.staff[k]||L("Adsız")),n:0})};
-  state.regs.forEach(function(x){if(x.d<r.s||x.d>r.end)return;if(stHidden(x.by)){hid++;return}var k=x.by&&state.staff[x.by]!=null?x.by:"-";row(k).n++;T++;days[x.d]=(days[x.d]||0)+1});
-  Object.keys(state.staff).forEach(function(k){if(isAgent(k)&&!stHidden(k))row(k)});
+  state.regs.forEach(function(x){if(x.d<r.s||x.d>r.end)return;if(regHidden(x.by)){hid++;return}var k=x.by&&state.staff[x.by]!=null?x.by:"-";row(k).n++;T++;days[x.d]=(days[x.d]||0)+1});
+  Object.keys(state.staff).forEach(function(k){if(isAgent(k)&&!regHidden(k))row(k)});
   var rows=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.n-a.n||String(a.name).localeCompare(String(b.name))});
   var loading=state.regFrom&&r.s<state.regFrom;
   var h=(loading?'<p class="hint" role="status">'+L("Köhnə məlumatlar yüklənir…")+'</p>':'')+
     '<div class="pay todaysum regtot"><div><b class="num">'+T+'</b><span>'+L("Qeydiyyat")+'</span></div></div>'+
     '<div class="pay sess" data-st="reg-'+per+'"><div class="head"><b>'+L("Qeydiyyat Raqiherb")+'</b>'+copyB()+'</div><div class="sttw"><table class="stt"><thead><tr><th>'+L("Kim")+'</th><th class="num">'+L("Qeydiyyat")+'</th></tr></thead><tbody>'+
     (rows.length?rows.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="num"><b>'+x.n+'</b></td></tr>'}).join(""):'<tr><td colspan="2" class="hint">'+L("Bu dövrdə qeydiyyat yoxdur.")+'</td></tr>')+
-    '</tbody><tfoot><tr><td>'+L("Cəmi")+'</td><td class="num">'+T+'</td></tr></tfoot></table></div></div>';
+    '</tbody><tfoot><tr><td>'+L("Cəmi")+'</td><td class="num">'+T+'</td></tr></tfoot></table></div>'+
+    (isAdmin()&&state.hasPresets?'<button type="button" class="ghost regvis" data-act="reg-vis">'+L("Kimlər görünsün")+(Object.keys(state.regHide||{}).length?' · '+tf(L("{n} nəfər gizlədilib"),{n:Object.keys(state.regHide).length}):'')+'</button>':'')+'</div>';
   if(per!=="day"){var dl=[],d=r.s,e=r.end<today?r.end:today;while(d<=e&&dl.length<62){dl.push(d);d=addDays(d,1)}
     h+='<div class="pay sess" data-st="regd-'+per+'"><div class="head"><b>'+L("Günlər üzrə")+'</b>'+copyB()+'</div><div class="sttw"><table class="stt"><thead><tr><th>'+L("Gün")+'</th><th class="num">'+L("Qeydiyyat")+'</th></tr></thead><tbody>'+
       dl.map(function(x){return '<tr><td>'+esc(fmtDay(x,"w"))+'</td><td class="num">'+(days[x]||0)+'</td></tr>'}).join("")+
@@ -5914,6 +5938,8 @@ function staffForm(){
     '<p class="hint">'+(role==="admin"?L("Admin mütəxəssis və fasilə əlavə edə, işçilərin adını və rolunu düzəldə, dəyişikliklər jurnalını görə bilər. Admin rolunu yalnız adminlər verir və geri alır."):L("Mütəxəssislərin yazdığı qəbullar satış statistikasına düşmür."))+'</p>')+
     /* owner 18.11: an admin keeps chosen agents out of the statistics */
     (state.hasHide&&role!=="specialist"?'<label class="chkrow"><input type="checkbox" id="s-hide"'+((sheet.hide!=null?sheet.hide:stHidden(k))?' checked':'')+'> <span>'+L("Statistikada göstərmə")+'</span></label><p class="hint">'+L("Bu işçinin sətirləri satış statistikasında, «Bugün yazılan qəbullar»da və «Agentlər üzrə xidmətlər»də görünməyəcək (Excel-də də).")+'</p>':'')+
+    /* 29.11 (owner): left out of the Qeydiyyat statistic only */
+    (state.hasPresets&&state.hasRegs?'<label class="chkrow"><input type="checkbox" id="s-reghide"'+((sheet.regHide!=null?sheet.regHide:!!(state.regHide||{})[k])?' checked':'')+'> <span>'+L("Qeydiyyat statistikasında göstərmə")+'</span></label><p class="hint">'+L("Bu işçi yalnız Qeydiyyat statistikasında görünməyəcək (Excel və PDF-də də); qalan statistikada qalır.")+'</p>':'')+
     L('<p class="err" role="alert" id="s-err" hidden></p><div class="btns"><button class="primary" data-act="save-staff">Yadda saxla</button></div>');
 }
 function fd(v){v=String(v||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(v)?fmtDay(v):""}
@@ -6046,7 +6072,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet}}
+function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -6366,6 +6392,11 @@ document.addEventListener("click",function(e){
   if(act==="ntf-allow"){var ae=byId("ntfask");if(ae)ae.parentNode.removeChild(ae);ntfDevice(true).then(function(ok){if(!ok)flash(L("Bildirişlərə icazə verilmədi."),true);render()},function(){flash(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."),true)});return}
   if(act==="reg-add"){regAdd();return}
   if(act==="reg-who"){ui.regMine=id==="mine";render();return}
+  if(act==="reg-vis"){if(isAdmin())openSheet({type:"reghide"});return}
+  if(act==="reg-vis-save"){if(!isAdmin()||!sheet||sheet.type!=="reghide")return;var rm={};
+    Object.keys(state.regHide||{}).forEach(function(k){rm[k]=1});
+    [].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.disabled)return;if(c.checked)delete rm[c.dataset.k];else rm[c.dataset.k]=1});
+    closeSheet();regHideSave(rm);render();return}
   if(act==="reg-del"){openSheet({type:"regdel",id:id});return}
   if(act==="reg-del-go"){regDel(id);return}
   if(act==="ntf-test"){var tk=ntfKind(),tt=L("Bildirişlər işləyir ✓");
@@ -6698,12 +6729,12 @@ document.addEventListener("click",function(e){
     return;
   }
   else if(act==="edit-staff"){if(isAdmin()&&id in state.staff)openSheet({type:"staff",id:id});return}
-  else if(act==="st-role"){if(sheet&&sheet.type==="staff"){var sv0=val("s-name");if(sv0)sheet.name=sv0;if(byId("s-hide"))sheet.hide=byId("s-hide").checked;sheet.role=id;byId("sheet").innerHTML=staffForm()}return}
+  else if(act==="st-role"){if(sheet&&sheet.type==="staff"){var sv0=val("s-name");if(sv0)sheet.name=sv0;if(byId("s-hide"))sheet.hide=byId("s-hide").checked;if(byId("s-reghide"))sheet.regHide=byId("s-reghide").checked;sheet.role=id;byId("sheet").innerHTML=staffForm()}return}
   else if(act==="save-staff"){
     if(!sheet||sheet.type!=="staff"||!isAdmin())return;
     var sk=sheet.id,sn=val("s-name"),sr=sheet.role||state.roles[sk]||state.wants[sk]||"agent";
     if(sk===auth.user.id||sk===ADMIN)sr=state.roles[sk]||"admin";   /* own row / main admin: the role stays */
-    var shide=byId("s-hide")?byId("s-hide").checked:null;
+    var shide=byId("s-hide")?byId("s-hide").checked:null,sreg=byId("s-reghide")?byId("s-reghide").checked:null;
     if(!sn)return fail("s-err",byId("s-name").tagName==="SELECT"?L("Mütəxəssisi seçin."):L("Adı yazın."));
     if(sk===ADMIN&&sr!=="admin")return fail("s-err",L("Əsas adminin rolu dəyişmir."));
     if(sk===ADMIN&&!isOwner()&&sn!==state.staff[ADMIN])return fail("s-err",L("Əsas adminin məlumatı dəyişmir."));
@@ -6712,7 +6743,8 @@ document.addEventListener("click",function(e){
     var sup={name:sn,role:sr};if(state.hasHide){sup.hide_stats=sr!=="specialist"&&!!shide;state.hide=state.hide||{};if(sup.hide_stats)state.hide[sk]=1;else delete state.hide[sk]}
     pending++;writes++;
     /* A6-10 (ST-3, the staff form): a change that did not reach the server opens the form again as it was typed */
-    var stBack=function(){setTimeout(function(){if(!sheet&&isAdmin()&&sk in state.staff)openSheet({type:"staff",id:sk,name:sn,role:sr,hide:shide})},0)};
+    var stBack=function(){setTimeout(function(){if(!sheet&&isAdmin()&&sk in state.staff)openSheet({type:"staff",id:sk,name:sn,role:sr,hide:shide,regHide:sreg})},0)};
+    if(sreg!=null&&!!(state.regHide||{})[sk]!==sreg){var rm2={};Object.keys(state.regHide||{}).forEach(function(k){rm2[k]=1});if(sreg)rm2[sk]=1;else delete rm2[sk];regHideSave(rm2)}
     sb.from("staff").update(sup).eq("id",sk).select().then(function(r){
       pending--;
       if(r.error&&r.status===0){unsaved();stBack();return}
