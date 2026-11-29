@@ -10,7 +10,8 @@ self.addEventListener("push", function (e) {
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
   var ios = /iP(hone|ad|od)|Macintosh/.test(self.navigator && self.navigator.userAgent || "");
   var show = function () {
-    var o = { body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./" }, silent: !!d.silent };
+    var msg = /^m:/.test(d.tag || "");   /* 29.11: a message notice opens Mesajlar */
+    var o = { body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || (msg ? "./#msg" : "./"), msg: msg }, silent: !!d.silent };
     if (!d.silent) o.vibrate = [150, 80, 150];
     return self.registration.showNotification(d.title || "Mərkəz", o);
   };
@@ -21,9 +22,9 @@ self.addEventListener("push", function (e) {
 });
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
-  var url = (e.notification.data && e.notification.data.url) || "./";
+  var url = (e.notification.data && e.notification.data.url) || "./", msg = !!(e.notification.data && e.notification.data.msg) || /^m:/.test(e.notification.tag || "");
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
-    for (var i = 0; i < cs.length; i++) if ("focus" in cs[i]) return cs[i].focus();
+    for (var i = 0; i < cs.length; i++) if ("focus" in cs[i]) { if (msg) try { cs[i].postMessage({ open: "msg" }); } catch (x) { } return cs[i].focus(); }
     return self.clients.openWindow ? self.clients.openWindow(url) : null;
   }));
 });

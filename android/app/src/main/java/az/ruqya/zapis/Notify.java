@@ -111,7 +111,7 @@ public final class Notify {
     }
 
     /** what the server said (also used by the emulator test with a fixed answer) */
-    static boolean apply(Context c, JSONObject r) {
+    static synchronized boolean apply(Context c, JSONObject r) {   // 29.11: one at a time (the line's catch-up and the 15-minute check)
         if (r.optBoolean("gone", false)) { stop(c, true); return false; }
         boolean rem = !r.isNull("remind_min") && r.optInt("remind_min", 0) > 0, nw = r.optBoolean("on_new", false);
         JSONArray shown = shown(c);
@@ -121,7 +121,7 @@ public final class Notify {
             if (x == null) continue;
             String id = "n" + x.optString("id");
             if (has(shown, id)) continue;
-            show(c, id.hashCode(), x.optString("text"), x.optBoolean("quiet", false));
+            show(c, id.hashCode(), x.optString("text"), x.optBoolean("quiet", false), "m".equals(x.optString("kind")));
             shown.put(id);
         }
         cancelAlarms(c);
@@ -193,12 +193,15 @@ public final class Notify {
      *  «news» item with the same id ("n" + id), so the 15-minute check does not show it a second time */
     static void message(Context c, String id, String text) { message(c, id, text, false); }
 
-    static synchronized void message(Context c, String id, String text, boolean quiet) {
+    static void message(Context c, String id, String text, boolean quiet) { message(c, id, text, quiet, true); }
+
+    /** msg: a message (a tap opens Mesajlar) */
+    static synchronized void message(Context c, String id, String text, boolean quiet, boolean msg) {
         if (id == null || id.isEmpty()) return;
         String key = "n" + id;
         JSONArray shown = shown(c);
         if (has(shown, key)) return;
-        show(c, key.hashCode(), text, quiet);
+        show(c, key.hashCode(), text, quiet, msg);
         shown.put(key);
         while (shown.length() > 300) shown.remove(0);
         prefs(c).edit().putString("shown", shown.toString()).apply();
@@ -206,14 +209,14 @@ public final class Notify {
 
     /** 28.11: a notice that came over the open line (LiveService) — at once, once (the same id as the check's «news»).
      *  When the app is on the screen it shows it itself, so only the mark is kept. */
-    static synchronized void live(Context c, String id, String text, boolean quiet) {
+    static synchronized void live(Context c, String id, String text, boolean quiet, boolean msg) {
         if (MainActivity.onScreen) {
             String key = "n" + id;
             JSONArray shown = shown(c);
             if (!has(shown, key)) { shown.put(key); while (shown.length() > 300) shown.remove(0); prefs(c).edit().putString("shown", shown.toString()).apply(); }
             return;
         }
-        message(c, id, text, quiet);
+        message(c, id, text, quiet, msg);
     }
 
     /** a reminder's alarm went off: show it once */
@@ -225,10 +228,10 @@ public final class Notify {
         prefs(c).edit().putString("shown", shown.toString()).apply();
     }
 
-    static void show(Context c, int id, String text) { show(c, id, text, false); }
+    static void show(Context c, int id, String text) { show(c, id, text, false, false); }
 
     /** 28.11 (owner): «тихие уведомления» — a quiet notice goes to its own channel without sound and vibration */
-    static void show(Context c, int id, String text, boolean quiet) {
+    static void show(Context c, int id, String text, boolean quiet, boolean msg) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Notification.Builder b;
@@ -251,7 +254,8 @@ public final class Notify {
             b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         }
         Intent open = new Intent(c, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pi = PendingIntent.getActivity(c, 7, open, piFlags());
+        if (msg) open.setAction("az.ruqya.zapis.OPEN").putExtra("what", "msg");   // 29.11: a message opens Mesajlar
+        PendingIntent pi = PendingIntent.getActivity(c, msg ? 9 : 7, open, piFlags());
         b.setSmallIcon(R.drawable.ic_stat).setContentTitle("Mərkəz").setContentText(text).setAutoCancel(true).setContentIntent(pi)
                 .setStyle(new Notification.BigTextStyle().bigText(text)).setWhen(System.currentTimeMillis()).setShowWhen(true);
         if (Build.VERSION.SDK_INT >= 21) b.setCategory(Notification.CATEGORY_REMINDER).setColor(0xFF405577);

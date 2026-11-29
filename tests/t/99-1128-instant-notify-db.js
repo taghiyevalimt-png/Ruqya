@@ -29,7 +29,7 @@ module.exports = async () => {
     let r = await asKeep(c, "agentA", send("spec", "Salam")); check(r.ok, "message written: " + (r.error || ""));
     const mid = r.rows[0].id;
     r = await c.query("select topic, ev, payload, priv from public.t_rt order by topic");
-    check(r.rows.length === 2 && r.rows[0].topic === "ntf:d9000000-0000-4000-8000-000000000001" && r.rows[1].topic === "ntf:d9000000-0000-4000-8000-000000000002" && r.rows.every((x) => x.payload.id === mid && x.payload.text === "Agent A: Salam" && x.payload.quiet === false && x.priv === false),
+    check(r.rows.length === 2 && r.rows[0].topic === "ntf:d9000000-0000-4000-8000-000000000001" && r.rows[1].topic === "ntf:d9000000-0000-4000-8000-000000000002" && r.rows.every((x) => x.payload.id === mid && x.payload.text === "Agent A: Salam" && x.payload.quiet === false && x.payload.kind === "m" && x.priv === false),
       "at once: a broadcast to EACH Android phone of the person: " + JSON.stringify(r.rows));
     r = await c.query("select url, headers from public.t_net");
     check(r.rows.length === 1 && /\/functions\/v1\/notify$/.test(r.rows[0].url) && r.rows[0].headers["x-ruqya-cron"] === "sekret", "at once: the Web Push sender is called: " + JSON.stringify(r.rows));
@@ -43,7 +43,7 @@ module.exports = async () => {
     r = await c.query("select payload from public.t_rt"); check(r.rows.length === 2 && r.rows.every((x) => x.payload.quiet === true), "quiet goes to the phones: " + JSON.stringify(r.rows));
     r = await c.query("select public.ruqya_notify_due('sekret') j"); j = r.rows[0].j; check(j.msgs.length === 1 && j.msgs[0].silent === true, "…and to Web Push (silent): " + JSON.stringify(j.msgs));
     r = await c.query("select public.ruqya_notify_poll('d9000000-0000-4000-8000-000000000001') j"); j = r.rows[0].j;
-    check(j.news.length === 2 && j.news.every((x) => x.quiet === true) && j.on_new === true, "the 15-minute check marks them quiet too: " + JSON.stringify(j.news));
+    check(j.news.length === 2 && j.news.every((x) => x.quiet === true && x.kind === "m") && j.on_new === true, "the 15-minute check marks them quiet too: " + JSON.stringify(j.news));
     // off: nothing
     r = await asKeep(c, "spec", "select public.ruqya_notify_msg(false, 'az')"); await c.query("delete from public.t_rt; delete from public.t_net");
     await asKeep(c, "agentA", send("spec", "Bağlı"));
@@ -55,7 +55,7 @@ module.exports = async () => {
       await c.query("delete from public.t_rt");
       r = await asKeep(c, "agentA", "insert into public.appts (reader_id, date, time, duration, name, phone, price, share, service, place) values ('" + rid.r + "', (now() at time zone 'Asia/Baku')::date + 1, '16:00', 60, 'Yeni Pasiyent', '0501112233', 0, 0, 'Ruqya', 'ofis') returning id::text");
       check(r.ok, "agent books: " + (r.error || ""));
-      const q = await c.query("select payload from public.t_rt"); check(q.rows.length === 2 && q.rows.every((x) => /16:00/.test(x.payload.text) && x.payload.id === r.rows[0].id), "the booking reaches both phones at once with its time: " + JSON.stringify(q.rows));
+      const q = await c.query("select payload from public.t_rt"); check(q.rows.length === 2 && q.rows.every((x) => /16:00/.test(x.payload.text) && x.payload.id === r.rows[0].id && x.payload.kind === "n"), "the booking reaches both phones at once with its time: " + JSON.stringify(q.rows));
     } else check(false, "the specialist has a column in the copy");
     // a broken Realtime never stops a message
     await c.query("create or replace function realtime.send(payload jsonb, event text, topic text, private boolean default true) returns void language plpgsql as $$ begin raise exception 'down'; end $$");

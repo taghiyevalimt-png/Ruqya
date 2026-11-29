@@ -57,9 +57,18 @@ function seed() {
   };
 }
 
+// 29.11: or=(a.gt.x,and(b.eq.y,c.eq.z)) as PostgREST (values may be "quoted")
+function splitTop(str) { const out = []; let d = 0, q = false, cur = ""; for (const ch of str) { if (ch === '"') q = !q; if (!q && ch === "(") d++; if (!q && ch === ")") d--; if (!q && d === 0 && ch === ",") { out.push(cur); cur = ""; } else cur += ch; } if (cur) out.push(cur); return out; }
+function parseCond(t) {
+  const g = /^(and|or)\((.*)\)$/s.exec(t);
+  if (g) return { group: g[1], items: splitTop(g[2]).map(parseCond) };
+  const m = /^([a-z_]+)\.(not\.)?(eq|neq|gt|gte|lt|lte|in|is)\.(.*)$/s.exec(t);
+  return m ? { col: m[1], neg: !!m[2], op: m[3], val: m[4].replace(/^"|"$/g, "") } : { bad: t };
+}
 function parseFilters(url) {
   const out = [];
   for (const [k, v] of url.searchParams) {
+    if (k === "or" || k === "and") { out.push({ group: k, items: splitTop(v.replace(/^\(|\)$/g, "")).map(parseCond) }); continue; }
     if (["select", "order", "limit", "offset", "on_conflict", "columns"].includes(k)) continue;
     const m = /^(not\.)?(eq|neq|gt|gte|lt|lte|in|is)\.(.*)$/s.exec(v);
     if (m) out.push({ col: k, neg: !!m[1], op: m[2], val: m[3] });
@@ -68,6 +77,8 @@ function parseFilters(url) {
 }
 function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
 function test(row, f) {
+  if (f.group) return f.group === "or" ? f.items.some((g) => test(row, g)) : f.items.every((g) => test(row, g));
+  if (f.bad) return false;
   const x = row[f.col] == null ? null : String(row[f.col]);
   let r;
   switch (f.op) {
@@ -170,6 +181,8 @@ async function attach(context, db, ctl) {
       return send(route, 200, null);
     }
     const t = p.replace("/rest/v1/", "");
+    // 29.11: one's own device tokens (RLS notify_devices_own), kept with the notification fakes
+    if (t === "notify_devices" && m === "GET") { const N = (db.notify = db.notify || { prefs: {}, subs: [], devices: [] }); return send(route, 200, N.devices.filter((x) => x.user === uid && parseFilters(url).every((f) => test({ token: x.token }, f))).map((x) => ({ token: x.token }))); }
     if (!db[t]) return send(route, 404, { code: "42P01", message: "relation does not exist" });
     if (ctl.expired) return send(route, 401, { code: "PGRST301", message: "JWT expired" });
     if (ctl.failWrite && m !== "GET" && m !== "HEAD") { const f = ctl.failWrite; ctl.failWrite = null; return f === "net" ? route.abort("connectionreset") : send(route, f.status, f.body); }
@@ -180,8 +193,10 @@ async function attach(context, db, ctl) {
       const sel = url.searchParams.get("select");
       rows = rows.map((r) => pick(r, sel));
       if (rows.some((r) => r === null)) return send(route, 400, { code: "42703", message: "column does not exist" });
-      const off = +url.searchParams.get("offset") || 0, lim = url.searchParams.get("limit");
+      const off = +url.searchParams.get("offset") || 0, lim = url.searchParams.get("limit"), total = rows.length;
       rows = rows.slice(off, lim ? off + +lim : undefined);
+      // 29.11: count=exact (a head request asks only for the number) — the total in Content-Range, like PostgREST
+      if (/count=exact/.test(req.headers()["prefer"] || "")) return send(route, 200, m === "HEAD" ? undefined : rows, { "content-range": (rows.length ? off + "-" + (off + rows.length - 1) : "*") + "/" + total });
       return send(route, 200, rows);
     }
     if (m === "POST") {

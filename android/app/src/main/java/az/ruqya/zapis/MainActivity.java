@@ -164,6 +164,7 @@ public class MainActivity extends Activity {
         String what = i.getStringExtra("what");
         String date = i.getStringExtra("date");
         if (date != null && !date.matches("\\d{4}-\\d{2}-\\d{2}")) date = null;
+        if ("msg".equals(what)) return "msg=";   // 29.11: from a message notice
         if ("new".equals(what)) return "new=" + (date == null ? "" : date);
         if ("day".equals(what) && date != null) return "d=" + date;
         return null;
@@ -176,10 +177,11 @@ public class MainActivity extends Activity {
         String j = jump(intent);
         if (j == null || web == null) return;
         String[] kv = j.split("=", 2);
-        String js = "window.ruqyaOpen&&window.ruqyaOpen('" + (kv.length > 1 ? kv[1] : "") + "'," + ("new".equals(kv[0]) ? "true" : "false") + ")";
+        String js = "msg".equals(kv[0]) ? "window.ruqyaOpenMsg&&window.ruqyaOpenMsg()"
+                : "window.ruqyaOpen&&window.ruqyaOpen('" + (kv.length > 1 ? kv[1] : "") + "'," + ("new".equals(kv[0]) ? "true" : "false") + ")";
         final String url = HOME + "#" + j;
         // If the page is not ready to take the jump (still loading, or the offline page), load it with the jump.
-        web.evaluateJavascript("(function(){if(window.ruqyaOpen){" + js + ";return 'ok'}return 'no'})()", v -> {
+        web.evaluateJavascript("(function(){if(window.ruqyaOpen&&window.ruqyaOpenMsg){" + js + ";return 'ok'}return 'no'})()", v -> {
             if (v == null || !v.contains("ok")) {
                 if (web != null) web.loadUrl(url);
             }

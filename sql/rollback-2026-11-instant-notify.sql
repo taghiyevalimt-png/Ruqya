@@ -4,7 +4,7 @@ drop trigger if exists ruqya_zkick on public.chat_messages;
 drop trigger if exists ruqya_zkick on public.appts;
 drop function if exists private.ruqya_msg_kick();
 drop function if exists private.ruqya_appt_kick();
-drop function if exists private.ruqya_notify_kick(uuid, uuid, text, boolean);
+drop function if exists private.ruqya_notify_kick(uuid, uuid, text, boolean, text);
 drop function if exists public.ruqya_notify_quiet(text, boolean);
 create or replace function public.ruqya_notify_get()
  returns jsonb language sql stable security definer set search_path to ''

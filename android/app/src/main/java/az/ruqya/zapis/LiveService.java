@@ -181,7 +181,7 @@ public class LiveService extends Service {
                     JSONObject q = p.optJSONObject("payload");
                     if (q == null) q = p;
                     String id = q.optString("id", "").replaceAll("[^0-9a-fA-F-]", "");
-                    if (!id.isEmpty()) Notify.live(this, id, q.optString("text", ""), q.optBoolean("quiet", false));
+                    if (!id.isEmpty()) Notify.live(this, id, q.optString("text", ""), q.optBoolean("quiet", false), "m".equals(q.optString("kind", "m")));
                 } else if ("phx_error".equals(ev) || "phx_close".equals(ev)) {
                     throw new IOException(ev);
                 }

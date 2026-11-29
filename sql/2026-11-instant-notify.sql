@@ -48,14 +48,14 @@ as $$
 $$;
 
 -- wakes the delivery for one person now: each Android device on its own channel, then Web Push for the browsers
-create or replace function private.ruqya_notify_kick(p_user uuid, p_id uuid, p_text text, p_quiet boolean)
+create or replace function private.ruqya_notify_kick(p_user uuid, p_id uuid, p_text text, p_quiet boolean, p_kind text default 'n')
  returns void language plpgsql security definer set search_path to ''
 as $$
 declare d record;
 begin
   for d in select token from public.notify_devices where user_id = p_user order by created_at desc limit 10 loop
     begin
-      perform realtime.send(jsonb_build_object('id', p_id, 'text', p_text, 'quiet', coalesce(p_quiet, false)), 'n', 'ntf:' || d.token::text, false);
+      perform realtime.send(jsonb_build_object('id', p_id, 'text', p_text, 'quiet', coalesce(p_quiet, false), 'kind', p_kind), 'n', 'ntf:' || d.token::text, false);
     exception when others then null;   -- no Realtime here (a copy of the database): the 15-minute check still delivers
     end;
   end loop;
@@ -69,7 +69,7 @@ begin
     end;
   end if;
 end $$;
-revoke all on function private.ruqya_notify_kick(uuid, uuid, text, boolean) from public, anon, authenticated;
+revoke all on function private.ruqya_notify_kick(uuid, uuid, text, boolean, text) from public, anon, authenticated;
 
 create or replace function private.ruqya_msg_kick()
  returns trigger language plpgsql security definer set search_path to ''
@@ -78,7 +78,7 @@ declare p public.notify_prefs;
 begin
   select * into p from public.notify_prefs where user_id = new.recipient;
   if coalesce(p.on_msg, true) and new.read_at is null then
-    perform private.ruqya_notify_kick(new.recipient, new.id, private.ruqya_msg_text(new.sender, new.body), coalesce(p.quiet_msg, false));
+    perform private.ruqya_notify_kick(new.recipient, new.id, private.ruqya_msg_text(new.sender, new.body), coalesce(p.quiet_msg, false), 'm');
   end if;
   return null;
 exception when others then return null;   -- a notice never stops a message
@@ -187,7 +187,7 @@ begin
     if found then nw := nw || jsonb_build_array(jsonb_build_object('id', rid, 'text', private.ruqya_day_report(p.lang, bd), 'quiet', p.quiet_rep)); end if;
   end if;
   if not has_p or coalesce(p.on_msg, true) then
-    select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'text', private.ruqya_msg_text(m.sender, m.body), 'quiet', coalesce(p.quiet_msg, false)) order by m.created_at), '[]')
+    select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'text', private.ruqya_msg_text(m.sender, m.body), 'quiet', coalesce(p.quiet_msg, false), 'kind', 'm') order by m.created_at), '[]')
       into ms from (select * from public.chat_messages m0
                      where m0.recipient = dv.user_id and m0.read_at is null
                        and m0.created_at > greatest(coalesce(dv.last_poll, now() - interval '20 minutes') - interval '2 minutes', now() - interval '1 day')

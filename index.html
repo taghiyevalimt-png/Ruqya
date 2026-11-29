@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-6uTKjriJQ1DUYOKPgpVuZdeCi2zbILol0z6eINrVCZ0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-2BcnRDlEXG245TCmRnbhDpmgY4Y51Nz7BPXT4+N9+RQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2511,7 +2511,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261128202022";
+var APP_VERSION="20261129021044";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2644,7 +2644,7 @@ function fail(id,msg){var e=byId(id);if(e){e.textContent=msg;e.hidden=false}}
 var today=bk().d;
 var ui={tab:"day",date:today,sel:[],q:"",view:"grid",chat:null,cq:"",regMine:false,stOff:0,stMOff:0,stDOff:0,stAOff:0,stSec:"cweek",stPer:"cweek",stTOff:0};
 ui.psec="all";try{var ps0=localStorage.getItem("ruqya.psec");if(/^(cancel|conf|lost|mine)$/.test(ps0||""))ui.psec=ps0}catch(e){}
-ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
+ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|notify|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
 try{var ss0=localStorage.getItem("ruqya.stsec");if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(ss0||""))ui.stSec=ss0;var sp0=localStorage.getItem("ruqya.stper");if(/^(today|week|month|cweek|cmonth)$/.test(sp0||""))ui.stPer=sp0}catch(e){}
 try{var pv=localStorage.getItem("ruqya.view");if(pv==="list"||pv==="grid")ui.view=pv}catch(e){}
 /* Specialists picked at the top of the calendar (none picked = all); several can be picked, kept on this phone. */
@@ -3603,7 +3603,7 @@ function onChange(pl){
   else if(t==="breaks"&&del){removeBy(state.breaks,row.id)}
   else if(t==="stat_edits"){if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
   else if(t==="registrations"){if(del)removeBy(state.regs,row.id);else if(row.phone!=null){var rg=mapReg(row),rx=null;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
-  else if(t==="chat_messages"){if(del)removeBy(state.msgs,row.id);else if(row.body!=null){var mm=mapMsg(row),mx=null;state.msgs.forEach(function(y){if(y.id===mm.id)mx=y});
+  else if(t==="chat_messages"){if(del)removeBy(state.msgs,row.id);else if(row.body!=null){chatSeen(row);var mm=mapMsg(row),mx=null;state.msgs.forEach(function(y){if(y.id===mm.id)mx=y});
     if(mx){mx.read=mm.read||mx.read;if(mx.at!==mm.at){mx.at=mm.at;chatSort()}if(mx.st==="sending"||mx.st==="fail")mx.st=""}else{state.msgs.push(mm);chatSort();if(pl.eventType==="INSERT"&&auth.user&&mm.to===auth.user.id&&!mm.read)chatIncoming(mm)}
     chatBadge();clearTimeout(rtRender);rtRender=setTimeout(function(){if(ui.tab==="msg")render();chatMarkRead()},60);return}}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
@@ -3684,13 +3684,13 @@ window.addEventListener("storage",function(e){
 /* Everything that must happen on sign-out, with or without internet. */
 function signedOut(){
   if(!idled)keepTyping();   /* 25.11: the sign-in ran out with a booking form open: its typing is kept (it was lost) */
-  dropCache();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;state.msgs=[];state.hasChat=false;regT=0;chatT=0;ui.chat=null;chatDrafts={};ntfAutoDone=false;try{chatBadge()}catch(e){}
+  dropCache();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;state.msgs=[];state.hasChat=false;regT=0;chatT=0;chatMax=0;chatOldK={};ui.chat=null;chatDrafts={};ntfAutoDone=false;try{chatBadge()}catch(e){}
   wLast="";if(NATIVE){try{NATIVE.setWidgetData('{"out":1,"l":"'+LANG+'"}');wLast='{"out":1,"l":"'+LANG+'"}'}catch(e){}}
   stopSync();hideSheet();auth.msg="";byId("main").innerHTML="";byId("top").innerHTML="";render();
 }
 function stopSync(){
   if(rt&&sb){try{sb.removeChannel(rt)}catch(e){}rt=null}
-  state=blank();regT=0;chatT=0;regWant="";ui.chat=null;chatDrafts={};ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;
+  state=blank();regT=0;chatT=0;chatMax=0;chatOldK={};regWant="";ui.chat=null;chatDrafts={};ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;
 }
 
 function reader(id){for(var i=0;i<state.readers.length;i++)if(state.readers[i].id===id)return state.readers[i];return null}
@@ -5408,6 +5408,20 @@ function regLoad(force){
   if(!sb||!auth.user||!auth.loaded||pendingMe()||regBusy)return;
   if(!force&&Date.now()-regT<(rtDown?60000:300000))return;
   regBusy=true;var from=regFromDefault(),my=auth.user.id;
+  /* 29.11 (check «errors that may come in the future»): coming back to the app read the whole 75 days again each time
+     (thousands of rows later on); now only the rows written since the newest one here, and the number of rows — a
+     different number (a deletion seen nowhere else) reads the whole period once */
+  var mx=0;state.regs.forEach(function(x){if(!x.st&&x.at>mx)mx=x.at});
+  if(state.hasRegs&&state.regFrom===from&&mx){
+    var cut=new Date(mx-120000).toISOString();
+    Promise.all([fetchAll(function(){return sb.from("registrations").select("id,phone,created_by,created_at").gte("created_at",cut).order("created_at").order("id")}),
+      sb.from("registrations").select("id",{count:"exact",head:true}).gte("created_at",bakuStart(from))]).then(function(res){
+      regBusy=false;if(!auth.user||auth.user.id!==my)return;
+      res[0].forEach(function(x){var g=mapReg(x),o=null;state.regs.forEach(function(y){if(y.id===g.id)o=y});if(o){o.phone=g.phone;o.k=g.k;o.at=g.at;o.d=g.d;o.m=g.m;o.by=g.by;delete o.st}else state.regs.push(g)});
+      regSort();var n=state.regs.filter(function(x){return !x.st}).length,c=res[1]&&!res[1].error?res[1].count:null;
+      if(typeof c==="number"&&c!==n){state.regFrom="";regLoad(true);return}
+      regT=Date.now();if(ui.tab==="reg"||ui.tab==="stats")render()},function(){regBusy=false});
+    return}
   soft(function(){return sb.from("registrations").select("id,phone,created_by,created_at").gte("created_at",bakuStart(from)).order("created_at",{ascending:false}).order("id")})
     .then(function(r){regBusy=false;regT=Date.now();if(!auth.user||auth.user.id!==my)return;
       var keep=state.regs.filter(function(x){return x.st});   /* still on its way to the server */
@@ -5492,13 +5506,30 @@ function regStats(r,per){
 var chatT=0,chatBusy=false;
 function mapMsg(x){return {id:x.id,from:x.sender,to:x.recipient,body:String(x.body||""),at:+new Date(x.created_at),read:x.read_at?+new Date(x.read_at):0}}
 function chatSort(){state.msgs.sort(function(a,b){return a.at-b.at||(a.id<b.id?-1:1)})}
+/* 29.11 (check «errors that may come in the future»): every return to the app read all messages of 400 days again —
+   in a year that is tens of thousands of rows each time. Now: the last 120 days at the start; afterwards only messages
+   written or read since the newest moment seen (2 minutes back for clocks); a talk's older messages come when it is
+   opened (chatOlder). */
+var CHAT_DAYS=120,chatMax=0,chatOldK={};
+function chatSeen(x){var a=x.created_at?+new Date(x.created_at):0,b=x.read_at?+new Date(x.read_at):0;if(a>chatMax)chatMax=a;if(b>chatMax)chatMax=b}
+function chatMerge(rows,live){var me=auth.user&&auth.user.id,news=[];
+  rows.forEach(function(x){chatSeen(x);var m=mapMsg(x),o=null;state.msgs.forEach(function(y){if(y.id===m.id)o=y});
+    if(o){if(m.read)o.read=m.read;o.at=m.at;if(o.st)o.st=""}else{state.msgs.push(m);if(live&&m.to===me&&!m.read)news.push(m)}});
+  chatSort();return news}
 function chatLoad(force){
   if(!sb||!auth.user||!auth.loaded||pendingMe()||chatBusy)return;
   if(!force&&Date.now()-chatT<(rtDown?60000:300000))return;
   chatBusy=true;var my=auth.user.id;
-  soft(function(){return sb.from("chat_messages").select("id,sender,recipient,body,created_at,read_at").gte("created_at",new Date(Date.now()-400*864e5).toISOString()).order("created_at").order("id")})
+  if(state.hasChat&&chatMax){var cut='"'+new Date(chatMax-120000).toISOString()+'"';
+    fetchAll(function(){return sb.from("chat_messages").select("id,sender,recipient,body,created_at,read_at").or("created_at.gt."+cut+",read_at.gt."+cut).order("created_at").order("id")})
+      .then(function(rows){chatBusy=false;chatT=Date.now();if(!auth.user||auth.user.id!==my)return;
+        var news=chatMerge(rows,true);if(news.length===1)chatIncoming(news[0]);
+        chatBadge();if(ui.tab==="msg")render();chatMarkRead()},function(){chatBusy=false});
+    return}
+  soft(function(){return sb.from("chat_messages").select("id,sender,recipient,body,created_at,read_at").gte("created_at",new Date(Date.now()-CHAT_DAYS*864e5).toISOString()).order("created_at").order("id")})
     .then(function(r){chatBusy=false;chatT=Date.now();if(!auth.user||auth.user.id!==my)return;
       var keep=state.msgs.filter(function(m){return m.st});
+      chatMax=0;chatOldK={};(r||[]).forEach(chatSeen);
       state.hasChat=!!r;state.msgs=(r||[]).map(mapMsg);
       keep.forEach(function(m){if(!state.msgs.some(function(x){return x.id===m.id}))state.msgs.push(m)});chatSort();
       chatBadge();if(ui.tab==="msg")render();chatMarkRead();if(!ntf.loaded&&!ntf.loading)ntfLoad()},
@@ -5572,7 +5603,11 @@ function chatRender(top,main,banner){
   chatMarkRead()}
 var chatDrafts={};
 function chatGrow(ta){if(!ta)return;ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight+2)+"px"}
-function chatOpen(k){if(!k||state.staff[k]==null)return;ui.chat=k;
+/* the messages of one talk older than the loaded days: read once when the talk is opened */
+function chatOlder(k){if(!state.hasChat||chatOldK[k]||!auth.user)return;chatOldK[k]=1;var me=auth.user.id,my=me,cut=new Date(Date.now()-CHAT_DAYS*864e5+864e5).toISOString();
+  fetchAll(function(){return sb.from("chat_messages").select("id,sender,recipient,body,created_at,read_at").lt("created_at",cut).or("and(sender.eq."+me+",recipient.eq."+k+"),and(sender.eq."+k+",recipient.eq."+me+")").order("created_at").order("id")})
+    .then(function(rows){if(!auth.user||auth.user.id!==my||!rows.length)return;chatMerge(rows,false);if(ui.tab==="msg"&&ui.chat===k)render()},function(){chatOldK[k]=0})}
+function chatOpen(k){if(!k||state.staff[k]==null)return;ui.chat=k;chatOlder(k);
   try{if(!(history.state&&history.state.chat))history.pushState({chat:1},"")}catch(e){}
   render();setTimeout(function(){var b=byId("msgs");if(b)b.scrollTop=b.scrollHeight},30)}
 function chatClose(){var ta=byId("chat-in");if(ta&&ui.chat)chatDrafts[ui.chat]=ta.value;ui.chat=null;render()}
@@ -5699,7 +5734,10 @@ function ntfDevice(on){var k=ntfKind();
   if(k==="app"){var cfg=function(tok){try{NATIVE.notifyConfig(JSON.stringify({on:on,token:tok||"",url:SB_URL,key:SB_KEY}))}catch(e){}return true};
     if(!on)return Promise.resolve(cfg(""));
     var t0="";try{t0=localStorage.getItem("ruqya.ntok")||""}catch(e){}
-    if(t0)return Promise.resolve(cfg(t0));
+    /* 29.11: the token kept on this phone may be gone on the server (the phone was off for 60 days, or it belonged to
+       another account): then a new one — the phone would otherwise stay registered with a dead token for ever */
+    var fresh=function(){return sb.rpc("ruqya_notify_device").then(function(r){if(r.error||!r.data)throw r.error||new Error("token");try{localStorage.setItem("ruqya.ntok",r.data)}catch(e){}return cfg(r.data)})};
+    if(t0&&/^[0-9a-f-]{36}$/i.test(t0))return sb.from("notify_devices").select("token").eq("token",t0).then(function(r){if(!r.error&&r.data&&!r.data.length){try{localStorage.removeItem("ruqya.ntok")}catch(e){}return fresh()}return cfg(t0)},function(){return cfg(t0)});
     return sb.rpc("ruqya_notify_device").then(function(r){if(r.error||!r.data)throw r.error||new Error("token");try{localStorage.setItem("ruqya.ntok",r.data)}catch(e){}return cfg(r.data)})}
   if(k!=="web")return Promise.resolve(false);
   var reg=function(){return navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready})};
@@ -6937,6 +6975,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&e.target.id==="reg-phone"){e.preventDefault();regAdd()}
   /* a computer: Enter sends, Shift+Enter is a new line; a phone keeps Enter for a new line (the button sends) */
   if(e.key==="Enter"&&e.target.id==="chat-in"&&!e.shiftKey&&!e.isComposing&&!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)){e.preventDefault();chatSend()}
+  if(e.key==="Escape"&&byId("ntfask")){try{localStorage.setItem("ruqya.ntfask",today)}catch(err){}ntfAsk();return}
   if(e.key==="Escape"&&sheet)closeSheet();
   /* Tab stays inside an open window */
   if(e.key==="Tab"&&sheet&&!byId("overlay").hidden){
@@ -7028,8 +7067,10 @@ function tick(){
   if(document.hidden)return;
   if(turned||(ui.tab==="day"&&ui.view==="grid"&&ui.date===today&&!sheet))render();
   if(offline)return;
-  if(auth.user&&(rtDown||Date.now()-lastFull>60*60000))refresh();
-  else if(ticks%3===2)poll();
+  /* 29.11: while the live line is down (a network that blocks it), each minute asks only what changed (poll: a few
+     hundred bytes) and the whole copy every 10 minutes — it was the whole copy every minute (~1 MB a minute later on) */
+  if(auth.user&&(Date.now()-lastFull>60*60000||(rtDown&&(!state.hasUpd||Date.now()-lastFull>10*60000))))refresh();
+  else if(rtDown||ticks%3===2)poll();
   if(++ticks%10===1)checkUpdate();
 }
 var ticks=0;
@@ -7074,6 +7115,9 @@ if(sb){
 }else{auth.ready=true}
 /* Opened from the widget: "#d=2026-11-14" shows that day, "#new=..." starts a booking. */
 var wantNew=null;
+/* 29.11: a tap on a message notice opens Mesajlar (the talk list shows who wrote, unread first) */
+window.ruqyaOpenMsg=function(){if(sheet)hideSheet();if(pendingMe())return;ui.tab="msg";ui.chat=null;byId("top").innerHTML="";render()};
+try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.open==="msg")window.ruqyaOpenMsg()})}catch(e){}
 window.ruqyaOpen=function(d,isNew){
   if(!okDate(d))d=today;
   if(sheet)hideSheet();
@@ -7081,7 +7125,8 @@ window.ruqyaOpen=function(d,isNew){
   if(isNew&&!pendingMe()){if(auth.loaded&&activeReaders().length)openSheet({type:"appt",id:null,pre:{date:d}});else wantNew=d}
   render();
 };
-(function(){var m=/^#(d|new)=(\d{4}-\d{2}-\d{2})?$/.exec(location.hash||"");if(!m)return;
+(function(){if(/^#msg=?$/.test(location.hash||"")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}ui.tab="msg";return}
+  var m=/^#(d|new)=(\d{4}-\d{2}-\d{2})?$/.exec(location.hash||"");if(!m)return;
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   var d=m[2]&&okDate(m[2])?m[2]:today;ui.tab="day";ui.date=d;if(m[1]==="new")wantNew=d})();
 /* A page reloaded with a form open would otherwise leave the app on the next "close". */
