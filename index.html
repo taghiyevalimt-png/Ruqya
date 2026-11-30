@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-CimjFdd1nQs9zEmkHwuB6Grfy7aNJpuu13MbaA54+XM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-qAA88EbVY6fRkL8CfAZG7iPcrBZw0PHsGt91hyvMzbQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2475,7 +2475,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261130144831";
+var APP_VERSION="20261130155245";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3075,7 +3075,9 @@ function undoHide(){clearTimeout(undoT);undoFn=null;var u=byId("undo");if(u)u.cl
    loaded here (so it works before that answer and without that function). Cancelled blocks stay black. */
 var VIPC="#d4a93f",VIPN=5,marks={},marksT=0,marksBusy=false,vcache=null;
 function marksLoad(){
-  if(!sb||!auth.user||!auth.loaded||state.noMarks||offline||marksBusy||Date.now()-marksT<60000)return;
+  /* 30.11 (the free plan's 5 GB of traffic a month): every 15 minutes, every 2 while «Pasiyentlər» is open — they were
+     read again on every redraw a minute after the last time (610 answers a day, growing with each person's patients) */
+  if(!sb||!auth.user||!auth.loaded||state.noMarks||offline||marksBusy||Date.now()-marksT<(ui.tab==="patients"?120000:900000))return;
   marksBusy=true;marksT=Date.now();var my=seq;
   /* 30.11: page by page (the server answers at most 1000 rows; an agent's own patients pass 1000 in a few months) */
   fetchAll(function(){return sb.rpc("ruqya_patient_marks",{min_vip:VIPN}).order("k")}).then(function(rows){marksBusy=false;if(my!==seq||!auth.user)return;
@@ -3124,7 +3126,7 @@ function dupMerge(i,k,btn){
     if(r.error){btn.disabled=false;var miss=r.error.code==="PGRST202"||r.status===404;fail("dup-err",miss?L("Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql)."):dbMsg(r.error));return}
     var keys=g.map(function(p){return p.key});
     state.appts.concat(state.hist||[]).forEach(function(a){if(keys.indexOf(pkey(a))>=0)a.name=keep.name});
-    state.histLoaded=false;state.histP=[];state.hist=[];pcache=null;vcache=null;apIdx=null;dataGen++;marksT=0;
+    histDrop();state.histLoaded=false;state.histP=[];state.hist=[];pcache=null;vcache=null;apIdx=null;dataGen++;marksT=0;
     toast(tf(L("Birləşdirildi: {n} qəbul"),{n:+r.data||0}));refresh();render();if(sheet&&sheet.type==="dups")byId("sheet").innerHTML=dupSheet();
   },function(){btn.disabled=false;fail("dup-err",L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))});
 }
@@ -3332,9 +3334,22 @@ function wantHist(){return ui.tab==="patients"||(ui.tab==="stats"&&/^(week|month
 /* Older visits (before the loaded weeks) come grouped by patient from the server: one short row per patient instead
    of every visit of two years (2026-11-patients.sql). Without that file the visits themselves are loaded, as before. */
 function mapHistP(x){return{k:String(x.k||""),name:x.name||"",phone:x.phone||"",n:+x.n||0,noshow:+x.noshow||0,cancel:+x.cancel||0,last:String(x.last||"").slice(0,10),first:x.first?String(x.first).slice(0,10):"",lastOk:x.lastok?String(x.lastok).slice(0,10):(+x.n>0?String(x.last||"").slice(0,10):"")}}
+/* 30.11 (future errors: traffic and database load): the grouped history is kept on this phone for the day — it was read
+   again on every start (127 reads a day on 30.11, each with every patient of two years: ≈600 now, ≈14 000 in two years).
+   Visits older than the loaded weeks hardly change; a new day, a sign-out (dropCache), a merge, a wipe or a change of an
+   old booking read it again. Kept only up to 1.5 MB, so it never pushes out the main copy (CK). */
+var HK="ruqya.hist.v1";
+function histDrop(){try{localStorage.removeItem(HK)}catch(e){}}
+function histKeep(to,since,g){try{var js=JSON.stringify({u:auth.user.id,d:today,to:to,since:since,r:g.map(function(x){return [x.k,x.name,x.phone,x.n,x.noshow,x.cancel,x.last,x.first,x.lastok]})});
+  if(js.length>1500000){histDrop();return}localStorage.setItem(HK,js)}catch(e){histDrop()}}
+function histFrom(to,since){try{var o=JSON.parse(localStorage.getItem(HK)||"null");
+  if(!o||!auth.user||o.u!==auth.user.id||o.d!==today||o.to!==to||o.since!==since||!Array.isArray(o.r))return null;
+  return o.r.map(function(a){return {k:a[0],name:a[1],phone:a[2],n:a[3],noshow:a[4],cancel:a[5],last:a[6],first:a[7],lastok:a[8]}})}catch(e){return null}}
 function ensureHist(){
   if(state.histLoaded||histLoading||!auth.loaded||!sb||!auth.user||offline||!state.loadedFrom||!wantHist()||Date.now()-histFail<20000)return;
-  histLoading=true;var my=seq,to=state.loadedFrom,since=addDays(today,-HIST_DAYS);
+  var to=state.loadedFrom,since=addDays(today,-HIST_DAYS),kept=state.noHistFn?null:histFrom(to,since);
+  if(kept){state.hist=[];state.histP=kept.map(mapHistP);state.histLoaded=true;pcache=null;dataGen++;render();redrawCard();return}
+  histLoading=true;var my=seq;
   var rows=function(){return fetchAll(function(){return sb.from("appts").select("id,reader_id,date,name,phone,status,created_by").gte("date",since).lt("date",to).order("date",{ascending:false}).order("id")}).then(function(r){return{rows:r}})};
   /* the database answers at most 1000 rows per request: the grouped list is read page by page (B-04), each page
      after the last patient key of the previous one, so a page reads only its own patients (P-05,
@@ -3352,6 +3367,7 @@ function ensureHist(){
   });
   grouped.then(function(x){
     histLoading=false;if(my!==seq||!auth.user)return;
+    if(x.groups)histKeep(to,since,x.groups);
     state.hist=x.rows?x.rows.map(mapLite):[];state.histP=x.groups?x.groups.map(mapHistP):[];state.histLoaded=true;pcache=null;dataGen++;render();redrawCard();
   },function(){histLoading=false;histFail=Date.now();if(my===seq){render();setTimeout(ensureHist,20500)}});   /* A5-09: said, and tried again by itself */
 }
@@ -3562,7 +3578,8 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   var t=pl.table,del=pl.eventType==="DELETE",row=del?pl.old:pl.new;
   if(!row||!row.id){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   if(!del&&pdel[row.id])return;   /* deleted here, waiting for «Geri al»: not put back by the server's echo */
-  if(t==="appts"){if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id)}else upsertBy(state.appts,mapAppt(row))}
+  if(t==="appts"){if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id)}else upsertBy(state.appts,mapAppt(row));
+    if(state.loadedFrom&&String((del?pl.old:pl.new).date||(pl.old&&pl.old.date)||"")<state.loadedFrom)histDrop()}   /* 30.11: an old booking changed: the kept history is read again next time */
   else if(t==="expenses"){if(del)removeBy(state.expenses,row.id);else upsertBy(state.expenses,mapExp(row))}
   else if(t==="product_sales"){if(del)removeBy(state.products,row.id);else upsertBy(state.products,mapProd(row))}
   else if(t==="service_shares"){var vr=row.reader_id,vs=row.service;if(vr&&vs){if(del){if(state.svcPct[vr])delete state.svcPct[vr][vs]}else(state.svcPct[vr]=state.svcPct[vr]||{})[vs]=ruleOf(row)}else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
@@ -3614,7 +3631,7 @@ function cacheIdle(){cacheT=null;var wait=Math.max(0,2000-(Date.now()-touchAt),2
   if(window.requestIdleCallback){cacheT=-1;window.requestIdleCallback(go,{timeout:4000})}else go()}
 function cacheSoon(){if(!cacheT&&auth.loaded&&!auth.provisional)cacheT=setTimeout(cacheIdle,2500)}
 document.addEventListener("visibilitychange",function(){if(document.hidden&&cacheT&&auth.loaded){if(cacheT>0)clearTimeout(cacheT);cacheT=null;cacheLast=Date.now();saveCache()}});
-function dropCache(){if(cacheT>0)clearTimeout(cacheT);cacheT=null;cacheGen++;lastCacheJs="";try{localStorage.removeItem(CK)}catch(e){}}
+function dropCache(){if(cacheT>0)clearTimeout(cacheT);cacheT=null;cacheGen++;lastCacheJs="";try{localStorage.removeItem(CK)}catch(e){}histDrop()}
 function loadCache(uid){
   try{
     var o=JSON.parse(localStorage.getItem(CK)||"null");
@@ -6928,7 +6945,7 @@ document.addEventListener("click",function(e){
     b.disabled=true;
     sb.rpc("ruqya_anonymize",{key:id}).then(function(r){
       if(r.error){b.disabled=false;flash(r.error.code==="PGRST202"||r.status===404?L("Bunun üçün bazada 2026-11-patients.sql və 2026-11-anonymize.sql fayllarını bir dəfə işə salın."):dbMsg(r.error),true);return}
-      closeSheet();state.histLoaded=false;state.histP=[];state.hist=[];
+      closeSheet();histDrop();state.histLoaded=false;state.histP=[];state.hist=[];
       toast(tf(L("Pasiyentin məlumatı silindi: {n} qəbul."),{n:+r.data||0}));refresh();
     },function(){b.disabled=false;unsaved()});
     return;
