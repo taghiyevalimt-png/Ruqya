@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-mYJxQLI+aivQoRoI7xj/DKlb/POOz4BcmxFKvs5OWZ8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-jpzEI3AZeLuxy+Ugwa2qzG0K53cm94HSoiWU4FvXMA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2475,7 +2475,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261130172944";
+var APP_VERSION="20261130192052";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3078,12 +3078,16 @@ function marksLoad(){
   /* 30.11 (the free plan's 5 GB of traffic a month): every 15 minutes, every 2 while «Pasiyentlər» is open — they were
      read again on every redraw a minute after the last time (610 answers a day, growing with each person's patients) */
   if(!sb||!auth.user||!auth.loaded||state.noMarks||offline||marksBusy||Date.now()-marksT<(ui.tab==="patients"?120000:900000))return;
-  marksBusy=true;marksT=Date.now();var my=seq;
+  marksBusy=true;marksT=Date.now();var me=auth.user.id;
   /* 30.11: page by page (the server answers at most 1000 rows; an agent's own patients pass 1000 in a few months) */
-  fetchAll(function(){return sb.rpc("ruqya_patient_marks",{min_vip:VIPN}).order("k")}).then(function(rows){marksBusy=false;if(my!==seq||!auth.user)return;
+  fetchAll(function(){return sb.rpc("ruqya_patient_marks",{min_vip:VIPN}).order("k")}).then(function(rows){marksBusy=false;
+    /* 30.11: kept unless the person changed — a reload started meanwhile (seq) threw them away, and with the 15 minutes
+       above the marks were then missing for 15 minutes (two loads at every start) */
+    if(!auth.user||auth.user.id!==me){marksT=0;return}
     var m={};(rows||[]).forEach(function(x){if(x&&x.k)m[x.k]={vip:!!x.vip,mine:!!x.mine}});
     if(JSON.stringify(m)!==JSON.stringify(marks)){marks=m;render();redrawCard()}},
-    function(e){marksBusy=false;if(e&&(e.code==="PGRST202"||/Could not find the function/i.test(String(e.message||""))))state.noMarks=true})}
+    function(e){marksBusy=false;if(e&&(e.code==="PGRST202"||/Could not find the function/i.test(String(e.message||""))))state.noMarks=true;
+      else marksT=Date.now()-840000})}   /* 30.11: a failed read is tried again in a minute, not in 15 */
 function vipMap(){if(vcache)return vcache;var m={},seen={};
   var hEdge=state.histP&&state.histP.length?state.histTo||"":"";   /* 30.11: older visits are counted in state.histP */
   var add=function(a){if(seen[a.id])return;seen[a.id]=1;if(gone(a)||a.sold||a.date>today||(hEdge&&a.date<hEdge))return;var k=pkey(a);m[k]=(m[k]||0)+1};
@@ -3201,7 +3205,9 @@ function refresh(){
   if(!sb||!auth.user)return Promise.resolve();
   /* A save is still on its way: load afterwards, without spending traffic on a copy that would be thrown away. */
   if(pending){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,1500);return Promise.resolve()}
-  var my=++seq,g=writes,from=state.loadedFrom||winFrom(),needHist=false;
+  /* 30.11 (future errors): the usual window, or older only while the screen shows an older period — it was the widest
+     period ever loaded in this session, read again every hour (and kept in the phone's copy) */
+  var w0=winFrom(),nf0=neededFrom(),my=++seq,g=writes,from=nf0&&nf0<w0?nf0:w0,needHist=false;
   /* 23.11: prices and lengths of a new booking (Ayarlar → Qiymətlər); one tiny row, read beside the main load */
   var setP=soft(function(){return sb.from("app_settings").select("id,value")}).then(null,function(){return undefined});
   return Promise.all([
@@ -3242,7 +3248,10 @@ function refresh(){
     if(my!==seq||!auth.user)return;
     /* A change made on this phone while the load was on its way must not be wiped by the older copy: load again. */
     if(pending||g!==writes){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,700);return}
-    lastFull=Date.now();dirty=false;state.loadedFrom=from;state.hasUpd=!!res[10];state.hasAudit=!!res[11];state.hasColor=!!res[12];state.hasBrkReader=!!res[14];state.hasStatEdits=!!res[15];state.hasConf=!!res[17]||(state.hasConf&&res[17]===null);state.hasPlace=!!res[18]||(state.hasPlace&&res[18]===null);state.hasFollow=!!res[19]||(state.hasFollow&&res[19]===null);state.hasPriv=!!res[16]||(state.hasPriv&&res[16]===null);state.statEdits=(res[15]||[]).map(mapEdit);
+    lastFull=Date.now();dirty=false;
+    /* 30.11: the history goes up to the loaded edge: another edge → read it again (no visit lost or counted twice) */
+    if(state.histTo&&state.histTo!==from){state.histLoaded=false;histDrop()}
+    state.loadedFrom=from;state.hasUpd=!!res[10];state.hasAudit=!!res[11];state.hasColor=!!res[12];state.hasBrkReader=!!res[14];state.hasStatEdits=!!res[15];state.hasConf=!!res[17]||(state.hasConf&&res[17]===null);state.hasPlace=!!res[18]||(state.hasPlace&&res[18]===null);state.hasFollow=!!res[19]||(state.hasFollow&&res[19]===null);state.hasPriv=!!res[16]||(state.hasPriv&&res[16]===null);state.statEdits=(res[15]||[]).map(mapEdit);
     res[1]=uniq(res[1].concat(res[13]||[]));
     state.readers=res[0].map(mapReader);
     state.appts=pdelKeep(res[1].map(mapAppt));
