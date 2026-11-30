@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-r9Uwz49QSKmvFRKiK9myZUnd1ctYb7Bg3j57YDurcaI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-INJqoPW/BSvV/hl+sNPvEXZ10YndIcG/gcpikSu/SQA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2475,7 +2475,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261130074432";
+var APP_VERSION="20261130112413";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3077,10 +3077,11 @@ var VIPC="#d4a93f",VIPN=5,marks={},marksT=0,marksBusy=false,vcache=null;
 function marksLoad(){
   if(!sb||!auth.user||!auth.loaded||state.noMarks||offline||marksBusy||Date.now()-marksT<60000)return;
   marksBusy=true;marksT=Date.now();var my=seq;
-  sb.rpc("ruqya_patient_marks",{min_vip:VIPN}).then(function(r){marksBusy=false;if(my!==seq||!auth.user)return;
-    if(r.error){if(r.error.code==="PGRST202"||r.status===404||/Could not find the function/i.test(String(r.error.message||"")))state.noMarks=true;return}
-    var m={};(r.data||[]).forEach(function(x){if(x&&x.k)m[x.k]={vip:!!x.vip,mine:!!x.mine}});
-    if(JSON.stringify(m)!==JSON.stringify(marks)){marks=m;render();redrawCard()}},function(){marksBusy=false})}
+  /* 30.11: page by page (the server answers at most 1000 rows; an agent's own patients pass 1000 in a few months) */
+  fetchAll(function(){return sb.rpc("ruqya_patient_marks",{min_vip:VIPN}).order("k")}).then(function(rows){marksBusy=false;if(my!==seq||!auth.user)return;
+    var m={};(rows||[]).forEach(function(x){if(x&&x.k)m[x.k]={vip:!!x.vip,mine:!!x.mine}});
+    if(JSON.stringify(m)!==JSON.stringify(marks)){marks=m;render();redrawCard()}},
+    function(e){marksBusy=false;if(e&&(e.code==="PGRST202"||/Could not find the function/i.test(String(e.message||""))))state.noMarks=true})}
 function vipMap(){if(vcache)return vcache;var m={},seen={};
   var add=function(a){if(seen[a.id])return;seen[a.id]=1;if(gone(a)||a.sold||a.date>today)return;var k=pkey(a);m[k]=(m[k]||0)+1};
   state.appts.forEach(add);(state.hist||[]).forEach(add);
@@ -5435,7 +5436,8 @@ function agentMe(){return !!(auth.user&&!isAdmin()&&isAgent(auth.user.id))}
 var myC=null,myCLoading=false;
 function loadMyContacts(){
   if(!agentMe()||myC||myCLoading||!sb)return;myCLoading=true;
-  sb.rpc("ruqya_my_contacts",{since:addDays(today,-HIST_DAYS)}).then(function(r){myCLoading=false;myC=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(ui.tab==="patients")render()},function(){myCLoading=false;myC=[]});
+  /* 30.11: page by page, in a fixed order (more than 1000 own patients) */
+  fetchAll(function(){return sb.rpc("ruqya_my_contacts",{since:addDays(today,-HIST_DAYS)}).order("name").order("phone")}).then(function(rows){myCLoading=false;myC=Array.isArray(rows)?rows:[];if(ui.tab==="patients")render()},function(){myCLoading=false;myC=[]});
 }
 function myContact(p0){if(!agentMe())return true;if((p0.list||[]).some(function(a){return a.by===auth.user.id}))return true;
   var c=phoneCore(p0.phone);return !!(myC&&c&&myC.some(function(x){return phoneCore(x.phone)===c}))}
@@ -5451,6 +5453,10 @@ function vcfOf(rows){
   var e=function(t){return String(t).replace(/\\/g,"\\\\").replace(/[,;]/g,function(c){return "\\"+c}).replace(/\r?\n/g," ")};
   return rows.map(function(r){return "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:"+e(r[0])+"\r\nN:;"+e(r[0])+";;;\r\nTEL;TYPE=CELL:"+e(r[1])+"\r\nEND:VCARD\r\n"}).join("");
 }
+/* the name of the contacts file: one patient — his name (30.11: «ə» was cut out, «Səbinə» → «Sbin.vcf», since U+0259 lies
+   past the Latin range; a name with no such letter at all, e.g. in Arabic script, gave «.vcf»); several — merkez-kontaktlar */
+function vcfName(rows){if(rows.length!==1)return "merkez-kontaktlar.vcf";
+  var b=String(rows[0][0]||"").replace(/[^\w\u00C0-\u02AF\u0400-\u04FF -]/g,"").replace(/\s+/g," ").trim();return (b||"kontakt")+".vcf"}
 window.ruqyaContactsDone=function(added,skipped,err){
   if(err==="denied")flash(L("Kontaktlara icazə verilmədi. Telefonun ayarlarında «Mərkəz» üçün «Kontaktlar» icazəsini açın."),true);
   else if(err)flash(L("Kontaktlara əlavə etmək olmadı."),true);
@@ -5460,7 +5466,7 @@ function importContacts(rows){
   if(!rows.length){flash(L("Nömrəsi olan pasiyent yoxdur."));return}
   if(NATIVE&&typeof NATIVE.importContacts==="function"){try{NATIVE.importContacts(JSON.stringify(rows));flash(L("Kontaktlar əlavə edilir…"))}catch(e){flash(L("Kontaktlara əlavə etmək olmadı."),true)}return}
   if(NATIVE){flash(L("Bunun üçün tətbiqin yeni versiyası lazımdır: Ayarlar → Görünüş → Vidcet bölməsindəki linkdən yeniləyin."),true);return}
-  var txt=vcfOf(rows),name=rows.length===1?rows[0][0].replace(/[^\w\u00C0-\u024F\u0400-\u04FF -]/g,"").trim()+".vcf":"merkez-kontaktlar.vcf";
+  var txt=vcfOf(rows),name=vcfName(rows);
   /* iPhone (B-24, owner 18.11): a data: address does nothing in the app opened from the home screen. The file goes to
      the share menu instead («Kontaktlar» → add all); where there is no share menu for files, it is downloaded. */
   var f=null;try{f=new File([txt],name||"kontakt.vcf",{type:"text/vcard"})}catch(e){}
