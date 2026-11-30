@@ -39,6 +39,21 @@ public final class Notify {
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, 0); }
 
+    /** 30.11: the app signs out after 7 days without use (index.html IDLE_MS), but only while its page runs. A phone left
+     *  alone (lost) kept its check, its open line and its reminders going for ever, with patients' names on the lock
+     *  screen. Every opening of the app counts as use (MainActivity.onResume, and the page turning notices on); after
+     *  7 days without one the notices stop here by themselves and the token is forgotten — the next sign-in in the app
+     *  turns them on again (index.html ntfAuto). */
+    static final long IDLE_MS = 7L * 24 * 3600 * 1000;
+
+    static void used(Context c) { prefs(c).edit().putLong("used", System.currentTimeMillis()).apply(); }
+
+    static boolean idle(Context c) {
+        long u = prefs(c).getLong("used", 0), now = System.currentTimeMillis();
+        if (u <= 0 || u > now) { used(c); return false; }   // an older install (or a clock set back): counted from now
+        return now - u > IDLE_MS;
+    }
+
     /** from the page: {"on":true,"token":"…","url":"https://….supabase.co","key":"sb_publishable_…"} or {"on":false} */
     static void config(Context c, String json) {
         try {
@@ -47,6 +62,7 @@ public final class Notify {
             String tok = o.optString("token", ""), url = o.optString("url", ""), key = o.optString("key", "");
             if (tok.length() < 30 || !url.startsWith("https://") || key.length() < 10) return;
             prefs(c).edit().putString("token", tok).putString("url", url).putString("key", key).apply();
+            used(c);   // 30.11: the page (signed in) turned them on
             schedule(c);
             pollSoon(c);
             LiveService.start(c);   // 28.11: the open line for instant notices
@@ -113,6 +129,7 @@ public final class Notify {
     /** what the server said (also used by the emulator test with a fixed answer) */
     static synchronized boolean apply(Context c, JSONObject r) {   // 29.11: one at a time (the line's catch-up and the 15-minute check)
         if (r.optBoolean("gone", false)) { stop(c, true); return false; }
+        if (idle(c)) { stop(c, true); return false; }   // 30.11: 7 days without opening the app
         boolean rem = !r.isNull("remind_min") && r.optInt("remind_min", 0) > 0, nw = r.optBoolean("on_new", false);
         JSONArray shown = shown(c);
         JSONArray news = r.optJSONArray("news");
@@ -193,6 +210,7 @@ public final class Notify {
      *  with the same id ("n" + id), so the 15-minute check does not show it a second time */
     static synchronized void live(Context c, String id, String text, boolean quiet) {
         if (id == null || id.isEmpty()) return;
+        if (idle(c)) { stop(c, true); return; }   // 30.11
         String key = "n" + id;
         JSONArray shown = shown(c);
         if (has(shown, key)) return;
@@ -204,6 +222,7 @@ public final class Notify {
 
     /** a reminder's alarm went off: show it once */
     static void reminded(Context c, String id, String text) {
+        if (idle(c)) { stop(c, true); return; }   // 30.11
         JSONArray shown = shown(c);
         if (has(shown, id)) return;
         show(c, id.hashCode(), text);

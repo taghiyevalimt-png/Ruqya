@@ -161,6 +161,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Notify.used(this);   // 30.11: opening the app is use — the notices stop by themselves after 7 days without it
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);

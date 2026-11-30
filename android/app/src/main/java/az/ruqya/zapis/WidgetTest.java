@@ -26,6 +26,9 @@ public class WidgetTest extends BroadcastReceiver {
                 org.json.JSONArray up = r.optJSONArray("upcoming");
                 if (up != null) for (int i = 0; i < up.length(); i++) { org.json.JSONObject x = up.getJSONObject(i); if (x.has("in_s")) x.put("at", System.currentTimeMillis() + x.getLong("in_s") * 1000L); }
                 if (!r.optBoolean("gone", false)) { Notify.prefs(ctx).edit().putString("token", "00000000-0000-4000-8000-000000000000").putString("url", "https://invalid.example").putString("key", "test-key-xx").apply(); Notify.schedule(ctx); }
+                // 30.11 check: «used_ago_s» = the app was last opened that many seconds ago (7 days without it stops the notices)
+                long ago = intent.getLongExtra("used_ago_s", -1);
+                if (ago >= 0) Notify.prefs(ctx).edit().putLong("used", System.currentTimeMillis() - ago * 1000L).apply();
                 Notify.apply(ctx, r);
             } catch (Throwable t) {
                 try { java.io.PrintWriter pw = new java.io.PrintWriter(new File(ctx.getFilesDir(), "notify_test.txt")); pw.println("error " + t); pw.close(); } catch (Exception ignored) { }

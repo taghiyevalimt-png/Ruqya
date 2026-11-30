@@ -70,6 +70,8 @@ jobs:
         run: grep -q '^PASS' contacts-${{ matrix.api }}.txt || { cat contacts-${{ matrix.api }}.txt 2>/dev/null; echo "::error::contacts import failed"; exit 1; }
       - name: Notifications — new booking, reminder on time, stop (owner 24.11)
         run: grep -q '^PASS' notify-${{ matrix.api }}.txt || { cat notify-${{ matrix.api }}.txt 2>/dev/null; echo "::error::notifications failed"; exit 1; }
+      - name: Notices stop by themselves after 7 days without opening the app (30.11)
+        run: grep -q '^PASS' notify-idle-${{ matrix.api }}.txt || { cat notify-idle-${{ matrix.api }}.txt 2>/dev/null; echo "::error::notices go on on a phone left alone"; exit 1; }
       - name: Notices at once with the app closed, quiet notices (owner 28.11)
         run: grep -q '^PASS' live-${{ matrix.api }}.txt || { cat live-${{ matrix.api }}.txt 2>/dev/null; echo "::error::instant notices failed"; exit 1; }
       - name: Day and week widgets (owner 23.11)

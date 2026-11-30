@@ -133,6 +133,26 @@ NE=$(adb shell "run-as $P sh -c 'cat files/notify_test.txt 2>/dev/null'" | tr -d
      && [ "$J1" -ge 1 ] && [ "$J2" = "0" ] && [ -z "$NE" ]; then echo "PASS: a new booking at once, the reminder on time by its alarm, nothing for a past session; gone stops the check"; else echo "FAIL"; fi
 } > "notify-$API.txt"
 cat "notify-$API.txt"
+# 30.11: a phone left alone — the app not opened for 8 days (its page signs out only while it runs): the notices stop by
+# themselves (nothing shown, the check unscheduled, the token forgotten); opened again: counted from then.
+NI=$(printf '%s' '{"remind_min":1,"on_new":true,"news":[{"id":"n-idle","text":"TEST IDLE — must not show"}],"upcoming":[]}' | base64 -w0)
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$NI' --el used_ago_s 691200" > /dev/null
+sleep 4
+NI1=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -c "TEST IDLE" || true)
+JI=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -c "$JP" || true)
+TI=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -c 'name="token"' || true)
+# the same with the app opened a minute ago: shown (the rule does not stop a phone in use)
+NU=$(printf '%s' '{"remind_min":1,"on_new":true,"news":[{"id":"n-used","text":"TEST USED"}],"upcoming":[]}' | base64 -w0)
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$NU' --el used_ago_s 60" > /dev/null
+sleep 4
+NU1=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -c "TEST USED" || true)
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)' --el used_ago_s 0" > /dev/null
+sleep 2
+{ echo "notifications after 8 days without opening the app (API $API)"
+  echo "idle: shown $NI1, check scheduled $JI, token kept $TI; in use: shown $NU1"
+  if [ "$NI1" = "0" ] && [ "$JI" = "0" ] && [ "$TI" = "0" ] && [ "$NU1" -ge 1 ]; then echo "PASS: 7 days without the app stop the notices on the phone itself; a phone in use still gets them"; else echo "FAIL"; fi
+} > "notify-idle-$API.txt"
+cat "notify-idle-$API.txt"
 # 28.11 (owner): notices at once with the app closed. LiveService keeps a WebSocket to the server and shows each broadcast
 # on the device's channel at once. (1) A stand-in server on this computer (android/test-live.py, reached from the
 # emulator as 10.0.2.2) answers the join and broadcasts a notice, the same one again (shown once) and a quiet one.
