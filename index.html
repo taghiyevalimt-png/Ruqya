@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-t/BNyO9iE2BesnbRMz9qZKgECFSMEJJlnVXo5bUbX6o='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-r9Uwz49QSKmvFRKiK9myZUnd1ctYb7Bg3j57YDurcaI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1178,6 +1178,7 @@ button:active,.chip:active,.wd:active,.pbtn:active,a.link:active{transform:scale
 .daynav.withsw>.icon-btn{width:38px;height:38px;flex:none}
 .daynav.withsw .label .dt{font-size:27px}
 .daynav.withsw .dlab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.daynav .label .wk.lc{text-transform:none;letter-spacing:0;font-weight:700}
 .daynav.withsw .dlab .label{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .daynav.withsw .dsub{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:2px}
 .regvis{display:block;width:100%;margin-top:10px;font-size:14px}   /* 29.11: «Kimlər görünsün» under the Qeydiyyat table */
@@ -1227,7 +1228,7 @@ html .overlay.parked,html .overlay.parked .sheet{-webkit-animation:none!importan
 .vsw2 button{min-width:46px!important;min-height:40px!important;padding:0 10px!important;display:flex;align-items:center;justify-content:center}
 .vsw2 button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:340px){.daynav.withsw .label .cv{display:none}}
-@media (max-width:374px){.vsw2{gap:2px;padding:2px}.vsw2 button{min-width:40px!important;padding:0 5px!important}.vsw2 button svg{width:20px;height:20px}}
+@media (max-width:399px){.vsw2{gap:2px;padding:2px}.vsw2 button{min-width:40px!important;padding:0 5px!important}.vsw2 button svg{width:20px;height:20px}}
 @media (max-width:340px){.vsw2 button{min-width:35px!important;padding:0 4px!important}.vsw2 button svg{width:19px;height:19px}.daynav.withsw{gap:6px}}   /* 29.11: 320 px — the date gets 15 px more */
 .onlh{display:flex;align-items:center;gap:6px;margin:2px 2px 8px}.onlh svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chip{text-overflow:clip}
@@ -2474,7 +2475,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261129195250";
+var APP_VERSION="20261130074432";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4038,14 +4039,16 @@ var fitMem={},fitMemN=0;
 function fitKey(top){return top.__h==null?"":window.innerWidth+"|"+(document.fonts&&document.fonts.status||"")+"|"+(isNight()?1:0)+"|"+top.__h}
 function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.withsw .label .dt"))}
 function fitNav(top){if(!top)return;var key=fitKey(top),m=key&&fitMem[key];
-  if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two")});return}}
+  if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two");if(v[3])e.classList.add("lc");else e.classList.remove("lc")});return}}
   fitNav0(top);
-  if(key){if(++fitMemN>80){fitMem={};fitMemN=1}fitMem[key]=fitEls(top).map(function(e){return[e.style.fontSize,e.style.letterSpacing,e.classList.contains("two")]})}}
+  if(key){if(++fitMemN>80){fitMem={};fitMemN=1}fitMem[key]=fitEls(top).map(function(e){return[e.style.fontSize,e.style.letterSpacing,e.classList.contains("two"),e.classList.contains("lc")]})}}
 function fitNav0(top){fitTop(top);var lb=top.querySelector(".withsw .label"),dt=lb&&lb.querySelector(".dt");if(!dt)return;
   dt.style.fontSize="";var cv=lb.querySelector(".cv");if(!cv||!cv.offsetWidth)cv=dt;var over=function(){return cv.getBoundingClientRect().right>lb.getBoundingClientRect().right-1.5};
   var f=parseFloat(getComputedStyle(dt).fontSize)||27;
   /* 29.11: guessed from the measured overflow first (one measuring), then corrected by 1 px steps */
-  if(over()){var w=cv.getBoundingClientRect(),room=lb.getBoundingClientRect().right-1.5-w.left;if(w.width>0&&room>0){f=Math.max(13,Math.floor(f*room/w.width));dt.style.fontSize=f+"px"}}
+  /* 30.11 (bug hunt): the guess measured the ▼ alone, not the date with it — a ▼ just 2 px too far made the date 13 px */
+  if(over()){var db=dt.getBoundingClientRect(),fix=cv.getBoundingClientRect().right-db.right,room=lb.getBoundingClientRect().right-1.5-db.left-fix;   /* the ▼ keeps its size: only the date scales */
+    if(db.width>0&&room>0){f=Math.max(13,Math.floor(f*room/db.width));dt.style.fontSize=f+"px"}}
   while(f>13&&over()){f-=1;dt.style.fontSize=f+"px"}}
 /* 24.11 (owner: «some words are not fully seen on the buttons»): a chip or a date line too long for its place gets a
    smaller font (down to 10 px), never «…»; the spaced-out weekday first loses its spacing */
@@ -4060,8 +4063,13 @@ window.addEventListener("resize",function(){placeFab(true)});
 function fitTop(top){if(!top)return;
   /* the weekday line on its own: only when the weekday itself is wider than its place */
   var wks=top.querySelectorAll(".daynav .label .wk");
-  for(var i=0;i<wks.length;i++){var w=wks[i];w.style.letterSpacing="";w.style.fontSize="";if(w.scrollWidth<=w.clientWidth+1)continue;w.style.letterSpacing=".03em";
-    var wf=parseFloat(getComputedStyle(w).fontSize)||11,k=0;while(k++<10&&wf>7.5&&w.scrollWidth>w.clientWidth+1){wf-=0.5;w.style.fontSize=wf+"px"}if(w.scrollWidth>w.clientWidth+1)w.style.letterSpacing="0"}
+  /* 30.11 (bug hunt): «ÇƏRŞƏNBƏ AXŞAMI» / «BAZAR ERTƏSİ» in spaced capitals went down to 7.5 px (unreadable) even on a
+     375 px iPhone; the capitals now stop at 9.5 px, then the weekday is written in ordinary letters (much narrower),
+     from 12 px down to 8.5 px; smaller only if even that does not fit */
+  for(var i=0;i<wks.length;i++){var w=wks[i],big=function(){return w.scrollWidth>w.clientWidth+1};w.style.letterSpacing="";w.style.fontSize="";w.classList.remove("lc");if(!big())continue;w.style.letterSpacing=".03em";
+    var wf=parseFloat(getComputedStyle(w).fontSize)||11,k=0;while(k++<10&&wf>9.5&&big()){wf-=0.5;w.style.fontSize=wf+"px"}
+    if(big())w.style.letterSpacing="0";
+    if(big()){w.classList.add("lc");w.style.letterSpacing="";wf=12;w.style.fontSize=wf+"px";k=0;while(k++<12&&wf>7.5&&big()){wf-=0.5;w.style.fontSize=wf+"px"}}}
   /* a chip: first on two lines («Прошлая / неделя»), then a little smaller if a word is still too long */
   /* 29.11 (smoothness): all chips reset, then measured together; only the ones still too long are made smaller */
   var cs=[].slice.call(top.querySelectorAll(".chip,.tdy"));
