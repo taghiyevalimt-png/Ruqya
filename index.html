@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-INJqoPW/BSvV/hl+sNPvEXZ10YndIcG/gcpikSu/SQA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-/MAfebbTFqpJ9mO7zNYnOKTCmR9E3wPYNK6S4vD7+jQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2475,7 +2475,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261130112413";
+var APP_VERSION="20261130122735";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3367,8 +3367,9 @@ var NATIVE=(function(){try{return window.RuqyaApp&&typeof window.RuqyaApp.setWid
 var wTimer=null,wLast="",wLastT=0;
 /* the Android window (status bar, the colour behind the page at start) follows the chosen look */
 try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(e){}
-/* notices on the Android app: a phone that turned them on before re-arms its check at every start (it stops by itself when they are off) */
-try{var ntk=localStorage.getItem("ruqya.ntok");if(ntk&&NATIVE&&typeof NATIVE.notifyConfig==="function")NATIVE.notifyConfig(JSON.stringify({on:true,token:ntk,url:SB_URL,key:SB_KEY}))}catch(e){}
+/* notices on the Android app: a phone that turned them on before re-arms its check at every start (it stops by itself when they are off);
+   30.11: only while a session is kept — a signed-out phone shows no patient names */
+try{var ntk=localStorage.getItem("ruqya.ntok");if(ntk&&localStorage.getItem(SB_TOKEN)&&NATIVE&&typeof NATIVE.notifyConfig==="function")NATIVE.notifyConfig(JSON.stringify({on:true,token:ntk,url:SB_URL,key:SB_KEY}))}catch(e){}
 function widgetSoon(){if(!NATIVE)return;clearTimeout(wTimer);wTimer=setTimeout(pushWidget,1500)}
 function pushWidget(){
   if(!NATIVE)return;
@@ -3650,6 +3651,7 @@ function idleOut(){
   dropCache();dropDraft();
   if(sb){try{sb.auth.signOut({scope:"local"}).then(null,function(){})}catch(e){}}
   idled=true;clearTimeout(msgTimer);
+  ntfOff();   /* 30.11: a lost phone stops showing patients in its notices too (they come back by themselves at the next sign-in) */
   if(auth.user)signedOut();
   auth.msg=IDLE_12H?L("12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun."):L("7 gün istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.");render();
   return true;
@@ -3662,6 +3664,9 @@ window.addEventListener("storage",function(e){
 /* Everything that must happen on sign-out, with or without internet. */
 function signedOut(){
   if(!idled)keepTyping();   /* 25.11: the sign-in ran out with a booking form open: its typing is kept (it was lost) */
+  /* 30.11: every sign-out (also the automatic ones: 7 days unused, the sign-in could not be renewed) stops this device's
+     notices — «Çıxış» did, the others left the Android check running; ntfAuto turns them on again after signing in */
+  ntfOff();marks={};marksT=0;
   dropCache();tabForget();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;regT=0;ntfAutoDone=false;
   wLast="";if(NATIVE){try{NATIVE.setWidgetData('{"out":1,"l":"'+LANG+'"}');wLast='{"out":1,"l":"'+LANG+'"}'}catch(e){}}
   stopSync();hideSheet();auth.msg="";byId("main").innerHTML="";byId("top").innerHTML="";render();
