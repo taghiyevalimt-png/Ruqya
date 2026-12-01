@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-IgH7yzOC36bBxwsY1YDYwfVSeh6yrs5mSim8VO0Wkzo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-m43LMwzOVkAb1dSYk2u3BbLgKXrW5cx8q+MWiOvJ5Sg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1234,6 +1234,8 @@ html .overlay.parked,html .overlay.parked .sheet{-webkit-animation:none!importan
 .chip{text-overflow:clip}
 .chip.two{text-align:center;white-space:normal!important;line-height:1.08;overflow-wrap:normal;word-break:normal;padding-top:4px;padding-bottom:4px}
 .daynav.withsw .label .dt{font-size:27px;font-size:min(27px,6.9vw)}
+/* owner 01.12: today's date at the top is outlined in red (a shadow, not a border: no layout shift, follows the rounding; as wide as the text) */
+.daynav button.label.istoday{box-shadow:0 0 0 2px #e53935;-webkit-box-shadow:0 0 0 2px #e53935;flex:0 1 auto;margin-right:auto}
 
 /* ============ 24.11 (evening, owner): «Gecə» — the default look. An evening room: deep blue-grey walls #303147,
    buttons in dusk blue #405577 (#596F9A, #8589AC lighter), the darkest #101115 for depth, warm cream text and one
@@ -2475,7 +2477,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261201061052";
+var APP_VERSION="20261201101148";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4059,7 +4061,7 @@ function navHtml(title,small,sw,noTdy){
   return '<div class="daynav'+(sw?' withsw':'')+'">'+
     '<button class="icon-btn" data-act="shift" data-n="-1" aria-label="'+L("Geri")+'">‹</button>'+(sw?'<div class="dlab">':'')+
     /* Design 3.0: «ÇƏRŞƏNBƏ AXŞAMI» small and gold above, «24 noyabr» big (the text stays «Çərşənbə axşamı, 24 noyabr») */
-    L('<button class="label" data-act="month" aria-label="Ayı aç, tarix seç">').replace('class="label"','class="label"'+(sw?' data-d="'+ui.date+'"':''))+(function(){var k=String(title).indexOf(", ");return k>0?'<span class="wk">'+esc(title.slice(0,k))+'<span class="cm">, </span></span><span class="dt">'+esc(title.slice(k+2))+'</span>':esc(title)})()+'<span class="cv">▼</span>'+(sw?'':'<small>'+esc(small)+'</small>')+'</button>'+
+    L('<button class="label" data-act="month" aria-label="Ayı aç, tarix seç">').replace('class="label"','class="label'+(ui.date===today?' istoday" aria-current="date"':'"')+(sw?' data-d="'+ui.date+'"':''))+(function(){var k=String(title).indexOf(", ");return k>0?'<span class="wk">'+esc(title.slice(0,k))+'<span class="cm">, </span></span><span class="dt">'+esc(title.slice(k+2))+'</span>':esc(title)})()+'<span class="cv">▼</span>'+(sw?'':'<small>'+esc(small)+'</small>')+'</button>'+
     /* owner 24.11: on the calendar the Təqvim / Siyahı switch stands on the right of the date; «Bugün» goes under the date */
     /* owner 29.11: on the bookings screen no «Bugün» at all — neither the word under today's date nor the button;
        the year of another year stays (small); the month window (▼) leads back to today */
