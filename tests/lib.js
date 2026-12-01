@@ -125,13 +125,32 @@ const DBCHECK = {
   registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
 };
 const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
+function rtServe(ws, ctl) {
+  const out = (m) => { try { ws.send(JSON.stringify(m)); } catch (e) {} };
+  ctl.rtJoined = false;
+  ws.onMessage((raw) => {
+    let m; try { m = JSON.parse(String(raw)); } catch (e) { return; }
+    if (m.event === "phx_join") {
+      const pc = (((m.payload || {}).config || {}).postgres_changes || []).map((b, i) => Object.assign({ id: 1000 + i }, b));
+      out({ topic: m.topic, event: "phx_reply", payload: { status: "ok", response: { postgres_changes: pc } }, ref: m.ref, join_ref: m.join_ref });
+      ctl.rtTopic = m.topic; ctl.rtIds = pc.map((b) => b.id); ctl.rtJoined = true;
+    } else if (m.event === "heartbeat" || m.event === "access_token") out({ topic: m.topic, event: "phx_reply", payload: { status: "ok", response: {} }, ref: m.ref });
+  });
+  const ty = (v) => typeof v === "number" ? "numeric" : typeof v === "boolean" ? "bool" : "text";
+  ctl.rt = (type, table, rec, old) => {
+    const r = rec || {}, o = old || {}, cols = Object.keys(Object.assign({}, o, r)).map((k) => ({ name: k, type: ty(r[k] != null ? r[k] : o[k]) }));
+    out({ topic: ctl.rtTopic, event: "postgres_changes", ref: null, payload: { ids: ctl.rtIds, data: { type, table, schema: "public", commit_timestamp: new Date().toISOString(), columns: cols, record: type === "DELETE" ? {} : r, old_record: type === "INSERT" ? {} : o, errors: null } } });
+  };
+}
 async function attach(context, db, ctl) {
   ctl.log = [];
   const send = (route, status, body, headers = {}) =>
     route.fulfill({ status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "*", ...headers }, body: body === undefined ? "" : JSON.stringify(body) });
   await context.route("https://fonts.googleapis.com/**", (r) => r.abort());
   await context.route("https://fonts.gstatic.com/**", (r) => r.abort());
-  try { await context.routeWebSocket(/supabase\.co/, (ws) => ws.close()); } catch (e) {}
+  // 01.12: a test may play the live line (opt.rt): the Phoenix protocol of Supabase Realtime, enough to join and to receive
+  // postgres_changes; ctl.rt(type, table, record, old) sends one change. Without opt.rt every WebSocket is closed (as before).
+  try { await context.routeWebSocket(/supabase\.co/, (ws) => { if (!ctl.rtOn) return ws.close(); rtServe(ws, ctl); }); } catch (e) {}
   await context.route(SB + "/**", async (route) => {
     const req = route.request(), url = new URL(req.url()), m = req.method();
     if (m === "OPTIONS") return send(route, 204);
@@ -283,7 +302,7 @@ async function open(who = OWNER, opt = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
-  const ctl = { uid: who };
+  const ctl = { uid: who, rtOn: !!opt.rt };
   await attach(context, db, ctl);
   const errors = [];
   if (who) {

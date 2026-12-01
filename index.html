@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-m43LMwzOVkAb1dSYk2u3BbLgKXrW5cx8q+MWiOvJ5Sg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-+5IFzvNirz4EGUaYqduUKKifZi/YxwGZAcd5gRkcTYE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2477,7 +2477,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261201101148";
+var APP_VERSION="20261201140519";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3502,12 +3502,22 @@ function sameName(n,except,role){
 /* S-05 (stability audit 18.11): a cash line whose write failed is taken back and its form opens again with what was
    typed (when no other window is open), so nothing looks saved when it is not and nothing typed is lost */
 function reopenForm(sh,vals){setTimeout(function(){if(sheet){flash(L("Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin."),true);return}openSheet(sh);afterPaint(function(){Object.keys(vals).forEach(function(k){var e=byId(k);if(e&&vals[k]!=null)e.value=vals[k]})})},0)}
-function db(q,onFail){dataGen++;apIdx=null;
+/* 01.12 (A5-10): rows deleted within the last minute — here (from the moment the delete is sent) or by a live DELETE */
+var delSeen={},delN=0;
+function delMark1(id,on){if(!id)return;if(!on){delete delSeen[id];return}
+  if(++delN>200){delN=0;var t0=Date.now();Object.keys(delSeen).forEach(function(k){if(t0-delSeen[k]>60000)delete delSeen[k]})}delSeen[id]=Date.now()}
+/* a row on the screen again (restored and reloaded) takes its changes as usual */
+function rtHas(t,id){var l={appts:state.appts,expenses:state.expenses,product_sales:state.products,products:state.catalog,breaks:state.breaks,stat_edits:state.statEdits,registrations:state.regs}[t];
+  if(!l)return true;for(var i=0;i<l.length;i++)if(l[i]&&l[i].id===id)return true;return false}
+function delRecent(id){return !!(psend[id]||delSeen[id]&&Date.now()-delSeen[id]<60000)}
+function delMark(q,on){try{if(!q||q.method!=="DELETE"||!q.url||!q.url.searchParams)return;
+  var m=/^(eq|in)\.\(?([^)]*)\)?$/.exec(q.url.searchParams.get("id")||"");if(m)m[2].split(",").forEach(function(id){delMark1(id.replace(/"/g,""),on)})}catch(e){}}
+function db(q,onFail){dataGen++;apIdx=null;delMark(q,true);
   /* The local copy is already updated; realtime confirms the change on every phone.
      onFail (bookings) puts the local copy back and keeps what was typed as a draft, so nothing looks saved
      when it is not and nothing typed is lost. */
   pending++;writes++;
-  var bad=function(){if(onFail){try{onFail()}catch(e){}}};
+  var bad=function(){delMark(q,false);if(onFail){try{onFail()}catch(e){}}};
   return q.then(function(r){
     pending--;
     if(r.error&&r.status===0){bad();unsaved();return}   /* no answer from the server (supabase-js reports it as status 0) */
@@ -3590,6 +3600,10 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   var t=pl.table,del=pl.eventType==="DELETE",row=del?pl.old:pl.new;
   if(!row||!row.id){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   if(!del&&pdel[row.id])return;   /* deleted here, waiting for «Geri al»: not put back by the server's echo */
+  /* 01.12 (A5-10): a late UPDATE about a row deleted a moment ago (here or on another phone) put it back on the screen;
+     a restore from the journal is an INSERT and still shows at once */
+  if(del)delMark1(row.id,true);else if(pl.eventType==="INSERT")delMark1(row.id,false);
+  else if(pl.eventType==="UPDATE"&&delRecent(row.id)&&!rtHas(t,row.id))return;
   if(t==="appts"){var od0=(appt(row.id)||{}).date||"",nd0=del?"":String(row.date||"");
     if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id)}else upsertBy(state.appts,mapAppt(row));
     /* 30.11: a booking older than the history's edge changed: the history (and its copy on the phone) is read again */
@@ -3845,7 +3859,12 @@ function reportErr(e,quiet){
   clearTimeout(errSendT);errSendT=setTimeout(sendErrs,3000);
   if(!quiet&&Date.now()-errT>5000){errT=Date.now();try{flash(L("Xəta baş verdi. Səhifəni yeniləyin; təkrarlansa, adminə deyin."),true)}catch(x){}}
 }
-window.addEventListener("error",function(ev){reportErr(ev&&ev.error||ev&&ev.message)});
+/* 01.12: an error of a script that is not the app's (a browser extension, a translator; the browser hides it as
+   «Script error.» without a file) is kept quietly in the error list — it showed the staff the red message for nothing */
+function foreignErr(ev){if(!ev)return false;var f=String(ev.filename||"");
+  if(!f)return !ev.error&&/^script error\.?$/i.test(String(ev.message||"").trim());
+  try{return f.indexOf(location.origin+"/")!==0}catch(e){return false}}
+window.addEventListener("error",function(ev){reportErr(ev&&ev.error||ev&&ev.message,foreignErr(ev))});
 window.addEventListener("unhandledrejection",function(ev){reportErr(ev&&ev.reason)});
 function errLog(){try{var lg=JSON.parse(localStorage.getItem("ruqya.errlog")||"[]");return Array.isArray(lg)?lg:[]}catch(e){return []}}
 /* S-06 (stability audit 2, 18.11): the errors of every phone in one place (table app_errors, read only by admins).
