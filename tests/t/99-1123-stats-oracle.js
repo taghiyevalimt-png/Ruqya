@@ -15,7 +15,10 @@
 //            specialist from sales to his patients (his own sales are always his patients'), a «Keçici» sale gives
 //            specialists nothing; «Məhsullar üzrə»: pieces per product (no sum since 24.11).
 const { open, check, OWNER, AGENT, SPEC, uuid } = require("../lib");
-module.exports = async () => {
+// 02.12: the same check can be moved in time (shift: whole weeks, so the weekdays stay) — 99-1202-stats-oracle-future.js
+// runs it over the New Year 2026→2027 and the leap February of 2028.
+async function run(shiftDays, clocks) {
+  const SH = shiftDays * 864e5;
   let seedN = 20261123; const rnd = () => { seedN = (seedN * 1103515245 + 12345) % 2147483648; return seedN / 2147483648; };
   const pick = (a) => a[Math.floor(rnd() * a.length)];
   const now0 = "2026-11-01T00:00:00Z";
@@ -33,12 +36,12 @@ module.exports = async () => {
   const ymd = (d) => d.toISOString().slice(0, 10);
   const appts = [];
   for (let i = 0; i < 700; i++) {
-    const day = new Date(Date.UTC(2026, 9, 20) + Math.floor(rnd() * 60) * 864e5);   // 20 Oct – 18 Dec
+    const day = new Date((Date.UTC(2026, 9, 20) + SH) + Math.floor(rnd() * 60) * 864e5);   // 20 Oct – 18 Dec
     const h = 8 + Math.floor(rnd() * 15), m = pick([0, 30]), dur = pick([30, 45, 60, 90, 90, 120]);
     const time = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
     // written up to 20 days before the session, sometimes after it (put into a past day), at any hour (UTC → Baku day)
     const wr = new Date(day.getTime() + (h - 4) * 36e5 - Math.floor(rnd() * 20 * 864e5) + (rnd() < 0.1 ? 3 * 864e5 : 0) - Math.floor(rnd() * 864e5));
-    const created = new Date(Math.max(Date.UTC(2026, 9, 25), Math.min(wr.getTime(), Date.UTC(2026, 11, 3, 19, 0))));
+    const created = new Date(Math.max((Date.UTC(2026, 9, 25) + SH), Math.min(wr.getTime(), (Date.UTC(2026, 11, 3, 19, 0) + SH))));
     const st = rnd() < 0.18 ? "cancel" : rnd() < 0.04 ? "noshow" : "wait";
     appts.push({ id: uuid(), reader_id: pick(readers).id, date: ymd(day), time, duration: dur, name: "P" + i, phone: "050" + i, price: 0, share: 0, status: st, note: "", settled: false,
       service: pick(svcs), confirmed: false, place: pick(places), follow: st === "cancel" && rnd() < 0.2 ? 3 : Math.floor(rnd() * 3), created_by: pick(authors), created_at: created.toISOString(), updated_at: created.toISOString() });
@@ -50,7 +53,7 @@ module.exports = async () => {
   const specs = [SPEC, ids[2]];
   const sales = [];
   for (let i = 0; i < 120; i++) {
-    const p = pick(prods), q = 1 + Math.floor(rnd() * 3), by = pick(sellers), d = new Date(Date.UTC(2026, 9, 28) + Math.floor(rnd() * 38) * 864e5);
+    const p = pick(prods), q = 1 + Math.floor(rnd() * 3), by = pick(sellers), d = new Date((Date.UTC(2026, 9, 28) + SH) + Math.floor(rnd() * 38) * 864e5);
     const isSpec = specs.includes(by), pat = isSpec ? by : rnd() < 0.5 ? pick(specs) : null;
     sales.push({ id: uuid(), date: ymd(d), product_id: p.id, qty: q, price: p.price, amount: Math.round(q * p.price * 100) / 100, names: p.name, created_by: by, patient_of: pat, created_at: d.toISOString() });
   }
@@ -119,7 +122,7 @@ module.exports = async () => {
   const eq = (a, b) => Math.abs(a - b) < 0.006;
   let checked = 0;
   // Mon evening; Thu 23:50 (last minute of a week); Fri 00:10 (a new week); the last evening and the first morning of a month
-  for (const clock of ["2026-11-23T15:30:00Z", "2026-11-26T19:50:00Z", "2026-11-26T20:10:00Z", "2026-12-03T19:40:00Z", "2026-12-03T20:20:00Z"]) {
+  for (const clock of clocks) {
     const s = await open(OWNER, { db: JSON.parse(JSON.stringify(db)), clock });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
@@ -191,4 +194,6 @@ module.exports = async () => {
     } finally { await s.close(); }
   }
   check(checked > 300, "rows compared: " + checked);
-};
+}
+module.exports = () => run(0, ["2026-11-23T15:30:00Z", "2026-11-26T19:50:00Z", "2026-11-26T20:10:00Z", "2026-12-03T19:40:00Z", "2026-12-03T20:20:00Z"]);
+module.exports.run = run;
