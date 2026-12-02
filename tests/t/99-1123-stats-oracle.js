@@ -17,7 +17,7 @@
 const { open, check, OWNER, AGENT, SPEC, uuid } = require("../lib");
 // 02.12: the same check can be moved in time (shift: whole weeks, so the weekdays stay) — 99-1202-stats-oracle-future.js
 // runs it over the New Year 2026→2027 and the leap February of 2028.
-async function run(shiftDays, clocks) {
+async function run(shiftDays, clocks, timezoneId) {
   const SH = shiftDays * 864e5;
   let seedN = 20261123; const rnd = () => { seedN = (seedN * 1103515245 + 12345) % 2147483648; return seedN / 2147483648; };
   const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -123,7 +123,7 @@ async function run(shiftDays, clocks) {
   let checked = 0;
   // Mon evening; Thu 23:50 (last minute of a week); Fri 00:10 (a new week); the last evening and the first morning of a month
   for (const clock of clocks) {
-    const s = await open(OWNER, { db: JSON.parse(JSON.stringify(db)), clock });
+    const s = await open(OWNER, { db: JSON.parse(JSON.stringify(db)), clock, timezoneId: timezoneId || "Asia/Baku" });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
       await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
