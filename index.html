@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-lfsfU1dxv1YN0r/HGjVVDBhY4oOWW6YpD6Z+nUH85Y4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-B8D4z6rG/fnpQz1p5BEz7O64OY5uFB21ks5Q17FQKXE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2477,7 +2477,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261202151536";
+var APP_VERSION="20261203083107";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3203,7 +3203,25 @@ function removeBy(list,id){edIdx=null;apIdx=null;dataGen++;for(var i=list.length
    migrations), so the twelve "is this column there?" requests at every load are gone. HAS stands in for their answer at
    the same places in the list below, so the numbering of the answers stays as it was. */
 var HAS=[{}];
+/* 03.12 (live logs 03.12: a phone waking up read the whole copy 28 times in 20 s): every start of a full load threw
+   the one on its way away, so on a slow line none finished and each next signal (online, back in the app, the live
+   line back, the minute tick) started another. A load asked for while one is on its way now waits for it and runs
+   once after it — what changed meanwhile still comes. A load older than 30 s (a line that never answers) or one of
+   another account does not hold the next one back. */
+var rfRun=null,rfNext=null,rfAt=0,rfUid="",rfAuthAt=0;
 function refresh(){
+  var uid=auth.user&&auth.user.id||"";
+  if(rfRun&&uid===rfUid&&Date.now()-rfAt<30000){if(!rfNext){var go1=function(){rfNext=null;return refreshGo()};rfNext=rfRun.then(go1,go1)}return rfNext}
+  return refreshGo();
+}
+function refreshGo(){
+  var p=refreshNow();rfRun=p;rfAt=Date.now();rfUid=auth.user&&auth.user.id||"";
+  var end=function(){if(rfRun===p)rfRun=null};p.then(end,end);return p;
+}
+/* 03.12: the sign-in token ran out a moment ago (a phone waking up, its clock a little off): the server answers 401;
+   the sign-in is renewed and the copy loaded again at once — not «no internet» for 15 seconds */
+function jwtGone(e){e=e||{};return e.code==="PGRST301"||e.code==="PGRST303"||/JWT/i.test(String(e.message||""))}
+function refreshNow(){
   if(!sb||!auth.user)return Promise.resolve();
   /* A save is still on its way: load afterwards, without spending traffic on a copy that would be thrown away. */
   if(pending){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,1500);return Promise.resolve()}
@@ -3214,7 +3232,10 @@ function refresh(){
   var setP=soft(function(){return sb.from("app_settings").select("id,value")}).then(null,function(){return undefined});
   return Promise.all([
     /* only the columns the app shows: price and share of specialists are closed to everyone but the database owner */
-    fetchAll(function(){return sb.from("readers").select("id,name,archived,created_at,color").order("created_at").order("id")}).then(null,function(){
+    /* 03.12: the list without colours only for a database that has no colour column (42703) — a lost answer or a
+       refused token is a failed load, not «no colours» (live 03.12: every specialist lost his colour until the next load) */
+    fetchAll(function(){return sb.from("readers").select("id,name,archived,created_at,color").order("created_at").order("id")}).then(null,function(e){
+      if(!noTable(e))throw e;
       return fetchAll(function(){return sb.from("readers").select("id,name,archived,created_at").order("created_at").order("id")})}),
     fetchAll(function(){return sb.from("appts").select("*").gte("date",from).order("date",{ascending:false}).order("id")}),
     Promise.resolve([]),   /* place of the old «services» table (not used); kept so the numbering of the answers stays */
@@ -3283,12 +3304,17 @@ function refresh(){
     if(wantNew&&pendingMe())wantNew=null;
     if(wantNew&&!sheet&&activeReaders().length&&state.staff[auth.user.id]){var wn=wantNew;wantNew=null;openSheet({type:"appt",id:null,pre:{date:wn}})}
     if(state.v2&&(!state.staff[auth.user.id]||(state.hasRole&&!state.roleSet[auth.user.id]&&!isAdmin()&&!(state.hasPriv&&state.wants[auth.user.id])))&&!sheet&&!auth.asked){auth.asked=true;openSheet({type:"me",first:true})}
-  },function(){
+  },function(e){
     if(my!==seq)return;
+    if(jwtGone(e)&&!offline&&Date.now()-rfAuthAt>60000){rfAuthAt=Date.now();
+      return sb.auth.refreshSession().then(function(x){if(my!==seq||!auth.user)return;if(x&&!x.error&&x.data&&x.data.session)return refreshGo();loadFail()},function(){if(my===seq)loadFail()})}
+    loadFail();
+  });
+  function loadFail(){
     flash(offline?L("İnternet yoxdur."):L("Qəbulları yükləmək olmadı. İnterneti yoxlayın."));
     /* Try again soon: on first start every few seconds, later once after a short pause (e.g. a phone just woke up). */
     clearTimeout(rtTimer);rtTimer=setTimeout(refresh,auth.loaded?15000:6000);
-  });
+  }
 }
 /* Cards that only show data are redrawn when data changes elsewhere; forms with typing in them are left alone. */
 function redrawCard(){
@@ -3721,7 +3747,7 @@ function signedOut(){
 }
 function stopSync(){
   if(rt&&sb){try{sb.removeChannel(rt)}catch(e){}rt=null}
-  state=blank();tabForget();regT=0;regWant="";ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;
+  state=blank();tabForget();regT=0;regWant="";ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;rfRun=null;rfNext=null;
 }
 
 function reader(id){for(var i=0;i<state.readers.length;i++)if(state.readers[i].id===id)return state.readers[i];return null}
