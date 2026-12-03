@@ -225,7 +225,8 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public int version() {
-            return 5;
+            // 6 (03.12.2026): the first version signed with the fixed release key; the page asks older ones to update
+            return 6;
         }
 
         /** [[name, phone], …] from the patients' list: added straight into the phone's contacts (after permission). */

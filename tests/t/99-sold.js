@@ -5,15 +5,17 @@
 const { open, check, AGENT, seed, uuid, bakuToday, R1, goDay } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
-  // a session that has ended: today 08:00–08:30 Baku when the test runs after 09:00 there, otherwise yesterday
-  const bakuHour = new Date(Date.now() + 4 * 3600e3).getUTCHours(), day = bakuHour >= 9 ? bakuToday(0) : bakuToday(-1);
+  // a session that has ended: 08:00–08:30 Baku on a fixed Wednesday, the app's clock at 12:00 that day
+  // (04.12: by the real clock the test chose «yesterday» before 09:00, and on a Friday night yesterday is in last
+  // week — not on the statistics screen, so the test failed by the hour it ran at)
+  const T0 = new Date("2026-12-02T12:00:00+04:00").getTime(), day = "2026-12-02";
   db.appts.push({ id: uuid(), reader_id: R1, date: day, time: "08:00", duration: 30, name: "Satış Pasiyent", phone: "050 444 55 66", price: 130, share: 0, status: "cancel", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 2, created_by: AGENT, created_at: now, updated_at: now });
-  const s = await open(AGENT, { db });
+  const s = await open(AGENT, { db, clock: T0 });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const row = () => s.db.appts.find((a) => a.name === "Satış Pasiyent");
     const block = async () => { await p.click('#tabs [data-tab="day"]'); await goDay(p, day);   /* 24.11 (later): no week strip any more — ‹ › to the day */ await p.waitForTimeout(400);   /* T6-02: before 09:00 on a Monday «yesterday» is in last week's strip */   /* T6-02: before 09:00 on a Monday «yesterday» is in last week's strip */ return p.evaluate(() => { const e = [...document.querySelectorAll("#cal .ev")].find((x) => /Satış Pasiyent/.test(x.textContent)); return e ? { cls: e.className, bg: getComputedStyle(e).backgroundColor } : null; }); };
-    const stats = async () => { await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="' + (day === bakuToday(0) ? "today" : "day") + '"]').catch(() => {}); await p.waitForTimeout(400); return (await p.textContent("#main")).replace(/\s+/g, " "); };
+    const stats = async () => { await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="' + "today" + '"]').catch(() => {}); await p.waitForTimeout(400); return (await p.textContent("#main")).replace(/\s+/g, " "); };
     const inCancelled = async () => { await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.waitForTimeout(400); return /Satış Pasiyent/.test(await p.textContent("#plist")); };
     const goldIn = async () => (await p.locator("#plist .card.sold").count()) === 1 && /Satış Pasiyent/.test(await p.textContent("#plist .card.sold"));
     const b0 = await block(), st0 = await stats();

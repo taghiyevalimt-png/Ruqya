@@ -5,7 +5,9 @@
 const { open, seed, OWNER, check } = require("../lib");
 module.exports = async () => {
   for (const [lang, scheme] of [["", "light"], ["ru", "dark"]]) for (const w of [320, 360, 375, 390]) {
-    const s = await open(OWNER, { db: seed(), lang, colorScheme: scheme, viewport: { width: w, height: 700 } });
+    // 04.12: the sizes below were measured on 30.11 («30 noyabr»); the week starts there so a longer month name
+    // («10 декабря») does not fail the test as soon as December comes (it fits at a smaller size, never cut)
+    const s = await open(OWNER, { db: seed(), lang, colorScheme: scheme, viewport: { width: w, height: 700 }, clock: new Date("2026-11-30T09:00:00+04:00").getTime() });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       const seen = {};
