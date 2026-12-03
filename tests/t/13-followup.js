@@ -28,7 +28,7 @@ module.exports = async () => {
     check((await p.locator('[data-act="follow"]').count()) === 3, "three follow-up buttons");
     const lbl = await p.textContent(".folbtns");
     check(/Birinci xatırlatma/.test(lbl) && /İkinci xatırlatma/.test(lbl) && /Satış edildi/.test(lbl), "button names: " + lbl);
-    const marks = async () => ((await p.textContent("#plist")).match(/✅/g) || []).length;
+    const marks = async () => ((await p.$$eval("#plist .card", (c) => c.map((x) => x.textContent).join(" "))).match(/✅/g) || []).length;   // 03.12: the cards only (the table above the list has ✅ in its header)
     for (const [n, want] of [[1, 1], [2, 2], [3, 3], [3, 2]]) {
       await p.click('[data-act="follow"][data-n="' + n + '"]'); await p.waitForTimeout(500);
       check(s.db.appts[0].follow === want, "follow " + want + " saved after pressing " + n);

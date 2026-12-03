@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-2xtZloMO0uAU2zNyd0Iq8DaoenMu9RhjZ6zul+8fTZo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-38J+DLREtPC0LbXB2SMMQJPWkEG6LcXLrpO/j0AS4bQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -198,6 +198,10 @@ button.wa:disabled{opacity:.4}
 .pfbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pfbar .pfbtn{min-height:40px;padding:0 16px}.pfbar .pfbtn.on{border-color:var(--gold);color:var(--ink)}
 .pfbar .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#fff;font-size:12px;line-height:20px;font-weight:700;margin-left:4px}
 .pfsum{flex:1 1 140px;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstat{margin:0 0 8px;overflow-x:auto}.cstat table{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.25}
+.cstat th,.cstat td{padding:3px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line-soft,rgba(0,0,0,.08))}
+.cstat thead th{font-weight:600;color:var(--muted);font-size:11px}.cstat tbody th{text-align:left;font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.cstat td .z{opacity:.35}.cstat tr.tot th,.cstat tr.tot td{font-weight:700;border-bottom:0}
 .pfchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.pfchips .chip{flex:0 0 auto}
 .card.compact.sold{border-left-color:#c9a227;background:linear-gradient(135deg,rgba(214,175,55,.30),rgba(214,175,55,.12))!important;box-shadow:0 0 0 1px rgba(201,162,39,.55) inset}
 .card.compact.sold .who b{color:#8a6a10}html.night .card.compact.sold .who b{color:#f0d27a}
@@ -2355,7 +2359,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Birinci xatırlatma":"Первое напоминание",
 "xatırlatma":"напоминание",
 "İkinci xatırlatma":"Второе напоминание",
-"Satış edildi":"Продажа сделана","Filtr":"Фильтр","Satış agentləri":"Агенты продаж","Səviyyə":"Уровень","Təmizlə":"Сбросить","Heç nə seçilməyibsə, hamısı göstərilir.":"Если ничего не выбрано, показываются все.","Filtrə uyğun heç nə yoxdur.":"По фильтру ничего не найдено.",
+"Satış edildi":"Продажа сделана","Filtr":"Фильтр","Etməyib":"Нет отметки","Satış agentləri":"Агенты продаж","Səviyyə":"Уровень","Təmizlə":"Сбросить","Heç nə seçilməyibsə, hamısı göstərilir.":"Если ничего не выбрано, показываются все.","Filtrə uyğun heç nə yoxdur.":"По фильтру ничего не найдено.",
 "Bunun üçün bazada 2026-11-follow.sql faylını bir dəfə işə salın.":"Для этого один раз запустите в базе файл 2026-11-follow.sql.",
 "Ləğv et (gəlmədi)":"Отменить (не пришёл)",
 "Səhvən yazılıb — tamamilə sil":"Записан по ошибке — удалить совсем",
@@ -2483,7 +2487,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261203093723";
+var APP_VERSION="20261203105440";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3819,8 +3823,8 @@ var ICO={tel:'<svg viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0
   /* owner 28.11: «onlayn» — a phone with waves */
   online:'<svg viewBox="0 0 24 24"><path d="M5.6 5h2.7l1.3 3.5-1.8 1.1a9.5 9.5 0 0 0 4.5 4.5l1.1-1.8 3.5 1.3v2.7a1.8 1.8 0 0 1-2 1.8A14.5 14.5 0 0 1 3.8 7a1.8 1.8 0 0 1 1.8-2z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/></svg>'};
 function icoBtn(tag,attrs,name,ico,cls){return '<'+tag+' class="'+(cls||"link")+' ico" '+attrs+' aria-label="'+esc(name)+'" title="'+esc(name)+'">'+ICO[ico]+'</'+tag+'>'}
-function phoneLinks(phone,a,cls){
-  var tel=String(phone||"").replace(/[^\d+]/g,""),wa=waLink(phone,""),c=cls||"link",h="";
+function phoneLinks(phone,a,cls,waText){
+  var tel=String(phone||"").replace(/[^\d+]/g,""),wa=waLink(phone,waText||""),c=cls||"link",h="";
   if(tel.replace(/\D/g,"").length>=5)h+=icoBtn("a",'href="tel:'+esc(tel)+'"',L("Zəng"),"tel",c);
   if(wa)h+=icoBtn("a",'href="'+esc(wa)+'" target="_blank" rel="noopener"',"WhatsApp","wa",c);
   var wt=a&&a.status!=="cancel"&&!ended(a)?waLink(phone,remindText(a)):"";
@@ -5441,8 +5445,22 @@ function expenseForm(){
 var FOLLOW=[[1,"Birinci xatırlatma"],[2,"İkinci xatırlatma"],[3,"Satış edildi"]];
 /* a cancelled patient's card has the same row as the patient card: new booking, call, WhatsApp
    (shown even when the number cannot be dialled, then greyed out, so the row always looks the same) */
+/* 03.12 (owner): the WhatsApp button of a cancelled booking opens the chat with this message ready */
+function missText(){return LANG==="ru"?"Здравствуйте, как вы? Пишем вам из центра «Ruqyaçı Sağlamlıq Mərkəzi». Надеемся, что вы хорошо себя чувствуете и у вас всё в порядке. В прошлый раз вы не смогли прийти на сеанс — если хотите, мы можем назначить вам встречу на другое удобное время. Всегда к вашим услугам.":"Salam, necəsiniz? Ruqyaçı Sağlamlıq Mərkəzindən yazırıq, ümid edirik ki, özünüzü yaxşı hiss edirsiniz və işləriniz qaydasındadır. Keçən dəfə seansa qatıla bilməmişdiniz - arzu etsəniz, sizin üçün uyğun başqa bir vaxta yenidən görüş təyin edə bilərik. Xidmətinizdəyik."}
+/* 03.12 (owner): at the top of «Ləğv olunanlar», small: per agent (who wrote the booking) how many have ✅, ✅✅,
+   ✅✅✅ «Satış edildi» and how many have no mark yet — over the list as shown (search and filter applied) */
+function cancelStats(list){
+  var g={},tot=[0,0,0,0];
+  list.forEach(function(a){var k=a.by||"",o=g[k]||(g[k]=[0,0,0,0]),n=lvlOf(a);var i=n>=1&&n<=3?n:0;o[i]++;tot[i]++});
+  var ks=Object.keys(g).sort(function(x,y){var dx=g[x][0]+g[x][1]+g[x][2]+g[x][3],dy=g[y][0]+g[y][1]+g[y][2]+g[y][3];return dy-dx||String(state.staff[x]||"").localeCompare(String(state.staff[y]||""))});
+  if(!ks.length)return "";
+  var ck=OLDAND?"+":"\u2705",cell=function(v){return '<td class="num">'+(v||'<span class="z">0</span>')+'</td>'};
+  var row=function(nm,o,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+esc(nm)+'</th>'+cell(o[1])+cell(o[2])+cell(o[3])+cell(o[0])+'</tr>'};
+  return '<div class="cstat"><table><thead><tr><th scope="col">'+L("Agent")+'</th><th scope="col">'+ck+'</th><th scope="col">'+ck+ck+'</th><th scope="col">'+ck+ck+ck+'</th><th scope="col">'+L("Etməyib")+'</th></tr></thead><tbody>'+
+    ks.map(function(k){return row(k?(state.staff[k]||L("Adsız istifadəçi")):"—",g[k])}).join("")+(ks.length>1?row(L("Cəmi"),tot,"tot"):"")+'</tbody></table></div>';
+}
 function cancelContact(a){
-  var tel=String(a.phone||"").replace(/[^\d+]/g,""),wa=waLink(a.phone,"");
+  var tel=String(a.phone||"").replace(/[^\d+]/g,""),wa=waLink(a.phone,missText());
   return '<div class="btns ccontact"><button class="primary" data-act="repeat" data-id="'+esc(pkey(a))+'">'+L("Yeni qəbul yaz")+'</button>'+
     (tel.replace(/\D/g,"").length>=5?'<a class="wa" href="tel:'+esc(tel)+'">'+L("Zəng")+'</a>':'<button class="wa" disabled>'+L("Zəng")+'</button>')+
     (wa?'<a class="wa" href="'+esc(wa)+'" target="_blank" rel="noopener">Wp</a>':'<button class="wa" disabled>Wp</button>')+'</div>';
@@ -5566,13 +5584,13 @@ function cancelList(){
   var Q=qPrep(ui.q);
   /* 03.12 (owner): «Satış edildi» (✅✅✅) stays in the list, in gold — it used to vanish from it */
   var all=state.appts.filter(function(a){return (gone(a)||a.sold)&&mineOnly(a.readerId)&&qMatch(Q,a.name,a.phone)});
-  var arr=all.filter(function(a){return pfAppt(a,true)}).sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)}).slice(0,300);
+  var shown=all.filter(function(a){return pfAppt(a,true)}),arr=shown.slice().sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)}).slice(0,300);
   if(!arr.length)return all.length?pfNone():'<div class="empty">'+L("Son iki ayda ləğv olunan qəbul yoxdur.")+'</div>';
-  return '<p class="hint small">'+L("Son iki ayın ləğv olunan qəbulları göstərilir.")+'</p>'+arr.map(function(a){
+  return cancelStats(shown)+'<p class="hint small">'+L("Son iki ayın ləğv olunan qəbulları göstərilir.")+'</p>'+arr.map(function(a){
     var r=reader(a.readerId),wb=state.staff[a.by]||(a.by?L("Adsız istifadəçi"):"");
     return '<div class="card compact '+(a.sold?'sold':'cancel')+'"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+esc(fmtDay(a.date))+'</small></div>'+
       '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+folMark(a)+esc(a.name)+'</b><span class="num">'+[a.sold?L("Satış edildi"):"",a.phone,r?r.name:"",wb?L("Yazdı: ")+wb:""].filter(function(x){return x}).map(esc).join(" · ")+'</span></button></div>'+
-      '<div class="links">'+phoneLinks(a.phone,null)+(canEdit(a)&&!a.sold?'<button class="link" data-act="status" data-id="'+esc(a.id)+L('" data-st="wait">Geri qaytar</button>'):'')+'</div></div>';
+      '<div class="links">'+phoneLinks(a.phone,null,"",missText())+(canEdit(a)&&!a.sold?'<button class="link" data-act="status" data-id="'+esc(a.id)+L('" data-st="wait">Geri qaytar</button>'):'')+'</div></div>';
   }).join("");
 }
 /* Owner 18.11: patients' names and numbers into the phone's contacts — everybody at once or one patient.

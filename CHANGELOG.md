@@ -1,3 +1,13 @@
+# CHANGELOG — 03.12.2026 (после обеда): статистика в «Ləğv olunanlar», готовое сообщение WhatsApp
+
+- **Маленькая таблица над списком «Ləğv olunanlar»**: по агентам (кто записал), сколько записей с ✅, ✅✅,
+  ✅✅✅ «Satış edildi» и сколько ещё без отметки («Etməyib»), строка «Cəmi». Считает то, что показано в списке
+  (с поиском и фильтром), мелким шрифтом.
+- **WhatsApp в «Ləğv olunanlar»** (в списке и в окне отменённой записи) открывает чат с готовым сообщением владельца:
+  «Salam, necəsiniz? Ruqyaçı Sağlamlıq Mərkəzindən yazırıq…». В русском интерфейсе — тот же текст по-русски (как
+  «Qayıtmayanlar»).
+- Тест 99-1203-cancel-stats.js.
+
 # CHANGELOG — 03.12.2026 (день): фильтр в «Pasiyentlər», «Satış edildi» остаётся в «Ləğv olunanlar»
 
 - **Кнопка «Filtr» в каждом блоке** «Pasiyentlər» (Pasiyentlər, Mənim, Ləğv olunanlar, Təsdiq, Qayıtmayanlar). Окно
