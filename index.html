@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-HuJ6QMr6ZTeqdIE/O/1JJHxxujvrrpI3PPEWr1YyTt8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-CqQuiI/ky6I8bJZ9aKk+JtVRZQt3r7xMIgHsAN0AHBw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -705,6 +705,10 @@ html.lite .ev::before{display:none}
 .cellb.edited,.stt .edited{color:var(--accent);font-weight:700}
 .cellb.edited::after,.stt span.edited::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-left:4px;vertical-align:2px}
 /* Opening: the logo rests on the app's own background, then the app fades softly in. */
+#mustupd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,16,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#mustupd .mu{max-width:420px;width:100%;background:var(--bg,#efe6d8);color:var(--ink,#2b211b);border-radius:24px;padding:24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#mustupd h2{margin:0 0 10px;font-size:22px}#mustupd p{margin:0 0 12px;font-size:16px;line-height:1.4}#mustupd ol{margin:0 0 18px;padding-left:20px;font-size:14px;line-height:1.45}
+#mustupd .primary{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:16px;font-size:17px;font-weight:700}
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   background:var(--bg);pointer-events:none;transition:opacity .9s var(--ease),visibility 0s linear .9s}
 #splash img{width:128px;height:128px;image-rendering:auto;animation:spIn 1.3s var(--ease) .1s both,spGlow 2.6s ease-in-out 1.4s infinite;filter:drop-shadow(0 10px 26px rgba(214,178,94,.22))}
@@ -2365,7 +2369,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Birinci xatırlatma":"Первое напоминание",
 "xatırlatma":"напоминание",
 "İkinci xatırlatma":"Второе напоминание",
-"Satış edildi":"Продажа сделана","Filtr":"Фильтр","Ayrıca":"Отдельно","Ayrıca kopyala":"Копировать отдельно","Bu cədvəldə ayrıca kopyalanacaq sətir yoxdur.":"В этой таблице нет строк для отдельного копирования.","Ləğv olunanlar — agentlər üzrə":"Отменённые — по агентам","Adminlər":"Админы","Cəmi {n} ləğv olunan qəbul.":"Всего отменённых записей: {n}.","Ləğv olunan qəbul yoxdur.":"Отменённых записей нет.","Daha çox göstər":"Показать ещё","Köhnə ləğv olunanlar yüklənir…":"Загружаются старые отменённые…","Köhnə ləğv olunanları yükləmək olmadı. Yenidən cəhd edilir…":"Не удалось загрузить старые отменённые. Пробуем снова…","Etməyib":"Нет отметки","Satış agentləri":"Агенты продаж","Səviyyə":"Уровень","Təmizlə":"Сбросить","Heç nə seçilməyibsə, hamısı göstərilir.":"Если ничего не выбрано, показываются все.","Filtrə uyğun heç nə yoxdur.":"По фильтру ничего не найдено.",
+"Satış edildi":"Продажа сделана","Filtr":"Фильтр","Yeni versiya lazımdır":"Нужна новая версия","İşləməyə davam etmək üçün tətbiqin yeni versiyasını quraşdırmalısınız.":"Вам необходимо установить новую версию, чтобы вы могли продолжать работать.","«Yenilə» düyməsini basın — yeni fayl yüklənəcək.":"Нажмите «Обновить» — скачается новый файл.","Köhnə tətbiqi silin (yalnız bu dəfə; yazılar itmir).":"Удалите старое приложение (только в этот раз; записи не пропадут).","Yüklənmiş Ruqya.apk faylını açıb quraşdırın və yenidən daxil olun.":"Откройте скачанный файл Ruqya.apk, установите и войдите снова.","Ayrıca":"Отдельно","Ayrıca kopyala":"Копировать отдельно","Bu cədvəldə ayrıca kopyalanacaq sətir yoxdur.":"В этой таблице нет строк для отдельного копирования.","Ləğv olunanlar — agentlər üzrə":"Отменённые — по агентам","Adminlər":"Админы","Cəmi {n} ləğv olunan qəbul.":"Всего отменённых записей: {n}.","Ləğv olunan qəbul yoxdur.":"Отменённых записей нет.","Daha çox göstər":"Показать ещё","Köhnə ləğv olunanlar yüklənir…":"Загружаются старые отменённые…","Köhnə ləğv olunanları yükləmək olmadı. Yenidən cəhd edilir…":"Не удалось загрузить старые отменённые. Пробуем снова…","Etməyib":"Нет отметки","Satış agentləri":"Агенты продаж","Səviyyə":"Уровень","Təmizlə":"Сбросить","Heç nə seçilməyibsə, hamısı göstərilir.":"Если ничего не выбрано, показываются все.","Filtrə uyğun heç nə yoxdur.":"По фильтру ничего не найдено.",
 "Bunun üçün bazada 2026-11-follow.sql faylını bir dəfə işə salın.":"Для этого один раз запустите в базе файл 2026-11-follow.sql.",
 "Ləğv et (gəlmədi)":"Отменить (не пришёл)",
 "Səhvən yazılıb — tamamilə sil":"Записан по ошибке — удалить совсем",
@@ -2493,7 +2497,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261203205423";
+var APP_VERSION="20261203210152";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3435,6 +3439,23 @@ function loadOldVisits(sh,p){
 /* ---------- Android home-screen widget ---------- */
 var NATIVE=(function(){try{return window.RuqyaApp&&typeof window.RuqyaApp.setWidgetData==="function"?window.RuqyaApp:null}catch(e){return null}})();
 var wTimer=null,wLast="",wLastT=0;
+/* 03.12 (owner): the Android app older than version 6 (before the fixed signing key) shows, on every start, a window
+   that cannot be closed: «install the new version to go on working» with «Yenilə» — the link downloads the new APK.
+   This one time the old app has to be removed first (Android installs an update only with the same signing key);
+   from version 6 on, updates install over the old one. Only in the Android app (its «RuqyaApp» browser mark). */
+var APK_MIN=6,APK_URL="https://github.com/taghiyevalimt-png/Ruqya/releases/latest/download/Ruqya.apk";
+function apkVer(){try{var b=window.RuqyaApp;return b&&typeof b.version==="function"?(+b.version()||0):0}catch(e){return 0}}
+function apkGate(){
+  if(!/RuqyaApp/.test(navigator.userAgent||"")||apkVer()>=APK_MIN||byId("mustupd"))return;
+  var d=document.createElement("div");d.id="mustupd";d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","mu-t");
+  d.innerHTML='<div class="mu"><h2 id="mu-t">'+L("Yeni versiya lazımdır")+'</h2><p>'+L("İşləməyə davam etmək üçün tətbiqin yeni versiyasını quraşdırmalısınız.")+'</p>'+
+    '<ol class="hint"><li>'+L("«Yenilə» düyməsini basın — yeni fayl yüklənəcək.")+'</li><li>'+L("Köhnə tətbiqi silin (yalnız bu dəfə; yazılar itmir).")+'</li><li>'+L("Yüklənmiş Ruqya.apk faylını açıb quraşdırın və yenidən daxil olun.")+'</li></ol>'+
+    '<a class="primary" id="mu-go" href="'+APK_URL+'">'+L("Yenilə")+'</a></div>';
+  document.body.appendChild(d);
+  var app=document.querySelector(".app");if(app)try{app.setAttribute("aria-hidden","true");app.inert=true}catch(e){}
+  try{byId("mu-go").focus()}catch(e){}
+}
+setTimeout(apkGate,0);
 /* the Android window (status bar, the colour behind the page at start) follows the chosen look */
 try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(e){}
 /* notices on the Android app: a phone that turned them on before re-arms its check at every start (it stops by itself when they are off);
