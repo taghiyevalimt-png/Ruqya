@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-38J+DLREtPC0LbXB2SMMQJPWkEG6LcXLrpO/j0AS4bQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-whmq9DyzkYkqZXX50/w5Q3bJy89eNWSrosgE1Y07fzw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2487,7 +2487,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261203105440";
+var APP_VERSION="20261203122226";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -5483,7 +5483,8 @@ function pfRead(){try{var o=JSON.parse(localStorage.getItem("ruqya.pf")||"null")
 function pfSave(){try{var f=ui.pf;localStorage.setItem("ruqya.pf",JSON.stringify({r:Object.keys(f.r),a:Object.keys(f.a),l:Object.keys(f.l).map(Number)}))}catch(e){}}
 /* only what can still be chosen counts (a specialist archived or a person no longer an agent drops out by itself) */
 function pfReaders(){return activeReaders()}
-function pfAgents(){return Object.keys(state.staff).filter(function(id){return state.roleSet[id]&&state.roles[id]!=="specialist"&&!(state.hide&&state.hide[id])})
+/* 03.12 (owner): only sales agents (role «agent») — admins are not agents, even when they write bookings */
+function pfAgents(){return Object.keys(state.staff).filter(function(id){return state.roleSet[id]&&state.roles[id]==="agent"&&!(state.hide&&state.hide[id])})
   .sort(function(x,y){return String(state.staff[x]||"").localeCompare(String(state.staff[y]||""))})}
 function pfSet(g){var f=ui.pf[g],ok={},out={};(g==="r"?pfReaders().map(function(r){return r.id}):g==="a"?pfAgents():["1","2","3"]).forEach(function(k){ok[k]=1});
   Object.keys(f).forEach(function(k){if(ok[k])out[k]=1});return Object.keys(out).length?out:null}

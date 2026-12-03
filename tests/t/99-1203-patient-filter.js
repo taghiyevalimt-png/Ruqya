@@ -41,6 +41,8 @@ module.exports = async () => {
     const sh = await p.textContent("#sheet");
     check(/Mütəxəssislər/.test(sh) && /Satış agentləri/.test(sh) && /Səviyyə/.test(sh) && /Birinci xatırlatma/.test(sh) && /İkinci xatırlatma/.test(sh) && /Satış edildi/.test(sh), "three groups: " + sh);
     check(/Nurlana/.test(sh) && /Leyla/.test(sh) && /İlkin/.test(sh), "agents and specialists listed: " + sh);
+    const ag = await p.$$eval('#sheet [data-act="pf-tog"][data-g="a"]', (x) => x.map((e) => e.textContent.trim()));
+    check(ag.join(",") === "Leyla,Nurlana", "only sales agents (no admins) in «Satış agentləri»: " + ag.join(","));
     await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
     // level ✅✅✅
     await filt("l", "3"); t = await list();
