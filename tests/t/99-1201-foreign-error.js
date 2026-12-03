@@ -21,9 +21,14 @@ module.exports = async () => {
     check((await banner(p)).indexOf(MSG) < 0, "a foreign script's error shows no alarm: " + (await banner(p)));
     const l1 = await log(p);
     check(l1.indexOf("Script error.") >= 0, "but it is kept in the error list: " + JSON.stringify(l1));
+    // 03.12: and it is not sent to the admins' journal of all phones (app_errors)
+    await p.waitForTimeout(4000);
+    check(!(s.db.app_errors || []).some((x) => /Script error|x is undefined/.test(x.m)), "a foreign error is not sent to app_errors: " + JSON.stringify(s.db.app_errors || []));
     // the app's own error still shows the message
     await p.evaluate(() => window.dispatchEvent(new ErrorEvent("error", { message: "boom", filename: location.href, lineno: 5000, error: new Error("boom") })));
     await p.waitForTimeout(400);
     check((await banner(p)).indexOf(MSG) >= 0, "an error of the app itself still shows the message: " + (await banner(p)));
+    await p.waitForTimeout(4000);
+    check((s.db.app_errors || []).some((x) => x.m === "boom"), "and the app's own error is sent: " + JSON.stringify(s.db.app_errors || []));
   } finally { await s.close(); }
 };

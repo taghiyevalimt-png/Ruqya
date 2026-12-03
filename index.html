@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-g6Was7/xHdG80i9mu1H3Qp4ElVzEX8Lr8BPVK72rzHY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-gpCtAAf63QaDUS7qop24+9ZDFoMp1d3Mx+s7QoJN2JM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2493,7 +2493,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261203181230";
+var APP_VERSION="20261203191804";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3895,11 +3895,14 @@ var errT=0;
    Firefox «NetworkError…») is expected on a phone: kept only in this phone's own list, not shown as a program error
    and not sent to the admin's journal, where real errors would drown */
 var NETERR=/^\s*(A network error occurred\.?|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|Network request failed|The network connection was lost\.?)\s*$/i;
-function reportErr(e,quiet){
+function reportErr(e,quiet,local){
   var m=String(e&&(e.message||e.reason)||e||"?").slice(0,300),st=String(e&&e.stack||"").split(String.fromCharCode(10)).slice(0,3).join(" | ").slice(0,400);
   if(NETERR.test(m)){try{var nl=JSON.parse(localStorage.getItem("ruqya.netlog")||"[]");if(!Array.isArray(nl))nl=[];nl.push({t:new Date().toISOString(),m:m});localStorage.setItem("ruqya.netlog",JSON.stringify(nl.slice(-30)))}catch(x){}return}
-  try{var lg=JSON.parse(localStorage.getItem("ruqya.errlog")||"[]");if(!Array.isArray(lg))lg=[];lg.push({t:new Date().toISOString(),v:APP_VERSION,m:m,s:st,tab:ui&&ui.tab||""});localStorage.setItem("ruqya.errlog",JSON.stringify(lg.slice(-30)))}catch(x){}
-  clearTimeout(errSendT);errSendT=setTimeout(sendErrs,3000);
+  /* 03.12 (owner: «ищи причину ошибки»): «Script error.» of 01.12 (iPhone, Safari) is an error of a script that is not
+     the app's — the app's own scripts come from its own site and always tell file and line. It stays in this phone's
+     list (marked «sent») and no longer goes to «Bütün telefonların xətaları», where it said nothing anybody could fix */
+  try{var lg=JSON.parse(localStorage.getItem("ruqya.errlog")||"[]");if(!Array.isArray(lg))lg=[];var ex={t:new Date().toISOString(),v:APP_VERSION,m:m,s:st,tab:ui&&ui.tab||""};if(local){ex.sent=1;ex.f=1}lg.push(ex);localStorage.setItem("ruqya.errlog",JSON.stringify(lg.slice(-30)))}catch(x){}
+  if(!local){clearTimeout(errSendT);errSendT=setTimeout(sendErrs,3000)}
   if(!quiet&&Date.now()-errT>5000){errT=Date.now();try{flash(L("Xəta baş verdi. Səhifəni yeniləyin; təkrarlansa, adminə deyin."),true)}catch(x){}}
 }
 /* 01.12: an error of a script that is not the app's (a browser extension, a translator; the browser hides it as
@@ -3907,7 +3910,7 @@ function reportErr(e,quiet){
 function foreignErr(ev){if(!ev)return false;var f=String(ev.filename||"");
   if(!f)return !ev.error&&/^script error\.?$/i.test(String(ev.message||"").trim());
   try{return f.indexOf(location.origin+"/")!==0}catch(e){return false}}
-window.addEventListener("error",function(ev){reportErr(ev&&ev.error||ev&&ev.message,foreignErr(ev))});
+window.addEventListener("error",function(ev){var fx=foreignErr(ev);reportErr(ev&&ev.error||ev&&ev.message,fx,fx)});
 window.addEventListener("unhandledrejection",function(ev){reportErr(ev&&ev.reason)});
 function errLog(){try{var lg=JSON.parse(localStorage.getItem("ruqya.errlog")||"[]");return Array.isArray(lg)?lg:[]}catch(e){return []}}
 /* S-06 (stability audit 2, 18.11): the errors of every phone in one place (table app_errors, read only by admins).
