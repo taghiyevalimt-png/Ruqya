@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-B8D4z6rG/fnpQz1p5BEz7O64OY5uFB21ks5Q17FQKXE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-2xtZloMO0uAU2zNyd0Iq8DaoenMu9RhjZ6zul+8fTZo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -195,6 +195,12 @@ main>*{flex-shrink:0}
 .sheet.tall .sticky-save{margin-top:auto}
 button.wa:disabled{opacity:.4}
 .ccontact{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}.ccontact>*{width:100%}
+.pfbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pfbar .pfbtn{min-height:40px;padding:0 16px}.pfbar .pfbtn.on{border-color:var(--gold);color:var(--ink)}
+.pfbar .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#fff;font-size:12px;line-height:20px;font-weight:700;margin-left:4px}
+.pfsum{flex:1 1 140px;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.pfchips .chip{flex:0 0 auto}
+.card.compact.sold{border-left-color:#c9a227;background:linear-gradient(135deg,rgba(214,175,55,.30),rgba(214,175,55,.12))!important;box-shadow:0 0 0 1px rgba(201,162,39,.55) inset}
+.card.compact.sold .who b{color:#8a6a10}html.night .card.compact.sold .who b{color:#f0d27a}
 .folbtns{display:grid;grid-template-columns:1fr;gap:8px}.folbtns button{width:100%}.psec{margin:0 0 10px}
 .seg button{border:0;background:none;border-radius:9px;padding:8px;font-size:14px;font-weight:500;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
@@ -2349,7 +2355,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Birinci xatırlatma":"Первое напоминание",
 "xatırlatma":"напоминание",
 "İkinci xatırlatma":"Второе напоминание",
-"Satış edildi":"Продажа сделана",
+"Satış edildi":"Продажа сделана","Filtr":"Фильтр","Satış agentləri":"Агенты продаж","Səviyyə":"Уровень","Təmizlə":"Сбросить","Heç nə seçilməyibsə, hamısı göstərilir.":"Если ничего не выбрано, показываются все.","Filtrə uyğun heç nə yoxdur.":"По фильтру ничего не найдено.",
 "Bunun üçün bazada 2026-11-follow.sql faylını bir dəfə işə salın.":"Для этого один раз запустите в базе файл 2026-11-follow.sql.",
 "Ləğv et (gəlmədi)":"Отменить (не пришёл)",
 "Səhvən yazılıb — tamamilə sil":"Записан по ошибке — удалить совсем",
@@ -2477,7 +2483,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261203083107";
+var APP_VERSION="20261203093723";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2609,7 +2615,7 @@ function fail(id,msg){var e=byId(id);if(e){e.textContent=msg;e.hidden=false}}
 /* ---------- state ---------- */
 var today=bk().d;
 var ui={tab:"day",date:today,sel:[],q:"",view:"grid",regMine:false,stOff:0,stMOff:0,stDOff:0,stAOff:0,stSec:"cweek",stPer:"cweek",stTOff:0};
-ui.psec="all";try{var ps0=localStorage.getItem("ruqya.psec");if(/^(cancel|conf|lost|mine)$/.test(ps0||""))ui.psec=ps0}catch(e){}
+ui.pf=pfRead();ui.psec="all";try{var ps0=localStorage.getItem("ruqya.psec");if(/^(cancel|conf|lost|mine)$/.test(ps0||""))ui.psec=ps0}catch(e){}
 ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|notify|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
 try{var ss0=localStorage.getItem("ruqya.stsec");if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(ss0||""))ui.stSec=ss0;var sp0=localStorage.getItem("ruqya.stper");if(/^(today|week|month|cweek|cmonth)$/.test(sp0||""))ui.stPer=sp0}catch(e){}
 try{var pv=localStorage.getItem("ruqya.view");if(pv==="list"||pv==="grid")ui.view=pv}catch(e){}
@@ -2756,7 +2762,7 @@ var SERVICES=["Ruqya","Hicama","Kombo","Masaj","Dr.Günel","Psixoloq"];
 function svcVal(){var e=document.querySelector('input[name="f-service"]:checked');return e?e.value:""}
 function placeName(k){for(var i=0;i<PLACES.length;i++)if(PLACES[i][0]===k)return L(PLACES[i][1]);return L("Ofis")}
 /* owner 17.11: a cancelled booking marked «Satış edildi» (follow 3) counts as a successful one everywhere in the app
-   (own colour on the calendar, «Uğurlu» in statistics and Excel, not in «Ləğv olunanlar»); the database keeps
+   (own colour on the calendar, «Uğurlu» in statistics and Excel, in gold in «Ləğv olunanlar» since 03.12); the database keeps
    status cancel + follow 3, so access rules and the free time slot stay as they were */
 function soldRow(x){return x.status==="cancel"&&(+x.follow||0)>=3}
 function mapAppt(x){return{sold:soldRow(x),fol:Math.max(0,Math.min(3,+x.follow||0)),place:x.place||"ofis",id:x.id,readerId:x.reader_id,date:x.date,time:String(x.time||"").slice(0,5),name:x.name||"",phone:x.phone||"",price:+x.price||0,share:+x.share||0,status:soldRow(x)?"wait":ST[x.status]?x.status:"wait",note:x.note||"",settled:!!x.settled,service:svcName(x.service),by:x.created_by||"",conf:!!x.confirmed,dur:+x.duration>0?+x.duration:90,created:x.created_at&&!isNaN(new Date(x.created_at))?bk(+new Date(x.created_at)).d:"",upd:stamp(x.updated_at)}}
@@ -4061,7 +4067,7 @@ function renderScreen(){
   if(ui.tab==="patients"){
     if(!byId("q"))top.innerHTML=L('<h1>Pasiyentlər</h1><input class="search" id="q" type="search" aria-label="Ad və ya telefon ilə axtar" placeholder="Ad və ya telefon ilə axtar" value="')+esc(ui.q)+'">';
     var nc=confNeed().filter(function(a){return !a.conf}).length;
-    putHTML(main,banner+'<div class="chips stsec psec" role="group">'+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+'</button>'}).join("")+'</div>'+
+    putHTML(main,banner+'<div class="chips stsec psec" role="group">'+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar()+
       '<div id="plist">'+plistHtml()+'</div>');
     return;
   }
@@ -5447,6 +5453,59 @@ function folBtns(a){
   if(!state.hasFollow)return isAdmin()?'<p class="hint small">'+L("Bunun üçün bazada 2026-11-follow.sql faylını bir dəfə işə salın.")+'</p>':"";
   return '<div class="folbtns">'+FOLLOW.map(function(x){var on=(a.fol||0)>=x[0];return '<button class="'+(on?"primary":"ghost")+'" data-act="follow" data-id="'+esc(a.id)+'" data-n="'+x[0]+'" aria-pressed="'+on+'">'+(on?new Array(x[0]+1).join(OLDAND?"+":"\u2705")+" ":"")+L(x[1])+'</button>'}).join("")+'</div>';
 }
+/* 03.12 (owner): a filter in every block of «Pasiyentlər»: specialists, sales agents and the reminder level
+   (✅ birinci xatırlatma, ✅✅ ikinci xatırlatma, ✅✅✅ satış edildi). One filter for all the blocks, kept on the phone;
+   nothing chosen in a group = that group does not filter. A booking passes by its own specialist, author and level;
+   a patient passes when any of his visits does — the loaded weeks plus the two years from ruqya_patient_links
+   (sql/2026-12-patient-links.sql; without it only the loaded weeks). */
+function pfBlank(){return {r:{},a:{},l:{}}}
+function pfRead(){try{var o=JSON.parse(localStorage.getItem("ruqya.pf")||"null"),f=pfBlank();if(!o||typeof o!=="object")return f;
+  ["r","a"].forEach(function(g){if(Array.isArray(o[g]))o[g].forEach(function(x){if(typeof x==="string"&&/^[0-9a-f-]{36}$/.test(x))f[g][x]=1})});
+  if(Array.isArray(o.l))o.l.forEach(function(x){if(x===1||x===2||x===3)f.l[x]=1});return f}catch(e){return pfBlank()}}
+function pfSave(){try{var f=ui.pf;localStorage.setItem("ruqya.pf",JSON.stringify({r:Object.keys(f.r),a:Object.keys(f.a),l:Object.keys(f.l).map(Number)}))}catch(e){}}
+/* only what can still be chosen counts (a specialist archived or a person no longer an agent drops out by itself) */
+function pfReaders(){return activeReaders()}
+function pfAgents(){return Object.keys(state.staff).filter(function(id){return state.roleSet[id]&&state.roles[id]!=="specialist"&&!(state.hide&&state.hide[id])})
+  .sort(function(x,y){return String(state.staff[x]||"").localeCompare(String(state.staff[y]||""))})}
+function pfSet(g){var f=ui.pf[g],ok={},out={};(g==="r"?pfReaders().map(function(r){return r.id}):g==="a"?pfAgents():["1","2","3"]).forEach(function(k){ok[k]=1});
+  Object.keys(f).forEach(function(k){if(ok[k])out[k]=1});return Object.keys(out).length?out:null}
+function pfCount(){return ["r","a","l"].reduce(function(n,g){var s=pfSet(g);return n+(s?Object.keys(s).length:0)},0)}
+function lvlOf(a){return (gone(a)||a.sold)?(a.fol||0):0}
+function pfAppt(a,lv){var r=pfSet("r"),w=pfSet("a"),l=pfSet("l");
+  return (!r||!!r[a.readerId])&&(!w||!!w[a.by])&&(!l||!lv||!!l[lvlOf(a)])}
+var pLinks=null,pLinksAt=0,pLinksBusy=false,pLinksNo=false;
+function pLinksLoad(){
+  if(pLinksNo||pLinksBusy||!sb||!auth.user||(pLinks&&Date.now()-pLinksAt<10*60000))return;
+  pLinksBusy=true;var u0=auth.user.id;
+  fetchAll(function(){return sb.rpc("ruqya_patient_links",{since:addDays(today,-HIST_DAYS)}).order("k")}).then(function(rows){
+    pLinksBusy=false;if(!auth.user||auth.user.id!==u0)return;var m={};
+    (rows||[]).forEach(function(x){if(!x||!x.k)return;var o={r:{},a:{},l:{}};(x.rids||[]).forEach(function(v){o.r[v]=1});(x.bys||[]).forEach(function(v){o.a[v]=1});(x.fols||[]).forEach(function(v){o.l[+v]=1});m[x.k]=o});
+    pLinks=m;pLinksAt=Date.now();if(ui.tab==="patients"&&pfCount()){var pl=byId("plist");if(pl){pl.innerHTML=plistHtml();byId("main").__h=null}}
+  },function(e){pLinksBusy=false;if(noTable(e))pLinksNo=true;else pLinksAt=Date.now()-9*60000});   /* a failed load: again in a minute */
+}
+function pfPatient(p,lv){var r=pfSet("r"),w=pfSet("a"),l=pfSet("l");if(!r&&!w&&!l)return true;
+  if(r||w)pLinksLoad();var x=pLinks&&pLinks[p.key]||null;
+  var has=function(g,set,f){if(!set)return true;if(x&&Object.keys(x[g]).some(function(k){return set[k]}))return true;return p.list.some(function(a){return !!set[f(a)]})};
+  return has("r",r,function(a){return a.readerId})&&has("a",w,function(a){return a.by})&&(!lv||has("l",l,lvlOf))}
+function pfBar(){var n=pfCount(),bits=[];
+  if(n){var r=pfSet("r"),w=pfSet("a"),l=pfSet("l");
+    if(r)pfReaders().forEach(function(x){if(r[x.id])bits.push(x.name)});
+    if(w)pfAgents().forEach(function(id){if(w[id])bits.push(state.staff[id]||"")});
+    if(l)FOLLOW.forEach(function(x){if(l[x[0]])bits.push(new Array(x[0]+1).join(OLDAND?"+":"✅"))})}
+  return '<div class="pfbar"><button class="ghost pfbtn'+(n?' on':'')+'" data-act="pf-open" aria-haspopup="dialog">'+L("Filtr")+(n?' <span class="badge num">'+n+'</span>':'')+'</button>'+
+    (n?'<span class="pfsum">'+esc(bits.join(", "))+'</span><button class="link" data-act="pf-clear">'+L("Təmizlə")+'</button>':'')+'</div>';
+}
+function pfSheet(){
+  var grp=function(g,title,items){if(!items.length)return "";var s=ui.pf[g];
+    return '<h3 class="sec">'+L(title)+'</h3><div class="pfchips" role="group">'+items.map(function(x){var on=!!s[x[0]];
+      return '<button class="chip" data-act="pf-tog" data-g="'+g+'" data-id="'+esc(x[0])+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join("")+'</div>'};
+  return '<h2>'+L("Filtr")+CLOSE+'</h2><p class="hint small">'+L("Heç nə seçilməyibsə, hamısı göstərilir.")+'</p>'+
+    grp("r","Mütəxəssislər",pfReaders().map(function(r){return [r.id,esc(r.name)]}))+
+    grp("a","Satış agentləri",pfAgents().map(function(id){return [id,esc(state.staff[id]||L("Adsız istifadəçi"))]}))+
+    grp("l","Səviyyə",FOLLOW.map(function(x){return [String(x[0]),'<span class="pflv">'+new Array(x[0]+1).join(OLDAND?"+":"✅")+'</span> '+esc(L(x[1]))]}))+
+    '<div class="btns">'+(pfCount()?'<button class="ghost" data-act="pf-clear">'+L("Təmizlə")+'</button>':'')+'<button class="primary" data-act="close">'+L("Göstər")+'</button></div>';
+}
+function pfNone(){return '<div class="empty">'+L("Filtrə uyğun heç nə yoxdur.")+'</div>'}
 /* «Ləğv olunanlar»: bookings the patient did not come to (cancelled from the calendar), newest first */
 function plistHtml(){return ui.psec==="cancel"?cancelList():ui.psec==="conf"&&state.hasConf?confList():ui.psec==="lost"?lostList():patientsList(ui.psec==="mine"&&canMine())}
 /* ---------- owner 22.11: new helpers ----------
@@ -5455,8 +5514,10 @@ function plistHtml(){return ui.psec==="cancel"?cancelList():ui.psec==="conf"&&st
 function confNeed(){var tm=addDays(today,1);return state.appts.filter(function(a){return (a.date===today||a.date===tm)&&a.status==="wait"&&!ended(a)&&!a.sold&&mineOnly(a.readerId)})
   .sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)})}
 function confList(){
-  var Q=qPrep(ui.q),all=confNeed().filter(function(a){return qMatch(Q,a.name,a.phone)});
-  if(!all.length)return '<div class="empty">'+L("Bugün və sabah üçün təsdiq gözləyən qəbul yoxdur.")+'</div>';
+  var Q=qPrep(ui.q),all0=confNeed().filter(function(a){return qMatch(Q,a.name,a.phone)}),lf=pfSet("l"),pm=lf?patients():null;
+  /* 03.12: the level of a booking waiting for «Təsdiq» is its patient's (an earlier cancelled visit with ✅…) */
+  var all=all0.filter(function(a){return pfAppt(a,false)&&(!lf||!!(pm[pkey(a)]&&pfPatient(pm[pkey(a)],true)))});
+  if(!all.length)return all0.length?pfNone():'<div class="empty">'+L("Bugün və sabah üçün təsdiq gözləyən qəbul yoxdur.")+'</div>';
   var no=all.filter(function(a){return !a.conf}),yes=all.filter(function(a){return a.conf});
   var card=function(a){var r=reader(a.readerId);
     return '<div class="card compact'+(a.conf?' confd':'')+'"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+(a.date===today?L("bugün"):L("sabah"))+'</small></div>'+
@@ -5469,13 +5530,15 @@ function confList(){
    «we are waiting for you» brings them back (91% of patients came only once) */
 function backText(p){return LANG==="ru"?"Здравствуйте, доброго вам времени!\nДавно вас не видели. Если хотите продолжить сеансы, напишите — подберём удобное время.":"Salam, hər vaxtınız xeyir!\nÇoxdandır sizi görmürük. Seanslara davam etmək istəsəniz, yazın — sizə uyğun vaxt tapaq."}
 function lostList(){
-  var Q=qPrep(ui.q),m=patients(),to=addDays(today,-91),arr=[];   /* owner 28.11: last visit more than 90 days ago (was 14–90) */
+  var Q=qPrep(ui.q),m=patients(),to=addDays(today,-91),arr=[],cut=0;   /* owner 28.11: last visit more than 90 days ago (was 14–90) */
   Object.keys(m).forEach(function(k){var p=m[k],lastOk=p.oldOk||"",ahead=false;   /* 28.11: a visit older than the loaded weeks counts too */
     p.list.forEach(function(a){if(done(a)&&a.date>lastOk)lastOk=a.date;if(a.date>=today&&!gone(a)&&!done(a))ahead=true});
     if(ahead||!lastOk||lastOk>to||p.wait)return;
     if(!qMatch(Q,p.name,p.phone))return;
+    if(!pfPatient(p,true)){cut++;return}
     arr.push({p:p,last:lastOk})});
   arr.sort(function(a,b){return b.last.localeCompare(a.last)});
+  if(!arr.length&&cut)return pfNone();
   if(!arr.length)return '<div class="empty">'+L("90 gündən çox gəlməyən və sonra yazılmayan pasiyent yoxdur.")+'</div>';
   return '<p class="hint small">'+tf(L("{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb."),{n:arr.length})+'</p>'+arr.slice(0,300).map(function(x){var p=x.p,tel=String(p.phone||"").replace(/[^\d+]/g,""),wa=waLink(p.phone,backText(p));
     return '<div class="card compact"><div class="row"><div class="time num">'+dDiff(x.last,today)+'<small>'+L("gün")+'</small></div>'+
@@ -5501,14 +5564,15 @@ function freeShow(){var fb=byId("f-free");if(!fb)return;var fs=freeSlots();
   fb.innerHTML=fs.length?fs.map(function(x){return '<button type="button" class="chip" data-act="free-pick" data-r="'+esc(x.r.id)+'" data-d="'+x.d+'" data-t="'+x.t+'">'+esc((val("f-reader")?"":x.r.name+" · ")+(x.d===today?L("bugün"):x.d===addDays(today,1)?L("sabah"):fmtDayShort(x.d))+", "+x.t)+'</button>'}).join(""):'<p class="hint">'+L("Yaxın 3 həftədə boş vaxt tapılmadı.")+'</p>'}
 function cancelList(){
   var Q=qPrep(ui.q);
-  var arr=state.appts.filter(function(a){return gone(a)&&mineOnly(a.readerId)&&qMatch(Q,a.name,a.phone)})
-    .sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)}).slice(0,300);
-  if(!arr.length)return '<div class="empty">'+L("Son iki ayda ləğv olunan qəbul yoxdur.")+'</div>';
+  /* 03.12 (owner): «Satış edildi» (✅✅✅) stays in the list, in gold — it used to vanish from it */
+  var all=state.appts.filter(function(a){return (gone(a)||a.sold)&&mineOnly(a.readerId)&&qMatch(Q,a.name,a.phone)});
+  var arr=all.filter(function(a){return pfAppt(a,true)}).sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)}).slice(0,300);
+  if(!arr.length)return all.length?pfNone():'<div class="empty">'+L("Son iki ayda ləğv olunan qəbul yoxdur.")+'</div>';
   return '<p class="hint small">'+L("Son iki ayın ləğv olunan qəbulları göstərilir.")+'</p>'+arr.map(function(a){
     var r=reader(a.readerId),wb=state.staff[a.by]||(a.by?L("Adsız istifadəçi"):"");
-    return '<div class="card compact cancel"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+esc(fmtDay(a.date))+'</small></div>'+
-      '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+folMark(a)+esc(a.name)+'</b><span class="num">'+[a.phone,r?r.name:"",wb?L("Yazdı: ")+wb:""].filter(function(x){return x}).map(esc).join(" · ")+'</span></button></div>'+
-      '<div class="links">'+phoneLinks(a.phone,null)+(canEdit(a)?'<button class="link" data-act="status" data-id="'+esc(a.id)+L('" data-st="wait">Geri qaytar</button>'):'')+'</div></div>';
+    return '<div class="card compact '+(a.sold?'sold':'cancel')+'"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+esc(fmtDay(a.date))+'</small></div>'+
+      '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+folMark(a)+esc(a.name)+'</b><span class="num">'+[a.sold?L("Satış edildi"):"",a.phone,r?r.name:"",wb?L("Yazdı: ")+wb:""].filter(function(x){return x}).map(esc).join(" · ")+'</span></button></div>'+
+      '<div class="links">'+phoneLinks(a.phone,null)+(canEdit(a)&&!a.sold?'<button class="link" data-act="status" data-id="'+esc(a.id)+L('" data-st="wait">Geri qaytar</button>'):'')+'</div></div>';
   }).join("");
 }
 /* Owner 18.11: patients' names and numbers into the phone's contacts — everybody at once or one patient.
@@ -5564,7 +5628,9 @@ function importContacts(rows){
 }
 function patientsList(mine){
   var m=patients(),Q=qPrep(ui.q),q=Q.f;
-  var arr=Object.keys(m).map(function(k){return m[k]}).filter(function(p){return qMatch(Q,p.name,p.phone)&&(!mine||isMine(p))}).sort(function(a,b){return a.last<b.last?1:a.last>b.last?-1:0}),total=arr.length;
+  var arr=Object.keys(m).map(function(k){return m[k]}).filter(function(p){return qMatch(Q,p.name,p.phone)&&(!mine||isMine(p))}),pre=arr.length;
+  arr=arr.filter(function(p){return pfPatient(p,true)}).sort(function(a,b){return a.last<b.last?1:a.last>b.last?-1:0});var total=arr.length;
+  if(!total&&pre)return pfNone();
   arr=arr.slice(0,200);
   var nd=!mine&&!q&&isAdmin()?dupGroups().length:0,dupB=nd?'<button class="ghost cimp" data-act="dups">🔁 '+tf(L("Eyni nömrə, fərqli ad: {n}"),{n:nd})+'</button>':'';
   if(!arr.length)return auth.loaded?'<div class="empty">'+(q?L("Heç kim tapılmadı. Adı və ya nömrəni yoxlayın."):mine?L("Sizin yazdığınız pasiyent hələ yoxdur."):L("Pasiyentlər ilk qəbuldan sonra burada görünəcək."))+'</div>':"";
@@ -6188,7 +6254,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet}}
+function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet,pfilter:pfSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -6992,6 +7058,10 @@ document.addEventListener("click",function(e){
   else if(act==="draft-open"){openDraft();return}
   else if(act==="p-sec"){ui.psec=/^(cancel|conf|lost|mine)$/.test(id)?id:"all";try{localStorage.setItem("ruqya.psec",ui.psec)}catch(e){}}
   else if(act==="draft-drop"){dropDraft();render();return}
+  else if(act==="pf-open"){openSheet({type:"pfilter"});return}
+  else if(act==="pf-tog"){var pg=b.dataset.g;if(!/^[ral]$/.test(pg)||!id)return;var ps=ui.pf[pg];if(ps[id])delete ps[id];else ps[id]=1;pfSave();
+    if(sheet&&sheet.type==="pfilter"){var sy=byId("sheet").scrollTop;byId("sheet").innerHTML=pfSheet();byId("sheet").scrollTop=sy}render();return}
+  else if(act==="pf-clear"){ui.pf=pfBlank();pfSave();if(sheet&&sheet.type==="pfilter")byId("sheet").innerHTML=pfSheet();render();return}
   else if(act==="follow"){
     var fa=appt(id),fn=+b.dataset.n;if(!fa||!(gone(fa)||fa.sold)||!state.hasFollow||!(fn>=1&&fn<=3))return;
     var fprev=fa.fol||0,fnew=fprev===fn?fn-1:fn,sprev=fa.status,soprev=!!fa.sold;fa.fol=fnew;

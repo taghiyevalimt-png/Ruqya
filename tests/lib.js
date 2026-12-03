@@ -207,6 +207,13 @@ async function attach(context, db, ctl) {
       if (fn === "ruqya_merge_patients") { if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin birlesdirir" });
         const nm = String(a.p_name || "").trim().replace(/\s+/g, " "); let n = 0; const now = new Date().toISOString();
         db.appts.forEach((r) => { if (a.keys.includes(pkey(r)) && r.name !== nm) { r.name = nm; r.updated_at = now; n++; } }); ctl.merged = (ctl.merged || 0) + 1; return send(route, 200, n); }
+      // 03.12 (sql/2026-12-patient-links.sql): per patient the specialists, authors and reminder levels of two years
+      if (fn === "ruqya_patient_links" && ctl.noLinks) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
+      if (fn === "ruqya_patient_links") { ctl.links = (ctl.links || 0) + 1; const g = {};
+        db.appts.filter((r) => r.date >= a.since).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, rids: [], bys: [], fols: [] });
+          if (r.reader_id && !o.rids.includes(r.reader_id)) o.rids.push(r.reader_id); if (r.created_by && !o.bys.includes(r.created_by)) o.bys.push(r.created_by);
+          const f = +r.follow || 0; if (["cancel", "noshow"].includes(r.status) && f > 0 && !o.fols.includes(f)) o.fols.push(f); });
+        return send(route, 200, rpcPage(Object.values(g).map((x) => ({ k: x.k, rids: x.rids.length ? x.rids : null, bys: x.bys.length ? x.bys : null, fols: x.fols.length ? x.fols : null })))); }
       if (fn === "ruqya_hist_visits") return send(route, 200, old().filter((r) => pkey(r) === a.key).map(({ id, reader_id, date, name, phone, status, created_by }) => ({ id, reader_id, date, name, phone, status, created_by })));
       if (fn === "ruqya_anonymize") {
         if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin anonimlesdirir" });
