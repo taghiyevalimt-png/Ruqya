@@ -1,0 +1,5 @@
+instant notices (API 23)
+stand-in server: listening 8765|request GET /realtime/v1/websocket?apikey=k&vsn=1.0.0 HTTP/1.1|join realtime:ntf:e2000000-0000-4000-8000-001796387219 private=False|sent|
+shown: canli=2 sakit=2 seans=2; channels: ; marked once:       1 e1000000-0000-4000-8000-000000000001       1 e1000000-0000-4000-8000-000000000002 
+real Supabase Realtime join: name="live_ok"
+PASS: a broadcast is shown at once with the app closed, once, the quiet one on the quiet channel, a permanent notice keeps the line; the real server accepts the join over TLS
