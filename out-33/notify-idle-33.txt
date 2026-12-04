@@ -1,0 +1,3 @@
+notifications after 8 days without opening the app (API 33)
+idle: shown 0, check scheduled 0, token kept 0; in use: shown 2
+PASS: 7 days without the app stop the notices on the phone itself; a phone in use still gets them
