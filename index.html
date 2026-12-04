@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-SqlELfsJB73zAn/2ouZrjpVnZF/iU4hph4n6PzPPFyM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-T9OOr4qSNj2GysxBmm/BVJCki+fX1h+VUwJOCrMVrZw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1140,6 +1140,10 @@ body{background:radial-gradient(95% 48% at 50% -10%,rgba(255,249,238,.62) 0%,rgb
 .daynav .label .wk{color:var(--accent)}
 .daynav .label .dt{color:var(--ink)}
 .icon-btn,.daynav>button:not(.label){background:var(--sheen),var(--surface);color:var(--accent);border:1px solid var(--line-soft)}
+/* 04.12 (owner's screenshot, Kassa on «Dünən»): «Bugün» took the round 42 px size and the 22 px font meant for ‹ ›,
+   so its word ran under «›». It keeps its own size: a pill as wide as its word */
+.daynav .label .dt{white-space:nowrap}
+.daynav>button.ghost[data-act="today"]{width:auto;height:auto;min-height:40px;flex:0 0 auto;font-size:14px;line-height:1.1;padding:0 14px;border-radius:999px;white-space:nowrap;box-shadow:none}
 .daynav .ghost{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
 /* surfaces: cream on sand */
 .wd,.card,.pay,.reader,.pbtn,.note,.empty,.chip,.ghost{background:var(--sheen),var(--surface);border-color:var(--line-soft)}
@@ -2497,7 +2501,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261204041828";
+var APP_VERSION="20261204061831";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4165,13 +4169,14 @@ function navHtml(title,small,sw,noTdy){
    again (back to a day, a tab) gets them without any measuring */
 var fitMem={},fitMemN=0;
 function fitKey(top){return top.__h==null?"":window.innerWidth+"|"+(document.fonts&&document.fonts.status||"")+"|"+(isNight()?1:0)+"|"+top.__h}
-function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.withsw .label .dt"))}
+function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.daynav .label .dt"))}
 function fitNav(top){if(!top)return;var key=fitKey(top),m=key&&fitMem[key];
   if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two");if(v[3])e.classList.add("lc");else e.classList.remove("lc")});return}}
   fitNav0(top);
   if(key){if(++fitMemN>80){fitMem={};fitMemN=1}fitMem[key]=fitEls(top).map(function(e){return[e.style.fontSize,e.style.letterSpacing,e.classList.contains("two"),e.classList.contains("lc")]})}}
-function fitNav0(top){fitTop(top);var lb=top.querySelector(".withsw .label"),dt=lb&&lb.querySelector(".dt");if(!dt)return;
-  dt.style.fontSize="";var cv=lb.querySelector(".cv");if(!cv||!cv.offsetWidth)cv=dt;var over=function(){return cv.getBoundingClientRect().right>lb.getBoundingClientRect().right-1.5};
+/* 04.12: also the Kassa bar (no switch): with «Bugün» beside it «30 sentyabr» ran under the pill on a 320 px phone */
+function fitNav0(top){fitTop(top);var lb=top.querySelector(".daynav .label"),dt=lb&&lb.querySelector(".dt");if(!dt)return;
+  dt.style.fontSize="";var cv=lb.querySelector(".cv");if(!cv||!cv.offsetWidth)cv=dt;var over=function(){return Math.max(cv.getBoundingClientRect().right,dt.getBoundingClientRect().right)>lb.getBoundingClientRect().right-1.5};   /* 04.12: the date itself too (on Kassa the ▼ can wrap under it) */
   var f=parseFloat(getComputedStyle(dt).fontSize)||27;
   /* 29.11: guessed from the measured overflow first (one measuring), then corrected by 1 px steps */
   /* 30.11 (bug hunt): the guess measured the ▼ alone, not the date with it — a ▼ just 2 px too far made the date 13 px */
@@ -5210,7 +5215,9 @@ function startXls(){
 }
 /* ---------- Kassa: only recording product sales and expenses, day by day (product totals are in Statistika; expenses are listed per day here) ---------- */
 function expense(id){for(var i=0;i<state.expenses.length;i++)if(state.expenses[i].id===id)return state.expenses[i];return null}
-function cashTop(){return navHtml(fmtDay(ui.date,"w"),ui.date===today?L("Bugün"):(ui.date===addDays(today,-1)?L("Dünən"):""))}
+/* 04.12 (owner's screenshot: «Bugün» ran under «›»): Kassa gets the calendar's head — the small «Bugün» pill under the
+   date, next to «Dünən», so the big date keeps the whole row (" " = the head with no view switch on its right) */
+function cashTop(){return navHtml(fmtDay(ui.date,"w"),ui.date===today?L("Bugün"):(ui.date===addDays(today,-1)?L("Dünən"):"")," ")}
 function cashMain(){
   if(!auth.loaded)return "";
   var h="";
