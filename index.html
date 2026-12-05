@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-0Jme1FpEc6kAdIzu0fTM8gESBq6DIh9AIIjTUpez618='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-usFT78a2ZQqXFYXfbBcuihHuRubs+wG4ATGMLAJjtMk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1206,7 +1206,7 @@ button:active,.chip:active,.wd:active,.pbtn:active,a.link:active{transform:scale
 .daynav.withsw .dlab .label{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .daynav.withsw .dsub{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:2px}
 .regvis{display:block;width:100%;margin-top:10px;font-size:14px}   /* 29.11: «Kimlər görünsün» under the Qeydiyyat table */
-.rhlist{margin:4px 0 14px}.rhlist .chkrow{padding:9px 0;border-bottom:1px solid var(--line-soft)}.rhlist .chkrow small{display:block;margin-top:1px}.rhlist input:disabled+span{opacity:.6}
+.rhlist{margin:4px 0 14px}.grantrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:12px 0;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:44px}.grantrow>span:last-child{white-space:nowrap}.rhlist .chkrow{padding:9px 0;border-bottom:1px solid var(--line-soft)}.rhlist .chkrow small{display:block;margin-top:1px}.rhlist input:disabled+span{opacity:.6}
 .daynav.withsw .dsub{flex-wrap:wrap;row-gap:2px}.daynav.withsw .dsub small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}.daynav.withsw .dsub small:empty{display:none}
 .daynav.withsw .tdy{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:18px}.daynav.withsw .tdy{max-width:100%;white-space:nowrap;overflow:hidden;min-width:0}@media (max-width:340px){.daynav.withsw .tdy{padding:2px 7px}}
 .vsw2{flex:none;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:16px;background:var(--surface2);border:1px solid var(--line-soft)}
@@ -2427,7 +2427,7 @@ var RUD=LANG==="ru"?{"Aylıq hesabat":"Отчёт за месяц","Həftəlik h
 "Öz sütununuzu seçin.":"Выберите свою колонку.",
 "<p class=\"hint\">Fasilə seçilən günlərdə seçilən mütəxəssislərin təqvimində göstərilir və bu vaxta onlara qəbul yazmaq olmur. «Hamısı» — bütün mütəxəssislər üçün.</p>":"<p class=\"hint\">Перерыв показывается в выбранные дни в календаре выбранных специалистов, и на это время к ним нельзя записать. «Hamısı» — для всех специалистов.</p>",
 "Statistikada göstərmə":"Не показывать в статистике",
-"Kimlər görünsün":"Кого показывать","Say və ya məbləğ çox böyükdür: bir məhsuldan ən çox 1000 ədəd və 1 000 000 ₼.":"Слишком большое количество или сумма: не больше 1000 штук и 1 000 000 ₼ одного товара.","Qeydiyyat statistikasında kimlərin görünəcəyini dəyişdi":"Изменил(а), кого показывать в статистике регистраций","Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.":"В статистике регистраций видны только отмеченные (в Excel и PDF тоже). Регистрации тех, с кого снята отметка, не входят и в «Итого».","bütün statistikada gizlədilib":"скрыт во всей статистике","{n} nəfər gizlədilib":"скрыто: {n}","Qeydiyyat statistikasında göstərmə":"Не показывать в статистике регистраций","Bu işçi yalnız Qeydiyyat statistikasında görünməyəcək (Excel və PDF-də də); qalan statistikada qalır.":"Этот сотрудник не будет виден только в статистике регистраций (в Excel и PDF тоже); в остальной статистике он остаётся.",
+"Kimlər görünsün":"Кого показывать","Kim kimin seansını dəyişə bilər":"Кто чьи сеансы может менять","İşçini seçin və kimlərin yazdığı seansları dəyişə biləcəyini işarələyin. Adminlər hamısını dəyişir; silmək yalnız yazana və adminə qalır.":"Выберите сотрудника и отметьте, чьи записи он может менять. Админы меняют всё; удалять может только записавший и админ.","{n} nəfərin seansları":"сеансы {n} чел.","yalnız özününkü":"только свои","Kimlərin yazdığı seansları dəyişə və ləğv edə bilsin:":"Чьи записи он может менять и отменять:","{n} icazə":"разрешений: {n}","Kim kimin seansını dəyişə bilər — dəyişdi":"Изменил(а), кто чьи сеансы может менять","Yadda saxlanıldı.":"Сохранено.","Say və ya məbləğ çox böyükdür: bir məhsuldan ən çox 1000 ədəd və 1 000 000 ₼.":"Слишком большое количество или сумма: не больше 1000 штук и 1 000 000 ₼ одного товара.","Qeydiyyat statistikasında kimlərin görünəcəyini dəyişdi":"Изменил(а), кого показывать в статистике регистраций","Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.":"В статистике регистраций видны только отмеченные (в Excel и PDF тоже). Регистрации тех, с кого снята отметка, не входят и в «Итого».","bütün statistikada gizlədilib":"скрыт во всей статистике","{n} nəfər gizlədilib":"скрыто: {n}","Qeydiyyat statistikasında göstərmə":"Не показывать в статистике регистраций","Bu işçi yalnız Qeydiyyat statistikasında görünməyəcək (Excel və PDF-də də); qalan statistikada qalır.":"Этот сотрудник не будет виден только в статистике регистраций (в Excel и PDF тоже); в остальной статистике он остаётся.",
 "Bu işçinin sətirləri satış statistikasında, «Bugün yazılan qəbullar»da və «Agentlər üzrə xidmətlər»də görünməyəcək (Excel-də də).":"Строки этого сотрудника не будут видны в статистике продаж, в «Записано сегодня» и в «Услугах по агентам» (и в Excel).",
 "xidmət":"услуги",
 "agent×xidmət":"агент×услуга",
@@ -2501,7 +2501,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261204122210";
+var APP_VERSION="20261205111239";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2641,7 +2641,11 @@ try{var pv=localStorage.getItem("ruqya.view");if(pv==="list"||pv==="grid")ui.vie
 try{var ps=JSON.parse(localStorage.getItem("ruqya.sel")||"[]");if(ps&&ps.length)ui.sel=ps.filter(function(x){return typeof x==="string"}).slice(0,50)}catch(e){}
 /* A session is changed or deleted only by an admin or by the person who wrote it (the server holds the same rule).
    Everybody who sees it may tick "the patient confirmed". */
-function canEdit(a){return !!(a&&auth.user&&(isAdmin()||(a.by&&a.by===auth.user.id)))}
+function canEdit(a){return !!(a&&auth.user&&(isAdmin()||(a.by&&a.by===auth.user.id)||granted(a.by)))}
+/* 05.12 (owner): an admin chooses who may change whose sessions (Ayarlar → İşçilər; app_settings «edit_grants»,
+   {"g":{editor:[author,…]}}). The database checks the same row (ruqya_appt_owner). Deleting stays with the author and admins. */
+function granted(by){var me=auth.user&&auth.user.id,g=me&&state.grants&&state.grants[me];return !!(by&&g&&g[by]&&state.roleSet[me])}
+function canDel(a){return !!(a&&auth.user&&(isAdmin()||(a.by&&a.by===auth.user.id)))}
 /* the mark before a name: ✅ the patient confirmed, ✅✅ the session went well */
 function mark(a){return done(a)?G_OK2:a.status==="noshow"?G_NO:(a.conf&&!gone(a)?G_OK:"")}
 function mineOnly(rid){if(!specMe())return true;var a=activeReaders();for(var i=0;i<a.length;i++)if(a[i].id===rid)return true;return false}
@@ -2745,7 +2749,7 @@ function tfetch(u,o){
   return fetch(u,o).then(function(r){clearTimeout(t);return authFix(u,r)},function(e){clearTimeout(t);throw e});
 }
 var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch}}):null;
-function blank(){return{regHide:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:""}}   /* 28.11: Qeydiyyat */
+function blank(){return{regHide:{},grants:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:""}}   /* 28.11: Qeydiyyat */
 var state=blank();
 var auth={user:null,ready:false,loaded:false,msg:""};
 var offline=navigator.onLine===false,seq=0,rt=null,rtTimer=null,msgTimer=null;
@@ -3686,6 +3690,7 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   else if(t==="stat_edits"){if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
   else if(t==="registrations"){if(del)removeBy(state.regs,row.id);else if(row.phone!=null){var rg=mapReg(row),rx=null;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
   else if(t==="app_settings"&&row.id==="reg_hide"){setRegHide(del?null:row.value)}
+  else if(t==="app_settings"&&row.id==="edit_grants"){setGrants(del?null:row.value);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet()}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   clearTimeout(rtRender);rtRender=setTimeout(function(){render();redrawCard()},120);
@@ -3704,7 +3709,7 @@ function startSync(){
 /* Instant start: the last data seen is kept on this phone and drawn at once on the next opening,
    while the fresh copy loads from the internet a moment later and replaces it. */
 var CK="ruqya.cache.v1",cacheT=null,dirty=false;
-var CFIELDS=["regHide","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
+var CFIELDS=["regHide","grants","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
 function saveCache(){
   cacheT=null;if(!auth.user||!auth.loaded||auth.provisional||dirty||pending||!lastFull)return;   /* only a copy the server confirmed */
   var o={u:auth.user.id,t:lastFull,s:{}};CFIELDS.forEach(function(k){o.s[k]=state[k]});
@@ -4436,7 +4441,7 @@ function viewSheet(){
     stateLine(a)+(gone(a)?cancelContact(a):'')+folBtns(a)+confBtn(a,"ghost conf")+
     '<div class="btns"><button class="ghost" data-act="appt-copy" data-id="'+esc(a.id)+'">⧉ '+L("Kopyala")+'</button>'+(canEdit(a)?'<button class="primary" data-act="edit-appt" data-id="'+esc(a.id)+'">'+L("Dəyiş")+'</button>':'')+'</div>'+
     (canEdit(a)?(gone(a)?'':'<button class="danger" data-act="cancel-appt" data-id="'+esc(a.id)+'">'+L("Ləğv et (gəlmədi)")+'</button>')+paidBtn(a,"ghost conf")+
-      '<button class="link danger-t" data-act="del-appt">'+L("Səhvən yazılıb — tamamilə sil")+'</button>':paidBtn(a,"ghost conf")+'<p class="hint">'+L("Bu qəbulu yalnız onu yazan və admin dəyişə bilər.")+'</p>')+
+      (canDel(a)?'<button class="link danger-t" data-act="del-appt">'+L("Səhvən yazılıb — tamamilə sil")+'</button>':''):paidBtn(a,"ghost conf")+'<p class="hint">'+L("Bu qəbulu yalnız onu yazan və admin dəyişə bilər.")+'</p>')+
     '<p class="hint">'+(function(){var c=/^\d{4}-\d{2}-\d{2}$/.test(a.created)?fmtDay(a.created):"";return who?L('Yazdı: ')+esc(who)+(c?', '+c:''):(c?L('Yazılıb: ')+c:'')})()+'</p></div>';
 }
 /* the list view's specialists at the bottom (F-04): fixed order, «Hamısı» always there, so nothing moves on a tap */
@@ -5307,11 +5312,12 @@ function sellEdit(){
 }
 /* the admin's product list */
 /* 23.11: Ayarlar → Qiymətlər — what a NEW booking starts with. null = the table is not in this database (built-in values) */
-function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide]);
+function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants]);
   if(rows)setRegHide((rows.filter(function(x){return x&&x.id==="reg_hide"})[0]||{}).value);
+  if(rows)setGrants((rows.filter(function(x){return x&&x.id==="edit_grants"})[0]||{}).value);
   state.hasPresets=rows!==null;var r=(rows||[]).filter(function(x){return x&&x.id==="presets"})[0];
   state.presets=r&&r.value&&typeof r.value==="object"?r.value:null;
-  if(JSON.stringify([state.hasPresets,state.presets,state.regHide])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy)byId("sheet").innerHTML=regHideSheet();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
+  if(JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy)byId("sheet").innerHTML=regHideSheet();if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
 function durName(d){return d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):""))}
 function psRow(kind,key,label,ps){ps=ps||[];var d=ps[0],ds=DURS.concat(d&&DURS.indexOf(d)<0?[d]:[]);
   return '<div class="pctrow psrow"><span>'+esc(label)+'</span><span class="pin"><select data-ps="'+kind+'" data-k="'+esc(key)+'" data-f="d" aria-label="'+esc(label)+': '+L("Müddət")+'"><option value="">—</option>'+
@@ -5903,6 +5909,20 @@ function regHideSave(m){var prev=state.regHide,ids=Object.keys(m).filter(functio
 /* the people the window lists: everyone with a role and anyone who wrote a registration */
 function regPeople(){var ks={};Object.keys(state.staff).forEach(function(k){if(state.roleSet[k])ks[k]=1});state.regs.forEach(function(x){if(x.by&&state.staff[x.by]!=null)ks[x.by]=1});
   return Object.keys(ks).sort(function(a,b){var ra=isAgent(a)?0:1,rb=isAgent(b)?0:1;return ra-rb||String(state.staff[a]||"").localeCompare(String(state.staff[b]||""))})}
+function setGrants(v){var m={},g=v&&v.g;if(g&&typeof g==="object")Object.keys(g).forEach(function(e){if(!e||!Array.isArray(g[e]))return;var o={},n=0;g[e].forEach(function(k){if(typeof k==="string"&&k&&k!==e){o[k]=1;n++}});if(n)m[e]=o});state.grants=m}
+function grantPeople(){return sellers()}
+function grantCount(e){return Object.keys((state.grants||{})[e]||{}).filter(function(k){return k in state.staff}).length}
+function grantsSave(m){var prev=state.grants,g={};Object.keys(m).forEach(function(e){var a=Object.keys(m[e]||{}).filter(function(k){return m[e][k]}).sort();if(a.length)g[e]=a});
+  setGrants({g:g});cacheSoon();
+  db(sb.from("app_settings").upsert({id:"edit_grants",value:{g:g}},{onConflict:"id"}).select("id"),function(){state.grants=prev;render()})}
+function grantsSheet(){var ks=grantPeople(),e=sheet.ed;
+  if(!e||!(e in state.staff))return '<h2>'+L("Kim kimin seansını dəyişə bilər")+CLOSE+'</h2><p class="hint">'+L("İşçini seçin və kimlərin yazdığı seansları dəyişə biləcəyini işarələyin. Adminlər hamısını dəyişir; silmək yalnız yazana və adminə qalır.")+'</p>'+
+    '<div class="rhlist">'+(ks.length?ks.map(function(k){var n=grantCount(k);
+      return '<button type="button" class="visit grantrow" data-act="grant-ed" data-id="'+esc(k)+'"><span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span><span class="'+(n?'num':'hint')+'">'+(n?tf(L("{n} nəfərin seansları"),{n:n}):L("yalnız özününkü"))+' ›</span></button>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>';
+  var m=sheet.m||(state.grants||{})[e]||{},others=ks.filter(function(k){return k!==e});
+  return '<h2>'+esc(state.staff[e]||L("Adsız"))+CLOSE+'</h2><p class="hint">'+L("Kimlərin yazdığı seansları dəyişə və ləğv edə bilsin:")+'</p>'+
+    '<div class="rhlist">'+(others.length?others.map(function(k,i){return '<label class="chkrow"><input type="checkbox" id="gr-'+i+'" data-k="'+esc(k)+'"'+(m[k]?' checked':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span></label>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>'+
+    '<button class="primary" data-act="grant-save">'+L("Yadda saxla")+'</button><button class="ghost" data-act="grant-back">'+L("Geri")+'</button>'}
 function regHideSheet(){var ks=regPeople(),m=sheet.m||state.regHide||{};
   return '<h2>'+L("Kimlər görünsün")+CLOSE+'</h2><p class="hint">'+L("Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.")+'</p>'+
     '<div class="rhlist">'+(ks.length?ks.map(function(k,i){var all=stHidden(k);
@@ -6084,6 +6104,8 @@ function readersMain(){
       h+='</div></div>';
     }
   }
+  if(sec==="staff"&&isAdmin()&&state.hasPresets&&state.hasRole){var ng=Object.keys(state.grants||{}).filter(function(k){return grantCount(k)>0}).length;
+    h+='<button class="ghost" data-act="grants">'+L("Kim kimin seansını dəyişə bilər")+(ng?' · '+tf(L("{n} icazə"),{n:ng}):'')+'</button>'}
   if(sec==="staff"&&adm&&state.hasAudit)h+=L('<button class="ghost" data-act="audit">Dəyişikliklər jurnalı (kim nəyi dəyişib və ya silib)</button>');
   if(sec==="notify")h+=notifyMain();
   if(sec==="view"){
@@ -6266,6 +6288,7 @@ function auditLine(x){
     var cn=v.col==="a"?L("Yazdı"):v.col==="b"?L("Uğurlu"):v.col==="w"?L("Müraciət WP"):v.col==="s"?L("Müraciət SŞ"):L("Müraciət");
     return L("Satış statistikasını ")+(op==="DELETE"?(v.col==="a"||v.col==="b"?L("avtomatik rəqəmə qaytardı"):L("sildi")):verb)+": "+nm+", "+cn+", "+(v.per==="week"?L("həftəlik"):v.per==="day"?L("günlük"):L("aylıq"))+" "+fd(v.period_start)+(op==="DELETE"?"":" → "+v.value)+(op==="UPDATE"&&o.value!=null?L(" (əvvəl ")+o.value+")":"")}
   if(T==="staff")return L("İşçi profili (")+verb+"): "+(v.name||"")+(v.role?", "+(v.role==="admin"?"admin":v.role==="specialist"?L("mütəxəssis"):L("satış agenti")):"");
+  if(T==="app_settings"&&v.id==="edit_grants")return L("Kim kimin seansını dəyişə bilər — dəyişdi");
   if(T==="app_settings")return v.id==="reg_hide"?L("Qeydiyyat statistikasında kimlərin görünəcəyini dəyişdi")+((v.value&&Array.isArray(v.value.ids)&&v.value.ids.length)?": "+v.value.ids.map(function(k){return state.staff[k]||L("Adsız")}).join(", ")+" "+L("gizlədilib"):""):L("Yeni qəbulun qiymət və müddətini dəyişdi");
   return T+" "+op;
 }
@@ -6362,7 +6385,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet}}
+function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,prod:productForm,prodall:prodAllSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,expense:expenseForm,sell:sellForm,selledit:sellEdit,catalog:catalogSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -6692,6 +6715,13 @@ document.addEventListener("click",function(e){
   if(act==="reg-add"){regAdd();return}
   if(act==="reg-who"){ui.regMine=id==="mine";render();return}
   if(act==="reg-vis"){if(isAdmin())openSheet({type:"reghide"});return}
+  if(act==="grants"){if(isAdmin())openSheet({type:"grants"});return}
+  if(act==="grant-ed"){if(!sheet||sheet.type!=="grants")return;sheet.ed=id;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
+  if(act==="grant-back"){if(!sheet||sheet.type!=="grants")return;delete sheet.ed;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
+  if(act==="grant-save"){if(!isAdmin()||!sheet||sheet.type!=="grants"||!sheet.ed)return;var gm={},ge=sheet.ed;
+    Object.keys(state.grants||{}).forEach(function(k){gm[k]={};Object.keys(state.grants[k]).forEach(function(x){gm[k][x]=1})});
+    gm[ge]={};[].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.checked)gm[ge][c.dataset.k]=1});
+    grantsSave(gm);delete sheet.ed;delete sheet.m;byId("sheet").innerHTML=grantsSheet();flash(L("Yadda saxlanıldı."));render();return}
   if(act==="reg-vis-save"){if(!isAdmin()||!sheet||sheet.type!=="reghide")return;var rm={};
     Object.keys(state.regHide||{}).forEach(function(k){rm[k]=1});
     [].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.disabled)return;if(c.checked)delete rm[c.dataset.k];else rm[c.dataset.k]=1});
@@ -7205,7 +7235,7 @@ document.addEventListener("click",function(e){
     if(!sheet)return;
     if(!b.dataset.sure){b.dataset.sure="1";b.dataset.sureT=Date.now();var da0=act==="del-appt"&&appt(sheet.id);b.textContent=da0?L("Tamamilə silinəcək — bir də basın"):L("Bir də basın");return}
     var sid=sheet.id;
-    if(act==="del-appt"&&!canEdit(appt(sid)))return;
+    if(act==="del-appt"&&!canDel(appt(sid)))return;
     if(act==="del-appt"){var dra=appt(sid);if(dra)holdDel("appts",dra,L("Qəbul silindi."))}
     else{
       /* Never erased: old sessions and the cash history of this specialist must stay. */
