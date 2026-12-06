@@ -1,3 +1,19 @@
+# CHANGELOG — 06.12.2026 (3): журнал — смена имени/телефона пациента в блоке «Tarix və ad dəyişiklikləri»
+
+- **Просьба владельца:** «она заходит, меняет только имя пациента, затем отправляет в группу будто сегодня записала. Чтобы я
+  это засёк и доказал им … такие случаи тоже показывало в tarix dəyişiklikləri подробно».
+- Блок переименован в **«Tarix və ad dəyişiklikləri»**, внутри — **Hamısı / Tarix / Ad / telefon** (спрашивается у сервера).
+  Карточка смены имени: «Günel · Adı və telefonu dəyişdirilib»; **Ad: Güləndam → Günel**; **Telefon: старый → новый**; день
+  сеанса, время, специалист; **«Qəbul yazılıb: 3 dekabr 2026, 11:00 — Nurlana»**; **«Adı dəyişib: 6 dekabr 2026, 12:00 —
+  Tahirə»**; вывод **«Yeni qəbul deyil: bu qəbul 3 dekabr yazılıb, 6 dekabr pasiyentin məlumatı dəyişdirilib. «Yazdı»da
+  3 dekabr gününə və Nurlana adına sayılır.»**; если запись делал(а) другой человек — **«Diqqət: qəbulu Nurlana yazıb,
+  dəyişikliyi Tahirə edib.»**; «Kopyala» для WhatsApp. Заполнение своей записи в тот же день — «Qəbul elə həmin gün yazılıb».
+- В общем списке такое изменение называется «Pasiyentin adını və ya telefonunu dəyişdi».
+- База: `sql/2026-12-audit-renames.sql` (откат `sql/rollback-2026-12-audit-renames.sql`) — столбец `audit_log.renamed`
+  (у записи поменяли имя или телефон; в живом журнале 265) с частичным индексом; строка изменения записи теперь хранит и
+  телефон пациента.
+- Тесты: `99-1206-renames.js`, `99-1206-audit-renames-db.js`; обновлён `99-1206-date-moves.js`.
+
 # CHANGELOG — 06.12.2026 (2): журнал — блок «Tarix dəyişiklikləri» (кто и когда перенёс приём на другой день)
 
 - **Просьба владельца:** «самое главное … увидеть с какой даты на какую дату поменяли … когда в первый раз был записан

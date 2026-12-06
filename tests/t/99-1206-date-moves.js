@@ -14,13 +14,13 @@ function mk() {
   const db = seed(), now = new Date().toISOString(), d1 = bakuToday(4), d2 = bakuToday(6);
   db.staff.push({ id: A2, name: "Tahirə", role: "agent", want: null, created_at: now, hide_stats: false });
   db.appts.push({ id: A1, reader_id: R1, date: d2, time: "14:00", duration: 90, name: "Günel", phone: "055 797 34 55", price: 0, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: iso(4, 13), updated_at: now });
-  const up = (id, at, uid, row, o, n) => ({ id, at, uid, tbl: "appts", op: "UPDATE", row_id: row, old: o, new: n, moved: o.date !== n.date });
+  const up = (id, at, uid, row, o, n) => ({ id, at, uid, tbl: "appts", op: "UPDATE", row_id: row, old: o, new: n, moved: o.date !== n.date, renamed: o.name !== n.name || (o.phone || "") !== (n.phone || "") });
   db.audit_log = [
     up(2010, iso(0, 16), A2, A1, { name: "Günel", date: d1, time: "14:00", reader_id: R1 }, { name: "Günel", date: d2, time: "14:00", reader_id: R1 }),
     up(2009, iso(0, 15), AGENT, A1, { name: "Günel", date: d1, time: "12:00", reader_id: R1 }, { name: "Günel", date: d1, time: "14:00", reader_id: R1 }),
     up(2008, iso(1, 12), OWNER, GONE, { name: "Zarina", date: bakuToday(2), time: "10:00", reader_id: R1 }, { name: "Zarina", date: bakuToday(3), time: "11:30", reader_id: R1 }),
-    { id: 2007, at: iso(1, 11), uid: A2, tbl: "appts", op: "INSERT", row_id: uuid(), old: null, new: { name: "Firudin", date: d1, time: "21:00", reader_id: R1 }, moved: false },
-    { id: 1500, at: iso(10, 9), uid: AGENT, tbl: "appts", op: "INSERT", row_id: GONE, old: null, new: { name: "Zarina", date: bakuToday(2), time: "10:00", reader_id: R1 }, moved: false },
+    { id: 2007, at: iso(1, 11), uid: A2, tbl: "appts", op: "INSERT", row_id: uuid(), old: null, new: { name: "Firudin", date: d1, time: "21:00", reader_id: R1 }, moved: false, renamed: false },
+    { id: 1500, at: iso(10, 9), uid: AGENT, tbl: "appts", op: "INSERT", row_id: GONE, old: null, new: { name: "Zarina", date: bakuToday(2), time: "10:00", reader_id: R1 }, moved: false, renamed: false },
   ];
   return db;
 }
@@ -49,7 +49,7 @@ module.exports = async () => {
       // the block «Tarix dəyişiklikləri»
       s.ctl.log = [];
       await p.click('#sheet [data-act="audit-mode"][data-id="moves"]'); await p.waitForTimeout(700);
-      check(s.ctl.log.some((x) => /audit_log\?.*moved=eq\.true/.test(x)), "asked from the server: " + s.ctl.log.filter((x) => /audit_log/.test(x)).join(" | "));
+      check(s.ctl.log.some((x) => /audit_log\?.*or=\(moved\.eq\.true,renamed\.eq\.true\)/.test(decodeURIComponent(x))), "asked from the server: " + s.ctl.log.filter((x) => /audit_log/.test(x)).join(" | "));
       L0 = await lines(p);
       check(L0.length === 2, "only the two date changes (not the time-only one, not the new booking): " + L0.length);
       const c = L0[0];
@@ -60,13 +60,13 @@ module.exports = async () => {
       check(await p.locator("#au-g").count() === 0 && await p.locator('#sheet [data-act="audit-f"]').count() === 0 && /Kim dəyişib/i.test(await p.textContent("#sheet")), "the block has its own filters (who moved, days)");
       // a person: only Tahirə's moves
       await p.selectOption("#au-who", A2); await p.waitForTimeout(600);
-      check(s.ctl.log.some((x) => /moved=eq\.true/.test(x) && x.includes(A2)), "person + moves asked together");
+      check(s.ctl.log.some((x) => /moved\.eq\.true/.test(decodeURIComponent(x)) && x.includes(A2)), "person + moves asked together");
       L0 = await lines(p); check(L0.length === 1 && /Günel/.test(L0[0]), "Tahirə moved one: " + L0.length);
       // copy for WhatsApp
       await p.evaluate(() => { window.__cp = null; const o = document.execCommand.bind(document); document.execCommand = function (c) { if (c === "copy") { window.__cp = document.activeElement && document.activeElement.value; return true; } return o(c); }; });
       await p.click('#sheet [data-act="audit-copy"]'); await p.waitForTimeout(200);
       const cp = await p.evaluate(() => window.__cp) || "";
-      check(/Günel — tarix dəyişikliyi/.test(cp) && /\nTarix: .* → /.test(cp) && /\nQəbul yazılıb: .*— Nurlana/.test(cp) && /\nTarixi dəyişib: .*— Tahirə/.test(cp) && /Yeni qəbul deyil/.test(cp), "the copied text is the proof: " + JSON.stringify(cp));
+      check(/Günel — Tarixi dəyişdirilib/.test(cp) && /\nTarix: .* → /.test(cp) && /\nQəbul yazılıb: .*— Nurlana/.test(cp) && /\nTarixi dəyişib: .*— Tahirə/.test(cp) && /Yeni qəbul deyil/.test(cp), "the copied text is the proof: " + JSON.stringify(cp));
       // back to all changes
       await p.click('#sheet [data-act="audit-mode"][data-id="all"]'); await p.waitForTimeout(600);
       check(await p.locator('#sheet [data-act="audit-f"]').count() === 4, "back: the action filter again");
@@ -80,7 +80,7 @@ module.exports = async () => {
       await p.click('#sheet [data-act="audit-mode"][data-id="moves"]'); await p.waitForTimeout(700);
       const c = (await lines(p))[0] || "";
       check(/Приём записан: .* — Nurlana/.test(c) && /Дату поменял\(а\): .* — Tahirə/.test(c) && /Это не новый приём/.test(c) && /Копировать/.test(c), "Russian card: " + c);
-      check(/Изменения дат/.test(await p.textContent("#sheet")), "Russian block name");
+      check(/Изменения дат и имён/.test(await p.textContent("#sheet")), "Russian block name");
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }
