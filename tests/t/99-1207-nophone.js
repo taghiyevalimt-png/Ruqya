@@ -1,8 +1,9 @@
 // 07.12 (owner): «где в приложении увидеть те, у которых не записаны номера» — 64 live bookings had «.», a letter, a name
 // or «Nömrə unudub» in the phone field (the booking form takes any text). Pasiyentlər → «Nömrəsiz» (admins only): the
 // not-cancelled bookings whose phone has fewer than 7 digits, newest first, with who wrote them; a tap opens the booking
-// to fix it; the count is on the button. Agents and specialists do not see it.
-const { open, check, OWNER, AGENT, R1, R2, seed, uuid, bakuToday } = require("../lib");
+// to fix it; the count is on the button. Later 07.12 (owner: «агенты продаж не видят»): a sales agent sees it too, with
+// the bookings he may fix (his own and those an admin let him change); specialists do not see it.
+const { open, check, OWNER, AGENT, SPEC, R1, R2, seed, uuid, bakuToday } = require("../lib");
 const mk = (o) => Object.assign({ id: uuid(), reader_id: R1, date: bakuToday(1), time: "12:00", duration: 90, name: "X", phone: "", price: 0, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }, o);
 const db0 = () => { const db = seed();
   db.appts.push(mk({ name: "Nöqtəli Pasiyent", phone: "." }), mk({ name: "Ayaz Ad", phone: "Ayaz", date: bakuToday(-2), reader_id: R2, created_by: OWNER }),
@@ -45,7 +46,22 @@ module.exports = async () => {
     const s = await open(AGENT, { db: db0() });
     try {
       const p = s.page; await go(p);
-      check(await p.locator('[data-act="p-sec"][data-id="nophone"]').count() === 0, "an agent does not see it");
+      const chip = p.locator('[data-act="p-sec"][data-id="nophone"]');
+      check(await chip.count() === 1, "a sales agent sees «Nömrəsiz»");
+      check(/\b1\b/.test(await chip.textContent()), "count = his own only (1): " + await chip.textContent());
+      await chip.click(); await p.waitForTimeout(500);
+      const t = await p.locator("#plist").textContent();
+      check(/Nöqtəli Pasiyent/.test(t) && !/Ayaz Ad/.test(t), "his booking, not the admin's: " + t.slice(0, 300));
+      await p.locator('#plist [data-act="view-appt"]').first().click(); await p.waitForTimeout(500);
+      check(/Nöqtəli Pasiyent/.test(await p.locator("#sheet").textContent()), "he opens it to fix the number");
+      check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
+    } finally { await s.close(); }
+  }
+  {
+    const s = await open(SPEC, { db: db0() });
+    try {
+      const p = s.page; await go(p);
+      check(await p.locator('[data-act="p-sec"][data-id="nophone"]').count() === 0, "a specialist does not see it");
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-l+swIhA6O6u8N5HfGUgWVqs7GyvbJGEc+OUQjIKp3Do='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-HTUiM01RPU/satFIkpJna9lny5Hv/BJn9w/Eqcm7cLQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2506,7 +2506,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261207064235";
+var APP_VERSION="20261207073334";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4115,8 +4115,8 @@ function renderScreen(){
   var banner=(note?'<div class="note warnbox" role="status"><p>'+esc(note)+'</p></div>':(!auth.loaded?L('<div class="note" role="status"><p>Qəbullar yüklənir…</p></div>'):""))+(auth.loaded&&!pendingMe()?draftBox():"");
   if(ui.tab==="patients"){
     if(!byId("q"))top.innerHTML=L('<h1>Pasiyentlər</h1><input class="search" id="q" type="search" aria-label="Ad və ya telefon ilə axtar" placeholder="Ad və ya telefon ilə axtar" value="')+esc(ui.q)+'">';
-    var nc=confNeed().filter(function(a){return !a.conf}).length,np=isAdmin()?noPhoneAppts().length:0;
-    putHTML(main,banner+'<div class="chips stsec psec" role="group">'+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).concat(isAdmin()?[["nophone","Nömrəsiz"]]:[]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+(x[0]==="nophone"&&np?' <span class="badge num">'+np+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar()+
+    var nc=confNeed().filter(function(a){return !a.conf}).length,np=noPhoneCan()?noPhoneAppts().length:0;
+    putHTML(main,banner+'<div class="chips stsec psec" role="group">'+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).concat(noPhoneCan()?[["nophone","Nömrəsiz"]]:[]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+(x[0]==="nophone"&&np?' <span class="badge num">'+np+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar()+
       '<div id="plist">'+plistHtml()+'</div>');
     return;
   }
@@ -5612,7 +5612,7 @@ function pfSheet(){
 }
 function pfNone(){return '<div class="empty">'+L("Filtrə uyğun heç nə yoxdur.")+'</div>'}
 /* «Ləğv olunanlar»: bookings the patient did not come to (cancelled from the calendar), newest first */
-function plistHtml(){return ui.psec==="nophone"&&isAdmin()?noPhoneList():ui.psec==="cancel"?cancelList():ui.psec==="conf"&&state.hasConf?confList():ui.psec==="lost"?lostList():patientsList(ui.psec==="mine"&&canMine())}
+function plistHtml(){return ui.psec==="nophone"&&noPhoneCan()?noPhoneList():ui.psec==="cancel"?cancelList():ui.psec==="conf"&&state.hasConf?confList():ui.psec==="lost"?lostList():patientsList(ui.psec==="mine"&&canMine())}
 /* ---------- owner 22.11: new helpers ----------
    «Təsdiq»: today's (not yet over) and tomorrow's bookings, the ones not confirmed first — the WhatsApp message with
    the time is one tap («Təsdiq»), «Təsdiq aldı» marks the answer. Only 11% of bookings were marked confirmed. */
@@ -5635,7 +5635,9 @@ function confList(){
    «Nömrə unudub»; 64 such live). Admins only: the not-cancelled ones of the loaded weeks whose phone has fewer than 7 digits
    (the same rule as the patient key), newest session first, with who wrote them; a tap opens the booking to fix it. */
 function noPhone(a){return String(a.phone||"").replace(/\D/g,"").length<7}
-function noPhoneAppts(){return state.appts.filter(function(a){return !gone(a)&&noPhone(a)}).sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)})}
+/* 07.12 (later, owner): the sales agents too — each sees the bookings he may fix (his own, and those an admin let him change) */
+function noPhoneCan(){return !!auth.user&&(isAdmin()||isAgent(auth.user.id))}
+function noPhoneAppts(){var all=isAdmin();return state.appts.filter(function(a){return !gone(a)&&noPhone(a)&&(all||canEdit(a))}).sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)})}
 function noPhoneList(){
   var Q=qPrep(ui.q),all=noPhoneAppts(),arr=all.filter(function(a){return qMatch(Q,a.name,a.phone)}),by={};
   if(!all.length)return '<div class="empty">'+L("Bütün qəbullarda mobil nömrə yazılıb.")+'</div>';
