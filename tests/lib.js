@@ -157,6 +157,8 @@ async function attach(context, db, ctl) {
     const p = url.pathname;
     ctl.log.push(m + " " + p + url.search);
     if (ctl.offline) return route.abort("internetdisconnected");
+    // 07.12: a test may make one server function fail a few times (opt.failRpc = { name: times }): 503, as a busy server
+    if (ctl.failRpc && p.indexOf("/rest/v1/rpc/") === 0 && ctl.failRpc[p.slice(13)] > 0) { ctl.failRpc[p.slice(13)]--; return send(route, 503, { code: "XX000", message: "busy" }); }
     // a bad mobile network (out/monkey.js CHAOS=1): random delays; some writes fail (server error or the line drops)
     if (ctl.chaos && !/\/auth\/v1\//.test(p)) { const c = ctl.chaos, rnd = c.rnd || Math.random; await new Promise((r) => setTimeout(r, Math.floor(rnd() * (c.delay || 0))));
       if (/^(POST|PATCH|DELETE)$/.test(m) && !/\/rpc\/ruqya_(notify|push)_/.test(p)) { const x = rnd(); if (x < (c.fail || 0)) { ctl.chaosHits = (ctl.chaosHits || 0) + 1; return send(route, 500, { code: "XX000", message: "chaos" }); } if (x < (c.fail || 0) + (c.drop || 0)) { ctl.chaosHits = (ctl.chaosHits || 0) + 1; return route.abort("connectionreset"); } } }
@@ -309,7 +311,7 @@ async function open(who = OWNER, opt = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
-  const ctl = { uid: who, rtOn: !!opt.rt };
+  const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null };
   await attach(context, db, ctl);
   const errors = [];
   if (who) {

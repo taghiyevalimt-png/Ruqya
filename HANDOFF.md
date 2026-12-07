@@ -3,6 +3,11 @@
 Документ для разработчика, который не видел историю создания. Состояние: аудит 4, ветка `audit4`, начат от тега `audit4-start` (= опубликованная версия 20261116165045).
 
 
+> **07.12 — бот WhatsApp:** код функции `bot` — `supabase/functions/bot/` (`index.ts` + `logic.ts`; правила слотов и проверки
+> записи — в `logic.ts`, тест `99-1207-bot-logic.js`). Выкладка — коннектором Supabase (`deploy_edge_function`, verify_jwt
+> выключен: вебхук Meta и `x-bot-admin`). Таблицы — `sql/2026-12-bot-tables.sql`. Бот включается строкой `bot_settings`
+> «enabled» = `true` и нуждается в секретах `ANTHROPIC_API_KEY`, `WA_TOKEN`, `WA_APP_SECRET`.
+
 
 > **23.11 (после аудита 6) — что изменилось для разработчика**
 > - Цены и длительности новой записи — в таблице `app_settings` (одна строка `id='presets'`, `value` = `{"price":130,"svc":{"Masaj":[60,80]},"reader":{"<id>":[90,150]}}`; `[мин или null, ₼ или null]`). Читают все с ролью, пишут только админы (одна политика на действие, помощники из `private`). В коде — `PRESET_DEF` (только если таблицы нет), `presets()`, `newPrice()`, `svcPreset()`, `readerPreset()`, окно `presetsSheet()`.
