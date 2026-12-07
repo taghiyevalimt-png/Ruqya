@@ -27,7 +27,7 @@ module.exports = async () => {
     check(db.app_errors.filter((x) => /sınaq xətası 1/.test(x.m)).length === 1, "the first error was not sent again");
   } finally { await a.close(); }
   // the admin sees all phones
-  db.app_errors.push({ id: 900, at: "2026-11-18T10:00:00Z", uid: OWNER, v: "20261118", m: "admin telefonu", s: "", tab: "cash", ua: "x" });
+  db.app_errors.push({ id: 900, at: "2026-11-18T10:00:00Z", uid: OWNER, v: "20261118", m: "admin telefonu", s: "", tab: "day", ua: "x" });
   const o = await open(OWNER, { db });
   try {
     const p = o.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);

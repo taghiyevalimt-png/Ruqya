@@ -20,7 +20,7 @@ module.exports = async () => {
       return out;
     });
     const bad = [];
-    for (const tab of ["day", "stats", "cash", "patients", "readers"]) {
+    for (const tab of ["day", "stats", "patients", "readers"]) {
       await p.click('#tabs [data-tab="' + tab + '"]'); await p.waitForTimeout(500);
       if (tab === "readers") {
         for (const sec of ["spec", "breaks", "staff", "view", "acc"]) {

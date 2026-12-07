@@ -17,7 +17,7 @@ module.exports = async () => {
     // Statistika
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
     const secs = await p.evaluate(() => [...document.querySelectorAll('#top [data-act="st-sec"]')].map((b) => b.dataset.id));
-    check(!secs.includes("money") && secs.includes("prod"), "no «Pul» section: " + secs);
+    check(!secs.includes("money") && secs.includes("today"), "no «Pul» section: " + secs);
     { const m = await p.textContent("#main"); check(!(await p.locator('[data-st^="money-"]').count()) && !/Pul statistikası|Qazanc|Pul cədvəl/.test(m), "no money table, even if «Pul» was the last section chosen: " + m.slice(0, 400)); }
     // the booking form
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-reader").waitFor();

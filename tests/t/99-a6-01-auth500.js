@@ -24,8 +24,9 @@ module.exports = async () => {
     // (2) the app's own path (a save answered 401 → renew) and the server answers 500
     s.ctl.auth500 = 1;
     s.ctl.failWrite = { status: 401, body: { code: "PGRST301", message: "JWT expired" } };
-    await p.click('#tabs [data-tab="cash"]'); await p.click('[data-act="new-expense"]'); await p.fill("#x-title", "Sınaq 401"); await p.fill("#x-amount", "5");
-    await p.click('[data-act="save-expense"]'); await p.waitForTimeout(1500);
+    await p.click("#fab"); await p.waitForSelector("#f-reader"); await p.selectOption("#f-reader", { index: 1 });
+    await p.fill("#f-time", "14:00"); await p.fill("#f-name", "Sınaq Dörd Yüz"); await p.fill("#f-phone", "050 222 33 46");
+    await p.click('[data-act="save-appt"]'); await p.waitForTimeout(1500);
     const t2 = await state();
     check(t2.kept && t2.tabs, "app renewal answered 500: not signed out: " + JSON.stringify(t2));
     // (3) the server is back: renewing works

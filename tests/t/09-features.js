@@ -1,4 +1,4 @@
-// 2026-11-17 requests: cancelled list + black blocks + stats column, place field, product edit, column tap, phone text.
+// 2026-11-17 requests: cancelled list + black blocks + stats column, place field, column tap, phone text (product edit: Kassa removed 07.12).
 const { open, check, AGENT, R1, R2, uuid, bakuToday } = require("../lib");
 async function ready(p) { await p.waitForSelector("text=Test Pasiyent", { timeout: 15000 }); await p.waitForTimeout(3200); }
 module.exports = async () => {
@@ -44,19 +44,7 @@ module.exports = async () => {
     check((await p.inputValue("#f-reader")) === R2, "tapped specialist is chosen");
     check((await p.inputValue("#f-dur")) === "90", "1 h 30 min after a tap too");
     await p.click('[data-act="close"]'); await p.click('[data-act="draft-drop"]').catch(() => {});
-    // 4. product sale can be changed
-    await p.click('#tabs [data-tab="cash"]');
-    // owner 22.11: new sales are tapped from product buttons (99-products-buttons); a sale written by hand earlier
-    // (names + amount) still opens in the old form
-    s.db.product_sales.push({ id: uuid(), date: bakuToday(), amount: 20, names: "Zeytun yağı", created_by: AGENT, created_at: new Date().toISOString() });
-    await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(200); await p.reload(); await ready(p);
-    await p.click('#tabs [data-tab="cash"]'); await p.waitForTimeout(300);
-    await p.click('[data-act="edit-prod"]');
-    check((await p.inputValue("#pr-amount")) === "20" && /Zeytun/.test(await p.inputValue("#pr-names")), "form opens with the sale");
-    await p.fill("#pr-amount", "25"); await p.fill("#pr-names", "Zeytun yağı\nQara çörək otu");
-    await p.click('[data-act="save-prod"]'); await p.waitForTimeout(800);
-    const pr = s.db.product_sales[0];
-    check(pr.amount === 25 && /Qara/.test(pr.names), "sale changed in the database: " + JSON.stringify(pr));
+    // 4. (product sale) — Kassa removed by the owner 07.12
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }
 };

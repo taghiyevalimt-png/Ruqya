@@ -16,18 +16,7 @@ module.exports = async () => {
         qty: await go("product_sales", { date: "2026-12-01", amount: 5, qty: 1001 }), setting: await go("app_settings?on_conflict=id", { id: "other", value: {} }), reg: await go("registrations", { phone: "12" }),
         ok: await go("app_settings?on_conflict=id", { id: "reg_hide", value: { ids: [] } }) }; });
     check(tries.time === 400 && tries.status === 400 && tries.qty === 400 && tries.setting === 400 && tries.reg === 400 && tries.ok === 201, "the test server refuses what the live database refuses: " + JSON.stringify(tries));
-    // 2. a sale over the limit: said in the window, nothing sent
-    await p.click('#tabs [data-tab="cash"]'); await p.click('[data-act="new-prod"]'); await p.waitForTimeout(600);
-    await p.click(".pbtn >> nth=0"); await p.click(".pbtn >> nth=0"); await p.waitForTimeout(200);   // 2 × 600 000 ₼
-    s.ctl.log.length = 0;
-    await p.click('[data-act="sell-save"]'); await p.waitForTimeout(700);
-    const err = await p.evaluate(() => { const e = document.getElementById("sl-err"); return e && !e.hidden ? e.textContent : ""; });
-    check(/1000|1 000 000/.test(err), "the window says the line is too big: " + err);
-    check(!s.ctl.log.some((x) => /^POST \/rest\/v1\/product_sales/.test(x)), "nothing is sent to the server: " + s.ctl.log.join(" | "));
-    check(!s.db.product_sales.length, "no sale is stored");
-    // the same window, one piece: saved
-    await p.click(".pminus >> nth=0"); await p.click('[data-act="sell-save"]'); await p.waitForTimeout(800);
-    check(s.db.product_sales.length === 1 && +s.db.product_sales[0].amount === 600000, "one piece (600 000 ₼) is saved: " + JSON.stringify(s.db.product_sales.map((x) => x.amount)));
+    // 2. (a product sale over the limit — Kassa removed by the owner 07.12)
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
 };

@@ -27,11 +27,7 @@ module.exports = async () => {
       const d = await p.evaluate(() => (document.getElementById("cal") || {}).dataset?.d);
       const t = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
       check(d === t, tag + " «Bugün» in the month window goes back to today: " + d);
-      // Kassa keeps its own head (not asked to change)
-      if (who === OWNER) {
-        await p.click('#tabs [data-tab="cash"]'); await p.waitForTimeout(500);
-        check(/Bugün/.test(await p.innerText("#top")), "Kassa still says «Bugün» for today");
-      }
+      // (Kassa: removed by the owner 07.12)
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

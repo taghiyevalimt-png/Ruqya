@@ -15,7 +15,7 @@ module.exports = async () => {
       await p.waitForTimeout(1500);
     }
     // tabs never opened: drawn ahead while idle
-    for (const t of ["stats", "cash", "readers"]) {
+    for (const t of ["stats", "readers"]) {
       const r = await p.evaluate((t) => { document.querySelector('#tabs [data-tab="' + t + '"]').click(); const m = document.getElementById("main"); return m.children.length; }, t);
       check(r > 0, "the tab «" + t + "» shows its content at the tap: " + r);
       await p.waitForTimeout(800);

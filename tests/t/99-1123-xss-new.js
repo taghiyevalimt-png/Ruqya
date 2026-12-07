@@ -1,6 +1,5 @@
-// 23.11 (second bug hunt): markup in names never runs on the screens added today — Kassa sales with «Pasiyent: …»,
-// the sell form with «Əsas məhsullar» and the agent's «Kimin pasiyentidir?» buttons, product statistics per person,
-// the presets sheet. CSP is switched off, so the escaping itself is tested (20-xss.js covers the older screens).
+// 23.11 (second bug hunt): markup in names never runs on the screens added today — statistics per person and the
+// presets sheet (Kassa, the sell form and product statistics: removed by the owner 07.12). CSP is switched off, so the escaping itself is tested (20-xss.js covers the older screens).
 const { open, check, OWNER, AGENT, SPEC, seed, bakuToday, uuid } = require("../lib");
 const X = [`<img src=x onerror="window.__xss=1">`, `"><svg onload=window.__xss=2>`, `'><script>window.__xss=3</script>`];
 module.exports = async () => {
@@ -18,13 +17,7 @@ module.exports = async () => {
     check(!s.errors.length, who + ": no page errors: " + s.errors.join("; "));
   };
   const visit = async (p, admin) => {
-    await p.click('#tabs [data-tab="cash"]'); await p.waitForTimeout(400);
-    { const k = await p.textContent("#main"); check(/svg onload/.test(k), "the payload is shown as text in Kassa: " + k.slice(0, 600)); }
-    await p.click('[data-act="new-prod"]'); await p.locator("#sheet .pbtn").first().waitFor(); await p.waitForTimeout(300);
-    await p.click("#sheet .pbtn"); await p.waitForTimeout(200);
-    await p.click('[data-act="close"]').catch(() => {}); await p.waitForTimeout(300);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
-    if (await p.locator('#top [data-act="st-sec"][data-id="prod"]').count()) await p.click('#top [data-act="st-sec"][data-id="prod"]');
     for (const per of ["today", "week", "month"]) { await p.click('[data-act="st-per"][data-id="' + per + '"]').catch(() => {}); await p.waitForTimeout(250); }
     if (admin) { await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(200); await p.click('[data-act="presets"]').catch(() => {}); await p.waitForTimeout(400); await p.click('[data-act="close"]').catch(() => {}); }
   };

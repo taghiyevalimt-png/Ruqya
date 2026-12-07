@@ -175,21 +175,7 @@ async function run(shiftDays, clocks, timezoneId) {
           check(+okv(lab) === (R.T.plU[pl] || 0), w + "Uğurlu seans " + lab + ": app " + okv(lab) + ", rules " + (R.T.plU[pl] || 0));
         }
       }
-      // «Məhsul» for every period
-      await p.click('#top [data-act="st-sec"][data-id="prod"]'); await p.waitForTimeout(250);
-      for (const per of ["today", "cweek", "week", "cmonth", "month"]) {
-        await p.click('[data-act="st-per"][data-id="' + per + '"]'); await p.waitForTimeout(250);
-        const R = ref(clock, PER[per]), w = clock + " Məhsul " + per + ": ";
-        const rows = await read('[data-st^="prod-"] tbody tr'), ft = await read('[data-st^="prod-"] tfoot tr');
-        for (const [nm, q, m, sh] of rows) {
-          const k = [...staff.map((x) => x.id), "-"].find((x) => name(x) === nm), x = R.P[k] || { q: 0, m: 0, sh: 0 };
-          check(+q === x.q && eq(num(m), x.m) && eq(num(sh), x.sh), w + nm + ": app " + [q, m, sh] + ", rules " + [x.q, x.m, x.sh]); checked++;
-        }
-        for (const k of Object.keys(R.P)) if (R.P[k].q || R.P[k].sh > 0) check(rows.some((r) => r[0] === name(k)), w + name(k) + " is missing");
-        check(+ft[0][1] === R.PT.q && eq(num(ft[0][2]), R.PT.m) && eq(num(ft[0][3]), R.PT.sh), w + "Cəmi app " + ft[0].slice(1) + ", rules " + [R.PT.q, R.PT.m, R.PT.sh]);
-        const pr = await read('[data-st^="prodp-"] tbody tr');
-        for (const c of prods) { const r = pr.find((x) => x[0] === c.name), v = R.PP[c.id] || { q: 0, m: 0 }; check(r && r.length === 2 && +r[1] === v.q, w + c.name + ": app " + (r && r.slice(1)) + ", rules " + v.q + " (pieces only since 24.11)"); }
-      }
+      // («Məhsul» — Kassa removed by the owner 07.12)
       check(!s.errors.length, clock + ": no page errors: " + s.errors.join("; "));
     } finally { await s.close(); }
   }

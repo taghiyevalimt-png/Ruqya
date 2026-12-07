@@ -3,7 +3,7 @@
 // there are no prices (old price values in the row are ignored).
 // (2) a load no longer asks twelve «is this column there?» questions — each read up to 1000 rows of one column
 // (…?select=<column>&limit=1000&offset=0); 23 requests per load became 12.
-// (3) a new catalog product whose answer was lost is the same row when «Əlavə et» is pressed again (A5-08).
+// (3) (a new catalog product — Kassa removed 07.12).
 const { open, check, AGENT, OWNER, seed, R1, R2 } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
@@ -53,24 +53,7 @@ module.exports = async () => {
     check(await p.inputValue("#f-dur") === "60" && !(await p.locator("#f-price").count()), "the next new booking: Kombo 1 hour, no price");
     await p.click('[data-act="close"]'); await p.waitForTimeout(300); if (await p.locator('[data-act="draft-drop"]').count()) await p.click('[data-act="draft-drop"]');
 
-    // (3) a new product, its answer lost, «Əlavə et» again: one row
-    // the server stores it but the answer is lost, and the list this phone reloads does not show it yet (a slow
-    // replica / the reload still on its way): the admin presses «Əlavə et» again with the same name
-    let lose = true, stale = true, posts = 0;
-    await p.route("**/rest/v1/products*", async (r) => {
-      const m = r.request().method();
-      if (m === "POST") { posts++; if (lose) { lose = false; const b = JSON.parse(r.request().postData()); (Array.isArray(b) ? b : [b]).forEach((x) => s.db.products.push({ archived: false, created_at: now, ...x })); return r.abort("connectionreset"); } stale = false; }
-      if (m === "GET" && stale) return r.fulfill({ status: 200, contentType: "application/json", body: "[]" });
-      return r.fallback();
-    });
-    await p.click('#tabs [data-tab="cash"]'); await p.click('[data-act="catalog"]'); await p.locator("#c-name").waitFor();
-    await p.fill("#c-name", "Zeytun yağı"); await p.fill("#c-price", "12");
-    await p.click('[data-act="cat-save"]'); await p.waitForTimeout(2500);
-    if (!(await p.locator("#c-name").count())) { await p.click('[data-act="catalog"]'); await p.locator("#c-name").waitFor(); }
-    await p.fill("#c-name", "Zeytun yağı"); await p.fill("#c-price", "12"); await p.click('[data-act="cat-save"]'); await p.waitForTimeout(800);
-    check(posts === 2, "the retry was sent: " + posts);
-    await p.waitForTimeout(1500);
-    check(s.db.products.filter((x) => x.name === "Zeytun yağı").length === 1, "one product in the database: " + s.db.products.filter((x) => x.name === "Zeytun yağı").length);
+    // (3) the product catalogue — Kassa removed by the owner 07.12
     check(!s.errors.length, "no page errors (admin): " + s.errors.join("; "));
   } finally { await s.close(); }
 };

@@ -11,13 +11,7 @@ module.exports = async () => {
     return r.fallback(); }); };
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
-    // expense: stored, answer lost, the form comes back, the amount is corrected, saved again
-    await lose(p, "expenses", {});
-    await p.click('#tabs [data-tab="cash"]'); await p.click('[data-act="new-expense"]'); await p.fill("#x-title", "Sınaq xərci"); await p.fill("#x-amount", "300");
-    await p.click('[data-act="save-expense"]'); await p.locator("#x-title").waitFor({ timeout: 12000 }); await p.waitForTimeout(400);
-    await p.fill("#x-amount", "350"); await p.click('[data-act="save-expense"]'); await p.waitForTimeout(900);
-    const ex = db.expenses.filter((e) => e.title === "Sınaq xərci");
-    check(ex.length === 1 && +ex[0].amount === 350, "one expense with the corrected amount: " + JSON.stringify(ex.map((e) => e.amount)));
+    // (the expense part is gone with Kassa, removed by the owner 07.12)
     // booking: stored, answer lost, «Geri aç», the time is changed, «Yaz» again
     await lose(p, "appts", { status: "wait", place: "ofis", follow: 0, duration: 90 });
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-name").waitFor();

@@ -20,7 +20,6 @@ module.exports = async () => {
       async () => { await p.click("#cal .ev >> nth=1"); await p.waitForTimeout(300); await p.click('[data-act="close"]').catch(() => {}); },
       async () => { await p.click('[data-act="view"][data-id="list"]'); },
       async () => { await p.click('#tabs [data-tab="stats"]'); for (const sec of ["today", "day", "week", "month"]) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]').catch(() => {}); await p.waitForTimeout(150); } },
-      async () => { await p.click('#tabs [data-tab="cash"]'); },
       async () => { await p.click('#tabs [data-tab="patients"]'); await p.click("#plist [data-act=patient]"); await p.waitForTimeout(300); await p.click('[data-act="close"]').catch(() => {}); await p.click('[data-act="p-sec"][data-id="cancel"]'); },
       async () => { await p.click('#tabs [data-tab="readers"]'); for (const sec of ["spec", "breaks", "staff"]) { await p.click('#top [data-act="set-sec"][data-id="' + sec + '"]').catch(() => {}); await p.waitForTimeout(150); } await p.click('[data-act="audit"]').catch(() => {}); await p.waitForTimeout(500); },
     ];

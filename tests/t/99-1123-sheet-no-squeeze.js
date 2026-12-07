@@ -29,12 +29,10 @@ module.exports = async () => {
     const chip = await p.evaluate(() => { const c = document.querySelector('#sheet .wdays .chip'), w = c.closest(".wdays"); return { ch: c.getBoundingClientRect().height, wh: w.getBoundingClientRect().height }; });
     check(chip.ch >= 30 && chip.wh >= chip.ch, "the day buttons are whole: " + JSON.stringify(chip));
     await p.click('[data-act="close"]'); await p.waitForTimeout(400);
-    // a new booking, the presets window, a sale
+    // a new booking, the presets window (the sale window: Kassa removed 07.12)
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-name").waitFor(); await p.waitForTimeout(500);
     (await probe()).forEach((x) => bad.push("booking: " + x));
     await p.click('[data-act="close"]'); await p.waitForTimeout(400); if (await p.locator('[data-act="draft-drop"]').count()) await p.click('[data-act="draft-drop"]');
-    await p.click('#tabs [data-tab="cash"]'); await p.click('[data-act="new-prod"]'); await p.locator("#sheet .pbtn").first().waitFor(); await p.waitForTimeout(400);
-    (await probe()).forEach((x) => bad.push("sale: " + x));
     check(!bad.length, "no squeezed or overlapping blocks in windows: " + bad.join(" | "));
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

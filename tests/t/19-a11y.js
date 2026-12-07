@@ -29,7 +29,7 @@ module.exports = async () => {
   s = await open(OWNER, { viewport: { width: 640, height: 400 } });
   try {
     const p = s.page; await p.waitForSelector("#cal .ev", { timeout: 15000 }); await p.waitForTimeout(3300);
-    for (const t of ["day", "stats", "cash", "patients", "readers"]) { await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(o <= 1, "200 % zoom, tab " + t + ": page " + o + " px wider than the screen"); }
+    for (const t of ["day", "stats", "patients", "readers"]) { await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(o <= 1, "200 % zoom, tab " + t + ": page " + o + " px wider than the screen"); }
   } finally { await s.close(); }
   // «reduce motion»: animations of windows and the splash are short or off
   s = await open(OWNER, {});

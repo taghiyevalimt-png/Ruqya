@@ -18,37 +18,22 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
     await p.click('#tabs [data-tab="stats"]');
     const txt = (sel) => p.evaluate((q) => { const e = document.querySelector(q); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
-    // Məhsul → Bu gün
-    await p.click('#top [data-act="st-sec"][data-id="prod"]'); await p.waitForTimeout(200);
-    const chips = await p.evaluate(() => [...document.querySelectorAll('[data-act="st-per"]')].map((b) => b.dataset.id));
-    check(chips.length === 5 && chips[0] === "today", "Məhsul: «Bu gün» is the first period: " + chips);
-    await p.click('[data-act="st-per"][data-id="today"]'); await p.waitForTimeout(200);
-    const hd = await p.evaluate(() => [...document.querySelectorAll('[data-st^="prod-"] thead th')].map((x) => x.textContent.trim()).filter(Boolean));
-    check(hd.join("|") === "Satan|Satış|Məbləğ|Payı" || hd.join("|") === "Satan|Satış|Məbləğ", "first table has only Satış, Məbləğ, Payı: " + hd);
-    check(/Bugün/.test(await txt("#main .sthead")) && /Əli15 ₼/.test(await txt('[data-st^="prod-"]')) && /Nurlana00 ₼/.test(await txt('[data-st^="prod-"]')), "today: only today's sale: " + await txt("#main .sthead") + " / " + await txt('[data-st^="prod-"]'));
-    check(/Məhsullar üzrə/.test(await txt('[data-st^="prodp-"]')) && /Misvak/.test(await txt('[data-st^="prodp-"]')), "second table: per product");
-    // owner 24.11: «Məhsullar üzrə» — only the pieces, no sum
-    check((await p.evaluate(() => [...document.querySelectorAll('[data-st^="prodp-"] thead th')].map((x) => x.textContent.trim()).join("|"))) === "Məhsul|Ədəd" && !/₼/.test(await txt('[data-st^="prodp-"] table')), "«Məhsullar üzrə»: Məhsul and Ədəd only");
     const back = '#main .sthead [data-act="st-tday"][data-n="-1"]', fwd = '#main .sthead [data-act="st-tday"][data-n="1"]';
-    check(await p.locator(fwd).isDisabled(), "no going past today");
-    await p.click(back); await p.waitForTimeout(200);
-    check(/Dünən/.test(await txt("#main .sthead")) && /Nurlana315 ₼/.test(await txt('[data-st^="prod-"]')) && /Əli00 ₼/.test(await txt('[data-st^="prod-"]')), "‹ shows yesterday's sales");
-    check(await p.locator(back).isDisabled(), "no going further back than yesterday");
-    // (the «Pul» section is gone since 23.11 late evening) › goes back to today
-    await p.click(fwd); await p.waitForTimeout(200);
-    check(/Bugün/.test(await txt("#main .sthead")) && await p.locator(fwd).isDisabled(), "› back to today");
+    // (07.12: the «Məhsul» part is gone — Kassa removed by the owner)
     // main «Bu gün» section can go to yesterday too
     await p.click('#top [data-act="st-sec"][data-id="today"]'); await p.waitForTimeout(200);
     await p.click(back); await p.waitForTimeout(200);
     check(/Dünən/.test(await txt("#main .sthead")), "main «Bu gün»: ‹ shows yesterday");
+    check(await p.locator(back).isDisabled(), "no going further back than yesterday");
     await p.click(fwd); await p.waitForTimeout(200);
-    // Excel: no «Bu gün», Məhsul has both titled tables
-    await p.click('#top [data-act="st-sec"][data-id="prod"]'); await p.waitForTimeout(200);
+    check(/Bugün/.test(await txt("#main .sthead")) && await p.locator(fwd).isDisabled(), "› back to today, no going past today");
+    // Excel: no «Bu gün»
+    await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(200);
     await p.click('[data-act="xls"]'); await p.waitForSelector("a[download]", { timeout: 15000 });
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click("a[download]")]);
     const x = unzip(require("fs").readFileSync(await dl.path())), all = Object.keys(x).filter((k) => /^xl\/(worksheets|sharedStrings|workbook)/.test(k)).map((k) => x[k]).join("");
     check(!/Bugün|Dünən/.test(all), "Excel has no «Bu gün» / «Dünən»");
-    check(/Məhsullar üzrə/.test(all) && /Məhsul satışları/.test(all), "Excel «Məhsul»: both tables with their titles");
+    check(!/Məhsul/.test(all), "Excel: no «Məhsul» (Kassa removed 07.12)");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }
 };

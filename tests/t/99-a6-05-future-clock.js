@@ -8,7 +8,7 @@ module.exports = async () => {
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 20000 }); await p.waitForTimeout(1500);
       await p.click('#tabs [data-tab="stats"]');
-      for (const sec of ["today", "cweek", "week", "cmonth", "month", "prod"]) {
+      for (const sec of ["today", "cweek", "week", "cmonth", "month"]) {
         const t0 = Date.now(); await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]').catch(() => {}); await p.waitForTimeout(150);
         const ms = Date.now() - t0;
         check(ms < 3000, clock + " " + sec + ": opens in " + ms + " ms");
@@ -17,7 +17,7 @@ module.exports = async () => {
       await p.click('#top [data-act="st-sec"][data-id="week"]');
       const txt = (await p.textContent("#main")).replace(/\s+/g, " ");
       check(txt.length > 50, clock + ": weekly statistics shown");
-      await p.click('#tabs [data-tab="cash"]'); await p.waitForTimeout(200);
+      await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(200);
       await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(200);
       check(!s.errors.length, clock + ": no page errors: " + s.errors.join("; "));
     } finally { await s.close(); }

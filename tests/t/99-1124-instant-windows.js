@@ -36,13 +36,7 @@ module.exports = async () => {
     await p.click("#fab"); await p.locator("#f-reader").waitFor();
     check(await p.inputValue("#f-date") === bakuToday(1), "another day picked: the window has that day: " + await p.inputValue("#f-date"));
     await p.click('[data-act="close"]'); await p.waitForTimeout(400); if (await p.locator('[data-act="draft-drop"]').count()) await p.click('[data-act="draft-drop"]');
-    // Kassa: the ready «Məhsul satışı» and the day on top
-    await p.click('[data-act="shift"][data-n="-1"]'); await p.click('#tabs [data-tab="cash"]'); await p.waitForTimeout(2200);
-    const hero = await p.evaluate(() => [...document.querySelectorAll(".herosum b")].map((b) => b.textContent.replace(/\s/g, " ").trim()));
-    check(hero.length === 3 && /^6\s?₼$/.test(hero[0].replace(/ | /g, "")) && hero[1] === "3" && hero[2] === "1", "Kassa on top: sum 6 ₼, 3 pieces, 1 sale: " + JSON.stringify(hero));
-    await p.click('[data-act="new-prod"]'); await p.locator("#sheet .pbtn").first().waitFor();
-    check(await p.evaluate(() => document.querySelectorAll('#sheet [data-act^="pk-"]').length === 0 && document.querySelectorAll('#sheet [data-act="sell-pat"]').length > 0), "«Məhsul satışı» works (its buttons are live)");
-    await p.click('[data-act="close"]'); await p.waitForTimeout(400);
+    // (Kassa: removed by the owner 07.12)
     // patients: initials; Statistika: the period on top = the «Cəmi» row
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(400);
     check(await p.evaluate(() => document.querySelectorAll(".ava").length === 0 && document.querySelectorAll(".prow").length > 0), "patients: no coloured circles before the names (owner 24.11)");

@@ -20,9 +20,6 @@ module.exports = async () => {
       await p.screenshot({ path: path.join(out, "today-frame-" + scheme + (lang || "-az") + "-tomorrow.png"), clip: { x: 0, y: 0, width: 390, height: 200 } });
       await p.click('#top [data-act="shift"][data-n="-1"]'); await p.waitForTimeout(400);
       a = await st(); check(a && a.on, scheme + ": back on today — the frame again");
-      const cash = await p.$('#tabs [data-tab="cash"]');
-      if (cash) { await cash.click(); await p.waitForTimeout(800); a = await st(); check(a && a.on, scheme + ": cash screen today — framed: " + JSON.stringify(a));
-        await p.screenshot({ path: path.join(out, "today-frame-" + scheme + (lang || "-az") + "-cash.png"), clip: { x: 0, y: 0, width: 390, height: 200 } }); }
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

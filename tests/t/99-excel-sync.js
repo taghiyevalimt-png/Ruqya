@@ -17,7 +17,6 @@ module.exports = async () => {
     // owner 22.11: first in «Bu gün» and the periods; not in «Pul» and «Məhsul» (nothing to do with money / products)
     for (const sec of ["today", "cweek", "week", "cmonth", "month"]) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(200);
       check(await p.evaluate(() => { const a = document.querySelector('[data-st^="sess-"]'), b = document.querySelector('[data-st^="big-"]'); return !!(a && b && (a.compareDocumentPosition(b) & 4)); }), sec + ": «Kim neçə seans yazıb» stands before «Ümumi cədvəl»"); }
-    for (const sec of ["prod"]) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(200); check(await p.locator('[data-st^="sess-"]').count() === 0, sec + ": no sessions table"); }
     // type WP 5 for Nurlana this week
     await p.click('#top [data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(200);
     await p.click('[data-st="big-cweek"] [data-act="st-edit"][data-id="' + AGENT + '"][data-col="w"]'); await p.locator("#se-v").waitFor();
