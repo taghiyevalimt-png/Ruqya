@@ -28,7 +28,7 @@ module.exports = async () => {
     await p.click('[data-act="view"][data-id="grid"]'); await p.waitForTimeout(300);
     await p.click('#cal .ev:has-text("Onlayn")'); await p.locator("#sheet").waitFor(); await p.waitForTimeout(300);
     const sh = await p.evaluate(() => [...document.querySelectorAll("#sheet button")].map((b) => b.textContent.trim()));
-    const ci = sh.findIndex((t) => /^Ləğv et/.test(t));
+    const ci = sh.findIndex((t) => /Ləğv et$/.test(t));
     check(ci >= 0 && sh.indexOf("Ödəniş edib") > ci, "booking window: «Ləğv et» in the actions row at the top (08.12, queue 35), «Ödəniş edib» below: " + JSON.stringify(sh));
     await p.click('#sheet [data-act="paid"]'); await p.waitForTimeout(400);
     check(/✅\s*Ödəniş edib/.test(await p.textContent("#sheet")) && s.db.appts.find((x) => x.name === "Onlayn").settled === true, "booking window: the tap marks it: " + JSON.stringify([(await p.textContent("#sheet")).slice(-200), s.db.appts.find((x) => x.name === "Onlayn").settled]));

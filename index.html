@@ -5,9 +5,9 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-emR8dAV0T0KBNGFjD10asfNy0Vr1UDqdjwC9SiBRPno=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-kcsoocoavw5Fpp7YSlWo2l5exPwHslyGelBLmPhX/gA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FmyYkWEZO5XDcBf5qSqOVHagzqZ3ckDoN6ujQpWqUYo=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-dbqwjnt3wpUKJEBmUMgeXCuLFrjke7mS8TMzHjPjGyM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#303147">
+<meta name="theme-color" content="#10172A">
 <script>
 /* The app never runs inside another site's frame (that is how click-tricking attacks work). */
 if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}
@@ -23,7 +23,9 @@ function applyTheme(){
   var r=document.documentElement,night=true;try{night=localStorage.getItem("ruqya.look")!=="sand"}catch(e){}
   r.setAttribute("data-theme","light");
   if(r.classList){if(night)r.classList.add("night");else r.classList.remove("night")}
-  var bg=night?"#303147":"#E9DFD0",m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",bg);
+  /* 08.12 (owner: «Парижскую квартиру сделай»): Paris — cream #F7F2EA under a night-blue #26324A top and bottom
+     (day), deep night blue #161D2C with #10172A bars (night); the phone's own bar takes the colour of the top */
+  var bg=night?"#161D2C":"#F7F2EA",m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",night?"#10172A":"#26324A");
   r.style.background=bg;
   var cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.setAttribute("content",night?"dark":"light");
 }
@@ -1491,7 +1493,7 @@ html.night #cal .offw{background:rgba(0,0,0,.28)}
 #sheet .dayc .chip,#sheet .slotg .chip{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
 #sheet .slotg .hint{grid-column:1/-1;margin:0}
 #sheet .slotg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:150px;overflow-y:auto}
-#sheet .dayc [aria-pressed="true"],#sheet .slotg [aria-pressed="true"]{background:var(--btn)!important;color:#fff!important;border-color:var(--btn)!important;opacity:1}
+#sheet .dayc [aria-pressed="true"],#sheet .slotg [aria-pressed="true"]{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important;opacity:1}
 #sheet .fsum{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left}
 #sheet .fsum em{font-style:normal;color:var(--accent);font-size:14px;flex:none}
 #sheet .oneline .lineinfo{font-size:14px;margin-top:4px;min-height:0}
@@ -1508,6 +1510,85 @@ html.night #cal .offw{background:rgba(0,0,0,.28)}
 /* 08.12 (queue 7, 34): role screens */
 .moretabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:6px}
 .moretabs .ghost{min-height:48px;font-weight:700}
+
+/* ===================== 08.12 (owner, chosen from the mock-up «Mərkəz — премиальный вид»: «Парижскую квартиру
+   сделай») — «Paris mənzili»: a Paris flat — cream, night blue, brass, sage, dusty rose. Day: cream #F7F2EA under a
+   night-blue #26324A top and bottom bar; night: deep blue #161D2C. Only colours, 1 px lines, radii and type: the dates
+   and names in the phone's own serif (Noto Serif on Android, Georgia / New York on iPhone — nothing to download). The
+   specialists keep their own colours (Ayarlar → Rəng), VIP gold, cancelled black. ===================== */
+html:root[data-theme]{--bg:#F7F2EA;--surface:#EEE6DA;--surface2:#F7F2EA;--card:#FFFFFF;--ink:#1F2430;--muted:#55575F;
+  --line:#E0D5C5;--line-soft:#ECE3D6;--hatch:#EAE1D3;--accent:#26324A;--accent-ink:#FFFFFF;--accent-soft:#EEE6DA;--accent-line:#26324A;
+  --gold:#7E6233;--gold-soft:#EEE6DA;--btn:#26324A;--btn-ink:#F7F2EA;
+  --ok:#3E6A49;--ok-soft:#E3EBE1;--warn:#7E6233;--warn-soft:#F2E8D6;--bad:#8E3B3E;--bad-soft:#F4E2E0;--info:#2F4A78;--wait:#55575F;
+  --now:#8E4F52;--sec:#55575F;--head:#26324A;--head-ink:#F7F1E8;--head-muted:#C3C9D6;--brass:#D8B67E;--brass-ink:#231A0C;--serif:"Noto Serif",Georgia,"Times New Roman",serif}
+html.night:root[data-theme]{--bg:#161D2C;--surface:#1F2840;--surface2:#161D2C;--card:#222C44;--ink:#F3EEE6;--muted:#B9C0D0;
+  --line:#33405C;--line-soft:#283350;--hatch:#222C44;--accent:#D8B67E;--accent-ink:#1A1408;--accent-soft:#222C44;--accent-line:#D8B67E;
+  --gold:#D8B67E;--gold-soft:#222C44;--btn:#D8B67E;--btn-ink:#1A1408;
+  --ok:#9CC3A0;--ok-soft:#24392F;--warn:#E3C48D;--warn-soft:#3A3426;--bad:#F0A3A0;--bad-soft:#40283A;--info:#9DB8E8;--wait:#B9C0D0;
+  --now:#E7A5A2;--sec:#B9C0D0;--head:#10172A;--head-ink:#F3EEE6;--head-muted:#A9B2C6;--brass:#D8B67E;--brass-ink:#1A1408}
+html,body,html.night,html.night body{background:var(--bg)!important}
+html #splash,html.night #splash{background:var(--head)!important}
+html #splash .sp-name{color:var(--brass)!important;font-family:var(--serif);font-weight:600}
+html .top .brand h1{color:var(--brass)!important;font-family:var(--serif)}
+/* the top: night blue, rounded below; the date in the serif, the weekday in brass */
+html .top{background:var(--head)!important;color:var(--head-ink);border-bottom:0!important;border-radius:0 0 24px 24px;padding-bottom:14px!important}
+html .top h1{color:var(--head-ink)}
+html .top .daynav .label{color:var(--head-ink)!important;background:transparent!important}
+html .top .daynav .label .dt{font-family:var(--serif)!important;font-weight:600!important;color:var(--head-ink)!important;letter-spacing:-.01em!important}
+html .top .daynav .label .wk{color:var(--brass)!important;font-weight:700!important}
+html .top .daynav .label .cv{color:var(--brass)!important}
+html .top .icon-btn{background:rgba(255,255,255,.12)!important;border:0!important;color:var(--head-ink)!important}
+html .top .icon-btn:disabled{opacity:.45}
+html .top .vsw2{background:rgba(255,255,255,.10)!important;border:0!important}
+html .top .vsw2 button{color:var(--head-muted)!important}
+html .top .vsw2 button[aria-pressed="true"]{background:var(--brass)!important;color:var(--brass-ink)!important}
+html .top .chip,html .top .findbar{background:rgba(255,255,255,.10)!important;border:0!important;color:var(--head-ink)!important;opacity:1}
+html .top .chip[aria-pressed="true"]{background:var(--brass)!important;color:var(--brass-ink)!important}
+html .top input,html .top .search{background:rgba(255,255,255,.10)!important;border:0!important;color:var(--head-ink)!important}
+html .top input::placeholder{color:var(--head-muted)!important;opacity:1}
+html .top .findbar{color:var(--head-muted)!important}
+html .top .regsub,html .top .hint{color:var(--head-muted)!important}
+/* the bottom bar: night blue, the open one in brass */
+html .tabs{background:var(--head)!important;border:0!important}
+html .tabs button,html .tabs button:not([aria-current="page"]){color:var(--head-muted)!important;background:transparent!important}
+html .tabs button[aria-current="page"]{background:var(--brass)!important;color:var(--brass-ink)!important}
+#fab.fab{background:var(--brass)!important;color:var(--brass-ink)!important;border-radius:20px!important}
+/* the filters and other chips on the cream */
+html #main .calf .chip,html #main .prow .chip{background:var(--card);border:1px solid var(--line);color:var(--ink);opacity:1}
+html #main .chip[aria-pressed="true"],html #main .calf [aria-pressed="true"]{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+/* the calendar: the blocks in the specialist's colour, rounded, a fine light rim; free windows in brass-grey */
+html #cal .ev.v2.v2.v2{border-radius:12px!important;padding:2px 5px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
+html #cal .ev.v2.v2.v2.vip:not(.sk-bad){box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)!important}
+html #cal .ev.v2.v2.v2.sk-bad,html.night #cal .ev.v2.v2.v2.sk-bad{background:#000!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important}
+#cal .freew{border-color:#B9A783;color:#6E5F45;border-radius:12px}
+html.night #cal .freew{border-color:#5A6684;color:#C9B58F}
+#cal .offw{background:repeating-linear-gradient(135deg,rgba(38,50,74,.07) 0 6px,transparent 6px 12px)}
+html.night #cal .offw{background:repeating-linear-gradient(135deg,rgba(0,0,0,.25) 0 6px,transparent 6px 12px)}
+html #cal .cal-foot,html #cal .cal-foot .corner{background:var(--bg)!important}
+html .axis span{color:var(--muted)}
+/* cards and windows */
+html .card{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px!important}
+html .card .links,html .card.compact .links{row-gap:24px;margin-top:6px}   /* a second row of buttons (not yet confirmed: «Təsdiq», «Təsdiq aldı») keeps a whole finger's room from the first */
+html .sheet{background:var(--bg)!important;border:0!important}
+html .sheet h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+html .primary{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+/* a booking's window: its top in the specialist's colour, the actions as round buttons */
+#sheet .vhead{background:var(--vh,#26324A);color:#FFFFFF;margin:-18px -16px 0;padding:14px 16px 18px;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:6px}
+#sheet .vhead.vip{background:linear-gradient(160deg,#F2D892,#C99A3E);color:#21170A}
+#sheet .vhead.gone{background:#000}
+#sheet .vhead h2{margin:0;color:inherit;font-size:27px;line-height:31px;display:flex;align-items:flex-start;gap:10px}
+#sheet .vhead h2 .icon-btn{margin-left:auto;background:rgba(0,0,0,.2)!important;border:0!important;color:inherit!important}
+#sheet .vhead .vpill{align-self:flex-start;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.2);font-size:14px;font-weight:700}
+#sheet .vhead .vsub{font-size:14px}
+html #sheet .chip{opacity:1}
+#sheet .qacts{gap:8px}
+#sheet .qacts .qa{border:0;background:transparent;min-height:0;padding:0;gap:6px;font-size:13px}
+#sheet .qacts .qa svg{width:52px;height:52px;padding:15px;box-sizing:border-box;border-radius:26px;background:var(--surface);color:var(--ink)}
+#sheet .qacts .qa.conf svg,#sheet .qacts .qa.conf .qi{background:var(--brass);color:var(--brass-ink)}
+#sheet .qacts .qa .qi{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:26px;background:var(--surface);color:var(--ink);font-size:22px;font-weight:700}
+#sheet .qacts .qbad .qi{background:#121212;color:#FFFFFF}
+#sheet .qacts .qa.on{background:transparent!important;color:var(--ink)!important;border:0!important}
+#sheet .qacts .qa.on .qi{background:var(--ok);color:#FFFFFF}
 </style>
 </head>
 <body>
@@ -2654,7 +2735,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208193429";
+var APP_VERSION="20261208205436";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4632,9 +4713,13 @@ function viewSheet(){
   var tel=String(a.phone||"").replace(/[^\d+]/g,""),wa=gone(a)?"":waLink(a.phone,""),qa="";
   if(!gone(a)&&tel.replace(/\D/g,"").length>=5)qa+='<a class="qa" href="tel:'+esc(tel)+'">'+ICO.tel+'<span>'+L("Zəng")+'</span></a>';
   if(wa)qa+='<a class="qa" href="'+esc(wa)+'" target="_blank" rel="noopener">'+ICO.wa+'<span>WhatsApp</span></a>';
-  if(state.hasConf&&!gone(a)&&!done(a))qa+='<button class="qa conf'+(a.conf?' on':'')+'" data-act="conf" data-id="'+esc(a.id)+'" aria-pressed="'+!!a.conf+'">'+(a.conf?G_OK+L("Təsdiqləyib"):L("Təsdiq"))+'</button>';
-  if(canEdit(a)&&!gone(a))qa+='<button class="qa qbad" data-act="cancel-appt" data-id="'+esc(a.id)+'">'+L("Ləğv et")+'</button>';
-  return '<div class="detail" style="display:flex;flex-direction:column;gap:12px"><h2>'+folMark(a)+esc(a.name)+CLOSE+'</h2>'+(qa?'<div class="qacts">'+qa+'</div>':'')+glance(a)+
+  if(state.hasConf&&!gone(a)&&!done(a))qa+='<button class="qa conf'+(a.conf?' on':'')+'" data-act="conf" data-id="'+esc(a.id)+'" aria-pressed="'+!!a.conf+'"><span class="qi" aria-hidden="true">✓</span><span>'+(a.conf?L("Təsdiqləyib"):L("Təsdiq"))+'</span></button>';
+  if(canEdit(a)&&!gone(a))qa+='<button class="qa qbad" data-act="cancel-appt" data-id="'+esc(a.id)+'"><span class="qi" aria-hidden="true">✕</span><span>'+L("Ləğv et")+'</span></button>';
+  /* 08.12 (Paris look): the window's top in the specialist's colour — the state, the name, who and when */
+  var vw=stWord(a),vcls=gone(a)?" gone":isVip(a)?" vip":"";
+  var vhead='<div class="vhead'+vcls+'" style="--vh:'+evFill(rcolor(a.readerId))+'"><span class="vpill">'+esc(vw[0])+'</span><h2>'+folMark(a)+esc(a.name)+CLOSE+'</h2>'+
+    '<span class="vsub">'+esc([r?r.name:"",fmtDay(a.date,"w")+", "+a.time+"–"+endOf(a)].filter(function(x){return x}).join(" · "))+'</span></div>';
+  return '<div class="detail" style="display:flex;flex-direction:column;gap:12px">'+vhead+(qa?'<div class="qacts">'+qa+'</div>':'')+glance(a)+
     L('<div class="row2"><span>Vaxt</span><b class="num">')+fmtDay(a.date,"w")+', '+esc(a.time)+'–'+endOf(a)+'</b></div>'+
     L('<div class="row2"><span>Mütəxəssis</span><b>')+esc(r?r.name:"—")+'</b>'+'</div>'+
     (state.hasPlace?'<div class="row2"><span>'+L("Yer")+'</span><b>'+esc(placeName(a.place))+'</b></div>':'')+

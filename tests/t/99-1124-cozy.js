@@ -13,7 +13,7 @@ module.exports = async () => {
     const p = s.page; await p.emulateMedia({ colorScheme: "dark" });
     // the opening: the logo on sand; the app comes in by opacity/transform; then it settles
     const sp = await p.evaluate(() => { const e = document.getElementById("splash"); return e ? { bg: getComputedStyle(e).backgroundColor, img: getComputedStyle(e.querySelector("img")).filter } : null; });
-    check(sp && sp.bg === "rgb(206, 187, 160)" && sp.img === "none", "the opening: the logo on #CEBBA0, nothing heavy on it: " + JSON.stringify(sp));
+    check(sp && sp.bg === "rgb(38, 50, 74)" && sp.img === "none", "the opening: the logo on the night blue #26324A (08.12 Paris), nothing heavy on it: " + JSON.stringify(sp));
     await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3600);
     const cls = await p.evaluate(() => document.documentElement.className + " / app transition: " + getComputedStyle(document.querySelector(".app")).transitionProperty);
     check(/\bready\b/.test(cls) && /\bsettled\b/.test(cls) && /opacity/.test(cls) && /transform/.test(cls), "the app comes in by opacity and transform, then settles: " + cls);
@@ -25,8 +25,8 @@ module.exports = async () => {
         blueVar: blue && blue.style.getPropertyValue("--ec"), blueText: blue && cs(blue).color, cancel: cancel && cs(cancel).backgroundColor,
         press: cs(document.querySelector(".vsw2 button")).transitionProperty + " / " + cs(document.querySelector(".vsw2 button")).transitionTimingFunction /* 24.11: the week chips are gone */ };
     });
-    check(m.theme === "light" && m.bg === "rgb(233, 223, 208)", "sand chosen (08.12: the lighter, flat sand #E9DFD0): the sand look, even with the phone dark and an old «dark» choice: " + JSON.stringify([m.theme, m.bg]));
-    check(m.accent === "rgb(122, 90, 69)", "the brown, darker for contrast (08.12: #7A5A45): " + m.accent);
+    check(m.theme === "light" && m.bg === "rgb(247, 242, 234)", "the light look chosen (08.12 Paris: cream #F7F2EA): the sand look, even with the phone dark and an old «dark» choice: " + JSON.stringify([m.theme, m.bg]));
+    check(m.accent === "rgb(216, 182, 126)", "the weekday in brass on the night-blue top (08.12 Paris): " + m.accent);
     check(!m.blueVar && m.blueText === "rgb(255, 255, 255)", "08.12: no specialist colour on the block; the block in its status colour, white text: " + JSON.stringify([m.blueVar, m.blueText]));
     check(m.cancel === "rgb(0, 0, 0)", "cancelled black (08.12 21:29, owner): " + m.cancel);
     check(/transform/.test(m.press) && /1\.56/.test(m.press), "every press squeezes and springs back (transform): " + m.press);

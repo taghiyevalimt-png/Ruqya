@@ -11,7 +11,7 @@ module.exports = async () => {
   db.appts = [];
   const mk = (rid, time, dur, name, phone, conf) => db.appts.push({ id: uuid(), reader_id: rid, date: bakuToday(0), time, duration: dur, name, phone, price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: conf, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now });
   mk(R1, "09:00", 120, "Terane", "+994 55 717 12 34", true); mk(R2, "12:00", 90, "Maya", "0705029298", false);
-  const s = await open(OWNER, { db, viewport: { width: 390, height: 844 } });
+  const s = await open(OWNER, { db, clock: bakuToday(0) + "T10:00:00Z", viewport: { width: 390, height: 844 } });   // 14:00 in Baku: the 09:00 session is over («Oldu») whatever the hour of the run
   try {
     const p = s.page;
     // a phone that had «Bütün gün» (the previous default) and «Böyük»

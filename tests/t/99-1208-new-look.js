@@ -1,5 +1,5 @@
 // 08.12 (owner, queue items 23–33, approved mockup «Mərkəz — yeni görünüş»): one new look.
-// - nothing on the screens written smaller than 14 px (only the bottom buttons' names and the ▼ sign may be smaller);
+// - nothing on the screens written smaller than 14 px (only the bottom buttons' names, the ▼ sign and — owner 08.12, «блоки поменьше» — the lines in a calendar block may be smaller);
 // - a calendar block has a white card, a coloured left edge and the status in a word (no specialist colour fill);
 // - the time axis shows whole hours only;
 // - the round + stands bottom-right above the bottom bar;
@@ -10,7 +10,7 @@ const WORDS = ["Gözləyir", "Təsdiqləndi", "Oldu", "Ləğv", "Gəlmədi", "Sa
 function small() {
   const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest("#tabs,script,style,[hidden],.vh,.cv")) continue;
+    const t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest("#tabs,script,style,[hidden],.vh,.cv,#cal .ev")) continue;
     const r = e.getBoundingClientRect(), c = getComputedStyle(e);
     if (!r.width || !r.height || c.visibility === "hidden" || c.display === "none" || r.bottom < 0 || r.top > innerHeight) continue;
     let hid = false; for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === "none" || s.opacity === "0" || (s.clip && s.clip !== "auto" && a.getBoundingClientRect().width <= 1)) { hid = true; break; } }
@@ -23,7 +23,7 @@ module.exports = async () => {
   const s = await open(OWNER, { db: seed(), viewport: { width: 390, height: 800 }, init: [() => { try { if (!sessionStorage.getItem("lk")) { localStorage.setItem("ruqya.look", "sand"); sessionStorage.setItem("lk", "1"); } } catch (e) {} }] });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
-    check(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(233, 223, 208)", "the lighter sand background #E9DFD0 (Qum chosen)");
+    check(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(247, 242, 234)", "the light look: cream #F7F2EA (08.12 Paris; Qum chosen)");
     const sm = await p.evaluate(small);
     check(!sm.length, "day: nothing under 14 px: " + sm.slice(0, 12).join(" | "));
     const ev = await p.evaluate(() => [...document.querySelectorAll("#cal .ev")].map((e) => ({ v2: e.classList.contains("v2"), w: (e.querySelector(".stw") || {}).textContent || "", bg: e.style.background || e.style.backgroundColor || "" })));

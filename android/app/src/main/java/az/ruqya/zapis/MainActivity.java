@@ -36,7 +36,8 @@ public class MainActivity extends Activity {
     }
     private void applyLook() {
         boolean sand = sand(this);
-        int bg = Color.parseColor(sand ? "#CEBBA0" : "#303147"), bar = Color.parseColor(sand ? "#9A765E" : "#303147");
+        // 08.12 (owner: «Парижскую квартиру сделай»): the Paris look — cream under night-blue bars (day), deep blue (night)
+        int bg = Color.parseColor(sand ? "#F7F2EA" : "#161D2C"), bar = Color.parseColor(sand ? "#26324A" : "#10172A");
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setStatusBarColor(bar);
@@ -46,7 +47,7 @@ public class MainActivity extends Activity {
     }
     private String offline() {
         boolean sand = sand(this);
-        return OFFLINE.replace("#CEBBA0", sand ? "#CEBBA0" : "#303147").replace("#3A2C22", sand ? "#3A2C22" : "#EFEBF3").replace("#9A765E", sand ? "#9A765E" : "#AEB3D8");
+        return OFFLINE.replace("#CEBBA0", sand ? "#F7F2EA" : "#161D2C").replace("#3A2C22", sand ? "#1F2430" : "#F3EEE6").replace("#9A765E", sand ? "#26324A" : "#D8B67E");
     }
     private static final String OFFLINE =
             "<html><head><meta name='viewport' content='width=device-width, initial-scale=1'></head>"
