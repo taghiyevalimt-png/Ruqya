@@ -23,7 +23,7 @@ module.exports = async () => {
     await p.evaluate(() => { window.__lt = []; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__lt.push(e.duration))).observe({ entryTypes: ["longtask"] }); } catch (e) {} });
     await p.click("#fab"); await p.locator("#f-reader").waitFor(); await p.waitForTimeout(400);
     const st = await p.evaluate((b) => ({ swapped: document.getElementById("overlay") !== b, dup: ["f-reader", "f-name", "f-phone", "f-date", "f-time"].map((i) => document.querySelectorAll('[id="' + i + '"]').length), pk: document.querySelectorAll('#sheet [id^="pk-"],#sheet [name^="pk-"],#sheet [data-act^="pk-"]').length, radios: document.querySelectorAll('input[name="f-service"]').length, lt: Math.max(0, ...window.__lt) }), before);
-    check(st.swapped && st.pk === 0 && st.dup.every((n) => n === 1) && st.radios >= 6, "«+ Yaz» shows the ready window, with real ids, each once: " + JSON.stringify(st));
+    check(st.swapped && st.pk === 0 && st.dup.every((n) => n === 1) && st.radios >= 5, "«+ Yaz» shows the ready window, with real ids, each once (5 services since 08.12): " + JSON.stringify(st));
     await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Hazır pəncərə"); await p.fill("#f-phone", "050 111 11 11"); await p.fill("#f-time", "15:00");
     await p.click('label:has(input[name="f-service"][value="Hicama"])');
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(800);

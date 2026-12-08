@@ -151,13 +151,15 @@ async function run(shiftDays, clocks, timezoneId) {
         const hd = await p.evaluate(() => [...document.querySelectorAll('[data-st^="big-"] thead tr.sub th')].map((x) => x.textContent.trim()));
         const big = await read('[data-st^="big-"] tbody tr'), bf = await read('[data-st^="big-"] tfoot tr');
         const col = (lab) => hd.indexOf(lab) + 1;
+        // 08.12: «Psixoloq» is no longer offered — its column is there only in a period that has such a session
+        const cv = (row, lab) => (col(lab) ? row[col(lab)] : lab === "Psixoloq" ? "0" : undefined);
         for (const r of big) {
           const nm = r[0], k = [...staff.map((x) => x.id), "-"].find((x) => name(x) === nm);
           if (role(k) === "specialist") check(r[col("Yazdı")] === "·", w + nm + ": a specialist's sales numbers are «·»");
           else { const x = R.sales[k] || { a: 0, b: 0, d: 0 };
             check(+r[col("Yazdı")] === x.a && +r[col("Uğurlu")] === x.b && +r[col("Ləğv")] === x.d, w + nm + ": Yazdı/Uğurlu/Ləğv app " + [r[col("Yazdı")], r[col("Uğurlu")], r[col("Ləğv")]] + ", rules " + [x.a, x.b, x.d]); }
           const wv = R.wr[k] || { svc: {}, pl: {} };
-          for (const sv of ["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"]) check(+r[col(sv)] === (wv.svc[sv] || 0), w + nm + " " + sv + ": app " + r[col(sv)] + ", rules " + (wv.svc[sv] || 0));
+          for (const sv of ["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"]) check(+cv(r, sv) === (wv.svc[sv] || 0), w + nm + " " + sv + ": app " + cv(r, sv) + ", rules " + (wv.svc[sv] || 0));
           for (const [pl, lab] of [["ofis", "Ofis"], ["onlayn", "Onlayn"], ["unvan", "Ünvan"]]) check(+r[col(lab)] === (wv.pl[pl] || 0), w + nm + " " + lab + ": app " + r[col(lab)] + ", rules " + (wv.pl[pl] || 0));
           checked++;
         }
@@ -165,9 +167,9 @@ async function run(shiftDays, clocks, timezoneId) {
         const tot = bf[0], ok2 = bf[1];
         check(+tot[col("Yazdı")] === R.T.a && +tot[col("Uğurlu")] === R.T.b && +tot[col("Ləğv")] === R.T.d, w + "Cəmi Yazdı/Uğurlu/Ləğv app " + [tot[col("Yazdı")], tot[col("Uğurlu")], tot[col("Ləğv")]] + ", rules " + [R.T.a, R.T.b, R.T.d]);
         // the «Uğurlu seans» row has one cell spanning the six sales columns
-        const okv = (lab) => ok2[col(lab) - 5];
+        const okv = (lab) => (col(lab) ? ok2[col(lab) - 5] : lab === "Psixoloq" ? "0" : undefined);
         for (const sv of ["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"]) {
-          check(+tot[col(sv)] === (R.T.svc[sv] || 0), w + "Cəmi " + sv + ": app " + tot[col(sv)] + ", rules " + (R.T.svc[sv] || 0));
+          check(+cv(tot, sv) === (R.T.svc[sv] || 0), w + "Cəmi " + sv + ": app " + cv(tot, sv) + ", rules " + (R.T.svc[sv] || 0));
           check(+okv(sv) === (R.T.svcU[sv] || 0), w + "Uğurlu seans " + sv + ": app " + okv(sv) + ", rules " + (R.T.svcU[sv] || 0));
         }
         for (const [pl, lab] of [["ofis", "Ofis"], ["onlayn", "Onlayn"], ["unvan", "Ünvan"]]) {

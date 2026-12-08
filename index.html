@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-5cjrWLRKbAbQA+vAGp4znjPRq/oGep/0yyafPuA7Zo8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-1sCcb/DJA2vPe4q4Ffe8vVbS5c3r1QJidXWy87xQrCA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1407,6 +1407,7 @@ var RUD=LANG==="ru"?{"Nömrəsiz":"Без номера","Bütün qəbullarda mob
 "öz pasiyentlərinə edilən satışlardan":"с продаж его пациентам",
 "Bu dövrdə məhsul satılmayıb.":"За этот период товары не продавались.",
 "Rəng":"Цвет",
+"Tətbiqin rəngi":"Цвет приложения",
 "Ən yuxarı":"В самый верх",
 "Yuxarı":"Выше",
 "Aşağı":"Ниже",
@@ -2500,7 +2501,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208071029";
+var APP_VERSION="20261208074535";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2777,7 +2778,10 @@ function soft(make){return fetchAll(make).then(function(d){return d},function(e)
 var WINDOW=45,lastFull=0,hiddenAt=0,rtDown=false,loadingOlder=false,rtRender=null,maxUpd=0,pending=0,writes=0,olderFail=0,secWarn="",secDone=false;
 var PLACES=[["ofis","Ofis"],["onlayn","Onlayn"],["unvan","Ünvan"]];
 /* the kind of session (owner 17.11): stored as written here; Ruqya by default */
-var SERVICES=["Ruqya","Hicama","Kombo","Masaj","Dr.Günel","Psixoloq"];
+var SERVICES=["Ruqya","Hicama","Kombo","Masaj","Dr.Günel"];
+/* 08.12 (owner, queue 15): «Psixoloq» is no longer offered in the form (1 booking ever, 30.11); that booking keeps it —
+   its own form shows it as a choice, and Statistika shows the column in a period that has it */
+var OLD_SERVICES=["Psixoloq"];
 function svcVal(){var e=document.querySelector('input[name="f-service"]:checked');return e?e.value:""}
 function placeName(k){for(var i=0;i<PLACES.length;i++)if(PLACES[i][0]===k)return L(PLACES[i][1]);return L("Ofis")}
 /* owner 17.11: a cancelled booking marked «Satış edildi» (follow 3) counts as a successful one everywhere in the app
@@ -4944,7 +4948,7 @@ function waText(tb,title,period){
   var zero=function(v){return /^0([.,]0+)?( ?(₼|AZN))?$/.test(v)};
   var num=function(v){return /^[\d\s.,]+$/.test(v)};
   /* «yazdı 3», «məbləğ 6 manat»; a short table's count goes first: «3 seans», «3 ədəd» */
-  var svcN=SERVICES.map(function(x){return L(x)});   /* service names keep their capital letter: «Ruqya 1» */
+  var svcN=SERVICES.concat(OLD_SERVICES).map(function(x){return L(x)});   /* service names keep their capital letter: «Ruqya 1» */
   var item=function(lab,v,first){var mo=plainMoney(v),l=svcN.indexOf(lab)>=0?lab:plainLow(lab);return mo?l+" "+mo:(first&&num(v)?ruCount(v,l):l+" "+v)};
   var line=function(v){
     if(!groups.length){
@@ -5814,16 +5818,17 @@ function readersMain(){
   h+=lookSeg("look",isNight());
   h+=widthSeg();
   h+=langSeg();
-  h+=L('<h3 class="sec">Vidcet</h3>');
   var wh=widgetHelp();
+  /* 08.12 (owner's screenshot from an iPhone: «the dark theme does not work»): the widgets' colour stood under the app's
+     own colour; on an iPhone (no widgets) «Gecə» there was pressed while the app stayed sand. The widget part is shown
+     only in the Android app, and the app's colour is named as such («Tətbiqin rəngi») */
+  if(!wh||wh==="old")h+=L('<h3 class="sec">Vidcet</h3>');
   /* 24.11 (evening): the widgets' colour — night (default) or sand */
-  h+=lookSeg("wlook",wTheme()!=="sand");
+  if(!wh)h+=lookSeg("wlook",wTheme()!=="sand");
   if(!wh)h+='<div class="wbtns" role="group" aria-label="'+esc(L("Vidcet əlavə et"))+'">'+
     [["day","Gündəlik vidcet"],["week","Həftəlik vidcet"],["month","Aylıq vidcet"]].map(function(x){return '<button class="ghost" data-act="widget" data-id="'+x[0]+'">+ '+L(x[1])+'</button>'}).join("")+'</div>'+
     L('<p class="hint">Düyməyə basın — vidcet ana ekrana əlavə olunur. «Gündəlik» — günün qəbulları saat sırası ilə, «Həftəlik» — 7 gün, «Aylıq» — ay təqvimi. ‹ › başqa günə, həftəyə, aya keçir; günə toxunanda tətbiq həmin gündə açılır, «+» yeni qəbul yazır. Məlumat tətbiq açıq olanda yenilənir.</p>');
   else if(wh==="old")h+=L('<p class="hint">Vidcet üçün tətbiqin yeni versiyası lazımdır: köhnəsini silib bu linkdən yenisini quraşdırın.</p><a class="ghost" href="https://github.com/taghiyevalimt-png/Ruqya/releases/latest/download/Ruqya.apk">Yeni versiyanı yüklə</a>');
-  else if(wh==="ios")h+=L('<p class="hint">iPhone-da ana ekran vidceti yalnız App Store-dakı tətbiqlərdə olur. Safari ilə əlavə edilmiş tətbiqlər vidcet yarada bilmir, ona görə vidcet hələlik yalnız Android-dədir.</p>');
-  else h+=L('<p class="hint">Vidcet Android tətbiqində (APK) işləyir.</p>');
   }
   if(sec==="acc"){
   h+=L('<h3 class="sec">Hesab</h3>');
@@ -5898,7 +5903,7 @@ function heightSeg(){
 /* the look: two swatches (night / sand); «wlook» is the same choice for the home-screen widgets */
 function isNight(){try{return localStorage.getItem("ruqya.look")!=="sand"}catch(e){return true}}
 function lookSeg(act,night){
-  return (act==="look"?'<h3 class="sec">'+L("Rəng")+'</h3>':'<p class="hint" style="margin:6px 0 4px">'+L("Vidcetin rəngi")+'</p>')+'<div class="seg looks" style="grid-template-columns:1fr 1fr">'+
+  return (act==="look"?'<h3 class="sec">'+L("Tətbiqin rəngi")+'</h3>':'<p class="hint" style="margin:6px 0 4px">'+L("Vidcetin rəngi")+'</p>')+'<div class="seg looks" style="grid-template-columns:1fr 1fr">'+
     [["night","Gecə"],["sand","Qum"]].map(function(x){var on=(x[0]==="night")===night;
       return '<button data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+on+'"><i class="sw sw-'+x[0]+'"></i>'+L(x[1])+'</button>'}).join("")+'</div>'}
 function langSeg(){
@@ -6453,7 +6458,7 @@ function apptForm(){
     L('<div class="two"><div class="field"><label for="f-date">Tarix *</label><input id="f-date" type="date" value="')+(a?a.date:(pre.date||ui.date))+'"></div>'+
     L('<div class="field"><label for="f-time">Saat *</label><input id="f-time" type="time" step="300" value="')+esc(a?a.time:(pre.time||""))+'"></div></div>'+
     '<div class="freebox"><button type="button" class="link" data-act="free-find">'+L("Ən yaxın boş vaxtlar")+'</button><div id="f-free" class="chips" style="flex-wrap:wrap"></div></div>'+
-    '<div class="field"><span class="lbl">'+L("Xidmət *")+'</span><div class="seg svc" role="radiogroup">'+SERVICES.map(function(x){var cur=a?svcName(a.service):(pre.service||"Ruqya");return '<label class="segb"><input type="radio" name="f-service" value="'+esc(x)+'"'+(x===cur?" checked":"")+'><span>'+esc(L(x))+'</span></label>'}).join("")+'</div></div>'+
+    '<div class="field"><span class="lbl">'+L("Xidmət *")+'</span><div class="seg svc" role="radiogroup">'+SERVICES.concat(a&&OLD_SERVICES.indexOf(svcName(a.service))>=0?[svcName(a.service)]:[]).map(function(x){var cur=a?svcName(a.service):(pre.service||"Ruqya");return '<label class="segb"><input type="radio" name="f-service" value="'+esc(x)+'"'+(x===cur?" checked":"")+'><span>'+esc(L(x))+'</span></label>'}).join("")+'</div></div>'+
     '<p class="err" role="alert" id="f-err" hidden></p>'+
     '<div class="btns sticky-save"><button class="primary" data-act="save-appt">'+(a?L("Yadda saxla"):L("Yaz"))+'<span class="svt num"></span></button></div>';
 }
