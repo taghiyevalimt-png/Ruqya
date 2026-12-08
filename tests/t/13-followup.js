@@ -17,7 +17,7 @@ module.exports = async () => {
     await p.click('[data-act="close"]'); await p.click('[data-act="draft-drop"]').catch(() => {});
     // cancel the booking, then mark it from the cancelled list
     await p.click("#cal >> text=Test Pasiyent");
-    await p.click('[data-act="cancel-appt"]'); await p.waitForTimeout(700); await p.click('[data-act="cancel-appt"]'); await p.waitForTimeout(150);
+    await p.click('[data-act="cancel-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(150);
     // the calendar shows it cancelled at once (black), not only after the next refresh from the server
     const cls = await p.$eval("#cal .ev >> text=Test Pasiyent", (e) => (e.closest(".ev") || e).className).catch(() => "");
     check(/\bcancel\b/.test(cls), "cancelled booking is black on the calendar at once: " + cls);

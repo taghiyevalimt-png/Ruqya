@@ -7,10 +7,7 @@ module.exports = async () => {
     const p = s.page; await ready(p);
     // 1. cancel instead of delete
     await p.click("#cal >> text=Test Pasiyent");
-    await p.click('[data-act="cancel-appt"]');
-    check(s.db.appts[0].status === "wait", "first press only asks");
-    await p.waitForTimeout(700);
-    await p.click('[data-act="cancel-appt"]');
+    await p.click('[data-act="cancel-appt"]');   /* 08.12 (queue 9): one tap, «Geri al» */
     await p.waitForTimeout(900);
     check(s.db.appts.length === 1 && s.db.appts[0].status === "cancel", "booking kept as cancelled, not deleted");
     const bg = await p.$eval("#cal .ev.cancel", (e) => getComputedStyle(e).backgroundColor);

@@ -57,8 +57,8 @@ module.exports = async () => {
     check(await p.locator("#cal .brk").count() === 2, "two breaks drawn that day");
     await p.locator('#cal .brk:has-text("İstirahət")').click(); await p.locator('#sheet [data-act="brk-del"]').waitFor();
     check(/Bütün gün/.test(await p.textContent("#sheet")), "the card says «Bütün gün»");
-    const del = p.locator('#sheet [data-act="brk-del"]'); await del.click(); await p.waitForTimeout(700); await del.click(); await p.waitForTimeout(500);
-    check(!s.db.breaks.some((x) => x.title === "İstirahət"), "deleted with a second tap");
+    const del = p.locator('#sheet [data-act="brk-del"]'); await del.click(); await p.waitForTimeout(5800);   // 08.12: one tap; to the server after the 5 s of «Geri al»
+    check(!s.db.breaks.some((x) => x.title === "İstirahət"), "deleted with one tap");
     // 5. the list view shows the break and opens it
     await p.click('[data-act="view"][data-id="list"]'); await p.waitForTimeout(300);
     check(await p.locator('.card.brkrow [data-act="brk-one"]').count() === 1, "the list shows the break");

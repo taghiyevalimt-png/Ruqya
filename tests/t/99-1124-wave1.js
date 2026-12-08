@@ -89,27 +89,27 @@ module.exports = async () => {
     // ---- (10) undo a cancel
     const ul = s.db.appts.find((a) => a.name === "İlkinə");
     await goDay(p, d2); await p.waitForTimeout(300);
-    await p.click("#cal >> text=İlkinə"); await p.click('[data-act="cancel-appt"]'); await p.waitForTimeout(700); await p.click('[data-act="cancel-appt"]'); await p.waitForTimeout(600);
+    await p.click("#cal >> text=İlkinə"); await p.click('[data-act="cancel-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(600);
     check(ul.status === "cancel" && await p.isVisible("#undo.on"), "cancelled at once, «Geri al» shown");
     await p.click('#undo [data-act="undo"]'); await p.waitForTimeout(700);
     check(ul.status === "wait" && !(await p.isVisible("#undo.on")), "«Geri al» puts it back: " + ul.status);
     // undo a delete: nothing reaches the server
     await p.click("#cal >> text=İlkinə");
     await p.locator('[data-act="del-appt"]').waitFor();
-    await p.click('[data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('[data-act="del-appt"]'); await p.waitForTimeout(800);
+    await p.click('[data-act="del-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(800);
     check(saved("İlkinə") && !(await p.$("#cal >> text=İlkinə")), "deleted on the screen, still on the server for 5 s");
     await p.click('#undo [data-act="undo"]'); await p.waitForTimeout(5600);
     check(saved("İlkinə") && !!(await p.$("#cal >> text=İlkinə")), "«Geri al»: back, and never deleted on the server");
     // a delete goes after 5 s
     await p.click("#cal >> text=İlkinə");
     await p.locator('[data-act="del-appt"]').waitFor();
-    await p.click('[data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('[data-act="del-appt"]'); await p.waitForTimeout(5700);
+    await p.click('[data-act="del-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(5700);
     check(!saved("İlkinə") && !(await p.isVisible("#undo.on")), "after 5 s the delete reaches the server");
     // the app closed within the 5 s: the delete still goes
     await goDay(p, d2); await p.waitForTimeout(300);
     await p.click("#cal >> text=Limitdən çox");
     await p.locator('[data-act="del-appt"]').waitFor();
-    await p.click('[data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('[data-act="del-appt"]'); await p.waitForTimeout(300);
+    await p.click('[data-act="del-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(300);
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
     check(!saved("Limitdən çox"), "closing the app sends the waiting delete");
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
