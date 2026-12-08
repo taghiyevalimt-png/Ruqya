@@ -1,8 +1,8 @@
 // Owner 24.11 «Начинай» — wave 1 of the liked ideas:
 //  (5)(6) days off for one specialist or the whole centre (Ayarlar → Fasilələr → «İstirahət günləri»): an all-day break
 //         from the first to the last day; bookings on those days are refused.
-//  (7)    a daily limit per specialist (Ayarlar → «Yeni qəbul: müddət, gündəlik limit»): over it → a warning, a second
-//         tap writes anyway.
+//  (7)    a daily limit per specialist — removed 08.12 (owner, queue 16): no limit in «Yeni qəbul: müddət», and a
+//         limit still kept in the settings (İlkin: 1) no longer warns.
 //  (8)    «Kim boşdur» (🟢 under the calendar): who is free now, who is busy until when; a tap opens a booking.
 //  (9)    the same number already booked ahead → a warning, a second tap writes anyway.
 //  (10)   «Geri al» for 5 s after a cancel or a delete; a delete reaches the server only after those 5 s, and still
@@ -10,7 +10,7 @@
 const { open, check, OWNER, seed, R1, R2, goDay, bakuToday, uuid } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
-  db.app_settings = [{ id: "presets", value: { price: null, svc: {}, reader: { [R2]: [60, null] } }, updated_at: now }];
+  db.app_settings = [{ id: "presets", value: { price: null, svc: {}, reader: { [R2]: [60, null] }, limit: { [R2]: 1 } }, updated_at: now }];
   // Baku now: a booking of Əli going on right now (for «Kim boşdur»)
   const bn = new Date(Date.now() + 4 * 3600e3), nm = bn.getUTCHours() * 60 + bn.getUTCMinutes();
   const hh = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
@@ -58,16 +58,15 @@ module.exports = async () => {
     check(!saved("Bayramda"), "nobody can be booked on the centre's day off");
     await p.click('[data-act="close"]'); await p.waitForTimeout(300);
 
-    // ---- (7) İlkin: at most 1 session a day
+    // ---- (7) the daily limit is gone (08.12): the window has no limit, saving keeps the lengths, İlkin's old «1» does nothing
     await sec("spec"); await p.click('[data-act="presets"]'); await p.locator('[data-act="ps-save"]').waitFor();
-    await p.selectOption('[data-lim="' + R2 + '"]', "1"); await p.click('[data-act="ps-save"]'); await p.waitForTimeout(600);
+    const ph = await p.textContent("#sheet");
+    check(!(await p.$("#sheet [data-lim]")) && !/limit|Gündə ən çox/.test(ph) && /Yeni qəbul: müddət/.test(ph), "no daily limit in the window: " + ph.slice(0, 120));
+    await p.click('[data-act="ps-save"]'); await p.waitForTimeout(600);
     const pv = s.db.app_settings.find((x) => x.id === "presets").value;
-    check(pv.limit && pv.limit[R2] === 1 && pv.reader[R2] && pv.reader[R2][0] === 60, "the limit is saved and the lengths stay: " + JSON.stringify(pv));
+    check(pv.reader[R2] && pv.reader[R2][0] === 60 && pv.limit && !Object.keys(pv.limit).length, "the lengths stay, no limit is saved: " + JSON.stringify(pv));
     await book(R2, d2, "16:00", "Limitdən çox", "050 700 00 04");
-    check(!saved("Limitdən çox") && /İlkin/.test(await err()) && /1/.test(await err()), "over the limit: a warning, nothing written: " + await err());
-    check(await p.textContent('[data-act="save-appt"]') === "Yenə də yadda saxla", "the button says «Yenə də yadda saxla»");
-    await p.waitForTimeout(700); await p.click('[data-act="save-appt"]'); await p.waitForTimeout(600);
-    check(saved("Limitdən çox"), "a second tap writes it anyway");
+    check(saved("Limitdən çox") && !(await err()), "a second session of İlkin that day is written at once, no warning: " + await err());
 
     // ---- (9) the same number already booked ahead (İlkinə, d2)
     await book(R1, bakuToday(7), "11:00", "Təkrar nömrə", "+994 50 700 00 02");
