@@ -23,12 +23,12 @@ module.exports = async () => {
       return { fit: c.classList.contains("fit"), hour: parseFloat(getComputedStyle(col).backgroundSize.split(" ")[1]), colW: Math.round((parseFloat(c.querySelector(".cal-in").style.minWidth) - 54) / c.querySelectorAll(".col").length), /* the chosen width (columns may grow to fill the screen) */ topNames: c.querySelectorAll(".cal-head .ch").length, foot: !!foot && foot.querySelectorAll('[data-act="filter"]').length, footBottom: foot && Math.round(foot.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom), blocks };
     });
     const g = await cal();
-    check(!g.fit && g.hour === 45, "default after the update: «Kiçik» (45 px an hour), not «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
-    check(g.colW === 90, "default width «Standart» (90 px columns): " + g.colW);
+    check(!g.fit && g.hour === 72, "default after the update: one fixed size (72 px an hour since 08.12), not «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
+    check(g.colW === 112, "one fixed width (112 px columns since 08.12, 3 a screen): " + g.colW);
     check(g.topNames === 0 && g.foot === 2 && Math.abs(g.footBottom) <= 1, "names at the bottom in «Kiçik» too: " + JSON.stringify({ top: g.topNames, foot: g.foot, at: g.footBottom }));
     const t = g.blocks.find((b) => b.name === "Terane"), m = g.blocks.find((b) => b.name === "Maya");
-    check(t && /✅/.test(t.mark), "the ✅ mark is shown in the block: " + JSON.stringify(t));
-    check(t && JSON.stringify(t.lines.slice(1)) === JSON.stringify(["+994 55 717 12 34", "Nurlana"]), "block: name, phone, agent only: " + JSON.stringify(t && t.lines));
+    // 08.12 (approved new look): the status in a word instead of the ✅ mark; the agent's name is no longer in the block
+    check(t && JSON.stringify(t.lines.slice(1)) === JSON.stringify(["Oldu", "+994 55 717 12 34"]), "block: name, status word, phone: " + JSON.stringify(t && t.lines));
     const all = g.blocks.map((b) => b.lines.join("|")).join(" ");
     check(!/Yazdı/.test(all) && !/\b\d\d:\d\d\b/.test(all), "no time and no «Yazdı:» in any block: " + all);
     // 08.12: Görünüş has no block size choice; a phone that had «Böyük» + «Geniş» chosen draws the default too
@@ -38,7 +38,7 @@ module.exports = async () => {
     await p.evaluate(() => { localStorage.setItem("ruqya.hour", "111"); localStorage.setItem("ruqya.colw", "130"); localStorage.setItem("ruqya.view18", "1"); localStorage.setItem("ruqya.fit", "0"); });
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const b = await cal();
-    check(!b.fit && b.hour === 45 && b.colW === 90, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
+    check(!b.fit && b.hour === 72 && b.colW === 112, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
     check(await p.evaluate(() => ["ruqya.fit", "ruqya.hour", "ruqya.colw", "ruqya.view18"].every((k) => localStorage.getItem(k) === null)), "the old choice is forgotten on the phone");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

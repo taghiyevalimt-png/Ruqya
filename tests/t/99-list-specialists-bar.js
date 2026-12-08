@@ -16,14 +16,15 @@ module.exports = async () => {
       const br = bar.getBoundingClientRect(), fr = fab.getBoundingClientRect(), mr = main.getBoundingClientRect();
       const btn = [...bar.querySelectorAll("button:not(.freec)")]   /* 24.11: 🟢 «Kim boşdur» at the end */.map((b) => ({ t: b.textContent.trim(), on: b.getAttribute("aria-pressed"), x: Math.round(b.getBoundingClientRect().left + bar.scrollLeft), h: Math.round(b.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(b).fontSize) }));
       const topNames = [...main.querySelectorAll('[data-act="filter"]')].length;
-      return { top: Math.round(br.top), bottom: Math.round(br.bottom), h: Math.round(br.height), fabTop: Math.round(fr.top), mainBottom: Math.round(mr.bottom), rows: new Set(btn.map((b) => Math.round(b.h))).size, btn, topNames, wraps: bar.scrollHeight > bar.clientHeight + 1 };
+      return { top: Math.round(br.top), bottom: Math.round(br.bottom), h: Math.round(br.height), fabTop: Math.round(fr.top), fabBottom: Math.round(fr.bottom), mainBottom: Math.round(mr.bottom), rows: new Set(btn.map((b) => Math.round(b.h))).size, btn, topNames, wraps: bar.scrollHeight > bar.clientHeight + 1 };
     });
     const g0 = await geo();
     check(g0, "the specialists' bar is shown in the list view");
     check(g0.topNames === 0, "no specialists' names over the list any more: " + g0.topNames);
-    check(g0.bottom <= g0.fabTop + 1 && g0.top >= g0.mainBottom - 1, "the bar is at the bottom, just above «+ Yaz»: " + JSON.stringify({ top: g0.top, bottom: g0.bottom, fab: g0.fabTop, main: g0.mainBottom }));
+    // 08.12 (new look): the + stands bottom-right above the bar, not over it
+    check(g0.fabBottom <= g0.top + 1 && g0.top >= g0.mainBottom - 1, "the bar is at the bottom, the + above it: " + JSON.stringify({ top: g0.top, bottom: g0.bottom, fab: g0.fabBottom, main: g0.mainBottom }));
     check(g0.h <= 48 && !g0.wraps, "one small row (height " + g0.h + " px)");
-    check(g0.btn.every((b) => b.fs <= 13.5), "small letters: " + g0.btn.map((b) => b.fs).join(","));
+    check(g0.btn.every((b) => b.fs >= 14 && b.fs <= 15), "letters 14 px (08.12: nothing smaller): " + g0.btn.map((b) => b.fs).join(","));
     check(g0.btn[0].t === "Hamısı" && g0.btn[0].on === "true", "«Hamısı» first and pressed while everyone is shown: " + JSON.stringify(g0.btn[0]));
     check(g0.btn.length === 12, "Hamısı + 11 specialists: " + g0.btn.length);
     // tap a specialist: nothing moves, «Hamısı» stays, the chosen one is pressed

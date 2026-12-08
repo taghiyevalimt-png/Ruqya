@@ -1,7 +1,7 @@
 // 08.12 (owner, queue item 12): «Qeydiyyat» only for Ulviyye and the admins. The admins' choice of who is in the
 // Qeydiyyat statistic (app_settings «reg_hide», the staff card's «Qeydiyyat statistikasında göstərmə») now also
 // decides the tab: an admin always has it; an agent or specialist left out of the statistic has no Qeydiyyat button
-// (4 buttons, the + still in the middle) and no way into it; the agent who is in
+// (4 buttons) and no way into it; the agent who is in
 // the statistic (Ulviyye) keeps it. A new person without a role is left out by default in his card.
 const { open, check, OWNER, AGENT, SPEC, seed } = require("../lib");
 const ULV = "8453d6c8-7e4b-40f3-9b08-7404662821f9", NEW = "a1b2c3d4-0000-4000-8000-0000000000e1";
@@ -18,7 +18,6 @@ module.exports = async () => {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
       const r = await tabs(p);
       check(r.t.split(",").includes("reg") === want, who + ": Qeydiyyat " + (want ? "shown" : "hidden") + ": " + r.t);
-      if (r.fab) check(r.mid, who + ": the + is in the middle gap: " + JSON.stringify(r));
       if (!want) { await p.evaluate(() => { location.hash = "#reg"; }); await p.waitForTimeout(600); check(!(await p.$("#main [data-act=\"reg-add\"]")), who + ": no way into Qeydiyyat"); }
       if (want && who !== OWNER) { await p.click('#tabs [data-tab="reg"]'); await p.waitForTimeout(500); check(await p.getAttribute('#tabs [data-tab="reg"]', "aria-current") === "page", "Ulviyye opens Qeydiyyat"); }
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));

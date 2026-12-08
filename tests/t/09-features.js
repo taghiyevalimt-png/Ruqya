@@ -14,7 +14,7 @@ module.exports = async () => {
     await p.waitForTimeout(900);
     check(s.db.appts.length === 1 && s.db.appts[0].status === "cancel", "booking kept as cancelled, not deleted");
     const bg = await p.$eval("#cal .ev.cancel", (e) => getComputedStyle(e).backgroundColor);
-    check(bg === "rgb(0, 0, 0)", "cancelled block is black: " + bg);
+    check(bg !== "rgb(0, 0, 0)" && await p.evaluate(() => { const e = document.querySelector("#cal .ev.cancel"); return !!e && /Ləğv|Отмена/.test(e.textContent) && getComputedStyle(e).borderLeftColor !== getComputedStyle(e).borderTopColor; }), "a cancelled block says «Ləğv», its edge red (08.12, owner: approved new look — a cancelled block is no longer black: plain, its edge red, «Ləğv»): " + bg);
     // another patient can take that time
     await p.click("#fab"); await p.waitForSelector("#f-reader");
     await p.selectOption("#f-reader", R1);
