@@ -1,7 +1,7 @@
 // Owner 23.11: «Yazdı» counts every booking written in the period, also the ones cancelled later («если она написала
 // 31, из них 11 отменённые, в Yazdı должно быть 31, а не 20»). The same in «Kim neçə seans yazıb», in «Bu gün» and in
 // Excel. «Ləğv» and «Uğurlu» are unchanged. Synthetic data only.
-const { open, check, OWNER, AGENT, R1, seed, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, R1, seed, bakuToday, uuid, goSec } = require("../lib");
 module.exports = async () => {
   const db = seed(), t = bakuToday(), now = new Date().toISOString();
   const bk = (time, status) => ({ id: uuid(), reader_id: R1, date: t, time, duration: 60, name: "P " + time, phone: "050 1" + time.replace(":", ""), price: 100, share: 0, status, note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now });
@@ -20,7 +20,7 @@ module.exports = async () => {
       return tr ? idx.map((i) => tr.children[i] && tr.children[i].textContent.trim()) : null;
     }, [sel, cols]);
     for (const per of ["today", "cweek", "cmonth"]) {
-      await p.click('#top [data-act="st-sec"][data-id="' + per + '"]'); await p.waitForTimeout(250);
+      await goSec(p, per); await p.waitForTimeout(250);
       const ses = await p.evaluate(() => { const tr = [...document.querySelectorAll('[data-st^="sess-"] tbody tr')].find((r) => /Nurlana/.test(r.textContent)); return tr ? tr.lastElementChild.textContent.trim() : null; });
       check(ses === "4", per + ": «Kim neçə seans yazıb» counts the 2 cancelled too (4): " + ses);
       if (per !== "today") {

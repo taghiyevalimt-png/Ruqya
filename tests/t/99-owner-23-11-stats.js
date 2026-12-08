@@ -2,7 +2,7 @@
 // statistikasına "bu gün" əlavə et, hansı ki ancaq tətbiqdə görsənəcək … "bu gün" statistikalarında dünənə də baxmaq olsun …
 // exceldə görsənməyəcək». Synthetic data only.
 const zlib = require("zlib");
-const { open, check, OWNER, AGENT, SPEC, seed, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, bakuToday, uuid, goSec } = require("../lib");
 function unzip(buf) { const files = {}; let i = 0; while (buf.readUInt32LE(i) === 0x04034b50) { const method = buf.readUInt16LE(i + 8), csize = buf.readUInt32LE(i + 18), nlen = buf.readUInt16LE(i + 26), xlen = buf.readUInt16LE(i + 28);
   const name = buf.slice(i + 30, i + 30 + nlen).toString(), data = buf.slice(i + 30 + nlen + xlen, i + 30 + nlen + xlen + csize); files[name] = (method === 8 ? zlib.inflateRawSync(data) : data).toString("utf8"); i += 30 + nlen + xlen + csize; } return files; }
 function dayBefore(d) { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); }
@@ -28,7 +28,7 @@ module.exports = async () => {
     await p.click(fwd); await p.waitForTimeout(200);
     check(/Bugün/.test(await txt("#main .sthead")) && await p.locator(fwd).isDisabled(), "› back to today, no going past today");
     // Excel: no «Bu gün»
-    await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(200);
+    await goSec(p, "week"); await p.waitForTimeout(200);
     await p.click('[data-act="xls"]'); await p.waitForSelector("a[download]", { timeout: 15000 });
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click("a[download]")]);
     const x = unzip(require("fs").readFileSync(await dl.path())), all = Object.keys(x).filter((k) => /^xl\/(worksheets|sharedStrings|workbook)/.test(k)).map((k) => x[k]).join("");

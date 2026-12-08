@@ -2,7 +2,7 @@
 // («Bu həftə», «Bu ay»), next to the finished week and month («Həftəlik», «Aylıq»), which stay as they are.
 // A booking written today: counted (Yazdı) in «Bu həftə» and «Bu ay», not in the finished week / month.
 // Owner 22.11: the finished ones are called «Keçən həftə» / «Keçən ay»; every period has one merged table.
-const { open, check, OWNER, AGENT, seed, uuid, bakuToday, R1 } = require("../lib");
+const { open, check, OWNER, AGENT, seed, uuid, bakuToday, R1, goSec } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString(); db.appts = [];
   db.appts.push({ id: uuid(), reader_id: R1, date: bakuToday(0), time: "23:00", duration: 60, name: "Bu həftə", phone: "050 101 01 01", price: 150, share: 0, status: "wait", note: "", settled: false, service: "Hicama", confirmed: false, place: "onlayn", follow: 0, created_by: AGENT, created_at: now, updated_at: now });
@@ -11,8 +11,8 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
     const secs = await p.evaluate(() => [...document.querySelectorAll('#top [data-act="st-sec"]')].map((b) => b.dataset.id + "=" + b.textContent.trim()));
-    check(secs.includes("cweek=Bu həftə") && secs.includes("cmonth=Bu ay") && secs.includes("week=Keçən həftə") && secs.includes("month=Keçən ay"), "sections: the current and the finished week and month: " + JSON.stringify(secs));
-    const view = async (sec) => { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(400);
+    check(secs.includes("cweek=Bu həftə") && secs.includes("cmonth=Bu ay") && !secs.some((x) => /^(week|month)=/.test(x)), "sections: the current week and month (08.12: the finished ones behind ‹): " + JSON.stringify(secs));
+    const view = async (sec) => { await goSec(p, sec); await p.waitForTimeout(400);
       return p.evaluate(() => { const t = document.querySelector('[data-st^="big-"]'), lab = document.querySelector("#main .daynav .label");
         const heads = t ? [...t.querySelectorAll("th.v span")].map((x) => x.textContent.trim()) : [];
         const row = t && [...t.querySelectorAll("tbody tr")].find((tr) => tr.children[0].textContent.trim() === "Nurlana");

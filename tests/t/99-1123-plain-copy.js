@@ -2,7 +2,7 @@
 // sözünü sil, ancaq payı qalsın». Every «Kopyala» in every section of Statistika — for an admin, an agent and a
 // specialist, in Azerbaijani and Russian — gives plain text: no stars, underscores or emoji, no ₼ sign (the word
 // «manat»), a title line with the period, then one «Name - …» line per row of the table on the screen.
-const { open, check, OWNER, AGENT, SPEC, seed, R1, R2, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, R1, R2, bakuToday, uuid, goSec, goPer } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString(), t = bakuToday();
   const mk = (rid, svc, place, by, st) => ({ id: uuid(), reader_id: rid, date: t, time: "08:00", duration: 30, name: "X", phone: "050", price: 0, share: 0, status: st || "wait", note: "", settled: false, service: svc, confirmed: false, place, follow: 0, created_by: by, created_at: now, updated_at: now });
@@ -20,9 +20,9 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
       const secs = await p.evaluate(() => [...document.querySelectorAll('#top [data-act="st-sec"]')].map((b) => b.dataset.id));
       for (const sec of secs) {
-        await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(300);
+        await goSec(p, sec); await p.waitForTimeout(300);
         for (const per of sec === "prod" ? ["today", "cweek"] : [null]) {
-          if (per) { await p.click('[data-act="st-per"][data-id="' + per + '"]'); await p.waitForTimeout(300); }
+          if (per) { await goPer(p, per); await p.waitForTimeout(300); }
           const n = await p.locator('#main [data-act="st-copy-t"]').count();
           for (let i = 0; i < n; i++) {
             const btn = p.locator('#main [data-act="st-copy-t"]').nth(i);

@@ -19,7 +19,7 @@ module.exports = async () => {
     check(await p.locator('#tabs [data-tab="stats"]').isVisible(), "a specialist sees the Statistika tab (no products in the database)");
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(600);
     const secs = await p.$$eval('#top [data-act="st-sec"]', (xs) => xs.map((x) => x.dataset.id));
-    check(JSON.stringify(secs.slice(0, 5)) === JSON.stringify(["today", "cweek", "week", "cmonth", "month"]), "Bugün and the four periods: " + secs);
+    check(JSON.stringify(secs.slice(0, 3)) === JSON.stringify(["today", "cweek", "cmonth"]), "Bugün, Bu həftə, Bu ay (08.12: the finished ones behind ‹): " + secs);
     await p.click('#top [data-act="st-sec"][data-id="today"]'); await p.waitForTimeout(400);
     const rows = async () => p.$$eval('[data-st^="spag-"] tbody tr', (xs) => xs.map((x) => [...x.cells].map((c) => c.textContent.trim()).join("|")));
     const foot = async () => p.$eval('[data-st^="spag-"] tfoot tr', (x) => [...x.cells].map((c) => c.textContent.trim()).join("|"));

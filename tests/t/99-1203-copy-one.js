@@ -2,7 +2,7 @@
 // вдобавок» — every table by person has «⧉ Ayrıca» next to «⧉ Kopyala»: a window lists the people, each with his own
 // «Kopyala» that copies the title and that person's line only (the same line as in the whole copy). Also the small
 // table of «Ləğv olunanlar». Tables not by person (by product, by day) keep only «Kopyala».
-const { open, check, OWNER, AGENT, SPEC, seed, R1, R2, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, R1, R2, bakuToday, uuid, goSec } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString(), t = bakuToday();
   const mk = (rid, svc, by, st, fol) => ({ id: uuid(), reader_id: rid, date: t, time: "08:00", duration: 30, name: "X", phone: "050 100 00 0" + Math.floor(Math.random() * 9), price: 0, share: 0, status: st || "wait", note: "", settled: false, service: svc, confirmed: false, place: "ofis", follow: fol || 0, created_by: by, created_at: now, updated_at: now });
@@ -45,7 +45,7 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
       const secs = await p.evaluate(() => [...document.querySelectorAll('#top [data-act="st-sec"]')].map((b) => b.dataset.id));
       let boxes = 0;
-      for (const sec of secs) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(400); boxes += await one("stats " + sec); }
+      for (const sec of secs) { await goSec(p, sec); await p.waitForTimeout(400); boxes += await one("stats " + sec); }
       check(boxes >= 3, "«Ayrıca» in the statistics tables by person: " + boxes);
       // tables not by person: only «Kopyala»
       const notPerson = await p.evaluate(() => [...document.querySelectorAll('#main .pay[data-st^="prodp-"], #main .pay[data-st^="regd-"]')].filter((x) => x.querySelector('[data-act="st-copy-one"]')).length);

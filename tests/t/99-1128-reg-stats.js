@@ -6,7 +6,7 @@ function unzip(buf) { const files = {}; let i = 0;
     const name = buf.slice(i + 30, i + 30 + nlen).toString("utf8"), data = buf.slice(i + 30 + nlen + xlen, i + 30 + nlen + xlen + csize);
     files[name] = (method === 8 ? zlib.inflateRawSync(data) : data).toString("utf8"); i += 30 + nlen + xlen + csize; }
   return files; }
-const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, goPer } = require("../lib");
 module.exports = async () => {
   // the periods as the app counts them (Friday–Thursday weeks; months from the first Friday) — as in 99-1123-stats-oracle
   const ymd = (d) => d.toISOString().slice(0, 10), addD = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5)), dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
@@ -29,10 +29,10 @@ module.exports = async () => {
     check(await p.locator('#top [data-act="st-sec"][data-id="reg"]').count() === 1, "a «Qeydiyyat» section in Statistika");
     await p.click('#top [data-act="st-sec"][data-id="reg"]'); await p.waitForTimeout(400);
     const pers = await p.$$eval('[data-act="st-per"]', (xs) => xs.map((x) => x.dataset.id));
-    check(pers.join() === "today,cweek,week,cmonth,month", "Bugün, Bu həftə, Keçən həftə, Bu ay, Keçən ay: " + pers);
+    check(pers.join() === "today,cweek,cmonth", "Bugün, Bu həftə, Bu ay (08.12: the finished ones behind ‹): " + pers);
     const table = async () => p.$$eval('[data-st^="reg-"] tbody tr, [data-st^="reg-"] tfoot tr', (xs) => xs.map((r) => [...r.cells].map((c) => c.textContent.trim()).join("|")));
     for (const per of ["today", "cweek", "week", "cmonth", "month"]) {
-      await p.click('[data-act="st-per"][data-id="' + per + '"]'); await p.waitForTimeout(300);
+      await goPer(p, per); await p.waitForTimeout(300);
       const r = per === "today" ? { s: t, e: t } : { s: R[per].s, e: R[per].end || R[per].e };
       const want = exp(r.s, r.e), rows = await table(), tot = rows[rows.length - 1];
       check(tot === "Cəmi|" + want.length, per + ": total " + want.length + ": " + JSON.stringify(rows));

@@ -1,6 +1,6 @@
 // 23.11 (second bug hunt): markup in names never runs on the screens added today — statistics per person and the
 // presets sheet (Kassa, the sell form and product statistics: removed by the owner 07.12). CSP is switched off, so the escaping itself is tested (20-xss.js covers the older screens).
-const { open, check, OWNER, AGENT, SPEC, seed, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, bakuToday, uuid, goPer } = require("../lib");
 const X = [`<img src=x onerror="window.__xss=1">`, `"><svg onload=window.__xss=2>`, `'><script>window.__xss=3</script>`];
 module.exports = async () => {
   const db = seed(), t = bakuToday(), now = new Date().toISOString();
@@ -18,7 +18,7 @@ module.exports = async () => {
   };
   const visit = async (p, admin) => {
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
-    for (const per of ["today", "week", "month"]) { await p.click('[data-act="st-per"][data-id="' + per + '"]').catch(() => {}); await p.waitForTimeout(250); }
+    for (const per of ["today", "week", "month"]) { await goPer(p, per).catch(() => {}); await p.waitForTimeout(250); }
     if (admin) { await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(200); await p.click('[data-act="presets"]').catch(() => {}); await p.waitForTimeout(400); await p.click('[data-act="close"]').catch(() => {}); }
   };
   for (const [who, admin] of [[OWNER, true], [AGENT, false], [SPEC, false]]) {

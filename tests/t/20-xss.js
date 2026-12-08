@@ -1,7 +1,7 @@
 // T-35: markup typed into any field (patient name, phone, note, staff name, specialist name, product names,
 // expense title, break title) is shown as text on every screen and never runs (also with the CSP switched off,
 // so the escaping itself is tested, not only the CSP).
-const { open, check, OWNER, seed, uuid, bakuToday, R1 } = require("../lib");
+const { open, check, OWNER, seed, uuid, bakuToday, R1, goSec } = require("../lib");
 const P = [`<img src=x onerror="window.__xss=1">`, `"><svg onload=window.__xss=2>`, `'><script>window.__xss=3</script>`, `javascript:window.__xss=4`, `{{constructor.constructor('window.__xss=5')()}}`];
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
@@ -19,7 +19,7 @@ module.exports = async () => {
       async () => { await p.click('[data-act="view"][data-id="grid"]').catch(() => {}); },
       async () => { await p.click("#cal .ev >> nth=1"); await p.waitForTimeout(300); await p.click('[data-act="close"]').catch(() => {}); },
       async () => { await p.click('[data-act="view"][data-id="list"]'); },
-      async () => { await p.click('#tabs [data-tab="stats"]'); for (const sec of ["today", "day", "week", "month"]) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]').catch(() => {}); await p.waitForTimeout(150); } },
+      async () => { await p.click('#tabs [data-tab="stats"]'); for (const sec of ["today", "day", "week", "month"]) { await goSec(p, sec).catch(() => {}); await p.waitForTimeout(150); } },
       async () => { await p.click('#tabs [data-tab="patients"]'); await p.click("#plist [data-act=patient]"); await p.waitForTimeout(300); await p.click('[data-act="close"]').catch(() => {}); await p.click('[data-act="p-sec"][data-id="cancel"]'); },
       async () => { await p.click('#tabs [data-tab="readers"]'); for (const sec of ["spec", "breaks", "staff"]) { await p.click('#top [data-act="set-sec"][data-id="' + sec + '"]').catch(() => {}); await p.waitForTimeout(150); } await p.click('[data-act="audit"]').catch(() => {}); await p.waitForTimeout(500); },
     ];

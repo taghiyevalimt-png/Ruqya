@@ -14,7 +14,7 @@
 //   «Məhsul satışları»: per seller the pieces and the sum; «Payı» = what each person gets: an agent from his own sales, a
 //            specialist from sales to his patients (his own sales are always his patients'), a «Keçici» sale gives
 //            specialists nothing; «Məhsullar üzrə»: pieces per product (no sum since 24.11).
-const { open, check, OWNER, AGENT, SPEC, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, uuid, goSec } = require("../lib");
 // 02.12: the same check can be moved in time (shift: whole weeks, so the weekdays stay) — 99-1202-stats-oracle-future.js
 // runs it over the New Year 2026→2027 and the leap February of 2028.
 async function run(shiftDays, clocks, timezoneId) {
@@ -130,7 +130,7 @@ async function run(shiftDays, clocks, timezoneId) {
       const nb = new Date(new Date(clock).getTime() + 4 * 36e5).toISOString().slice(0, 10), PER = periods(nb);
       const read = (sel) => p.evaluate((q) => [...document.querySelectorAll(q)].map((tr) => [...tr.cells].map((c) => c.textContent.replace(/\s+/g, " ").trim())), sel);
       for (const sec of ["today", "cweek", "week", "cmonth", "month"]) {
-        await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(250);
+        await goSec(p, sec); await p.waitForTimeout(250);
         const R = ref(clock, PER[sec]), w = clock + " " + sec + " (" + PER[sec].s + "…" + PER[sec].end + "): ";
         const head = await p.textContent("#main .sthead").catch(() => "");
         // «Kim neçə seans yazıb»

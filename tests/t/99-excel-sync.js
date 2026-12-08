@@ -2,7 +2,7 @@
 // fully in sync with the statistics in the app — I type WP 5, Excel has it». The file is made from the screen's
 // tables at the moment it is downloaded (and again whenever anything changes while its window is open).
 const zlib = require("zlib");
-const { open, check, OWNER, AGENT, SPEC, seed, R1, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, R1, bakuToday, uuid, goSec } = require("../lib");
 function unzip(buf) { const files = {}; let i = 0; while (buf.readUInt32LE(i) === 0x04034b50) { const method = buf.readUInt16LE(i + 8), csize = buf.readUInt32LE(i + 18), nlen = buf.readUInt16LE(i + 26), xlen = buf.readUInt16LE(i + 28);
   const name = buf.slice(i + 30, i + 30 + nlen).toString(), data = buf.slice(i + 30 + nlen + xlen, i + 30 + nlen + xlen + csize); files[name] = (method === 8 ? zlib.inflateRawSync(data) : data).toString("utf8"); i += 30 + nlen + xlen + csize; } return files; }
 module.exports = async () => {
@@ -15,7 +15,7 @@ module.exports = async () => {
     const sess = await p.evaluate(() => [...document.querySelectorAll('[data-st="sess-cweek"] tbody tr')].map((r) => [...r.children].map((c) => c.textContent.trim()).join("|")));
     check(sess.some((r) => /^Nurlana\|.*\|1$/.test(r)) && sess.some((r) => /^Əli\|.*\|1$/.test(r)) && sess.some((r) => /^Admin\|.*0$/.test(r)), "every agent and specialist with his sessions (Cəmi at the end; 24.11 evening: no «Vəzifə»): " + JSON.stringify(sess));
     // owner 22.11: first in «Bu gün» and the periods; not in «Pul» and «Məhsul» (nothing to do with money / products)
-    for (const sec of ["today", "cweek", "week", "cmonth", "month"]) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(200);
+    for (const sec of ["today", "cweek", "week", "cmonth", "month"]) { await goSec(p, sec); await p.waitForTimeout(200);
       check(await p.evaluate(() => { const a = document.querySelector('[data-st^="sess-"]'), b = document.querySelector('[data-st^="big-"]'); return !!(a && b && (a.compareDocumentPosition(b) & 4)); }), sec + ": «Kim neçə seans yazıb» stands before «Ümumi cədvəl»"); }
     // type WP 5 for Nurlana this week
     await p.click('#top [data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(200);

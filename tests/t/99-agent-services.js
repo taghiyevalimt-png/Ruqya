@@ -1,13 +1,13 @@
 // Owner 18.11: «Neçə satış agenti neçə xidmət yazıb, bu da statistikalarda göstərməlidir» — statistics (Gündəlik, Həftəlik,
 // Aylıq — where «Xidmətlər» is) show, per person who wrote bookings, how many of each service. Counted like the «Xidmətlər» table (cancelled
 // and no-show bookings not counted); an admin sees every agent, an agent only their own row; Russian labels.
-const { open, check, OWNER, AGENT, seed, uuid, bakuToday, R1, R2 } = require("../lib");
+const { open, check, OWNER, AGENT, seed, uuid, bakuToday, R1, R2, goSec } = require("../lib");
 module.exports = async () => {
   // the periods the statistics show by default: the last finished week and month (Friday–Thursday blocks), taken from
   // the app itself; the same bookings are put at the end of each (once if the week lies inside the month)
   let s0 = await open(OWNER), R;
   const AZ = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
-  const range = async (sec) => { const p = s0.page; await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(400);
+  const range = async (sec) => { const p = s0.page; await goSec(p, sec); await p.waitForTimeout(400);
     const t = (await p.evaluate(() => document.querySelector("#main .daynav .label").firstChild.textContent)).toLowerCase();
     const m = [...t.matchAll(/(\d{1,2}) ([a-zəıöüçşğ]+)(?: (\d{4}))?/g)], yr = +(t.match(/\d{4}/) || [new Date().getFullYear()])[0];
     const iso = (x) => yr + "-" + String(AZ.indexOf(x[2]) + 1).padStart(2, "0") + "-" + x[1].padStart(2, "0");
@@ -36,7 +36,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     await p.click('#tabs [data-tab="stats"]');
     for (const sec of ["week", "month"]) {
-      await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(400);
+      await goSec(p, sec); await p.waitForTimeout(400);
       const r = await read(p);
       check(r, sec + ": the table «Ümumi cədvəl» is shown");
       if (!r) continue;
@@ -54,11 +54,11 @@ module.exports = async () => {
   s = await open(AGENT, { db, viewport: { width: 390, height: 844 } });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
-    await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(400);
+    await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
     const r = await read(p);
     check(r && r.rows.some((x) => x[0] === "Nurlana") && !r.rows.some((x) => x[0] === "Asiya"), "agent: only own row: " + JSON.stringify(r && r.rows));
     await p.evaluate(() => localStorage.setItem("ruqya.lang", "ru")); await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
-    await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(400);
+    await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
     const ru = await read(p);
     check(ru && ru.title === "Общая таблица" && ru.head[0] === "Кто", "Russian labels: " + JSON.stringify(ru && [ru.title, ru.head]));
     check(!s.errors.length, "agent: no page errors: " + s.errors.join("; "));

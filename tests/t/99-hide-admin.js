@@ -1,7 +1,7 @@
 // Owner 18.11: «I can keep sales agents out of the statistics, but not myself (admin)». An admin's own row (and other
 // admins') now has «Statistikada göstərmə» too; the bookings the admin wrote then leave the sales table, «Bu gün
 // yazılan qəbullar» and «Agentlər üzrə xidmətlər». Specialists do not get it (their bookings are not in sales anyway).
-const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, R1 } = require("../lib");
+const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, R1, goSec } = require("../lib");
 module.exports = async () => {
   const d = new Date(Date.now() + 4 * 3600e3), back = ((d.getUTCDay() - 5 + 7) % 7) + 7;
   const day = new Date(Date.now() + 4 * 3600e3 + (-back + 3) * 864e5).toISOString().slice(0, 10), wr = day + "T08:00:00Z";
@@ -11,7 +11,7 @@ module.exports = async () => {
   const s = await open(OWNER, { db, viewport: { width: 390, height: 844 } });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
-    const rows = async () => { await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(400);
+    const rows = async () => { await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
       // owner 22.11: sales and «who wrote which service» are one table now (big-week); the day-by-day table has the people as columns
       return p.evaluate(() => { const t = document.querySelector('[data-st="big-week"]'), d = document.querySelector('[data-st="days-week"]');
         return [t ? [...t.querySelectorAll("tbody tr")].map((tr) => tr.children[0].textContent.trim()) : [], d ? [...d.querySelectorAll("thead th.v span")].map((x) => x.textContent.trim()) : []]; }); };

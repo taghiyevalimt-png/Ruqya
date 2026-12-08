@@ -334,4 +334,11 @@ async function goDay(p, d) {
 }
 // Monday … Sunday of the week of day d (as the old strip showed them)
 function weekOf(d) { const t = new Date(d + "T12:00:00Z"), m = new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 864e5); return [...Array(7)].map((_, i) => new Date(m.getTime() + i * 864e5).toISOString().slice(0, 10)); }
-module.exports = { goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session };
+// 08.12: «Keçən həftə» / «Keçən ay» are no longer buttons — reached from «Bu həftə» / «Bu ay» with ‹
+async function goSec(p, id, act = "st-sec") {
+  const past = id === "week" || id === "month", chip = id === "week" ? "cweek" : id === "month" ? "cmonth" : id;
+  await p.click((act === "st-sec" ? '#top ' : '') + '[data-act="' + act + '"][data-id="' + chip + '"]');
+  if (past) await p.click('#main .sthead [data-act="' + (id === "week" ? "st-wnav" : "st-mnav") + '"][data-n="-1"]');
+}
+const goPer = (p, id) => goSec(p, id, "st-per");
+module.exports = { goSec, goPer, goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session };

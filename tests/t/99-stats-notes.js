@@ -5,7 +5,7 @@
 //  - an admin can keep chosen sales agents out of the statistics (Ayarlar → İşçilər → «Statistikada göstərmə»);
 //  - an admin changes his own name and other workers' names in the workers' list.
 const zlib = require("zlib");
-const { open, check, OWNER, AGENT, seed, uuid, R1, R2 } = require("../lib");
+const { open, check, OWNER, AGENT, seed, uuid, R1, R2, goSec } = require("../lib");
 function unzip(buf) {
   const files = {}; let i = 0;
   while (buf.readUInt32LE(i) === 0x04034b50) {
@@ -29,7 +29,7 @@ module.exports = async () => {
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const table = (st) => p.evaluate((st) => { const t = document.querySelector('[data-st="' + st + '"]'); return t ? [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => c.textContent.trim())) : null; }, st);
-    await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(400);
+    await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
     // owner 22.11: the places are columns of the week's one table (totals row and «Uğurlu seans» row)
     const big = await table("big-week"), pl = big && big.slice(-2).map((r) => r.slice(-3));
     check(pl && JSON.stringify(pl) === JSON.stringify([["2", "2", "1"], ["2", "2", "1"]]), "statistics show the places (Ofis, Onlayn, Ünvan): " + JSON.stringify(pl));
@@ -57,7 +57,7 @@ module.exports = async () => {
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="staff"]'); await p.waitForTimeout(300);
     await p.click('[data-act="edit-staff"][data-id="' + A2 + '"]'); await p.locator("#s-hide").check(); await p.click('[data-act="save-staff"]'); await p.waitForTimeout(600);
     check(s.db.staff.find((x) => x.id === A2).hide_stats === true, "saved in the database: hide_stats");
-    await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(400);
+    await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
     const sales1 = await table("big-week");
     check(sales1 && !sales1.some((r) => r[0] === "Asiya") && sales1.some((r) => r[0] === "Nurlana"), "Asiya is no longer in the statistics: " + JSON.stringify(sales1));
     X = await xls();

@@ -3,7 +3,7 @@
 //  (3) new and returning patients among the period's sessions.
 //  (2) «⬇ PDF» (admins): the period's report as a real PDF (pages drawn with the app's fonts), downloadable.
 //  (1) «Axşam hesabatı (22:00)» — removed 08.12 with the notifications.
-const { open, check, OWNER, AGENT, seed, R1, R2, bakuToday, uuid } = require("../lib");
+const { open, check, OWNER, AGENT, seed, R1, R2, bakuToday, uuid, goSec } = require("../lib");
 const fakePush = () => { const fake = { endpoint: "https://push.example/rep", toJSON() { return { endpoint: this.endpoint, keys: { p256dh: "B" + "A".repeat(86), auth: "AAAAAAAAAAAAAAAAAAAAAA" } }; }, unsubscribe() { window.__sub = null; return Promise.resolve(true); } };
   window.__sub = null; if (window.PushManager) { PushManager.prototype.subscribe = function () { window.__sub = fake; return Promise.resolve(fake); }; PushManager.prototype.getSubscription = function () { return Promise.resolve(window.__sub); }; } };
 const addDays = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
@@ -21,7 +21,7 @@ module.exports = async () => {
   try {
     const p = s.page; await s.context.grantPermissions(["notifications"]);
     await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
-    await p.click('#tabs [data-tab="stats"]'); await p.click('[data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(2500);
+    await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(2500);
     const tiles = () => p.evaluate(() => [...document.querySelectorAll(".pertot > div, .newret > div")].map((d) => ({ n: d.querySelector("b").textContent, l: d.querySelector("span").textContent, d: (d.querySelector(".dlt") || {}).textContent || "", cls: (d.querySelector(".dlt") || {}).className || "" })));
     let tl = await tiles();
     const by = (l) => tl.find((x) => x.l === l) || {};
@@ -37,7 +37,7 @@ module.exports = async () => {
     await p.click('[data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(1200);
     check(/eyni sayda gün/.test(await p.textContent(".cmpnote")), "a running week is compared with the same number of days: " + await p.textContent(".cmpnote"));
     // PDF
-    await p.click('[data-act="st-sec"][data-id="week"]'); await p.waitForTimeout(600);
+    await goSec(p, "week"); await p.waitForTimeout(600);
     await p.click('[data-act="pdf"]'); await p.locator('#sheet a.primary[download$=".pdf"]').waitFor({ timeout: 20000 });
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click('#sheet a.primary')]);
     const buf = require("fs").readFileSync(await dl.path()), all = buf.toString("latin1");
