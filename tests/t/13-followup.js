@@ -7,7 +7,7 @@ module.exports = async () => {
     await p.waitForSelector("text=Test Pasiyent", { timeout: 15000 }); await p.waitForTimeout(3200);
     await p.click("#fab"); await p.waitForSelector("#f-reader");
     const order = await p.$$eval("#sheet input, #sheet select", (els) => els.map((e) => e.id || e.name).filter(Boolean));
-    const want = ["f-reader", "f-dur", "f-name", "f-phone", "f-note", "f-place", "f-date", "f-time", "f-service"];   // owner 17.11: the service is the last field
+    const want = ["f-line", "f-name", "f-phone", "f-service", "f-reader", "f-dur", "f-date", "f-time", "f-place", "f-note"];   // 08.12 (owner, queue 4): in the order of the call — who, service, to whom, when, where (17.11 had the service last)
     check(JSON.stringify(order.filter((x, i, a) => a.indexOf(x) === i)) === JSON.stringify(want), "form order: " + order.join(","));
     await p.selectOption("#f-reader", R1);
     const txt = await p.textContent("#sheet");

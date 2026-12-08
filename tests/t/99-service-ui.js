@@ -12,8 +12,8 @@ module.exports = async () => {
     await p.click("#fab"); await p.locator("#f-reader").waitFor();
     const opts = await p.$$eval('input[name="f-service"]', (els) => els.map((e) => e.value + (e.checked ? "*" : "")));
     check(JSON.stringify(opts) === JSON.stringify(["Ruqya*", "Hicama", "Kombo", "Masaj", "Dr.Günel"]), "five services (no Psixoloq since 08.12), Ruqya chosen: " + opts.join(","));
-    const last = await p.$$eval("#sheet input, #sheet select", (els) => els.filter((e) => e.name || e.id).map((e) => e.name || e.id).pop());
-    check(last === "f-service", "the service is the last field: " + last);
+    const fl = await p.$$eval("#sheet input, #sheet select", (els) => els.filter((e) => e.name || e.id).map((e) => e.name || e.id));
+    check(fl.indexOf("f-service") > fl.indexOf("f-phone") && fl.indexOf("f-service") < fl.indexOf("f-reader"), "08.12 (owner, queue 4): the service right after name and number, before the specialist: " + fl.join(","));
     await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Xidmət Pasiyent"); await p.fill("#f-phone", "050 999 88 77"); await p.fill("#f-time", "21:00");
     await p.click('label.segb:has(input[name="f-service"][value="Masaj"])');
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(800);

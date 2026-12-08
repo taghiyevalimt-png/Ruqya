@@ -60,7 +60,8 @@ module.exports = async () => {
   {
     const s = await open(SPEC, { db: db0() });
     try {
-      const p = s.page; await go(p);
+      const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
+      await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(400); await p.click('#main .moretabs [data-tab="patients"]'); await p.waitForTimeout(600);   /* 08.12 (queue 7): a specialist's Pasiyentlər is in Ayarlar */
       check(await p.locator('[data-act="p-sec"][data-id="nophone"]').count() === 0, "a specialist does not see it");
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }

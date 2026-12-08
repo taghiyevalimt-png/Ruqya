@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-emR8dAV0T0KBNGFjD10asfNy0Vr1UDqdjwC9SiBRPno=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-4SCbxv9O3BWBA2h9Vk9S2qL96GXUUteDnN/PV9R85nc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-emR8dAV0T0KBNGFjD10asfNy0Vr1UDqdjwC9SiBRPno=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-kcsoocoavw5Fpp7YSlWo2l5exPwHslyGelBLmPhX/gA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1458,6 +1458,56 @@ html #cal .ev.v2.v2.v2{padding:2px 4px!important;border-radius:6px!important}
 html #cal .ev.v2.v2.v2 b{font-size:15px;line-height:17px}
 html #cal .ev.v2.v2.v2 .stw,html #cal .ev.v2.v2.v2 .num{font-size:13px;line-height:15px}
 html #cal .ev.v2.v2.v2 .num{overflow:hidden;letter-spacing:-.2px}
+
+/* 08.12 (queue 2, 5): İş qrafiki — grey outside the working hours, «+» free windows inside */
+#cal .offw{position:absolute;left:0;right:0;background:rgba(120,110,100,.22);pointer-events:none;z-index:0}
+html.night #cal .offw{background:rgba(0,0,0,.28)}
+#cal .freew{position:absolute;left:3px;right:3px;z-index:0;border:1.5px dashed var(--line);border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-align:left;padding:2px 6px;display:flex;align-items:flex-start;cursor:pointer;opacity:.9}
+#cal .freew:active{background:var(--surface)}
+.wklist{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.wkrow{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center}
+.wkrow .chkrow{margin:0;min-height:44px}
+.wkrow select{min-width:84px}
+
+/* 08.12 (queue 35): the calendar's filters — the other bookings fade (grid) or hide (list) */
+#main .calf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;margin:0 -16px;padding:0 16px 6px}
+#main .calf::-webkit-scrollbar{display:none}
+#main .calf .chip{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:4px}
+#main .calf [aria-pressed="true"]{background:var(--btn)!important;color:#fff!important;border-color:var(--btn)!important;opacity:1}
+#main[data-calf="u"] #cal .ev:not([data-f~="u"]),#main[data-calf="c"] #cal .ev:not([data-f~="c"]),#main[data-calf="n"] #cal .ev:not([data-f~="n"]){opacity:.15!important}
+#main[data-calf="u"] .card[data-f]:not([data-f~="u"]),#main[data-calf="c"] .card[data-f]:not([data-f~="c"]),#main[data-calf="n"] .card[data-f]:not([data-f~="n"]){display:none}
+
+/* 08.12 (queue 35): the booking's actions in one row */
+.qacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
+.qacts .qa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;text-align:center;line-height:1.15}
+.qacts .qa svg{width:22px;height:22px}
+.qacts .qa span,.qacts .qa{overflow-wrap:anywhere;min-width:0}
+.qacts .qa.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.qacts .qbad{color:var(--bad);border-color:var(--bad)}
+
+/* 08.12 (queue 3, 4, 8, 36): the booking form */
+#sheet .dayc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 8px;padding:0 2px}
+#sheet .dayc::-webkit-scrollbar{display:none}
+#sheet .dayc .chip,#sheet .slotg .chip{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
+#sheet .slotg .hint{grid-column:1/-1;margin:0}
+#sheet .slotg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:150px;overflow-y:auto}
+#sheet .dayc [aria-pressed="true"],#sheet .slotg [aria-pressed="true"]{background:var(--btn)!important;color:#fff!important;border-color:var(--btn)!important;opacity:1}
+#sheet .fsum{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left}
+#sheet .fsum em{font-style:normal;color:var(--accent);font-size:14px;flex:none}
+#sheet .oneline .lineinfo{font-size:14px;margin-top:4px;min-height:0}
+#sheet .oneline .lineinfo .ok{color:var(--ok)}#sheet .oneline .lineinfo .bad{color:var(--bad)}
+
+/* 08.12 (queue 6): search from every screen */
+.findb svg,.findbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+#main .calf .findb{gap:6px}
+.findbar{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:15px;text-align:left}
+#fres{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#fres .findrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left}
+#fres .findrow small{display:block;color:var(--muted);font-size:14px}
+
+/* 08.12 (queue 7, 34): role screens */
+.moretabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:6px}
+.moretabs .ghost{min-height:48px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1470,6 +1520,8 @@ html #cal .ev.v2.v2.v2 .num{overflow:hidden;letter-spacing:-.2px}
     <button class="fab" id="fab" data-act="new-appt" aria-label="Yaz" hidden><span class="fabt">+ Yaz</span></button>
   </div>
   <nav class="tabs" id="tabs" aria-label="Bölmələr" hidden>
+    <button data-act="tab" data-tab="today" hidden><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>Bugün</button>
+    <button data-act="tab" data-tab="mine" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Seanslarım</button>
     <button data-act="tab" data-tab="day"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Qəbullar</button>
     <button data-act="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Statistika</button>
     <button data-act="tab" data-tab="patients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.400M18.5 14.6c1.7.8 2.7 2.5 3 4.900"/></svg>Pasiyentlər</button>
@@ -1500,7 +1552,7 @@ if(window.Element&&!Element.prototype.closest){Element.prototype.closest=functio
 (function(){
 "use strict";
 /* Russian texts: each Azerbaijani text in L("...") below is looked up here when the language is Russian. */
-var RUD=LANG==="ru"?{"Nömrəsiz":"Без номера","Bütün qəbullarda mobil nömrə yazılıb.":"Во всех записях указан мобильный номер.","{n} qəbulda mobil nömrə yoxdur (nömrə yerində nöqtə, hərf və ya söz). Qəbulu açıb nömrəni yazın.":"Записей без мобильного номера: {n} (вместо номера точка, буква или слово). Откройте запись и впишите номер.","{d} tarixindən bəri olan qəbullar.":"Записи с {d}.","Nömrə: ":"Номер: ","Yazan: ":"Записал(а): ","Axtarışa uyğun qəbul yoxdur.":"По запросу записей нет.","Aylıq hesabat":"Отчёт за месяц","Həftəlik hesabat":"Отчёт за неделю","dövr hələ bitməyib":"период ещё не закончился","Hazırlanıb: {d}":"Подготовлено: {d}","{n} səhifə":"страниц: {n}","PDF hesabat":"Отчёт PDF","PDF üçün tətbiqin yeni versiyasını quraşdırın və ya proqramı brauzerdə açın.":"Для PDF установите новую версию приложения или откройте программу в браузере.","Faylı hazırlamaq olmadı.":"Не удалось подготовить файл.","Axşam hesabatı (22:00)":"Вечерний отчёт (22:00)","Hər axşam saat 22:00-da günün qısa hesabatı: yazılan qəbullar, seanslar, ləğvlər.":"Каждый вечер в 22:00 — короткий отчёт за день: записи, сеансы, отмены.","Keçən dövr":"Прошлый период","↑↓ — keçən dövrlə müqayisə: {p}":"↑↓ — сравнение с прошлым периодом: {p}","eyni sayda gün":"столько же дней","Keçən dövr yüklənir…":"Загружается прошлый период…","Keçən dövr üçün məlumat yoxdur.":"За прошлый период данных нет.","Yeni pasiyent":"Новые пациенты","Qayıdan":"Вернувшиеся","Qayıdanların payı":"Доля вернувшихся","{n} seans":"сеансов: {n}","{n} ləğv":"отмен: {n}","son":"последний","əsasən":"чаще к","Pasiyentin kartı":"Карточка пациента","Eyni nömrə, fərqli ad":"Один номер, разные имена","Eyni adamdırsa (ad səhv yazılıb), saxlanacaq adı seçin — bütün qəbullar o adla olacaq. Ailə üzvləridirsə (bir nömrə ilə), toxunmayın.":"Если это один человек (имя записано с ошибкой), выберите имя, которое оставить, — все записи будут с этим именем. Если это члены семьи с одним номером — не трогайте.","Dublikat yoxdur.":"Дубликатов нет.","{n} qəbul":"записей: {n}","Bu adı saxla":"Оставить это имя","Hamısı «{n}» olacaq — bir də basın":"Все станут «{n}» — нажмите ещё раз","Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql).":"Для этого обновите базу (sql/2026-11-wave2.sql).","Birləşdirildi: {n} qəbul":"Объединено записей: {n}","Qəbul yoxdur":"Записей нет","Günün siyahısı":"Список на день","Hər mütəxəssisə öz siyahısını WhatsApp-da göndərin: söhbəti orada seçirsiniz.":"Отправьте каждому специалисту его список в WhatsApp: чат выбирается там.","Mənim":"Мои","Eyni nömrə, fərqli ad: {n}":"Один номер, разные имена: {n}","Sizin yazdığınız pasiyent hələ yoxdur.":"Пациентов, которых записали вы, пока нет.","Sizin yazdığınız pasiyentlər: {n}":"Пациенты, которых записали вы: {n}","Sabahın siyahısı (WhatsApp)":"Список на завтра (WhatsApp)","İstirahət günləri":"Выходные дни","Səbəb":"Причина","Səbəb, məsələn: Məzuniyyət":"Причина, например: Отпуск","İlk gün":"Первый день","Son gün":"Последний день","Bütün mərkəz":"Весь центр","Bu günlərdə təqvim zolaqlı görünür və qəbul yazmaq olmur. Artıq yazılmış qəbullar yerində qalır.":"В эти дни календарь заштрихован и записать нельзя. Уже сделанные записи остаются.","İstirahət günü":"Выходной","Kim boşdur":"Кто свободен","Təqvimdə hələ mütəxəssis yoxdur.":"В календаре пока нет специалистов.","İndi iş vaxtı deyil (08:00–00:00).":"Сейчас нерабочее время (08:00–00:00).","{t}-dək boşdur":"свободен до {t}","Bugün daha qəbul yoxdur":"Сегодня больше записей нет","{n}, bütün gün":"{n}, весь день","Fasilə: {n}, {t}-dək":"Перерыв: {n}, до {t}","{t}-dək məşğuldur":"занят до {t}","İndi boşdur":"Свободны сейчас","Məşğuldur":"Заняты","Fasilədədir":"На перерыве","Geri al":"Отменить","Qəbul ləğv olundu.":"Запись отменена.","Qəbul silindi.":"Запись удалена.","Bölmələr":"Разделы","Fasilə silindi.":"Перерыв удалён.","Fasilələr silindi.":"Перерывы удалены.","Mütəxəssis siyahıdan çıxarıldı.":"Специалист убран из списка.","Satış silindi.":"Продажа удалена.","İstirahət günləri (məzuniyyət, bayram)":"Выходные дни (отпуск, праздник)","{r}: {d} günü artıq {n} seans var (limit gündə {l}). Yenə də yazmaq üçün bir də basın.":"{r}: на {d} уже сеансов: {n} (лимит {l} в день). Чтобы всё равно записать, нажмите ещё раз.","Bu nömrəyə artıq qəbul var: {d}, {t}, {r}{w}. Yenə də yazmaq üçün bir də basın.":"На этот номер уже есть запись: {d}, {t}, {r}{w}. Чтобы всё равно записать, нажмите ещё раз.","yazan":"записал(а)","Gündə ən çox seans":"Максимум сеансов в день","Çox olanda yazarkən xəbərdarlıq çıxır, yenə də yazmaq olar.":"Если больше — при записи появится предупреждение, записать всё равно можно.","Yeni qəbul: müddət":"Новая запись: длительность","gün bitib":"день закончился","Ədəd":"Шт.","12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.":"Приложением не пользовались 12 часов, поэтому выполнен выход. Войдите снова.","Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin.":"Предыдущее изменение не сохранено — закройте это окно и повторите.","Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…":"Не удалось загрузить старых пациентов — список неполный. Пробуем снова…","Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi.":"Изменение не сохранено: этой записи уже нет или у вас нет прав. Список обновлён.","Yadda saxlanmayan satış: {n} məhsul":"Несохранённая продажа: {n} шт.",
+var RUD=LANG==="ru"?{"Nömrəsiz":"Без номера","Bütün qəbullarda mobil nömrə yazılıb.":"Во всех записях указан мобильный номер.","{n} qəbulda mobil nömrə yoxdur (nömrə yerində nöqtə, hərf və ya söz). Qəbulu açıb nömrəni yazın.":"Записей без мобильного номера: {n} (вместо номера точка, буква или слово). Откройте запись и впишите номер.","{d} tarixindən bəri olan qəbullar.":"Записи с {d}.","Nömrə: ":"Номер: ","Yazan: ":"Записал(а): ","Axtarışa uyğun qəbul yoxdur.":"По запросу записей нет.","Aylıq hesabat":"Отчёт за месяц","Həftəlik hesabat":"Отчёт за неделю","dövr hələ bitməyib":"период ещё не закончился","Hazırlanıb: {d}":"Подготовлено: {d}","{n} səhifə":"страниц: {n}","PDF hesabat":"Отчёт PDF","PDF üçün tətbiqin yeni versiyasını quraşdırın və ya proqramı brauzerdə açın.":"Для PDF установите новую версию приложения или откройте программу в браузере.","Faylı hazırlamaq olmadı.":"Не удалось подготовить файл.","Axşam hesabatı (22:00)":"Вечерний отчёт (22:00)","Hər axşam saat 22:00-da günün qısa hesabatı: yazılan qəbullar, seanslar, ləğvlər.":"Каждый вечер в 22:00 — короткий отчёт за день: записи, сеансы, отмены.","Keçən dövr":"Прошлый период","↑↓ — keçən dövrlə müqayisə: {p}":"↑↓ — сравнение с прошлым периодом: {p}","eyni sayda gün":"столько же дней","Keçən dövr yüklənir…":"Загружается прошлый период…","Keçən dövr üçün məlumat yoxdur.":"За прошлый период данных нет.","Yeni pasiyent":"Новые пациенты","Qayıdan":"Вернувшиеся","Qayıdanların payı":"Доля вернувшихся","{n} seans":"сеансов: {n}","{n} ləğv":"отмен: {n}","son":"последний","əsasən":"чаще к","Pasiyentin kartı":"Карточка пациента","Eyni nömrə, fərqli ad":"Один номер, разные имена","Eyni adamdırsa (ad səhv yazılıb), saxlanacaq adı seçin — bütün qəbullar o adla olacaq. Ailə üzvləridirsə (bir nömrə ilə), toxunmayın.":"Если это один человек (имя записано с ошибкой), выберите имя, которое оставить, — все записи будут с этим именем. Если это члены семьи с одним номером — не трогайте.","Dublikat yoxdur.":"Дубликатов нет.","{n} qəbul":"записей: {n}","Bu adı saxla":"Оставить это имя","Hamısı «{n}» olacaq — bir də basın":"Все станут «{n}» — нажмите ещё раз","Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql).":"Для этого обновите базу (sql/2026-11-wave2.sql).","Birləşdirildi: {n} qəbul":"Объединено записей: {n}","Qəbul yoxdur":"Записей нет","Günün siyahısı":"Список на день","Hər mütəxəssisə öz siyahısını WhatsApp-da göndərin: söhbəti orada seçirsiniz.":"Отправьте каждому специалисту его список в WhatsApp: чат выбирается там.","Mənim":"Мои","Eyni nömrə, fərqli ad: {n}":"Один номер, разные имена: {n}","Sizin yazdığınız pasiyent hələ yoxdur.":"Пациентов, которых записали вы, пока нет.","Sizin yazdığınız pasiyentlər: {n}":"Пациенты, которых записали вы: {n}","Sabahın siyahısı (WhatsApp)":"Список на завтра (WhatsApp)","İstirahət günləri":"Выходные дни","Səbəb":"Причина","Səbəb, məsələn: Məzuniyyət":"Причина, например: Отпуск","İlk gün":"Первый день","Son gün":"Последний день","Bütün mərkəz":"Весь центр","Bu günlərdə təqvim zolaqlı görünür və qəbul yazmaq olmur. Artıq yazılmış qəbullar yerində qalır.":"В эти дни календарь заштрихован и записать нельзя. Уже сделанные записи остаются.","İstirahət günü":"Выходной","Kim boşdur":"Кто свободен","Təqvimdə hələ mütəxəssis yoxdur.":"В календаре пока нет специалистов.","İndi iş vaxtı deyil (08:00–00:00).":"Сейчас нерабочее время (08:00–00:00).","{t}-dək boşdur":"свободен до {t}","Bugün daha qəbul yoxdur":"Сегодня больше записей нет","{n}, bütün gün":"{n}, весь день","Fasilə: {n}, {t}-dək":"Перерыв: {n}, до {t}","{t}-dək məşğuldur":"занят до {t}","İndi boşdur":"Свободны сейчас","Məşğuldur":"Заняты","Fasilədədir":"На перерыве","Geri al":"Отменить","Qəbul ləğv olundu.":"Запись отменена.","Qəbul silindi.":"Запись удалена.","Seanslarım":"Мои сеансы","Təsdiq gözləyir":"Ждут подтверждения","Geri zəng":"Перезвонить","Son 3 gündə ləğv olunub geri yazılmayan pasiyent yoxdur.":"За 3 дня нет отменивших, кого не записали снова.","İstirahət günü.":"Выходной.","Seans yoxdur.":"Сеансов нет.","Sabah":"Завтра","Pasiyent axtar":"Найти пациента","Axtar":"Поиск","Pasiyent axtar: ad və ya nömrə":"Найти пациента: имя или номер","Adın bir hissəsini və ya nömrənin rəqəmlərini yazın.":"Введите часть имени или цифры номера.","Belə pasiyent tapılmadı.":"Такой пациент не найден.","Növbəti: ":"Следующая: ","Son: ":"Последняя: ","Bir sətirlə yaz":"Записать одной строкой","Aysel 050 111 22 33 sabah 14:00 Əli":"Айсель 050 111 22 33 завтра 14:00 Али","Gün və saat *":"День и время *","Boş saatlar":"Свободные часы","Başqa gün":"Другой день","Boş saatları görmək üçün mütəxəssisi seçin.":"Выберите специалиста, чтобы увидеть свободные часы.","{r} bu tarixdə işləmir.":"{r} в этот день не работает.","Bu tarixdə boş saat yoxdur.":"В этот день свободных часов нет.","Ad və ya telefon ilə axtar":"Поиск по имени или телефону","Anlaşılmadı":"Не понято","Süzgəc":"Фильтр","Təsdiqlənməyib":"Не подтверждены","İş qrafiki":"График работы","iş qrafiki":"график работы","Qrafik":"График","istirahət günü":"выходной","istirahət":"выходной","qrafik silindi":"график удалён","İş qrafikini dəyişdi":"Изменил(а) график работы","başlayır":"начало","bitir":"конец","İşarələnən günlər iş günüdür. Qrafikdən kənar saatlar təqvimdə boz görünür; ora qəbul yalnız ikinci basışla yazılır.":"Отмеченные дни — рабочие. Часы вне графика в календаре серые; запись туда — только со второго нажатия.","Qrafiki sil (bütün gün açıq)":"Удалить график (весь день открыт)","{d}: bitmə saatı başlama saatından sonra olmalıdır.":"{d}: конец должен быть позже начала.","İş qrafiki yadda saxlanıldı.":"График сохранён.","{r} bu vaxt işləmir ({w}). Yenə də yazmaq üçün bir də basın.":"{r} в это время не работает ({w}). Чтобы всё равно записать, нажмите ещё раз.","«Qrafik» — iş günləri və saatları: təqvimdə qrafikdən kənar vaxt boz görünür, boş vaxtlar «+» ilə göstərilir.":"«График» — рабочие дни и часы: время вне графика в календаре серое, свободное время — с «+».","Bölmələr":"Разделы","Fasilə silindi.":"Перерыв удалён.","Fasilələr silindi.":"Перерывы удалены.","Mütəxəssis siyahıdan çıxarıldı.":"Специалист убран из списка.","Satış silindi.":"Продажа удалена.","İstirahət günləri (məzuniyyət, bayram)":"Выходные дни (отпуск, праздник)","{r}: {d} günü artıq {n} seans var (limit gündə {l}). Yenə də yazmaq üçün bir də basın.":"{r}: на {d} уже сеансов: {n} (лимит {l} в день). Чтобы всё равно записать, нажмите ещё раз.","Bu nömrəyə artıq qəbul var: {d}, {t}, {r}{w}. Yenə də yazmaq üçün bir də basın.":"На этот номер уже есть запись: {d}, {t}, {r}{w}. Чтобы всё равно записать, нажмите ещё раз.","yazan":"записал(а)","Gündə ən çox seans":"Максимум сеансов в день","Çox olanda yazarkən xəbərdarlıq çıxır, yenə də yazmaq olar.":"Если больше — при записи появится предупреждение, записать всё равно можно.","Yeni qəbul: müddət":"Новая запись: длительность","gün bitib":"день закончился","Ədəd":"Шт.","12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.":"Приложением не пользовались 12 часов, поэтому выполнен выход. Войдите снова.","Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin.":"Предыдущее изменение не сохранено — закройте это окно и повторите.","Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…":"Не удалось загрузить старых пациентов — список неполный. Пробуем снова…","Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi.":"Изменение не сохранено: этой записи уже нет или у вас нет прав. Список обновлён.","Yadda saxlanmayan satış: {n} məhsul":"Несохранённая продажа: {n} шт.",
 "Qeydiyyat":"Регистрации","Mobil nömrəni yazın.":"Введите мобильный номер.","Nömrədə yalnız rəqəmlər olmalıdır.":"В номере должны быть только цифры.","Bu mobil nömrə deyil. Məsələn: 050 123 45 67":"Это не мобильный номер. Например: 050 123 45 67","{c} kodu tanış mobil operator kodu deyil. Nömrə düzgündürsə, «Əlavə et» düyməsini bir də basın.":"Код {c} не похож на известный код мобильного оператора. Если номер верный, нажмите «Добавить» ещё раз.","Nömrə düzgün deyil. Məsələn: 050 123 45 67":"Неверный номер. Например: 050 123 45 67","Mobil nömrə":"Мобильный номер","Qeydiyyat bölməsi serverdə hələ qoşulmayıb.":"Раздел регистраций ещё не подключён на сервере.","Sizin bugün":"Ваши сегодня","Siz hələ qeydiyyat yazmamısınız.":"Вы ещё не записали ни одной регистрации.","Hələ qeydiyyat yoxdur. Uğurlu qeydiyyatdan sonra müştərinin mobil nömrəsini yuxarıda yazın.":"Регистраций пока нет. После успешной регистрации впишите мобильный номер клиента вверху.","göndərilir…":"отправляется…","Son {n} yazı göstərilir. Hamısı — Statistika və Excel-də.":"Показаны последние {n}. Все — в Статистике и Excel.","Bu nömrə artıq qeydiyyatdadır: {who}, {when}.":"Этот номер уже зарегистрирован: {who}, {when}.","Qeydiyyat yazıldı ✓":"Регистрация записана ✓","Bu nömrə artıq qeydiyyatdadır (başqa telefondan yazılıb).":"Этот номер уже зарегистрирован (записан с другого телефона).","Bu yazı artıq yoxdur.":"Этой записи уже нет.","Qeydiyyatı silmək?":"Удалить регистрацию?","Qeydiyyat Raqiherb":"Регистрации Raqiherb","Bu dövrdə qeydiyyat yoxdur.":"За этот период регистраций нет.","Siz:":"Вы:","Heç kim tapılmadı.":"Никого не найдено.","Bildirişləri aç":"Включить уведомления","Çox tez-tez yazırsınız. Bir dəqiqə sonra yenidən cəhd edin.":"Вы пишете слишком часто. Попробуйте через минуту.","Girişin vaxtı bitib. Yenidən daxil olun.":"Сессия истекла. Войдите снова.",
 "Səssiz":"Тихо","Seanslar haqqında dərhal xəbər almaq üçün bildirişlərə icazə verin.":"Разрешите уведомления, чтобы сразу узнавать о сеансах.","«Səssiz» — bildiriş gəlir, amma səs və titrəmə olmadan.":"«Тихо» — уведомление приходит, но без звука и вибрации.","Bildirişlər dərhal gəlir, tətbiq bağlı olanda da. Telefon «Mərkəz» üçün batareya qənaətini söndürməyi soruşsa, «İcazə ver» seçin.":"Уведомления приходят сразу, даже когда приложение закрыто. Если телефон спросит об отключении экономии батареи для «Mərkəz», выберите «Разрешить».","Bağla":"Закрыть","Sonra":"Позже",
 "Sizə kim neçə seans yazıb":"Кто сколько сеансов вам записал","Bu dövrdə sizə qəbul yazılmayıb.":"За этот период вам никто не записал сеансов.","Yazdı — dövrdə sizə yazılan bütün qəbullar (sonra ləğv olunanlar da daxil, seansın hansı günə yazılmasından asılı olmayaraq). Uğurlu və Ləğv — günü bu dövrdə olan seanslar.":"«Записал» — все записи к вам, сделанные за период (и отменённые потом, на какой бы день ни был сеанс). «Успешные» и «Отмена» — сеансы, чей день в этом периоде.","Onlayn seanslar":"Онлайн-сеансы","Yalnız onlayn seanslar":"Только онлайн-сеансы","Bu tarixdə onlayn seans yoxdur.":"На эту дату онлайн-сеансов нет.",
@@ -2585,7 +2637,7 @@ var RUD=LANG==="ru"?{"Nömrəsiz":"Без номера","Bütün qəbullarda mob
 function L(s){return RUD&&RUD.hasOwnProperty(s)?RUD[s]:s}
 /* The fixed bottom bar and "+" button are written in the page itself; switch their words too. */
 if(RUD)(function(){
-  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки",reg:"Регистрации",msg:"Сообщения"};
+  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки",reg:"Регистрации",msg:"Сообщения",today:"Сегодня",mine:"Мои сеансы"};
   var bs=document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){var t=tl[bs[i].getAttribute("data-tab")],cn=bs[i].childNodes;for(var j=0;t&&j<cn.length;j++)if(cn[j].nodeType===3&&/\S/.test(cn[j].nodeValue)){cn[j].nodeValue=t;break}}
   var f=document.getElementById("fab"),ft=f&&f.querySelector(".fabt");if(ft)ft.textContent="+ Записать";if(f)f.setAttribute("aria-label","Записать");   /* 24.11: only the hidden label — the round button keeps its «+» */
@@ -2602,7 +2654,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208180421";
+var APP_VERSION="20261208193429";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2647,6 +2699,26 @@ var clk=null,clkT=0;
 function nowB(){var t=Date.now();if(!clk||t-clkT>5000||t<clkT){clk=bk();clkT=t}return clk}
 function ended(a){var n=nowB();if(a.date!==n.d)return a.date<n.d;var m=mins(a.time);return m===m&&m+(a.dur||90)<=n.m}
 function gone(a){return a.status==="cancel"||a.status==="noshow"}
+/* 08.12 (queue 35): what a booking is for the calendar's filters — u: not confirmed yet (coming), c: cancelled, n: no number */
+/* 08.12 (owner, queue 6): «Pasiyent axtar» on every screen — a client calls, the name or number finds him at once */
+var ICO_FIND='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+function findBtn(){return '<button type="button" class="chip findb" data-act="find" aria-label="'+esc(L("Pasiyent axtar"))+'">'+ICO_FIND+'<span>'+L("Axtar")+'</span></button>'}
+function findBar(){return '<button type="button" class="findbar" data-act="find">'+ICO_FIND+'<span>'+L("Pasiyent axtar: ad və ya nömrə")+'</span></button>'}
+function findSheet(){return '<h2>'+L("Pasiyent axtar")+CLOSE+'</h2><input class="search" id="fq" type="search" autocomplete="off" aria-label="'+esc(L("Ad və ya telefon ilə axtar"))+'" placeholder="'+esc(L("Ad və ya telefon ilə axtar"))+'" value="'+esc(sheet.q||"")+'"><div id="fres">'+findRes(sheet.q||"")+'</div>'}
+function findRes(q){var Q=qPrep(q);if(!Q.f)return '<p class="hint">'+L("Adın bir hissəsini və ya nömrənin rəqəmlərini yazın.")+'</p>';
+  var pm=patients(),arr=[];for(var k in pm)if(pm.hasOwnProperty(k)&&qMatch(Q,pm[k].name,pm[k].phone))arr.push(pm[k]);
+  arr.sort(function(a,b){return String(b.last).localeCompare(String(a.last))});
+  if(!arr.length)return '<p class="hint">'+L("Belə pasiyent tapılmadı.")+'</p>';
+  return arr.slice(0,40).map(function(p){var nx=p.list.filter(function(a){return a.date>=today&&!gone(a)}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)})[0];
+    return '<button type="button" class="visit findrow" data-act="patient" data-id="'+esc(p.key)+'"><span><b>'+esc(p.name)+'</b><small class="num">'+esc([p.phone,nx?L("Növbəti: ")+fmtDayShort(nx.date)+", "+nx.time:(p.last?L("Son: ")+fmtDayShort(p.last):"")].filter(function(z){return z}).join(" · "))+'</small></span><span aria-hidden="true">›</span></button>'}).join("")}
+function evF(a){var f=[];if(gone(a))f.push("c");else if(state.hasConf&&!a.conf&&!a.sold&&a.status==="wait"&&!ended(a))f.push("u");if(digits(a.phone).length<9)f.push("n");return f.join(" ")}
+function calfRow(list){var n={u:0,c:0,n:0};list.forEach(function(a){evF(a).split(" ").forEach(function(k){if(k)n[k]++})});
+  if(!n.u&&!n.c&&!n.n)return '<div class="calf">'+findBtn()+'</div>';
+  var it=[["","Hamısı"]].concat(n.u?[["u","Təsdiqlənməyib"]]:[]).concat(n.c?[["c","Ləğv olunanlar"]]:[]).concat(n.n?[["n","Nömrəsiz"]]:[]);
+  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+(x[0]?' <span class="num">'+n[x[0]]+'</span>':'')+'</button>'}).join("")+'</div>'}
+/* the chosen filter lives on <main> (data-calf), so a kept picture of a day never shows another choice */
+function calfSync(){var m=byId("main");if(!m)return;var f=ui.calF||"";if(m.getAttribute("data-calf")!==f)m.setAttribute("data-calf",f);
+  var bs=m.querySelectorAll('.calf [data-act="calf"]');for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String((bs[i].getAttribute("data-f")||"")===f))}
 function done(a){return !gone(a)&&ended(a)}
 function stOf(a){return gone(a)?a.status:done(a)?"paid":"wait"}
 function stLabel(a){var k=stOf(a);return k==="paid"?L("Uğurlu"):k==="wait"?L("Gözlənilir"):ST[k]}
@@ -3779,6 +3851,7 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   else if(t==="stat_edits"){if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
   else if(t==="registrations"){if(del)removeBy(state.regs,row.id);else if(row.phone!=null){var rg=mapReg(row),rx=null;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
   else if(t==="app_settings"&&row.id==="reg_hide"){setRegHide(del?null:row.value)}
+  else if(t==="app_settings"&&row.id==="work"){setWork(del?null:row.value);dataGen++;render()}
   else if(t==="app_settings"&&row.id==="edit_grants"){setGrants(del?null:row.value);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet()}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
@@ -3798,7 +3871,7 @@ function startSync(){
 /* Instant start: the last data seen is kept on this phone and drawn at once on the next opening,
    while the fresh copy loads from the internet a moment later and replaces it. */
 var CK="ruqya.cache.v1",cacheT=null,dirty=false;
-var CFIELDS=["regHide","grants","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
+var CFIELDS=["regHide","grants","work","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
 function saveCache(){
   cacheT=null;if(!auth.user||!auth.loaded||auth.provisional||dirty||pending||!lastFull)return;   /* only a copy the server confirmed */
   var o={u:auth.user.id,t:lastFull,s:{}};CFIELDS.forEach(function(k){o.s[k]=state[k]});
@@ -4164,8 +4237,16 @@ function renderScreen(){
   byId("tabs").hidden=gate;
   /* specialists: no statistics and no Kassa; a person still waiting for a role: only Qəbullar (a notice) and Ayarlar */
   var noTab={stats:pendingMe(),   /* owner 28.11: specialists always see Statistika (who wrote them how many) */cash:true,   /* 07.12 (owner): Kassa removed */patients:pendingMe(),reg:pendingMe()||!regTabMe()};   /* owner 28.11: Qeydiyyat for everyone with a role; 08.12 (owner): only admins and who is in the Qeydiyyat statistic (Ulviyye) */   /* owner 22.11: specialists sell products too */
+  /* 08.12 (owner, queue 7, 34): three apps in one, by role — an agent: «Bugün» (confirm, call back), Qəbullar,
+     Statistika, Pasiyentlər; a specialist: «Seanslarım» (his sessions today and tomorrow,
+     where the app opens), Qəbullar, Statistika (Pasiyentlər in Ayarlar); an admin: everything as before. Statistika
+     stays in every bar (owner 28.11: specialists always see it) and Qeydiyyat follows item 12 (admins and Ulviyye) */
+  var agM=agentMe(),spM=specMe();
+  noTab.today=!agM;noTab.mine=!spM;
+  if(!gate&&spM&&!ui.tabPicked&&ui.tab==="day"&&auth.loaded){ui.tabPicked=1;ui.tab="mine"}
+  var offBar={patients:spM};   /* Statistika stays for everyone (owner 28.11), Qeydiyyat as set 08.12 (item 12) */
   if(!gate&&noTab[ui.tab])ui.tab="day";
-  var tb0=document.querySelectorAll("#tabs button"),tbCh=false;for(var ti=0;ti<tb0.length;ti++){var hid=!!noTab[tb0[ti].dataset.tab];if(tb0[ti].hidden!==hid){tb0[ti].hidden=hid;tbCh=true}}
+  var tb0=document.querySelectorAll("#tabs button"),tbCh=false;for(var ti=0;ti<tb0.length;ti++){var tk=tb0[ti].dataset.tab,hid=!!noTab[tk]||(!!offBar[tk]&&ui.tab!==tk);if(tb0[ti].hidden!==hid){tb0[ti].hidden=hid;tbCh=true}}
   if(tbCh||tabsFit!==tabsKey())fitTabs();
   byId("fab").hidden=gate||ui.tab!=="day"||!activeReaders().length||pendingMe();
   document.body.classList.toggle("withfab",!byId("fab").hidden);
@@ -4196,6 +4277,8 @@ function renderScreen(){
   if(!note&&histLoading&&ui.tab==="patients")note=L("Köhnə pasiyentlər yüklənir…");
   if(!note&&!histLoading&&histFail&&!state.histLoaded&&ui.tab==="patients")note=L("Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…");
   var banner=(note?'<div class="note warnbox" role="status"><p>'+esc(note)+'</p></div>':(!auth.loaded?L('<div class="note" role="status"><p>Qəbullar yüklənir…</p></div>'):""))+(auth.loaded&&!pendingMe()?draftBox():"");
+  if(ui.tab==="today"||ui.tab==="mine"){var tt0=ui.tab==="today"?L("Bugün"):L("Seanslarım");
+    if(putHTML(top,'<h1>'+tt0+'</h1>'+findBar()))fitNav(top);putHTML(main,banner+(ui.tab==="today"?todayMain():mineMain()));main.classList.remove("gridmode");return}
   if(ui.tab==="patients"){
     if(!byId("q"))top.innerHTML=L('<h1>Pasiyentlər</h1><input class="search" id="q" type="search" aria-label="Ad və ya telefon ilə axtar" placeholder="Ad və ya telefon ilə axtar" value="')+esc(ui.q)+'">';
     var nc=confNeed().filter(function(a){return !a.conf}).length,np=noPhoneCan()?noPhoneAppts().length:0;
@@ -4222,9 +4305,10 @@ function renderScreen(){
       if(putHTML(top,th))fitNav(top);mch=putHTML(main,mh);main.__day=ui.date;main.__dayh=mh;main.__v=dayV(grid)}
     if(!fast){main.__gen=dataGen;main.__ctx=dayCtx();main.__bn=banner}   /* checked against the data of now */
     if(!dayPreBusy)dayPreSoon()}
-  else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+statSecBar()))fitNav(top);mch=putHTML(main,banner+statsMain())}
-  else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+setSecBar()))fitNav(top);mch=putHTML(main,banner+readersMain())}
+  else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+findBar()+statSecBar()))fitNav(top);mch=putHTML(main,banner+statsMain())}
+  else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+findBar()+setSecBar()))fitNav(top);mch=putHTML(main,banner+readersMain())}
   if(grid)nowPos();
+  if(ui.tab==="day")calfSync();
   /* the new day slides in from the side it comes from (‹ › a little, a swipe from farther) */
   if(slideIn&&!dayPreBusy){var sd=slideIn;slideIn=0;var sc0=grid?byId("cal"):null;
     if(sc0&&mch&&!REDUCED){pgClear(sc0);sc0.style.setProperty("--din",(sd>0?1:-1)*(Math.abs(sd)>1?Math.min(160,(sc0.clientWidth||360)*.4):26)+"px");
@@ -4457,10 +4541,13 @@ function fitNames(){
 function gridMain(){
   var rs=activeReaders().filter(function(r){return shown(r.id)});
   if(!rs.length)rs=activeReaders();
+  /* 08.12 (queue 5): «the whole team at once» — only the specialists who work this day (İş qrafiki); one who has a
+     booking that day stays; when one is chosen below, as before */
+  if(!ui.sel.length){var wkR=rs.filter(function(r){return workOf(r.id,ui.date)!==false||apOn(ui.date).some(function(a){return a.readerId===r.id})});if(wkR.length)rs=wkR}
   var ids=rs.map(function(r){return r.id});
   state.appts.forEach(function(a){if(a.date===ui.date&&ids.indexOf(a.readerId)<0&&shown(a.readerId)){var o=reader(a.readerId);if(o){rs.push(o);ids.push(o.id)}}});
   var day=state.appts.filter(function(a){return a.date===ui.date&&ids.indexOf(a.readerId)>=0});
-  var h="";
+  var h=pendingMe()?"":calfRow(day);   /* 08.12 (queue 35): «Təsdiqlənməyib · Ləğv olunanlar · Nömrəsiz» on the calendar */
   curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):Math.max(HOUR,curMinHour);PXM=hEff/60;
   var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*colW();
   h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
@@ -4473,6 +4560,12 @@ function gridMain(){
     h+='<div class="col" data-act="newat" data-id="'+esc(r.id)+'" style="background-size:100% '+hEff+'px,100% '+hEff+'px;background-position:0 0,0 '+(hEff/2)+'px">';
     state.breaks.forEach(function(b){if(!brkFor(b,r.id)||!brkOn(b,ui.date))return;var s1=Math.max(mins(b.start),DAY0),e1=Math.min(mins(b.end),DAY1);if(e1<=s1)return;
       h+='<button type="button" class="brk" data-act="brk-one" data-id="'+esc(b.id)+'" style="top:'+((s1-DAY0)*PXM)+'px;height:'+((e1-s1)*PXM)+'px">'+esc(b.title)+'</button>'});
+    /* 08.12 (queue 2, 5): the hours outside the schedule grey; the free windows inside it «+ 14:00» (a tap: a booking) */
+    var wkC=workOf(r.id,ui.date);
+    if(wkC!==null){(wkC===false?[[DAY0,DAY1]]:[[DAY0,wkC[0]],[wkC[1],DAY1]]).forEach(function(o){var s1=Math.max(o[0],DAY0),e1=Math.min(o[1],DAY1);
+        if(e1>s1)h+='<div class="offw" style="top:'+((s1-DAY0)*PXM)+'px;height:'+((e1-s1)*PXM)+'px"></div>'});
+      if(wkC&&!pendingMe())freeGaps(r.id,ui.date,wkC).forEach(function(g){var gt=(g[1]-g[0])*PXM;if(gt<20)return;
+        h+='<button type="button" class="freew" data-act="newfree" data-id="'+esc(r.id)+'" data-t="'+hhmm(g[0])+'" data-e="'+g[1]+'" style="top:'+((g[0]-DAY0)*PXM+1)+'px;height:'+(gt-2)+'px" aria-label="'+esc(L("Yeni qəbul")+": "+r.name+", "+hhmm(g[0]))+'">+ '+hhmm(g[0])+'–'+(g[1]>=24*60?"00:00":hhmm(g[1]))+'</button>'})}
     var evs=day.filter(function(a){return a.readerId===r.id}).sort(function(a,b){return (a.status==="cancel")-(b.status==="cancel")||mins(a.time)-mins(b.time)});
     var lanes=[];evs.forEach(function(a){
       var s1=mins(a.time),e1=s1+(a.dur||90),LN=0;
@@ -4484,7 +4577,7 @@ function gridMain(){
       var top=(s1-DAY0)*PXM,ht=Math.max((e1-s1)*PXM-2,14),w=a._lane<0?100:100/nl,ln=a._lane<0?0:a._lane;
       /* 03.12 (owner): a cancelled booking marked «Satış edildi» is silver on the calendar */
       var vip=isVip(a),bg=a.sold?SILVER:vip?VIPC:rcolor(r.id);
-      h+='<button class="ev v2 '+stOf(a)+' sk-'+stWord(a)[1]+(a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" style="--evbg:'+evFill(rcolor(r.id))+';top:'+top+'px;height:'+ht+'px;left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(a.status==="cancel"?';z-index:0':';z-index:1')+'">'+
+      h+='<button class="ev v2 '+stOf(a)+' sk-'+stWord(a)[1]+(a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" data-f="'+evF(a)+'" style="--evbg:'+evFill(rcolor(r.id))+';top:'+top+'px;height:'+ht+'px;left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(a.status==="cancel"?';z-index:0':';z-index:1')+'">'+
         /* every mode the same (owner 18.11): ✅ and the name, the phone (on to a second line if needed), the agent's
            name — under the name only what fits the block wholly (fitNames) */
         /* owner 24.11: «Bütün gün» — only the patient's name; the ✅ on their own small line under it, never over it */
@@ -4535,16 +4628,22 @@ function viewSheet(){
   var a=appt(sheet.id);if(!a)return L('<h2>Qəbul')+CLOSE+L('</h2><p class="hint">Bu qəbul silinib.</p>');
   var r=reader(a.readerId);
   var who=state.staff[a.by];
-  return '<div class="detail" style="display:flex;flex-direction:column;gap:12px"><h2>'+folMark(a)+esc(a.name)+CLOSE+'</h2>'+glance(a)+
+  /* 08.12 (queue 35): the actions of a booking in one row at the top — Zəng · WhatsApp · Təsdiq aldı · Ləğv et */
+  var tel=String(a.phone||"").replace(/[^\d+]/g,""),wa=gone(a)?"":waLink(a.phone,""),qa="";
+  if(!gone(a)&&tel.replace(/\D/g,"").length>=5)qa+='<a class="qa" href="tel:'+esc(tel)+'">'+ICO.tel+'<span>'+L("Zəng")+'</span></a>';
+  if(wa)qa+='<a class="qa" href="'+esc(wa)+'" target="_blank" rel="noopener">'+ICO.wa+'<span>WhatsApp</span></a>';
+  if(state.hasConf&&!gone(a)&&!done(a))qa+='<button class="qa conf'+(a.conf?' on':'')+'" data-act="conf" data-id="'+esc(a.id)+'" aria-pressed="'+!!a.conf+'">'+(a.conf?G_OK+L("Təsdiqləyib"):L("Təsdiq"))+'</button>';
+  if(canEdit(a)&&!gone(a))qa+='<button class="qa qbad" data-act="cancel-appt" data-id="'+esc(a.id)+'">'+L("Ləğv et")+'</button>';
+  return '<div class="detail" style="display:flex;flex-direction:column;gap:12px"><h2>'+folMark(a)+esc(a.name)+CLOSE+'</h2>'+(qa?'<div class="qacts">'+qa+'</div>':'')+glance(a)+
     L('<div class="row2"><span>Vaxt</span><b class="num">')+fmtDay(a.date,"w")+', '+esc(a.time)+'–'+endOf(a)+'</b></div>'+
     L('<div class="row2"><span>Mütəxəssis</span><b>')+esc(r?r.name:"—")+'</b>'+'</div>'+
     (state.hasPlace?'<div class="row2"><span>'+L("Yer")+'</span><b>'+esc(placeName(a.place))+'</b></div>':'')+
     '<div class="row2"><span>'+L("Xidmət")+'</span><b>'+esc(L(svcName(a.service)))+'</b></div>'+
-    (a.phone?L('<div class="row2"><span>Telefon</span><b class="num">')+esc(a.phone)+'</b>'+(gone(a)?'':phoneLinks(a.phone,a))+'</div>':'')+
+    (a.phone?L('<div class="row2"><span>Telefon</span><b class="num">')+esc(a.phone)+'</b></div>':'')+
     (a.note?'<p class="memo">'+esc(a.note)+'</p>':'')+
-    stateLine(a)+(gone(a)?cancelContact(a):'')+folBtns(a)+confBtn(a,"ghost conf")+
+    stateLine(a)+(gone(a)?cancelContact(a):'')+folBtns(a)+
     '<div class="btns"><button class="ghost" data-act="appt-copy" data-id="'+esc(a.id)+'">⧉ '+L("Kopyala")+'</button>'+(canEdit(a)?'<button class="primary" data-act="edit-appt" data-id="'+esc(a.id)+'">'+L("Dəyiş")+'</button>':'')+'</div>'+
-    (canEdit(a)?(gone(a)?'':'<button class="danger" data-act="cancel-appt" data-id="'+esc(a.id)+'">'+L("Ləğv et (gəlmədi)")+'</button>')+paidBtn(a,"ghost conf")+
+    (canEdit(a)?paidBtn(a,"ghost conf")+
       (canDel(a)?'<button class="link danger-t" data-act="del-appt">'+L("Səhvən yazılıb — tamamilə sil")+'</button>':''):paidBtn(a,"ghost conf")+'<p class="hint">'+L("Bu qəbulu yalnız onu yazan və admin dəyişə bilər.")+'</p>')+
     '<p class="hint">'+(function(){var c=/^\d{4}-\d{2}-\d{2}$/.test(a.created)?fmtDay(a.created):"";return who?L('Yazdı: ')+esc(who)+(c?', '+c:''):(c?L('Yazılıb: ')+c:'')})()+'</p></div>';
 }
@@ -4574,6 +4673,7 @@ function dayMain(){
   /* owner 22.11: the day's breaks in the list too (one row for a break shared by several specialists); a tap opens it */
   var bg={},bl=[];
   if(!onl)state.breaks.forEach(function(b){if(!brkOn(b,ui.date)||(b.rid&&(!shown(b.rid)||!reader(b.rid))))return;var k=b.title+"|"+b.start+"|"+b.end+"|"+brkSched(b);if(!bg[k]){bg[k]=[];bl.push(bg[k])}bg[k].push(b)});
+  h+=calfRow(list);   /* 08.12 (queue 35) */
   if(onl)h+='<p class="hint onlh">'+ICO.online+L("Yalnız onlayn seanslar")+(list.length?' · <b class="num">'+list.length+'</b>':'')+'</p>';
   if(onl&&!list.length)return h+'<div class="empty">'+L("Bu tarixdə onlayn seans yoxdur.")+'</div>';
   if(!list.length&&!bl.length)return h+L('<div class="empty">Bu günə qəbul yoxdur. Pasiyent yazmaq üçün «Yaz» düyməsini basın.</div>');
@@ -4594,7 +4694,7 @@ function dayMain(){
     /* compact: one line with time and patient (no price since 23.11); a second line with the links (wide, not tall) */
     var byName=state.staff[a.by]||(a.by?L("Adsız istifadəçi"):"");
     var sub=[r?r.name:"—",state.hasPlace&&a.place&&a.place!=="ofis"?placeName(a.place):"",byName?L("Yazdı: ")+byName:""].filter(function(x){return x}).map(esc).join(" · ");
-    h+='<div class="card compact '+stOf(a)+(a.sold?' silv':'')+'"><div class="row">'+
+    h+='<div class="card compact '+stOf(a)+(a.sold?' silv':'')+'" data-f="'+evF(a)+'"><div class="row">'+
       '<div class="time num">'+esc(a.time)+(state.hasDur?'<small>'+endOf(a)+'</small>':'')+'</div>'+
       '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+(isVip(a)?'<i class="vipt">⭐VIP</i> ':'')+esc(a.name)+stTag(a)+'</b><span class="num">'+sub+'</span></button></div>';
     if(tags)h+='<div class="tags">'+tags+'</div>';
@@ -5340,12 +5440,13 @@ function startXls(){
 /* changing one saved line: how many pieces (or delete it) */
 /* the admin's product list */
 /* 23.11: Ayarlar → Qiymətlər — what a NEW booking starts with. null = the table is not in this database (built-in values) */
-function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants]);
+function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work]);
   if(rows)setRegHide((rows.filter(function(x){return x&&x.id==="reg_hide"})[0]||{}).value);
   if(rows)setGrants((rows.filter(function(x){return x&&x.id==="edit_grants"})[0]||{}).value);
+  if(rows)setWork((rows.filter(function(x){return x&&x.id==="work"})[0]||{}).value);
   state.hasPresets=rows!==null;var r=(rows||[]).filter(function(x){return x&&x.id==="presets"})[0];
   state.presets=r&&r.value&&typeof r.value==="object"?r.value:null;
-  if(JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy)byId("sheet").innerHTML=regHideSheet();if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
+  if(JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy)byId("sheet").innerHTML=regHideSheet();if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet();if(sheet&&sheet.type==="presets"&&!sheet.busy)byId("sheet").innerHTML=presetsSheet();render()}}
 function durName(d){return d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):""))}
 function psRow(kind,key,label,ps){ps=ps||[];var d=ps[0],ds=DURS.concat(d&&DURS.indexOf(d)<0?[d]:[]);
   return '<div class="pctrow psrow"><span>'+esc(label)+'</span><span class="pin"><select data-ps="'+kind+'" data-k="'+esc(key)+'" data-f="d" aria-label="'+esc(label)+': '+L("Müddət")+'"><option value="">—</option>'+
@@ -5545,6 +5646,42 @@ function plistHtml(){return ui.psec==="nophone"&&noPhoneCan()?noPhoneList():ui.p
 /* ---------- owner 22.11: new helpers ----------
    «Təsdiq»: today's (not yet over) and tomorrow's bookings, the ones not confirmed first — the WhatsApp message with
    the time is one tap («Təsdiq»), «Təsdiq aldı» marks the answer. Only 11% of bookings were marked confirmed. */
+/* 08.12 (queue 34): an agent's «Bugün» — what needs him now: the coming bookings of today and tomorrow not confirmed
+   yet («Təsdiq» opens the WhatsApp message, «Təsdiq aldı» marks the answer), and whom to call back: cancelled or
+   «Gəlmədi» in the last 3 days, with no new booking */
+function todayCard(a,extra){var r=reader(a.readerId);
+  return '<div class="card compact"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+(a.date===today?L("bugün"):a.date===addDays(today,1)?L("sabah"):esc(fmtDayShort(a.date)))+'</small></div>'+
+    '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+esc(a.name)+stTag(a)+'</b><span class="num">'+[a.phone,r?r.name:""].filter(function(x){return x}).map(esc).join(" · ")+'</span></button></div>'+
+    '<div class="links">'+phoneLinks(a.phone,a)+'<span class="spacer"></span>'+extra+'</div></div>'}
+function todayMain(){
+  if(!auth.loaded)return "";
+  var need=confNeed().filter(function(a){return !a.conf}),from=addDays(today,-3);
+  var fut={};state.appts.forEach(function(a){if(!gone(a)&&a.date>=today){var d=digits(a.phone);if(d.length>=9)fut[d]=1}});
+  var seenB={},back=state.appts.filter(function(a){var d=digits(a.phone);if(!gone(a)||a.date<from||a.date>today||d.length<9||fut[d]||seenB[d])return false;seenB[d]=1;return true})
+    .sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)});
+  var h="";
+  h+='<h3 class="sec">'+L("Təsdiq gözləyir")+' <span class="num">'+need.length+'</span></h3>';
+  h+=need.length?need.map(function(a){return todayCard(a,state.hasConf?confBtn(a,"link"):"")}).join(""):'<p class="hint">'+L("Bugün və sabah üçün təsdiq gözləyən qəbul yoxdur.")+'</p>';
+  h+='<h3 class="sec">'+L("Geri zəng")+' <span class="num">'+back.length+'</span></h3>';
+  h+=back.length?back.map(function(a){return todayCard(a,'<button class="link" data-act="repeat" data-id="'+esc(pkey(a))+'">'+L("Yeni qəbul yaz")+'</button>')}).join(""):'<p class="hint">'+L("Son 3 gündə ləğv olunub geri yazılmayan pasiyent yoxdur.")+'</p>';
+  return h}
+/* 08.12 (queue 7): a specialist's «Seanslarım» — his own sessions today and tomorrow, a call or WhatsApp one tap away */
+function mineMain(){
+  if(!auth.loaded)return "";
+  if(!activeReaders().length)return '<div class="empty"><p>'+L("Adınız təqvimdəki mütəxəssislərin heç birinə uyğun gəlmir. Admin «Ayarlar» bölməsində adınızı düzəltməlidir.")+'</p></div>';
+  var ids=activeReaders().map(function(r){return r.id}),h="";
+  [today,addDays(today,1)].forEach(function(d,ix){var l=state.appts.filter(function(a){return a.date===d&&ids.indexOf(a.readerId)>=0}).sort(function(a,b){return (gone(a)-gone(b))||String(a.time).localeCompare(String(b.time))});
+    var live=l.filter(function(a){return !gone(a)}).length;
+    h+='<h3 class="sec">'+(ix?L("Sabah"):L("Bugün"))+', '+esc(fmtDayShort(d))+' <span class="num">'+live+'</span></h3>';
+    if(!l.length){var wt=workTxt(ids[0],d);h+='<p class="hint">'+(wt===L("istirahət günü")?L("İstirahət günü."):L("Seans yoxdur."))+'</p>';return}
+    h+=l.map(function(a){return '<div class="card compact'+(gone(a)?' cancel':'')+'"><div class="row"><div class="time num">'+esc(a.time)+'<small>'+esc(endOf(a))+'</small></div>'+
+      '<button class="who" data-act="view-appt" data-id="'+esc(a.id)+'"><b>'+esc(a.name)+stTag(a)+'</b><span class="num">'+[a.phone,L(svcName(a.service)),state.hasPlace?placeName(a.place):""].filter(function(x){return x}).map(esc).join(" · ")+'</span></button></div>'+
+      (gone(a)?'':'<div class="links">'+phoneLinks(a.phone,a)+'</div>')+'</div>'}).join("")});
+  return h}
+/* the tabs not in an agent's or a specialist's bottom bar, in Ayarlar */
+function moreTabs(){if(!specMe())return "";
+  var it=[["patients","Pasiyentlər"]];
+  return '<div class="moretabs">'+it.map(function(x){return '<button class="ghost" data-act="tab" data-tab="'+x[0]+'">'+L(x[1])+' ›</button>'}).join("")+'</div>'}
 function confNeed(){var tm=addDays(today,1);return state.appts.filter(function(a){return (a.date===today||a.date===tm)&&a.status==="wait"&&!ended(a)&&!a.sold&&mineOnly(a.readerId)})
   .sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)})}
 function confList(){
@@ -5600,6 +5737,40 @@ function lostList(){
       '<div class="links">'+(tel.replace(/\D/g,"").length>=5?'<a class="link" href="tel:'+esc(tel)+'">'+L("Zəng")+'</a>':'')+(wa?'<a class="link" href="'+esc(wa)+'" target="_blank" rel="noopener">'+L("Wp: dəvət")+'</a>':'')+
       '<span class="spacer"></span><button class="link" data-act="repeat" data-id="'+esc(p.key)+'">'+L("Yeni qəbul yaz")+'</button></div></div>'}).join("");
 }
+/* ===== 08.12 (owner, queue 2): «İş qrafiki» — the working days and hours of each specialist, set once by an admin
+   (Ayarlar → Mütəxəssislər → «Qrafik»; app_settings «work»: {r:{readerId:{"1":["10:00","20:00"],…}}}, 1 = Monday …
+   7 = Sunday, a missing day = a day off). No schedule = as before (all day open, nothing grey). On the calendar the
+   hours outside it are grey; a booking outside it is saved only after a second tap («Yenə də yazmaq üçün bir də
+   basın»); the free times of the booking window and the «+» windows on the calendar keep inside it. ===== */
+function setWork(v){var m={},r=v&&v.r;if(r&&typeof r==="object")Object.keys(r).forEach(function(id){var d=r[id];if(!id||!d||typeof d!=="object")return;var o={};
+    for(var k=1;k<=7;k++){var x=d[k];if(Array.isArray(x)&&/^\d{2}:\d{2}$/.test(x[0])&&/^\d{2}:\d{2}$/.test(x[1])&&mins(x[1])>mins(x[0]))o[k]=[x[0],x[1]]}m[id]=o});
+  state.work=m}
+function workOf(rid,date){var w=state.work&&state.work[rid];if(!w)return null;var x=w[wdOf(date)];return x?[mins(x[0]),mins(x[1])]:false}
+function inWork(rid,date,time,dur){var w=workOf(rid,date);if(w===null)return true;if(!w)return false;var t=mins(time);return t>=w[0]&&t+dur<=w[1]}
+function workTxt(rid,date){var w=workOf(rid,date);return w===null?"":w===false?L("istirahət günü"):hhmm(w[0])+"–"+(w[1]>=24*60?"00:00":hhmm(w[1]))}
+function workSave(rid,days){if(!isAdmin()||!sb)return;var prev=state.work,r={};
+  Object.keys(state.work||{}).forEach(function(k){var o={};Object.keys(state.work[k]).forEach(function(d){o[d]=state.work[k][d].slice()});r[k]=o});
+  if(days)r[rid]=days;else delete r[rid];
+  setWork({r:r});dataGen++;cacheSoon();render();
+  db(sb.from("app_settings").upsert({id:"work",value:{r:r}},{onConflict:"id"}).select("id"),function(){state.work=prev;render()})}
+/* the free windows of a specialist on a day inside his working hours (from now on today), at least 30 minutes */
+function freeGaps(rid,date,wk){var s0=wk[0],e0=Math.min(wk[1],DAY1);if(date===today){var nm=Math.ceil((bk().m+1)/30)*30;if(nm>s0)s0=nm}
+  if(date<today||e0-s0<30)return [];
+  var busy=apOn(date).filter(function(a){return a.readerId===rid&&a.status!=="cancel"&&a.status!=="noshow"&&!a.sold}).map(function(a){var x=mins(a.time);return [x,x+(a.dur||90)]})
+    .concat(state.breaks.filter(function(b){return brkFor(b,rid)&&brkOn(b,date)}).map(function(b){return [mins(b.start),mins(b.end)]}))
+    .sort(function(x,y){return x[0]-y[0]});
+  var out=[],cur=s0;busy.forEach(function(x){if(x[0]-cur>=30)out.push([cur,Math.min(x[0],e0)]);if(x[1]>cur)cur=x[1]});
+  if(e0-cur>=30)out.push([cur,e0]);
+  return out.filter(function(g){return g[1]-g[0]>=30&&g[0]<e0})}
+function workSheet(){var r=reader(sheet.rid);if(!r||!isAdmin())return '<h2>'+L("İş qrafiki")+CLOSE+'</h2>';
+  var w=sheet.w,opts=function(sel){var h="";for(var m=DAY0;m<=DAY1;m+=30){var t=m>=24*60?"24:00":hhmm(m);h+='<option value="'+t+'"'+(t===sel?' selected':'')+'>'+(m>=24*60?"00:00":t)+'</option>'}return h};
+  var rows="";for(var k=1;k<=7;k++){var x=w[k],on=!!x;
+    rows+='<div class="wkrow"><label class="chkrow"><input type="checkbox" id="wk-on-'+k+'"'+(on?' checked':'')+'> <span>'+esc(WDF[k%7])+'</span></label>'+
+      '<select id="wk-s-'+k+'" aria-label="'+esc(WDF[k%7]+" — "+L("başlayır"))+'">'+opts(x?x[0]:"10:00")+'</select><span class="hint">–</span>'+
+      '<select id="wk-e-'+k+'" aria-label="'+esc(WDF[k%7]+" — "+L("bitir"))+'">'+opts(x?x[1]:"20:00")+'</select></div>'}
+  return '<h2>'+esc(r.name)+': '+L("iş qrafiki")+CLOSE+'</h2><p class="hint">'+L("İşarələnən günlər iş günüdür. Qrafikdən kənar saatlar təqvimdə boz görünür; ora qəbul yalnız ikinci basışla yazılır.")+'</p>'+
+    '<div class="wklist">'+rows+'</div><p class="err" id="wk-err" hidden></p><button class="primary" data-act="work-save">'+L("Yadda saxla")+'</button>'+
+    (state.work&&state.work[sheet.rid]?'<button class="ghost" data-act="work-clear">'+L("Qrafiki sil (bütün gün açıq)")+'</button>':'')}
 /* «Ən yaxın boş vaxtlar» in the booking window: the first free times from now on, for the chosen specialist (or
    everyone), for the chosen length; a tap fills specialist, date and time */
 function freeSlots(){
@@ -5608,7 +5779,7 @@ function freeSlots(){
     for(var m=9*60;m+dur<=21*60+30&&out.length<8&&perDay<(rid?4:3);m+=30){
       if(d===today&&m<nowM+30)continue;
       for(var j=0;j<rs.length;j++){var r=rs[j],tm=hhmm(m);
-        if(!overlap(r.id,d,tm,dur,sheet&&sheet.id)&&!inBreak(tm,dur,r.id,d)){out.push({r:r,d:d,t:tm});perDay++;break}}
+        if(inWork(r.id,d,tm,dur)&&!overlap(r.id,d,tm,dur,sheet&&sheet.id)&&!inBreak(tm,dur,r.id,d)){out.push({r:r,d:d,t:tm});perDay++;break}}
     }}
   return out;
 }
@@ -5800,7 +5971,7 @@ function regLoad(force){
 /* a period older than what is loaded: load back to it (Statistika) */
 function regNeed(s){if(state.hasRegs&&state.regFrom&&s<state.regFrom&&regWant!==s){regWant=s;regLoad(true)}}
 function regCanDel(x){return !!(auth.user&&(isAdmin()||(x.by===auth.user.id&&Date.now()-x.at<864e5-60000)))}
-function regTop(){return '<h1>'+L("Qeydiyyat")+'</h1><p class="regsub">Raqiherb</p>'+
+function regTop(){return '<h1>'+L("Qeydiyyat")+'</h1>'+findBar()+'<p class="regsub">Raqiherb</p>'+
   '<div class="regadd"><input id="reg-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="050 123 45 67" aria-label="'+esc(L("Mobil nömrə"))+'">'+
   '<button class="primary" data-act="reg-add">'+L("Əlavə et")+'</button></div><p class="err" id="reg-err" role="alert" hidden></p>'}
 function regMain(){
@@ -5918,7 +6089,7 @@ function curSetSec(){var ss=setSecs();if(pendingMe()&&!ui.setSecPicked)return "a
 function setSecBar(){var ss=setSecs(),cur=curSetSec();
   return '<div class="chips stsec setsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="set-sec" data-id="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>'}
 function readersMain(){
-  var rs=activeReaders(),adm=isAdmin(),h="",sec=curSetSec();
+  var rs=activeReaders(),adm=isAdmin(),h=moreTabs(),sec=curSetSec();
   if(adm&&secWarn)h+=L('<div class="note warnbox" role="status"><p>Təhlükəsizlik: ')+esc(secWarn)+L('. Supabase-də bunu söndürün, yoxsa kənar şəxs pasiyent məlumatlarını görə bilər.</p><a class="ghost" href="https://supabase.com/dashboard/project/ldkhdeehrrajvgrtieal/auth/providers" target="_blank" rel="noopener">Aç</a></div>');
   if(sec==="spec"){
   if(!rs.length&&auth.loaded)h+='<div class="empty">'+(adm?L("Qəbula başlamaq üçün ilk mütəxəssisi əlavə edin."):L("Təqvimdə hələ mütəxəssis yoxdur. Admin onları «Ayarlar» bölməsində əlavə etdikdən sonra burada görünəcək."))+'</div>';
@@ -5926,9 +6097,10 @@ function readersMain(){
     /* 24.11: no coloured circle before the name (owner: «cheap»; only the blocks have colours); an admin changes the
        colour of the blocks with «Rəng» */
     h+='<div class="reader"><div style="flex:1"><b>'+esc(r.name)+'</b></div>'+
-      (adm?'<button class="ghost" data-act="color" data-id="'+esc(r.id)+'" aria-label="'+L("Rəngi dəyiş")+'">'+L("Rəng")+'</button><button class="ghost" data-act="edit-reader" data-id="'+esc(r.id)+L('">Dəyiş</button>'):'')+'</div>';
+      (adm?'<button class="ghost" data-act="work" data-id="'+esc(r.id)+'" aria-label="'+esc(L("İş qrafiki")+": "+r.name)+'">'+L("Qrafik")+'</button><button class="ghost" data-act="color" data-id="'+esc(r.id)+'" aria-label="'+L("Rəngi dəyiş")+'">'+L("Rəng")+'</button><button class="ghost" data-act="edit-reader" data-id="'+esc(r.id)+L('">Dəyiş</button>'):'')+'</div>';
   });
-  if(rs.length&&adm)h+='<p class="hint">'+L("«Rəng» — mütəxəssisin rəngi: təqvimdə adının altında və vidcetdə.")+'</p>';
+  if(rs.length&&adm)h+='<p class="hint">'+L("«Rəng» — mütəxəssisin rəngi: təqvimdə adının altında və vidcetdə.")+'</p>'+
+    '<p class="hint">'+L("«Qrafik» — iş günləri və saatları: təqvimdə qrafikdən kənar vaxt boz görünür, boş vaxtlar «+» ilə göstərilir.")+'</p>';
   if(adm)h+=L('<button class="primary" data-act="new-reader">Mütəxəssis əlavə et</button>');
   if(adm)h+='<button class="ghost" data-act="presets">'+L("Yeni qəbul: müddət")+'</button>';
   }
@@ -6169,6 +6341,11 @@ function audInfo(x){
       var ids=function(m){return (m&&m.value&&Array.isArray(m.value.ids))?m.value.ids:[]},oi=ids(o),ni=ids(n);
       var hid=ni.filter(function(z){return oi.indexOf(z)<0}).map(audWho),shw=oi.filter(function(z){return ni.indexOf(z)<0}).map(audWho);
       if(hid.length)d.push([L("Gizlədildi"),hid.join(", ")]);if(shw.length)d.push([L("Yenə göstərilir"),shw.join(", ")]);
+    }else if(sid==="work"){t=L("İş qrafikini dəyişdi");
+      var wr=function(m){return (m&&m.value&&m.value.r)||{}},ow=wr(o),nw=wr(n),ws={};for(k in ow)if(ow.hasOwnProperty(k))ws[k]=1;for(k in nw)if(nw.hasOwnProperty(k))ws[k]=1;
+      Object.keys(ws).forEach(function(rk){if(JSON.stringify(ow[rk]||null)===JSON.stringify(nw[rk]||null))return;var rr0=reader(rk),nm0=rr0?rr0.name:L("silinmiş mütəxəssis");
+        var txt=nw[rk]?[1,2,3,4,5,6,7].filter(function(q){return nw[rk][q]}).map(function(q){return WDN[q-1]+" "+nw[rk][q][0]+"–"+nw[rk][q][1]}).join(", ")||L("istirahət"):L("qrafik silindi");
+        d.push([nm0,txt])});
     }else{t=L("Yeni qəbulun qiymət və müddətini dəyişdi")}
     return {t:t,c:"",d:d,del:op==="DELETE"};
   }
@@ -6421,7 +6598,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet}}
+function sheetFns(){return {find:findSheet,work:workSheet,reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -6476,7 +6653,7 @@ function openSheet(s){
     if(dv.service&&SERVICES.indexOf(dv.service)>=0){[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===dv.service})}
     dropDraft();
   }
-  if(s.type==="appt")svtShow();
+  if(s.type==="appt"){svtShow();whenDraw();sumDraw()}
   /* owner 22.11: the fields come in one by one only when the window opens, not on every redraw */
   (function(){var d=byId("sheet");/* 24.11 (owner, video): no fields one by one on any phone — the window comes as one piece */playNext([d,byId("overlay")]);clearTimeout(openT);openT=setTimeout(function(){d.classList.remove("opening")},760)})();
   unpinSheet();
@@ -6492,7 +6669,7 @@ function openSheet(s){
    opens, and a window resting on the bottom edge would jump up with it; so the window keeps the place and height it
    had when it opened, and the keyboard simply covers its lower part. */
 var pinH=0,pinW=0,pinned=false;
-function unpinSheet(){var el=byId("sheet");pinned=false;if(el){el.style.height="";el.style.maxHeight="";el.style.marginBottom=""}}
+function unpinSheet(){var el=byId("sheet");pinned=false;if(el){el.style.height="";el.style.maxHeight="";el.style.marginBottom="";el.style.paddingBottom=""}}
 /* typing starts: remember where the window is (the keyboard comes a moment later) */
 function pinSheet(){
   var el=byId("sheet");if(!el||pinned)return;
@@ -6504,12 +6681,20 @@ function keepSheet(){
   var el=byId("sheet");if(!pinned||!el)return;
   if(!sheet||byId("overlay").hidden||window.innerWidth!==pinW||window.innerHeight>=pinH){unpinSheet();return}   /* closed, turned, or the keyboard went away */
   el.style.marginBottom=-(pinH-window.innerHeight)+"px";
+  keepFieldUp();
 }
+/* 08.12 (queue 4): the field typed in stays above the keyboard — the note is the last field of the longer form now,
+   so the window scrolls it up when the keyboard covers it (the window itself does not move) */
+function keepFieldUp(){var el=byId("sheet"),ae=document.activeElement;if(!el||!pinned||!ae||!el.contains(ae)||!/^(INPUT|TEXTAREA)$/.test(ae.tagName))return;
+  var r=ae.getBoundingClientRect(),need=Math.ceil(r.bottom-(window.innerHeight-12));if(need<=0)return;
+  /* the window's end is under the keyboard: room below the last field first, then up (at once, not smoothly) */
+  var room=el.scrollHeight-el.clientHeight-el.scrollTop;if(need>room)el.style.paddingBottom=((parseFloat(el.style.paddingBottom)||0)+need-room)+"px";
+  var sb=el.style.scrollBehavior;el.style.scrollBehavior="auto";el.scrollTop+=need;el.style.scrollBehavior=sb}
 window.addEventListener("resize",keepSheet);
 document.addEventListener("focusin",function(e){
   /* only the tall booking window stays in place; a short window (e.g. «Yeni mütəxəssis», one field at the bottom of
      the screen) must rise above the keyboard, or what is typed is hidden under it (owner 17.11) */
-  var t=e.target;if(sheet&&sheet.type==="appt"&&t&&t.closest&&t.closest("#sheet")&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&!/^(radio|checkbox|button)$/.test(t.type||""))pinSheet();
+  var t=e.target;if(sheet&&sheet.type==="appt"&&t&&t.closest&&t.closest("#sheet")&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&!/^(radio|checkbox|button)$/.test(t.type||"")){pinSheet();setTimeout(keepFieldUp,60);setTimeout(keepFieldUp,320)}
 });
 document.addEventListener("focusout",function(){setTimeout(function(){var ae=document.activeElement;if(pinned&&!(ae&&ae.closest&&ae.closest("#sheet")&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))&&window.innerHeight>=pinH)unpinSheet()},400)});
 /* iPhone (B-22, owner 17.11): the keyboard does not make the page shorter, it only covers its lower part
@@ -6575,26 +6760,93 @@ function apptForm(){
   var a=sheet.id?appt(sheet.id):null;
   var rs=activeReaders(),pr0=sheet.pre||{},def=a?a.readerId:(pr0.reader&&reader(pr0.reader)?pr0.reader:"");   /* tapping a specialist's column picks that specialist (can be changed) */
   if(a&&!rs.some(function(r){return r.id===a.readerId})){var old=reader(a.readerId);if(old)rs=rs.concat([old])}
-  var pre=sheet.pre||{};
+  var pre=sheet.pre||{},short=!a&&!!pre.reader&&!!pre.time&&!sheet.vals&&!sheet.open;
   var opts=(def?'':'<option value="" disabled selected>'+L("— seçin —")+'</option>')+rs.map(function(r){return '<option value="'+esc(r.id)+'"'+(r.id===def?" selected":"")+'>'+esc(r.name)+'</option>'}).join("");
   /* Kept short so «Yaz» is visible without scrolling: two fields per row, small time buttons, and the button
      itself stays at the bottom of the window. */
   /* owner 22.11: a new booking or a break from the same window, like Google Calendar («Qəbul | Fasilə») */
   return (!a&&state.hasBreaks&&canAddBrk()?'<h2 class="kindh"><span class="vh">'+L("Yeni qəbul")+'</span>'+kindSw("appt")+CLOSE+'</h2>':'<h2>'+(a?L("Qəbulu dəyiş"):L("Yeni qəbul"))+CLOSE+'</h2>')+
-    L('<div class="two"><div class="field"><label for="f-reader">Mütəxəssis *</label><select id="f-reader">')+opts+'</select></div>'+
-    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
+    /* 08.12 (owner, queue 3, 4, 8, 36): the form in the order of the call — who (name, number) → service (it sets the
+       length) → to whom → when (day buttons and the free times of that specialist) → where; a tap on the calendar
+       fills specialist, day and time, so only name and number are open and the rest is one line («Ofis · Ruqya ·
+       1 saat 30 dəq · 12:30, Əli») that opens on a tap; a new booking can also be typed in one line. */
+    (!a&&!short?'<div class="field oneline"><label for="f-line">'+L("Bir sətirlə yaz")+'</label><input id="f-line" type="text" maxlength="160" autocomplete="off" placeholder="'+esc(L("Aysel 050 111 22 33 sabah 14:00 Əli"))+'"><div id="f-lineinfo" class="lineinfo" aria-live="polite"></div></div>':'')+
     L('<div class="two"><div class="field"><label for="f-name">Pasiyentin adı *</label><input id="f-name" type="text" maxlength="80" autocomplete="off" value="')+esc(a?a.name:(pre.name||""))+'"></div>'+
     L('<div class="field"><label for="f-phone">Mobil nömrə *</label><input id="f-phone" type="text" maxlength="60" autocomplete="off" placeholder="050 000 00 00" value="')+esc(a?a.phone:(pre.phone||""))+'"></div></div>'+
-    /* owner 23.11 (late evening): «yeni seans yazanda qiymət yazılmasın, onu sil tamamilə» — no price in the form */
-    L('<div class="field"><label for="f-note">Qeyd</label><input id="f-note" type="text" maxlength="300" autocomplete="off" value="')+esc(a?a.note:"")+'"></div>'+
-    (state.hasPlace?'<div class="field"><span class="lbl">'+L("Yer *")+'</span><div class="seg place" role="radiogroup">'+PLACES.map(function(x){var cur=a?a.place:(pre.place||"ofis");return '<label class="segb"><input type="radio" name="f-place" value="'+x[0]+'"'+(x[0]===cur?" checked":"")+'><span>'+L(x[1])+'</span></label>'}).join("")+'</div></div>':'')+
-    L('<div class="two"><div class="field"><label for="f-date">Tarix *</label><input id="f-date" type="date" value="')+(a?a.date:(pre.date||ui.date))+'"></div>'+
+    (short?'<button type="button" class="fsum" data-act="f-more" id="f-sum" aria-expanded="false"></button><div id="f-more" hidden>':'<div id="f-more">')+
+    '<div class="field"><span class="lbl">'+L("Xidmət *")+'</span><div class="seg svc" role="radiogroup">'+SERVICES.concat(a&&OLD_SERVICES.indexOf(svcName(a.service))>=0?[svcName(a.service)]:[]).map(function(x){var cur=a?svcName(a.service):(pre.service||"Ruqya");return '<label class="segb"><input type="radio" name="f-service" value="'+esc(x)+'"'+(x===cur?" checked":"")+'><span>'+esc(L(x))+'</span></label>'}).join("")+'</div></div>'+
+    L('<div class="two"><div class="field"><label for="f-reader">Mütəxəssis *</label><select id="f-reader">')+opts+'</select></div>'+
+    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
+    '<div class="field"><span class="lbl">'+L("Gün və saat *")+'</span><div id="f-days" class="dayc" role="group" aria-label="'+esc(L("Gün"))+'"></div><div id="f-slots" class="slotg" role="group" aria-label="'+esc(L("Boş saatlar"))+'"></div></div>'+
+    '<div class="two"><div class="field"><label for="f-date">'+L("Başqa gün")+'</label><input id="f-date" type="date" value="'+(a?a.date:(pre.date||ui.date))+'"></div>'+
     L('<div class="field"><label for="f-time">Saat *</label><input id="f-time" type="time" step="300" value="')+esc(a?a.time:(pre.time||""))+'"></div></div>'+
     '<div class="freebox"><button type="button" class="link" data-act="free-find">'+L("Ən yaxın boş vaxtlar")+'</button><div id="f-free" class="chips" style="flex-wrap:wrap"></div></div>'+
-    '<div class="field"><span class="lbl">'+L("Xidmət *")+'</span><div class="seg svc" role="radiogroup">'+SERVICES.concat(a&&OLD_SERVICES.indexOf(svcName(a.service))>=0?[svcName(a.service)]:[]).map(function(x){var cur=a?svcName(a.service):(pre.service||"Ruqya");return '<label class="segb"><input type="radio" name="f-service" value="'+esc(x)+'"'+(x===cur?" checked":"")+'><span>'+esc(L(x))+'</span></label>'}).join("")+'</div></div>'+
+    (state.hasPlace?'<div class="field"><span class="lbl">'+L("Yer *")+'</span><div class="seg place" role="radiogroup">'+PLACES.map(function(x){var cur=a?a.place:(pre.place||"ofis");return '<label class="segb"><input type="radio" name="f-place" value="'+x[0]+'"'+(x[0]===cur?" checked":"")+'><span>'+L(x[1])+'</span></label>'}).join("")+'</div></div>':'')+
+    /* owner 23.11 (late evening): «yeni seans yazanda qiymət yazılmasın, onu sil tamamilə» — no price in the form */
+    L('<div class="field"><label for="f-note">Qeyd</label><input id="f-note" type="text" maxlength="300" autocomplete="off" value="')+esc(a?a.note:"")+'"></div>'+
+    '</div>'+
     '<p class="err" role="alert" id="f-err" hidden></p>'+
     '<div class="btns sticky-save"><button class="primary" data-act="save-appt">'+(a?L("Yadda saxla"):L("Yaz"))+'<span class="svt num"></span></button></div>';
 }
+/* the day buttons (today, tomorrow, the next 5 days; another day — the date field) and the free half hours of the
+   chosen specialist on the chosen day for the chosen length (inside his İş qrafiki; 09:00–21:00 without one) */
+function freeTimes(rid,date,dur){var w=rid?workOf(rid,date):null;if(w===false)return null;
+  var s0=w?w[0]:9*60,e0=w?Math.min(w[1],DAY1):21*60+30,out=[],nm=date===today?bk().m:-1,skip=sheet&&(sheet.id||sheet.nid);
+  for(var m=s0;m+dur<=e0;m+=30){if(m<=nm)continue;var t=hhmm(m);if(rid&&(overlap(rid,date,t,dur,skip)||inBreak(t,dur,rid,date)))continue;out.push(t)}
+  return out}
+function whenDraw(){var dc=byId("f-days"),sc=byId("f-slots");if(!dc||!sc||!sheet||sheet.type!=="appt")return;
+  var d=val("f-date"),t=(val("f-time")||"").slice(0,5),rid=val("f-reader"),dur=state.hasDur?(+val("f-dur")||90):90,h="";
+  for(var i=0;i<7;i++){var x=addDays(today,i),nm=i===0?L("Bugün"):i===1?L("Sabah"):WD[(parse(x).getDay()+6)%7]+" "+parse(x).getDate();
+    h+='<button type="button" class="chip" data-act="pick-day" data-d="'+x+'" aria-pressed="'+(x===d)+'">'+esc(nm)+'</button>'}
+  if(okDate(d)&&(d<today||d>addDays(today,6)))h+='<button type="button" class="chip" data-act="pick-day" data-d="'+d+'" aria-pressed="true">'+esc(fmtDayShort(d))+'</button>';
+  dc.innerHTML=h;
+  if(!okDate(d)){sc.innerHTML="";return}
+  if(!rid){sc.innerHTML='<p class="hint">'+L("Boş saatları görmək üçün mütəxəssisi seçin.")+'</p>';return}
+  var ft=freeTimes(rid,d,dur);
+  if(ft===null){sc.innerHTML='<p class="hint">'+esc(tf(L("{r} bu tarixdə işləmir."),{r:(reader(rid)||{}).name||""}))+'</p>';return}
+  if(t&&ft.indexOf(t)<0)ft=ft.concat([t]).sort();
+  sc.innerHTML=ft.length?ft.map(function(x){return '<button type="button" class="chip num" data-act="pick-time" data-t="'+x+'" aria-pressed="'+(x===t)+'">'+x+'</button>'}).join(""):'<p class="hint">'+L("Bu tarixdə boş saat yoxdur.")+'</p>';
+  sumDraw()}
+function sumDraw(){var sm=byId("f-sum");if(!sm)return;var rid=val("f-reader"),r=reader(rid),d=val("f-date"),t=(val("f-time")||"").slice(0,5),dur=+val("f-dur")||90;
+  var bits=[];if(state.hasPlace)bits.push(placeName(placeVal()||"ofis"));bits.push(L(svcName(svcVal()||"Ruqya")));if(state.hasDur)bits.push(durName(dur));
+  bits.push((t||"—")+(d&&d!==today?", "+fmtDayShort(d):"")+(r?", "+r.name:""));
+  sm.innerHTML='<span>'+esc(bits.join(" · "))+'</span><em>'+L("Dəyiş")+'</em>'}
+/* 08.12 (queue 36): «Aysel 050 111 22 33 sabah 14:00 Əli» → name, number, day, time, specialist (and service, place
+   when named); what is not understood is shown in red; every field can still be changed by hand */
+function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
+  /* the time first (14:00; 14.30 with minutes 00/15/30/45 — 10.12 is a date), so its digits never join the number */
+  var tm=/(^|\s)([01]?\d|2[0-3])(?::([0-5]\d)|\.(00|15|30|45))(?=\s)/.exec(t);if(tm){out.time=("0"+tm[2]).slice(-2)+":"+(tm[3]||tm[4]);t=t.replace(tm[0]," ")}
+  if(!out.time){var tm2=/(^|\s)(saat|в)\s+([01]?\d|2[0-3])(?=\s)/i.exec(t);if(tm2){out.time=("0"+tm2[3]).slice(-2)+":00";t=t.replace(tm2[0]," ")}}
+  var ph=/(\+?\d[\d\s()\-]{7,}\d)/.exec(t);if(ph&&String(ph[1]).replace(/\D/g,"").length>=9){out.phone=ph[1].trim();t=t.replace(ph[1]," ")}
+  var dm=/(^|\s)(\d{1,2})[.\/](\d{1,2})(?=\s)/.exec(t);if(dm){var y=+today.slice(0,4),mo=+dm[3],dd=+dm[2];if(mo>=1&&mo<=12&&dd>=1&&dd<=31){var cand=y+"-"+("0"+mo).slice(-2)+"-"+("0"+dd).slice(-2);if(cand<today)cand=(y+1)+cand.slice(4);if(okDate(cand)){out.date=cand;t=t.replace(dm[0]," ")}}}
+  var DW={"bazar ertesi":1,"be":1,"cersenbe axsami":2,"ca":2,"cersenbe":3,"cume axsami":4,"ca2":4,"cume":5,"senbe":6,"bazar":7,"понедельник":1,"вторник":2,"среда":3,"среду":3,"четверг":4,"пятница":5,"пятницу":5,"суббота":6,"субботу":6,"воскресенье":7};
+  var words=t.split(/\s+/).filter(function(w){return w}),used={},rs=activeReaders();
+  for(var i=0;i<words.length;i++){if(used[i])continue;var w=fold(words[i]).replace(/[.,;!?]+$/,""),w2=i+1<words.length?w+" "+fold(words[i+1]).replace(/[.,;!?]+$/,""):"";
+    if(!out.date&&/^(bu gun|bugun|сегодня)$/.test(w2||"")&&w2){out.date=today;used[i]=used[i+1]=1;continue}
+    if(!out.date&&/^(bugun|сегодня)$/.test(w)){out.date=today;used[i]=1;continue}
+    if(!out.date&&/^(sabah|завтра)$/.test(w)){out.date=addDays(today,1);used[i]=1;continue}
+    if(!out.date&&/^(birigun|послезавтра)$/.test(w)){out.date=addDays(today,2);used[i]=1;continue}
+    var wd=w2&&DW[w2.replace(/[^a-zа-я ]/g,"")]&&/ /.test(w2)?DW[w2.replace(/[^a-zа-я ]/g,"")]:0;if(wd&&!out.date){var k=0,dd2=today;while(k++<8&&wdOf(dd2)!==wd)dd2=addDays(dd2,1);out.date=dd2;used[i]=used[i+1]=1;continue}
+    wd=DW[w];if(wd&&!out.date&&w.length>2){var k2=0,dd3=today;while(k2++<8&&wdOf(dd3)!==wd)dd3=addDays(dd3,1);out.date=dd3;used[i]=1;continue}
+    var rr=null;if(!out.reader&&w.length>=3)rs.forEach(function(r){var rn=fold(r.name).replace(/[^a-zа-я0-9]/g,"");if(!rr&&rn&&(rn===w.replace(/[^a-zа-я0-9]/g,"")||(w.length>=3&&rn.indexOf(w.replace(/[^a-zа-я0-9]/g,""))===0&&w.replace(/[^a-zа-я0-9]/g,"").length>=3&&rn.length-w.replace(/[^a-zа-я0-9]/g,"").length<=3)))rr=r});
+    if(rr){out.reader=rr.id;used[i]=1;continue}
+    var sv=null;SERVICES.forEach(function(x){var xn=fold(x).replace(/[^a-zа-я]/g,"");if(!sv&&xn&&(xn===w.replace(/[^a-zа-я]/g,"")||fold(L(x)).replace(/[^a-zа-я]/g,"")===w.replace(/[^a-zа-я]/g,"")))sv=x});
+    if(sv&&!out.service){out.service=sv;used[i]=1;continue}
+    if(/^(onlayn|online|онлайн)$/.test(w)){out.place="onlayn";used[i]=1;continue}
+    if(/^(unvan|unvanda|evde|адрес|выезд)$/.test(w)){out.place="unvan";used[i]=1;continue}
+    if(/^(ofis|ofisde|офис)$/.test(w)){out.place="ofis";used[i]=1;continue}
+    if(/\d/.test(words[i])){out.bad.push(words[i]);used[i]=1;continue}
+    out.rest.push(words[i])}
+  if(out.rest.length)out.name=out.rest.join(" ");
+  return out}
+function lineApply(txt){var p=lineParse(txt),info=byId("f-lineinfo"),set=function(id,v){var e=byId(id);if(e&&v!=null&&v!=="")e.value=v};
+  set("f-name",p.name);set("f-phone",p.phone);set("f-date",p.date);set("f-time",p.time);
+  if(p.reader){var fr=byId("f-reader");if(fr){fr.value=p.reader;if(!sheet.id)putPreset(readerPreset(p.reader))}}
+  if(p.service){[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===p.service});if(!sheet.id)putPreset(svcPreset(p.service))}
+  if(p.place){var pe=document.querySelector('input[name="f-place"][value="'+p.place+'"]');if(pe)pe.checked=true}
+  if(info){var r=p.reader?reader(p.reader):null,ok=[p.name,p.phone,p.date?(p.date===today?L("bugün"):p.date===addDays(today,1)?L("sabah"):fmtDayShort(p.date)):"",p.time,r?r.name:"",p.service?L(p.service):"",p.place?placeName(p.place):""].filter(function(x){return x});
+    info.innerHTML=(ok.length?'<span class="ok">✓ '+esc(ok.join(" · "))+'</span>':'')+(p.bad.length?' <span class="bad">'+esc(L("Anlaşılmadı")+": "+p.bad.join(" "))+'</span>':'')}
+  whenDraw();svtShow()}
 function readerForm(){
   var r=sheet.id?reader(sheet.id):null;
   return '<h2>'+(r?L("Mütəxəssisi dəyiş"):L("Yeni mütəxəssis"))+CLOSE+'</h2>'+
@@ -6635,6 +6887,10 @@ function saveAppt(){
   if(clash)return fail("f-err",r.name+L(" bu vaxt məşğuldur: ")+clash.name+", "+clash.time+"–"+endOf(clash)+L(". Başqa vaxt seçin."));
   var br=status==="cancel"||!moved||(a&&gone(a))?null:inBreak(time,dur,rid,date);
   if(br)return fail("f-err",L("Bu vaxt fasilədir: ")+br.title+" "+br.start+"–"+br.end+".");
+  /* 08.12 (queue 2): outside the specialist's working hours — written only after a second tap */
+  var wkk=rid+"|"+date+"|"+time+"|"+dur;
+  if(moved&&status!=="cancel"&&!inWork(rid,date,time,dur)&&sheet.okWork!==wkk){sheet.okWork=wkk;sureBtn();
+    return fail("f-err",tf(L("{r} bu vaxt işləmir ({w}). Yenə də yazmaq üçün bir də basın."),{r:r.name,w:workTxt(rid,date)}))}
   /* 24.11 (owner): a warning that a second tap on the same button passes — a number that already has a booking ahead
      (the daily limit of the specialist was removed 08.12) */
   var me0=sheet.id||sheet.nid;
@@ -6744,6 +7000,14 @@ document.addEventListener("click",function(e){
   if(act==="grants"){if(isAdmin())openSheet({type:"grants"});return}
   if(act==="grant-ed"){if(!sheet||sheet.type!=="grants")return;sheet.ed=id;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
   if(act==="grant-back"){if(!sheet||sheet.type!=="grants")return;delete sheet.ed;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
+  if(act==="work"){if(!isAdmin())return;var wsrc=(state.work||{})[id],wcp={};if(wsrc)Object.keys(wsrc).forEach(function(q){wcp[q]=wsrc[q].slice()});
+    openSheet({type:"work",rid:id,w:wsrc?wcp:{1:["10:00","20:00"],2:["10:00","20:00"],3:["10:00","20:00"],4:["10:00","20:00"],5:["10:00","20:00"],6:["10:00","20:00"]}});return}
+  if(act==="work-save"){if(!isAdmin()||!sheet||sheet.type!=="work")return;var wd={},wbad="";
+    for(var wq=1;wq<=7;wq++){var won=byId("wk-on-"+wq);if(!won||!won.checked)continue;var ws0=val("wk-s-"+wq),we0=val("wk-e-"+wq);
+      if(mins(we0)<=mins(ws0)){wbad=WDF[wq%7];break}wd[wq]=[ws0,we0==="24:00"?"24:00":we0]}
+    if(wbad)return fail("wk-err",tf(L("{d}: bitmə saatı başlama saatından sonra olmalıdır."),{d:wbad}));
+    workSave(sheet.rid,wd);closeSheet();toast(L("İş qrafiki yadda saxlanıldı."));return}
+  if(act==="work-clear"){if(!isAdmin()||!sheet||sheet.type!=="work")return;workSave(sheet.rid,null);closeSheet();return}
   if(act==="grant-save"){if(!isAdmin()||!sheet||sheet.type!=="grants"||!sheet.ed)return;var gm={},ge=sheet.ed;
     Object.keys(state.grants||{}).forEach(function(k){gm[k]={};Object.keys(state.grants[k]).forEach(function(x){gm[k][x]=1})});
     gm[ge]={};[].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.checked)gm[ge][c.dataset.k]=1});
@@ -6781,7 +7045,7 @@ document.addEventListener("click",function(e){
   if(offline&&navigator.onLine!==false){offline=false;refresh()}
   if(offline&&/^(save-|del-|status$|pick-color$|conf$|st-edit-(save|reset)$|restore$|xls$)/.test(act)){flash(L("İnternet yoxdur. Dəyişiklik etmək üçün internetə qoşulun."));return}
   if(act==="tab"){
-    if(ui.tab!==b.dataset.tab){var tabFrom=ui.tab;ui.tab=/^(day|stats|cash|patients|readers|reg)$/.test(b.dataset.tab)?b.dataset.tab:"day";
+    if(ui.tab!==b.dataset.tab){var tabFrom=ui.tab;ui.tab=/^(day|stats|cash|patients|readers|reg|today|mine)$/.test(b.dataset.tab)?b.dataset.tab:"day";
       var tb1=document.querySelectorAll("#tabs button");for(var t1=0;t1<tb1.length;t1++){if(tb1[t1]===b)tb1[t1].setAttribute("aria-current","page");else tb1[t1].removeAttribute("aria-current")}
       var mm=byId("main");mm.classList.remove("enter");tabStash(tabFrom);
       /* 29.11: a tab seen before comes back at once; the buttons, + and the bar are set now, the content is checked
@@ -6999,6 +7263,14 @@ document.addEventListener("click",function(e){
 
   else if(act==="view"){if(!/^(grid|list|online)$/.test(id||""))return;ui.view=id;if(id!=="online")try{localStorage.setItem("ruqya.view",id)}catch(err){}}
   else if(act==="view-appt"){if(appt(id))afterPaint(function(){if(appt(id))openSheet({type:"view",id:id})});return}
+  else if(act==="find"){openSheet({type:"find",q:""});setTimeout(function(){var fq=byId("fq");if(fq)try{fq.focus()}catch(err){}},350);return}
+  else if(act==="pick-day"){var pd=b.getAttribute("data-d"),fdd=byId("f-date");if(fdd&&okDate(pd)){fdd.value=pd;whenDraw();svtShow()}return}
+  else if(act==="pick-time"){var pt=b.getAttribute("data-t"),ftt=byId("f-time");if(ftt&&/^\d{2}:\d{2}$/.test(pt)){ftt.value=pt;whenDraw();svtShow()}return}
+  else if(act==="f-more"){var fm0=byId("f-more"),fs0=byId("f-sum");if(fm0){fm0.hidden=false;if(sheet)sheet.open=1}if(fs0)fs0.hidden=true;return}
+  else if(act==="calf"){var cf=b.getAttribute("data-f")||"";ui.calF=ui.calF===cf?"":cf;calfSync();return}
+  else if(act==="newfree"){var ft=b.dataset.t;if(!/^\d{2}:\d{2}$/.test(ft||""))return;
+    /* the half hour under the finger, inside the window */
+    var frc=b.getBoundingClientRect(),fm=mins(ft)+Math.floor(Math.max(0,e.clientY-frc.top)/PXM/30)*30,fe=+b.dataset.e||fm+30;ft=hhmm(Math.max(mins(ft),Math.min(fm,fe-30)));afterPaint(function(){openSheet({type:"appt",id:null,pre:{reader:id,date:ui.date,time:ft}})});return}
   else if(act==="newat"){
     var rc=b.getBoundingClientRect(),mm=DAY0+Math.floor((e.clientY-rc.top)/PXM/30)*30;
     mm=Math.max(DAY0,Math.min(DAY1-30,mm));
@@ -7154,6 +7426,8 @@ document.addEventListener("input",function(e){
   if(e.target.id==="au-q"&&sheet&&sheet.type==="audit"){sheet.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(audDraw,150)}
   if(e.target.id==="reg-phone"){var re0=byId("reg-err");if(re0&&!re0.hidden){re0.hidden=true;re0.textContent=""}}
   if(e.target.id==="f-phone"&&sheet&&sheet.type==="appt"&&!sheet.id)nameByPhone(e.target.value);
+  if(e.target.id==="f-line"&&sheet&&sheet.type==="appt"&&!sheet.id)lineApply(e.target.value);
+  if(e.target.id==="fq"&&sheet&&sheet.type==="find"){sheet.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(function(){var fr=byId("fres");if(fr&&sheet&&sheet.type==="find")fr.innerHTML=findRes(sheet.q)},120)}
 });
 /* 08.12 (owner, queue 10): a new booking — the number of a patient who has been before puts the name in by itself
    (the name of the latest booking with that number). Only into an empty name field, or over a name put in this way
@@ -7175,6 +7449,7 @@ document.addEventListener("change",function(e){
     if(t==="f-reader")putPreset(readerPreset(e.target.value));
   }
   if((t==="f-reader"||t==="f-dur")&&sheet&&sheet.type==="appt"&&sheet.freeOn&&!freeSkip)freeShow();
+  if(sheet&&sheet.type==="appt"&&(t==="f-reader"||t==="f-dur"||t==="f-date"||t==="f-time"||e.target.name==="f-service"||e.target.name==="f-place"))whenDraw();
   if(sheet&&sheet.type==="audit"&&/^au-(who|g|per|day)$/.test(t)){var af=sheet.f,av=e.target.value||"";if(t==="au-who")af.who=av;else if(t==="au-g")af.g=av;else if(t==="au-per"){af.per=av;if(av==="day"&&!af.day)af.day=today}else af.day=okDate(av)?av:"";audRe();var fo=byId(t);if(fo)fo.focus()}
   if(sheet&&sheet.type==="brk"&&(t==="b-rep"||t==="b-date")){if(t==="b-date"&&sheet.b){var od=sheet.b.date;brkKeep();var nd=sheet.b.date;if(od!==nd&&sheet.b.rep!=="custom"){sheet.b.days={};sheet.b.days[wdOf(nd)]=1}}brkRedraw()}
 });

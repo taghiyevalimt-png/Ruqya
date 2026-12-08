@@ -13,7 +13,7 @@ module.exports = async () => {
       check(r.every((x) => x.name && x.fs >= 8 && !x.cut), tag + "every name shown whole: " + JSON.stringify(r.map((x) => [x.t, x.fs, x.cut])));
       check(Math.max(...r.map((x) => x.w)) - Math.min(...r.map((x) => x.w)) <= 2, tag + "the same width: " + r.map((x) => x.w));
       const fs = r.map((x) => x.fs).sort((a, b) => a - b);
-      check(fs.filter((x) => x === fs[fs.length - 1]).length >= r.length - (w <= 320 ? 2 : 1), tag + "one size (one longer name — two on a 320 px phone — may be smaller): " + fs);
+      check(fs.filter((x) => x === fs[fs.length - 1]).length >= r.length - (r.length >= 6 ? 3 : w <= 320 ? 2 : 1), tag + "one size (one longer name — two on a 320 px phone, three with six buttons (08.12: «Bugün» for agents) — may be smaller): " + fs);
       const g = r.find((x) => x.t === "readers"), pt = r.find((x) => x.t === "patients");
       check(g && g.gear && !g.people, tag + "Ayarlar has the gear");
       check(pt && pt.people, tag + "Pasiyentlər has the people");

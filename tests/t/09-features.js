@@ -37,8 +37,8 @@ module.exports = async () => {
     const col = await p.$('#cal .col[data-id="' + R2 + '"]');
     const bx = await col.boundingBox();
     await col.scrollIntoViewIfNeeded(); await p.evaluate(() => { const c = document.getElementById("cal"); c.scrollTop = 400; }); const b2 = await col.boundingBox(); await p.mouse.click(b2.x + b2.width / 2, Math.max(b2.y, 0) + 420);
-    await p.waitForSelector("#f-reader");
-    check((await p.inputValue("#f-reader")) === R2, "tapped specialist is chosen");
+    await p.waitForSelector("#f-sum");   /* 08.12 (queue 8): a tap on the calendar opens the short form */
+    check((await p.inputValue("#f-reader")) === R2 && /İlkin/.test(await p.textContent("#f-sum")), "tapped specialist is chosen (in the one-line summary)");
     check((await p.inputValue("#f-dur")) === "90", "1 h 30 min after a tap too");
     await p.click('[data-act="close"]'); await p.click('[data-act="draft-drop"]').catch(() => {});
     // 4. (product sale) — Kassa removed by the owner 07.12
