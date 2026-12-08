@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-emR8dAV0T0KBNGFjD10asfNy0Vr1UDqdjwC9SiBRPno=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-ujzEIDJbfYsmQrwfkgx7IIJbNRU2GQQBrm/by3HMKdI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-emR8dAV0T0KBNGFjD10asfNy0Vr1UDqdjwC9SiBRPno=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-gtq6pU+erJBbB3J+cxzN/enrYVQWW53aqkq7+u+Fjnk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1450,6 +1450,12 @@ html #cal .ev.v2.v2.v2 .stw{font-weight:700;opacity:.92!important}
 /* a cancelled booking marked «Satış edildi» stays silver (owner 03.12), dark text */
 html #cal .ev.v2.v2.v2.silv,html.night #cal .ev.v2.v2.v2.silv{background:linear-gradient(160deg,#eef0f3 0%,#c3c8cf 50%,#a3a9b2 100%)!important;color:#1f2329!important}
 html #cal .ev.v2.v2.v2.silv b,html #cal .ev.v2.v2.v2.silv .stw,html #cal .ev.v2.v2.v2.silv .num,html.night #cal .ev.v2.v2.v2.silv b,html.night #cal .ev.v2.v2.v2.silv .stw,html.night #cal .ev.v2.v2.v2.silv .num{color:#1f2329!important}
+
+/* 08.12 (owner): smaller calendar blocks — name 15 px, status and phone 13 px, less padding */
+html #cal .ev.v2.v2.v2{padding:2px 4px!important;border-radius:6px!important}
+html #cal .ev.v2.v2.v2 b{font-size:15px;line-height:17px}
+html #cal .ev.v2.v2.v2 .stw,html #cal .ev.v2.v2.v2 .num{font-size:13px;line-height:15px}
+html #cal .ev.v2.v2.v2 .num{overflow:hidden;letter-spacing:-.2px}
 </style>
 </head>
 <body>
@@ -2594,7 +2600,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208165714";
+var APP_VERSION="20261208172745";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2765,7 +2771,10 @@ var FIT=false,FIT_H=0,FIT_W=0,FIT_FS=0,FIT_FS2=0,FIT_NFS=0,FIT_N=7,FIT0=9*60,FIT
 /* 08.12 (owner, queue 21): «the block size by itself» — no choice in Görünüş any more; every phone draws the owner's
    default (Kiçik 45 px an hour, Standart columns that stretch to fill the screen when the specialists are few), whatever
    was chosen before */
-FIT=false;HOUR=72;COLW=112;   /* 08.12 (queue 23): 16 px names need taller hours and wider columns (3 specialists a screen) */
+FIT=false;HOUR=54;COLW=112;   /* 08.12 (queue 23): 16 px names need taller hours and wider columns (3 specialists a screen) */
+/* 08.12 (owner: «Размер блоков слишком большой… при открытии хотя бы 3 специалиста было видно»): smaller blocks
+   (54 px an hour, 15 px names) and the column width from the screen: at least 3 specialists in sight on any phone */
+function colW(){var w=Math.min(window.innerWidth||390,document.documentElement.clientWidth||9999);return Math.max(80,Math.min(140,Math.floor((w-AXW)/3)))}
 try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var PXM=HOUR/60;
 /* One fixed scale everywhere: a 30-minute session (the shortest allowed) is the standard block, about 53 px,
@@ -4402,13 +4411,17 @@ function fitNames(){
   if(FIT&&byId("cal")){fitFit(document.querySelectorAll("#cal .ev"));return}
   var evs=document.querySelectorAll("#cal .ev"),over=[];
   fitVert(evs);
+  /* 08.12: a phone number wider than its column is written smaller (down to 11 px) instead of being hidden */
+  var nums=document.querySelectorAll("#cal .ev .num"),nw=[];
+  for(var n0=0;n0<nums.length;n0++){nums[n0].style.fontSize="";if(nums[n0].scrollWidth>nums[n0].clientWidth+1)nw.push(nums[n0])}
+  nw.map(function(x){return [x,parseFloat(getComputedStyle(x).fontSize)||13,x.clientWidth/x.scrollWidth]}).forEach(function(x){x[0].style.fontSize=Math.max(11,Math.floor(x[1]*x[2]*2)/2)+"px"});
   for(var i=0;i<evs.length;i++){var b=evs[i].firstElementChild;if(evs[i].className.indexOf("vnm")>=0)continue;if(b&&(b.scrollHeight>evs[i].clientHeight-2||b.scrollWidth>b.clientWidth+1))over.push(b)}
   /* «Bütün gün»: a short block first moves its ✅ line into the top corner, so the name keeps its size */
   over=over.filter(function(b){var ok=b.querySelector("i.ok");if(ok&&b.closest(".fit")&&!b.classList.contains("okc")){b.classList.add("okc");return b.scrollHeight>b.parentNode.clientHeight-2||b.scrollWidth>b.clientWidth+1}return true});
   /* 29.11 (smoothness): the biggest size that fits, found for all the long names together — one measuring of the
      page per step (5 steps) instead of one per block and per half pixel */
   var f0=over.map(function(b){return parseFloat(getComputedStyle(b).fontSize)||11}),
-    lo=over.map(function(){return 28}),hi=f0.map(function(f){return Math.floor(f*2)-1}),fitsB=function(b){return !(b.scrollHeight>b.parentNode.clientHeight-2||b.scrollWidth>b.clientWidth+1)};
+    lo=over.map(function(){return 24}),hi=f0.map(function(f){return Math.floor(f*2)-1}),fitsB=function(b){return !(b.scrollHeight>b.parentNode.clientHeight-2||b.scrollWidth>b.clientWidth+1)};
   for(var rd=0;rd<6;rd++){var mid=[],any=false;
     over.forEach(function(b,ix){if(lo[ix]<hi[ix]){mid[ix]=Math.ceil((lo[ix]+hi[ix])/2);b.style.fontSize=mid[ix]/2+"px";any=true}});
     if(!any)break;
@@ -4439,7 +4452,7 @@ function gridMain(){
   var day=state.appts.filter(function(a){return a.date===ui.date&&ids.indexOf(a.readerId)>=0});
   var h="";
   curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):Math.max(HOUR,curMinHour);PXM=hEff/60;
-  var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*COLW;
+  var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*colW();
   h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
   h+='<div class="cal-body" style="height:'+(H+20)+'px;padding:10px 0"><div class="axis">';
   for(var m=DAY0;m<=DAY1;m+=30){if(m%60)continue;   /* 08.12 (owner, queue 27): whole hours only (28.11 had the half hours named too) */
