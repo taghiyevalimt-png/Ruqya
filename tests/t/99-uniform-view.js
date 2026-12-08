@@ -1,6 +1,7 @@
 // Owner 18.11 (second list of notes):
 //  - default for everybody: height «Kiçik», width «Standart» (not «Bütün gün»), also on phones that had «Bütün gün»
-//    before; the choice made afterwards in Ayarlar is kept;
+//    before; (08.12, owner, queue 21: «the block size by itself» — there is no choice in Ayarlar any more, every phone
+//    draws Kiçik + Standart whatever it had chosen; «Blokların eni / hündürlüyü» are gone from Görünüş);
 //  - the specialists' names at the bottom in every mode, not only «Bütün gün»;
 //  - in every mode a block shows the ✅ marks and the patient's name, the phone (a second line if needed) and only the
 //    agent's name — no time, no «Yazdı:»; in «Bütün gün» only the name and the ✅ (owner 24.11, 99-1124-fit-names.js).
@@ -30,23 +31,15 @@ module.exports = async () => {
     check(t && JSON.stringify(t.lines.slice(1)) === JSON.stringify(["+994 55 717 12 34", "Nurlana"]), "block: name, phone, agent only: " + JSON.stringify(t && t.lines));
     const all = g.blocks.map((b) => b.lines.join("|")).join(" ");
     check(!/Yazdı/.test(all) && !/\b\d\d:\d\d\b/.test(all), "no time and no «Yazdı:» in any block: " + all);
-    // Ayarlar shows the defaults pressed; the phone's own choice is kept
+    // 08.12: Görünüş has no block size choice; a phone that had «Böyük» + «Geniş» chosen draws the default too
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(300);
-    check(await p.getAttribute('[data-act="hourh"][data-id="45"]', "aria-pressed") === "true" && await p.getAttribute('[data-act="colw"][data-id="90"]', "aria-pressed") === "true", "Ayarlar: «Kiçik» and «Standart» chosen");
-    await p.click('[data-act="hourh"][data-id="fit"]'); await p.waitForTimeout(200);
-    await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
-    const f = await cal();
-    check(f.fit, "after choosing «Bütün gün» it stays after reopening");
-    const tf = f.blocks.find((b) => b.name === "Terane");
-    check(tf && /✅/.test(tf.mark), "«Bütün gün» shows the ✅ marks too: " + JSON.stringify(tf));
-    check(f.topNames === 0 && f.foot === 2, "«Bütün gün»: names at the bottom");
-    await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.click('[data-act="hourh"][data-id="111"]'); await p.click('[data-act="colw"][data-id="130"]');
+    const vt = await p.textContent("#main");
+    check(!(await p.$('[data-act="hourh"]')) && !(await p.$('[data-act="colw"]')) && !/Blokların|Высота блоков|Ширина блоков|Bütün gün/.test(vt), "Görünüş: no block size choice: " + vt.slice(0, 200));
+    await p.evaluate(() => { localStorage.setItem("ruqya.hour", "111"); localStorage.setItem("ruqya.colw", "130"); localStorage.setItem("ruqya.view18", "1"); localStorage.setItem("ruqya.fit", "0"); });
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const b = await cal();
-    check(!b.fit && b.hour === 111 && b.colW === 130, "«Böyük» + «Geniş» kept after reopening: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
-    check(b.topNames === 0 && b.foot === 2, "«Böyük»: names at the bottom");
-    const tb = b.blocks.find((x) => x.name === "Terane");
-    check(tb && JSON.stringify(tb.lines.slice(1)) === JSON.stringify(["+994 55 717 12 34", "Nurlana"]), "«Böyük»: name, phone, agent only: " + JSON.stringify(tb && tb.lines));
+    check(!b.fit && b.hour === 45 && b.colW === 90, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
+    check(await p.evaluate(() => ["ruqya.fit", "ruqya.hour", "ruqya.colw", "ruqya.view18"].every((k) => localStorage.getItem(k) === null)), "the old choice is forgotten on the phone");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }
 };

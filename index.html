@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-ovaDoTG4zpALjqsGdFooALKkuBAPfYwGvCm3gx7PG8Y='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-/urHnOWZE69nGextDhvc2TnHthD59OvDYWwFRoLnYdU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2501,7 +2501,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208110013";
+var APP_VERSION="20261208114322";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2656,21 +2656,17 @@ var DAY0=8*60,DAY1=24*60,HOUR=92,COLW=90,AXW=54,HMIN=36,HMAX=111;
    Heights 45/75/111 px per hour; at 45 a 1.5-hour block still shows name, time, phone and who wrote it. Default 75. */
 HOUR=75;
 var COLW_MIN=90,COLW_MAX=180,COLW_STEPS=[90,130,180],HOUR_STEPS=[45,75,111];HMAX=111;
-function nearStep(st,v){var b=st[0];st.forEach(function(x){if(Math.abs(x-v)<Math.abs(b-v))b=x});return b}
-try{(function(){var cw=+localStorage.getItem("ruqya.colw");if(cw>0)COLW=nearStep(COLW_STEPS,cw)})()}catch(e){}
-function setColW(w){COLW=nearStep(COLW_STEPS,+w||COLW_MIN);try{localStorage.setItem("ruqya.colw",String(COLW))}catch(e){}if(FIT)setHour(HOUR)}
-try{(function(){var sh=+localStorage.getItem("ruqya.hour");if(sh>0)HOUR=nearStep(HOUR_STEPS,sh)})()}catch(e){}
-function setHour(v){if(v==="fit"){FIT=true;try{localStorage.setItem("ruqya.fit","1")}catch(e){}return}
-  FIT=false;try{localStorage.setItem("ruqya.fit","0")}catch(e){}
-  HOUR=nearStep(HOUR_STEPS,+v||75);PXM=Math.max(HOUR,curMinHour)/60;try{localStorage.setItem("ruqya.hour",String(HOUR))}catch(e){}}
 /* «Bütün gün» (owner 17.11): the whole working day 09:00–22:00 and every specialist on one screen, nothing to move by
    hand. The hour height and column width follow the calendar's own size (measured after drawing, again on turning). */
 /* the default for everybody (owner 18.11); "0" = this phone chose another size */
 var FIT=false,FIT_H=0,FIT_W=0,FIT_FS=0,FIT_FS2=0,FIT_NFS=0,FIT_N=7,FIT0=9*60,FIT1=22*60;
 /* owner 18.11 (second note): the default for everybody is «Kiçik» height and «Standart» width, «Bütün gün» only when
    chosen. Applied once to every phone (key ruqya.view18), after that the phone keeps its own choice. */
-try{if(!localStorage.getItem("ruqya.view18")){localStorage.setItem("ruqya.fit","0");localStorage.setItem("ruqya.hour","45");localStorage.setItem("ruqya.colw","90");localStorage.setItem("ruqya.view18","1");HOUR=45;COLW=90}
-  FIT=localStorage.getItem("ruqya.fit")==="1"}catch(e){HOUR=45;COLW=90}
+/* 08.12 (owner, queue 21): «the block size by itself» — no choice in Görünüş any more; every phone draws the owner's
+   default (Kiçik 45 px an hour, Standart columns that stretch to fill the screen when the specialists are few), whatever
+   was chosen before */
+FIT=false;HOUR=45;COLW=90;
+try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var PXM=HOUR/60;
 /* One fixed scale everywhere: a 30-minute session (the shortest allowed) is the standard block, about 53 px,
    with room for the name, time and who wrote it; longer sessions are taller in proportion. When a column is
@@ -5817,7 +5813,7 @@ function readersMain(){
   if(sec==="staff"&&adm&&state.hasAudit)h+=L('<button class="ghost" data-act="audit">Dəyişikliklər jurnalı (kim nəyi dəyişib və ya silib)</button>');
   if(sec==="view"){
   h+=lookSeg("look",isNight());
-  h+=widthSeg();
+  /* 08.12 (owner, queue 21): no «Blokların eni» / «Blokların hündürlüyü» — the calendar sizes itself */
   h+=langSeg();
   var wh=widgetHelp();
   /* 08.12 (owner's screenshot from an iPhone: «the dark theme does not work»): the widgets' colour stood under the app's
@@ -5887,20 +5883,6 @@ function brkSheet(){
   return h;
 }
 /* Language switch, written in both languages so anyone can find it. Changing it reloads the page. */
-function widthSeg(){
-  var names=[L("Standart"),L("Geniş"),L("Çox geniş")],cur=0;
-  COLW_STEPS.forEach(function(v,i){if(COLW>=v)cur=i});
-  return '<h3 class="sec">'+L("Blokların eni")+'</h3><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+
-    COLW_STEPS.map(function(v,i){return '<button data-act="colw" data-id="'+v+'" aria-pressed="'+(!FIT&&i===cur)+'">'+names[i]+'</button>'}).join("")+'</div>'+
-    '<p class="hint">'+L("Geniş bloklarda təqvim yana sürüşür.")+'</p>'+heightSeg();
-}
-function heightSeg(){
-  var names=[L("Kiçik"),L("Standart"),L("Böyük")];
-  return '<h3 class="sec">'+L("Blokların hündürlüyü")+'</h3><div class="seg seg4" style="grid-template-columns:repeat(4,1fr)">'+
-    '<button data-act="hourh" data-id="fit" aria-pressed="'+FIT+'">'+L("Bütün gün")+'</button>'+
-    HOUR_STEPS.map(function(v,i){return '<button data-act="hourh" data-id="'+v+'" aria-pressed="'+(!FIT&&HOUR===v)+'">'+names[i]+'</button>'}).join("")+'</div>'+
-    '<p class="hint">'+L("«Bütün gün»: 09:00–22:00 bir ekrana sığır, ekranda 7 mütəxəssisə qədər (çox olanda yana sürüşür); blokda ad, yer olanda nömrə və kimin yazdığı.")+' '+L("Böyük bloklarda adlar və vaxt daha rahat oxunur, təqvim isə aşağı daha çox sürüşür.")+'</p>';
-}
 /* the look: two swatches (night / sand); «wlook» is the same choice for the home-screen widgets */
 function isNight(){try{return localStorage.getItem("ruqya.look")!=="sand"}catch(e){return true}}
 function lookSeg(act,night){
@@ -6606,8 +6588,6 @@ document.addEventListener("click",function(e){
   var act=b.dataset.act,id=b.dataset.id;
   if(act==="reload"){location.reload();return}
   if(act==="undo"){var uf=undoFn;undoHide();if(uf)uf();return}
-  if(act==="colw"){setColW(+id);render();return}
-  if(act==="hourh"){setHour(id==="fit"?"fit":+id);render();return}
   if(act==="reg-add"){regAdd();return}
   if(act==="reg-who"){ui.regMine=id==="mine";render();return}
   if(act==="reg-vis"){if(isAdmin())openSheet({type:"reghide"});return}
