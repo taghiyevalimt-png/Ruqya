@@ -62,7 +62,10 @@ public class Cleanup extends BroadcastReceiver {
             }
         } catch (Exception ignored) { }
         try { c.getSharedPreferences(PREFS, 0).edit().clear().commit(); } catch (Exception ignored) { }
-        try { if (Build.VERSION.SDK_INT >= 24) c.deleteSharedPreferences(PREFS); } catch (Exception ignored) { }
+        try {
+            if (Build.VERSION.SDK_INT >= 24) c.deleteSharedPreferences(PREFS);
+            else new File(new File(c.getApplicationInfo().dataDir, "shared_prefs"), PREFS + ".xml").delete();   // Android 5–6
+        } catch (Exception ignored) { }
         try { new File(c.getFilesDir(), "notify_test.txt").delete(); } catch (Exception ignored) { }
         c.getSharedPreferences(DONE, 0).edit().putBoolean("ntf", true).apply();
     }
