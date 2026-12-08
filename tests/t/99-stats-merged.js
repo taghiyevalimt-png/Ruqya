@@ -10,7 +10,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3000);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(400);
     const secs = await p.evaluate(() => [...document.querySelectorAll('[data-act="st-sec"]')].map((b) => b.dataset.id));
-    check(JSON.stringify(secs) === JSON.stringify(["today", "cweek", "week", "cmonth", "month", "prod", "reg"]), "«Bu gün» first, four periods, then products, then (28.11) «Qeydiyyat» (no «Pul» since 23.11): " + secs);
+    check(JSON.stringify(secs) === JSON.stringify(["today", "cweek", "week", "cmonth", "month", "reg"]), "«Bu gün» first, four periods, then (28.11) «Qeydiyyat» (no «Pul» since 23.11, no «Məhsul» since 07.12): " + secs);
     check(await p.locator(".pay.big table.big").count() === 1, "this week: one merged table (no day-by-day table)");
     const head = await p.evaluate(() => [...document.querySelectorAll('[data-st^="big-"] th.v span')].map((x) => x.textContent));
     check(["WP", "Yazdı", "Ruqya", "Hicama", "Ofis", "Onlayn"].every((x) => head.includes(x)), "requests, bookings, services and places in one table: " + head);
@@ -33,7 +33,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3000);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(400);
     const secs = await p.evaluate(() => [...document.querySelectorAll('[data-act="st-sec"]')].map((b) => b.dataset.id));
-    check(!secs.includes("money") && secs.includes("prod"), "an agent has no money section, but products: " + secs);
+    check(!secs.includes("money") && !secs.includes("prod") && secs.includes("today"), "an agent has no money and (07.12) no products section: " + secs);
     const rows = await p.evaluate(() => [...document.querySelectorAll('[data-st^="big-"] tbody tr')].map((r) => r.textContent.replace(/\s+/g, " ").trim()));
     check(rows.length === 1 && /^Nurlana/.test(rows[0]), "an agent sees only his own row: " + JSON.stringify(rows));
     check(!s.errors.length, "agent: no page errors: " + s.errors.join("; "));
