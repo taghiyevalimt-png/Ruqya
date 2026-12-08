@@ -28,7 +28,7 @@ module.exports = async () => {
     check(m.theme === "light" && m.bg === "rgb(233, 223, 208)", "sand chosen (08.12: the lighter, flat sand #E9DFD0): the sand look, even with the phone dark and an old «dark» choice: " + JSON.stringify([m.theme, m.bg]));
     check(m.accent === "rgb(122, 90, 69)", "the brown, darker for contrast (08.12: #7A5A45): " + m.accent);
     check(!m.blueVar && m.blueText === "rgb(255, 255, 255)", "08.12: no specialist colour on the block; the block in its status colour, white text: " + JSON.stringify([m.blueVar, m.blueText]));
-    check(m.cancel !== "rgb(0, 0, 0)", "cancelled no longer black (08.12, the approved new look): " + m.cancel);
+    check(m.cancel === "rgb(0, 0, 0)", "cancelled black (08.12 21:29, owner): " + m.cancel);
     check(/transform/.test(m.press) && /1\.56/.test(m.press), "every press squeezes and springs back (transform): " + m.press);
     // the widget gets the rich colours
     await p.waitForFunction(() => window.__w.length > 0, null, { timeout: 8000 });

@@ -19,7 +19,7 @@ module.exports = async () => {
       check(m.night && m.bg === "rgb(48, 49, 71)" && /405577/i.test(m.btn) && m.meta === "#303147", tag + "night is the default (#303147, buttons #405577), even with an old «light» left: " + JSON.stringify(m));
       check(m.native[0] === "night", tag + "the Android window is told: night " + JSON.stringify(m.native));
       check(m.w === "night", tag + "the widget draws night by default: " + m.w);
-      check(!!m.cancel && !/rgb\(0, 0, 0\)/.test(m.cancel), tag + "a cancelled block is not black any more (08.12, owner: approved new look — a cancelled block is no longer black: plain, its edge red, «Ləğv»): " + m.cancel);
+      check(!!m.cancel && /rgb\(0, 0, 0\)/.test(m.cancel), tag + "a cancelled block is black (08.12 21:29, owner: «отмененные клиенты черный цвет»): " + m.cancel);
       await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(300);
       const segs = await p.evaluate(() => ["look", "wlook"].map((a) => [...document.querySelectorAll('[data-act="' + a + '"]')].map((b) => b.dataset.id + ":" + b.getAttribute("aria-pressed") + ":" + b.textContent.trim())));
       check(segs[0].length === 2 && segs[0][0].startsWith("night:true") && segs[1].length === 2 && segs[1][0].startsWith("night:true"), tag + "Ayarlar → Görünüş: Gecə / Qum for the app and for the widget: " + JSON.stringify(segs));

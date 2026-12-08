@@ -1,8 +1,9 @@
 // 08.12 (owner, queue item 11): the patients' sections in one row that scrolls sideways — «Filtr» first, then
 // Pasiyentlər / Mənim / Ləğv olunanlar / Təsdiq / Qayıtmayanlar / Nömrəsiz (before: 3 rows + «Filtr» under them);
 // the chosen section is always in sight; the chosen filter is written under the row.
-// 08.12 (owner: «в блоках делай сплошные цвета, не только слева немножко»): a calendar block is wholly in its status
-// colour with white text (before: a white card with a 5 px coloured edge).
+// 08.12 (owner: «в блоках делай сплошные цвета, не только слева немножко»; 21:29: «У каждого специалиста должны быть
+// свои цвета блоков только. Исключения: вип золотой, отмененные черный»): a calendar block is wholly in its
+// specialist's colour with white text, the status written as a word; cancelled black.
 const { open, check, OWNER, AGENT, seed, uuid, bakuToday, R1, R2 } = require("../lib");
 const lum = (c) => { const p = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]; };
 const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -15,11 +16,15 @@ module.exports = async () => {
     try {
       const p = s.page, tag = w + (lang || "az") + " " + look + ": "; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       // solid blocks
-      const ev = await p.evaluate(() => [...document.querySelectorAll("#cal .ev")].map((e) => { const c = getComputedStyle(e); return { cls: e.className, bg: c.backgroundColor, fg: getComputedStyle(e.querySelector("b")).color, bl: c.borderLeftWidth }; }));
+      const ev = await p.evaluate(() => [...document.querySelectorAll("#cal .ev")].map((e) => { const c = getComputedStyle(e); const col = e.closest(".col"); return { cls: e.className, rid: col ? col.dataset.id : "", bg: c.backgroundColor, fg: getComputedStyle(e.querySelector("b")).color, bl: c.borderLeftWidth }; }));
       check(ev.length >= 3, tag + "blocks drawn: " + ev.length);
       const bgs = new Set(ev.map((e) => e.bg));
-      check(ev.every((e) => !/255, 255, 255|rgba\(0, 0, 0, 0\)/.test(e.bg) && e.fg === "rgb(255, 255, 255)" && cr(e.bg, e.fg) >= 4.5 && parseFloat(e.bl) < 2), tag + "each block wholly coloured, white text, readable: " + JSON.stringify(ev.map((e) => [e.cls.match(/sk-\w+/)[0], e.bg, e.bl])));
-      check(bgs.size >= 3, tag + "the colour says the status (different statuses, different colours): " + [...bgs].join(" "));
+      // 08.12 21:29 (owner): the specialist's own colour, whole block; cancelled black; the status only as a word
+      const live = ev.filter((e) => !/sk-bad/.test(e.cls)), dead = ev.filter((e) => /sk-bad/.test(e.cls));
+      check(live.every((e) => !/255, 255, 255|rgba\(0, 0, 0, 0\)/.test(e.bg) && e.fg === "rgb(255, 255, 255)" && cr(e.bg, e.fg) >= 4.5 && parseFloat(e.bl) < 2), tag + "each block wholly in a colour, white text, readable: " + JSON.stringify(ev.map((e) => [e.cls.match(/sk-\w+/)[0], e.rid, e.bg])));
+      const byR = {}; live.forEach((e) => { (byR[e.rid] = byR[e.rid] || new Set()).add(e.bg); });
+      check(Object.values(byR).every((x) => x.size === 1) && new Set(live.map((e) => e.bg)).size === Object.keys(byR).length && Object.keys(byR).length >= 2, tag + "one colour per specialist, whatever the status; different specialists, different colours: " + JSON.stringify(Object.entries(byR).map(([k, v]) => [k.slice(0, 4), [...v]])));
+      check(dead.length >= 1 && dead.every((e) => e.bg === "rgb(0, 0, 0)"), tag + "cancelled: black: " + JSON.stringify(dead.map((e) => e.bg)));
       // patients: one row
       await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(900);
       const r = await p.evaluate(() => { const pr = document.querySelector("#main .prow"); if (!pr) return null; const k = [...pr.children].map((b) => { const q = b.getBoundingClientRect(); return { t: b.dataset.act + ":" + (b.dataset.id || ""), top: Math.round(q.top), h: q.height }; });

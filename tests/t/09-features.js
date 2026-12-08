@@ -11,7 +11,7 @@ module.exports = async () => {
     await p.waitForTimeout(900);
     check(s.db.appts.length === 1 && s.db.appts[0].status === "cancel", "booking kept as cancelled, not deleted");
     const bg = await p.$eval("#cal .ev.cancel", (e) => getComputedStyle(e).backgroundColor);
-    check(bg !== "rgb(0, 0, 0)" && await p.evaluate(() => { const e = document.querySelector("#cal .ev.cancel"); return !!e && /Ləğv|Отмена/.test(e.textContent) && getComputedStyle(e).backgroundColor === "rgb(154, 59, 48)"; }), "a cancelled block says «Ləğv», wholly red (08.12, owner: solid status colours; no longer black, «Ləğv»): " + bg);
+    check(bg === "rgb(0, 0, 0)" && await p.evaluate(() => { const e = document.querySelector("#cal .ev.cancel"); return !!e && /Ləğv|Отмена/.test(e.textContent) && getComputedStyle(e).backgroundColor === "rgb(0, 0, 0)"; }), "a cancelled block says «Ləğv», black (08.12 21:29, owner: «отмененные клиенты черный цвет»; «Ləğv»): " + bg);
     // another patient can take that time
     await p.click("#fab"); await p.waitForSelector("#f-reader");
     await p.selectOption("#f-reader", R1);
