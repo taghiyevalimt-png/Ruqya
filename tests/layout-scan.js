@@ -3,6 +3,7 @@
 // overlap. Used by tests/t/99-1204-layout-scan.js; run alone: node tests/layout-scan.js
 const { open, seed, uuid, bakuToday, OWNER, AGENT, R1, R2 } = require("./lib");
 const PROBE = () => {
+  document.documentElement.classList.add("tzoff");   // 08.12: the invisible tap zones (::after) are not text overflow
   const out = [], seen = new Set();
   const vis = (e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 2 && r.height > 2 && cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05 && r.bottom > 0 && r.top < innerHeight; };
   const name = (e) => (e.getAttribute("data-act") || e.tagName.toLowerCase()) + (e.dataset.id ? "#" + e.dataset.id : "") + "«" + (e.textContent || e.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 24) + "»";

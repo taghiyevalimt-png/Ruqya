@@ -11,7 +11,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     await p.click('#tabs [data-tab="day"]'); await p.click('[data-act="view"][data-id="list"]'); await p.waitForTimeout(400);
     const geo = () => p.evaluate(() => {
-      const bar = document.getElementById("spbar"), fab = document.getElementById("fab"), main = document.getElementById("main");
+      document.documentElement.classList.add("tzoff"); const bar = document.getElementById("spbar"), fab = document.getElementById("fab"), main = document.getElementById("main");
       if (!bar || bar.hidden) return null;
       const br = bar.getBoundingClientRect(), fr = fab.getBoundingClientRect(), mr = main.getBoundingClientRect();
       const btn = [...bar.querySelectorAll("button:not(.freec)")]   /* 24.11: 🟢 «Kim boşdur» at the end */.map((b) => ({ t: b.textContent.trim(), on: b.getAttribute("aria-pressed"), x: Math.round(b.getBoundingClientRect().left + bar.scrollLeft), h: Math.round(b.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(b).fontSize) }));
@@ -23,7 +23,7 @@ module.exports = async () => {
     check(g0.topNames === 0, "no specialists' names over the list any more: " + g0.topNames);
     // 08.12 (new look): the + stands bottom-right above the bar, not over it
     check(g0.fabBottom <= g0.top + 1 && g0.top >= g0.mainBottom - 1, "the bar is at the bottom, the + above it: " + JSON.stringify({ top: g0.top, bottom: g0.bottom, fab: g0.fabBottom, main: g0.mainBottom }));
-    check(g0.h <= 48 && !g0.wraps, "one small row (height " + g0.h + " px)");
+    check(g0.h <= 56 && !g0.wraps && g0.btn.every((b) => b.h >= 44), "one row, buttons 44 px tall for the finger (08.12) (height " + g0.h + " px)");
     check(g0.btn.every((b) => b.fs >= 14 && b.fs <= 15), "letters 14 px (08.12: nothing smaller): " + g0.btn.map((b) => b.fs).join(","));
     check(g0.btn[0].t === "Hamısı" && g0.btn[0].on === "true", "«Hamısı» first and pressed while everyone is shown: " + JSON.stringify(g0.btn[0]));
     check(g0.btn.length === 12, "Hamısı + 11 specialists: " + g0.btn.length);
