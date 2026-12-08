@@ -3,12 +3,12 @@
 // that name) — as seeing the sessions. Checked through what the Android check (ruqya_notify_poll) and Web Push
 // (ruqya_notify_due) would send; rollback.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, U, R } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, U, R, upTo } = require("../dbcopy"), { check } = require("../lib");
 const SQL = (f) => fs.readFileSync(path.join(__dirname, "..", "..", "sql", f), "utf8");
 module.exports = async () => {
   const pg = await start(54399); let c;
   try {
-    c = await build(pg, "ntfrole");
+    c = await build(pg, "ntfrole", { after: upTo("2026-12-report-no-kassa.sql") });   /* 08.12: the copy before the notifications were dropped */
     await c.query(SQL(process.env.RED ? "rollback-2026-11-notify-role.sql" : "2026-11-notify-role.sql"));   // RED=1: before the fix
     const bd = "(now() at time zone 'Asia/Baku')::date";
     await c.query("insert into private.notify_cfg (cron_secret, vapid_public, vapid_private) values ('s3cret', 'BPUB', 'PRIV') on conflict do nothing");

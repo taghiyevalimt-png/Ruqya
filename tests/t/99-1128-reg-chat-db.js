@@ -2,11 +2,11 @@
 // role, then the rollback. 29.11 (sql/2026-11-drop-chat.sql): «Mesajlar» (the chat of 28.11) is removed from the
 // database — the table, its helpers and the setting are gone; its rollback brings the empty table back.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, as, U, upTo } = require("../dbcopy"), { check } = require("../lib");
 module.exports = async () => {
   const pg = await start(54385); let c;
   try {
-    c = await build(pg, "regchat");
+    c = await build(pg, "regchat", { after: upTo("2026-12-report-no-kassa.sql") });   /* 08.12: the copy before the notifications were dropped */
     // ---------- registrations ----------
     const insR = (ph) => "insert into public.registrations (phone) values ('" + ph + "') returning created_by::text, pkey";
     let r = await as(c, "agentA", insR("050 123 45 67"));

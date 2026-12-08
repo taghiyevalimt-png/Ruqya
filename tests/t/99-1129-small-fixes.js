@@ -1,45 +1,18 @@
-// 29.11 check of the app (owner: «каждую мелочь проверь»):
-//  1. Ayarlar → «Bildirişlər» was not remembered after a restart (the saved section was not on the allowed list);
-//  2. the notification window closes with Escape on a computer (as «Sonra»);
-//  3. Android: a device token the server no longer knows (phone off for 60 days, another account) is replaced —
-//     before, the phone stayed registered with a dead token for ever and got no notices;
-//  (29.11 later: «Mesajlar» removed — #msg is just ignored now)
-const { open, check, OWNER, SPEC, seed } = require("../lib");
+// 29.11 check of the app (owner: «каждую мелочь проверь»). Since 08.12 the notification parts are gone with the
+// notifications (99-1208-no-notify.js); what stays: Ayarlar remembers its section after a restart, and an old #msg link
+// (from the removed «Mesajlar») opens the calendar.
+const { open, check, OWNER, seed } = require("../lib");
 module.exports = async () => {
-  {
-    const db0 = seed(); db0.notify = { prefs: { [OWNER]: { remind_min: null, on_new: false, report: true } }, subs: [], devices: [] };
-    const s = await open(OWNER, { db: db0, ntfAsk: true });
-    try {
-      const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2000);
-      if (await p.evaluate(() => Notification.permission) === "default") {
-        check(await p.locator("#ntfask").count() === 1, "the notification window is up");
-        await p.keyboard.press("Escape"); await p.waitForTimeout(200);
-        check(await p.locator("#ntfask").count() === 0, "Escape closes it");
-        check(await p.evaluate(() => localStorage.getItem("ruqya.ntfask")) >= "2026-11-29", "…and it waits till tomorrow");
-      }
-      await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(300);
-      await p.click('#top [data-act="set-sec"][data-id="notify"]'); await p.waitForTimeout(500);
-      await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
-      await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(500);
-      check(await p.getAttribute('#top [data-act="set-sec"][data-id="notify"]', "aria-pressed") === "true", "after a restart Ayarlar opens on «Bildirişlər» again");
-      // #msg (an old notice link) opens the app normally
-      await p.goto(p.url().replace(/#.*$/, "") + "#msg"); await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
-      check(await p.getAttribute('#tabs [data-tab="day"]', "aria-current") === "page" && await p.locator('#tabs [data-tab="msg"]').count() === 0, "an old #msg link: the calendar, no Mesajlar");
-      check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
-    } finally { await s.close(); }
-  }
-  {
-    const db = seed(); db.notify = { prefs: { [SPEC]: { remind_min: 15, on_new: false } }, subs: [], devices: [] };
-    const s = await open(SPEC, { db, init: [() => { if (!sessionStorage.getItem("once")) { sessionStorage.setItem("once", "1"); localStorage.setItem("ruqya.ntok", "dead0000-0000-4000-8000-000000000000"); } window.__cfg = []; window.RuqyaApp = { setWidgetData() {}, version: () => 5, setLook() {}, notifyConfig: (j) => window.__cfg.push(JSON.parse(j)), notifyTest() {} }; }, null] });
-    try {
-      const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
-      const cfg = await p.evaluate(() => window.__cfg), last = cfg[cfg.length - 1] || {};
-      check(last.on === true && last.token && last.token !== "dead0000-0000-4000-8000-000000000000" && db.notify.devices.some((x) => x.token === last.token && x.user === SPEC), "a dead token is replaced by a new one: " + JSON.stringify(cfg));
-      check(await p.evaluate(() => localStorage.getItem("ruqya.ntok")) === last.token, "…and kept");
-      // a live token stays as it is
-      await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
-      const cfg2 = await p.evaluate(() => window.__cfg);
-      check(cfg2[cfg2.length - 1].token === last.token && db.notify.devices.length === 1, "a live token is kept (no new device each start)");
-    } finally { await s.close(); }
-  }
+  const s = await open(OWNER, { db: seed() });
+  try {
+    const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2000);
+    await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(300);
+    await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(500);
+    await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
+    await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(500);
+    check(await p.getAttribute('#top [data-act="set-sec"][data-id="view"]', "aria-pressed") === "true", "after a restart Ayarlar opens on «Görünüş» again");
+    await p.goto(p.url().replace(/#.*$/, "") + "#msg"); await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
+    check(await p.getAttribute('#tabs [data-tab="day"]', "aria-current") === "page" && await p.locator('#tabs [data-tab="msg"]').count() === 0, "an old #msg link: the calendar, no Mesajlar");
+    check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
+  } finally { await s.close(); }
 };

@@ -5,16 +5,7 @@
     <!-- owner 18.11: «Kontaktlara əlavə et» — patients' names and numbers into the phone's contacts (asked on first use) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
-    <!-- 24.11 notifications (off until the specialist turns them on): show them, exact reminders, keep the check after a restart -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- 28.11 (owner): notices at once with the app closed — an open line to the server in a background service -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- 08.12.2026: notifications removed (owner) — no notification, alarm, start-up, background-service or battery permissions -->
 
     <application
         android:allowBackup="false"
@@ -92,24 +83,11 @@
                 android:resource="@xml/week_widget_info" />
         </receiver>
 
-        <!-- 24.11 notifications: the check every 15 minutes, the reminders' alarms, set up again after a restart -->
-        <service
-            android:name=".NotifyJob"
-            android:exported="false"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
-        <service
-            android:name=".LiveService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Instant delivery of the team's own messages and booking notices without Google push" />
-        </service>
+        <!-- 08.12: notifications removed — after the update, cancel what an older version had set up (once) -->
         <receiver
-            android:name=".NotifyAlarm"
+            android:name=".Cleanup"
             android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
@@ -122,8 +100,7 @@
                 <action android:name="az.ruqya.zapis.WIDGET_TEST" />
                 <action android:name="az.ruqya.zapis.WIDGET_BIND_TEST" />
                 <action android:name="az.ruqya.zapis.CONTACTS_TEST" />
-                <action android:name="az.ruqya.zapis.NOTIFY_TEST" />
-                <action android:name="az.ruqya.zapis.LIVE_TEST" />
+                <action android:name="az.ruqya.zapis.CLEANUP_TEST" />
             </intent-filter>
         </receiver>
     </application>

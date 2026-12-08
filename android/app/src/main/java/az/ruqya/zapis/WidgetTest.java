@@ -18,31 +18,34 @@ public class WidgetTest extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
         String a = intent.getAction();
-        if ("az.ruqya.zapis.NOTIFY_TEST".equals(a)) {
-            // 24.11 check: what the server's poll answers, applied without the network — news shown at once, a reminder's
-            // exact alarm («in_s» seconds from now, N minutes before), the 15-minute check kept; {"gone":true} stops it all
+        if ("az.ruqya.zapis.CLEANUP_TEST".equals(a)) {
+            // 08.12 check: a phone as an older version left it (the notification settings with a token, the server
+            // address, a «shown» list with a patient's name, a reminder's alarm, the three notification channels and a
+            // notice on screen) — then the cleaning the update runs; the result goes into files/cleanup_test.txt
+            String out;
             try {
-                org.json.JSONObject r = new org.json.JSONObject(new String(android.util.Base64.decode(intent.getStringExtra("b64"), android.util.Base64.DEFAULT), "UTF-8"));
-                org.json.JSONArray up = r.optJSONArray("upcoming");
-                if (up != null) for (int i = 0; i < up.length(); i++) { org.json.JSONObject x = up.getJSONObject(i); if (x.has("in_s")) x.put("at", System.currentTimeMillis() + x.getLong("in_s") * 1000L); }
-                if (!r.optBoolean("gone", false)) { Notify.prefs(ctx).edit().putString("token", "00000000-0000-4000-8000-000000000000").putString("url", "https://invalid.example").putString("key", "test-key-xx").apply(); Notify.schedule(ctx); }
-                // 30.11 check: «used_ago_s» = the app was last opened that many seconds ago (7 days without it stops the notices)
-                long ago = intent.getLongExtra("used_ago_s", -1);
-                if (ago >= 0) Notify.prefs(ctx).edit().putLong("used", System.currentTimeMillis() - ago * 1000L).apply();
-                Notify.apply(ctx, r);
+                android.app.NotificationManager nm = (android.app.NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                if (android.os.Build.VERSION.SDK_INT >= 26) for (String ch : new String[]{"seans", "sakit", "fon"})
+                    nm.createNotificationChannel(new android.app.NotificationChannel(ch, ch, android.app.NotificationManager.IMPORTANCE_LOW));
+                ctx.getSharedPreferences(Cleanup.PREFS, 0).edit().putString("token", "00000000-0000-4000-8000-000000000000")
+                        .putString("url", "https://invalid.example").putString("shown", "[\"nTest Pasiyent\"]").putString("alarms", "[\"r1\"]").commit();
+                android.app.AlarmManager am = (android.app.AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+                int fl = android.app.PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT >= 23 ? android.app.PendingIntent.FLAG_IMMUTABLE : 0);
+                Intent x = new Intent().setClassName(ctx, "az.ruqya.zapis.NotifyAlarm").setAction("az.ruqya.zapis.REMIND");
+                am.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 3600000L, android.app.PendingIntent.getBroadcast(ctx, "r1".hashCode(), x, fl));
+                ctx.getSharedPreferences(Cleanup.DONE, 0).edit().clear().commit();
+                int chBefore = android.os.Build.VERSION.SDK_INT >= 26 ? nm.getNotificationChannels().size() : -1;
+                Cleanup.once(ctx);
+                int fl2 = android.app.PendingIntent.FLAG_NO_CREATE | (android.os.Build.VERSION.SDK_INT >= 23 ? android.app.PendingIntent.FLAG_IMMUTABLE : 0);
+                boolean alarmLeft = android.app.PendingIntent.getBroadcast(ctx, "r1".hashCode(), x, fl2) != null;
+                int chAfter = android.os.Build.VERSION.SDK_INT >= 26 ? nm.getNotificationChannels().size() : -1;
+                java.util.Map<String, ?> left = ctx.getSharedPreferences(Cleanup.PREFS, 0).getAll();
+                boolean done = ctx.getSharedPreferences(Cleanup.DONE, 0).getBoolean("ntf", false);
+                out = "channels_before=" + chBefore + " channels_after=" + chAfter + " prefs_left=" + left.size() + " alarm_left=" + alarmLeft + " done=" + done;
             } catch (Throwable t) {
-                try { java.io.PrintWriter pw = new java.io.PrintWriter(new File(ctx.getFilesDir(), "notify_test.txt")); pw.println("error " + t); pw.close(); } catch (Exception ignored) { }
+                out = "error " + t;
             }
-            return;
-        }
-        if ("az.ruqya.zapis.LIVE_TEST".equals(a)) {
-            // 28.11 check: the open line (LiveService) — the token, the server (https://… and its key) and, for the
-            // stand-in server on the computer, a ws:// address; then the service starts as it does in the app
-            String tok = intent.getStringExtra("token"), url = intent.getStringExtra("url"), key = intent.getStringExtra("key"), live = intent.getStringExtra("live");
-            Notify.prefs(ctx).edit().putString("token", tok == null ? "" : tok).putString("url", url == null ? "" : url).putString("key", key == null ? "" : key)
-                    .putString("live_url", live == null ? "" : live).remove("live_ok").apply();
-            LiveService.stopIt(ctx);
-            LiveService.start(ctx);
+            try { java.io.PrintWriter pw = new java.io.PrintWriter(new File(ctx.getFilesDir(), "cleanup_test.txt")); pw.println(out); pw.close(); } catch (Exception ignored) { }
             return;
         }
         if ("az.ruqya.zapis.CONTACTS_TEST".equals(a)) {

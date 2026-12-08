@@ -4,7 +4,7 @@
 // «ntf:<token>», browsers get Web Push at once.
 // realtime.send and net.http_post are stood in for by logging copies (the database copy has neither).
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, as, U, upTo } = require("../dbcopy"), { check } = require("../lib");
 // like dbcopy's as(), but kept (the broadcasts are read afterwards)
 async function asKeep(c, who, sql) {
   await c.query("begin");
@@ -17,7 +17,7 @@ async function asKeep(c, who, sql) {
 module.exports = async () => {
   const pg = await start(54386); let c;
   try {
-    c = await build(pg, "instant");
+    c = await build(pg, "instant", { after: upTo("2026-12-report-no-kassa.sql") });   /* 08.12: the copy before the notifications were dropped */
     await c.query(`create schema if not exists realtime; create schema if not exists net;
       create table public.t_rt (topic text, ev text, payload jsonb, priv boolean); create table public.t_net (url text, headers jsonb);
       create or replace function realtime.send(payload jsonb, event text, topic text, private boolean default true) returns void language sql as $$ insert into public.t_rt values (topic, event, payload, private) $$;

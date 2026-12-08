@@ -3,20 +3,9 @@
 //      by the long «Kopyalandı ✓ — WhatsApp-a yapışdırın» label); the hint goes to the toast.
 //  (2) The toast is as wide as its text (it was capped at half the screen — left:50% without a width).
 //  (3) The every-minute notification job also runs for the evening report alone (it used to need reminders or alerts).
-const fs = require("fs"), path = require("path");
 const { open, check, OWNER, seed } = require("../lib");
 module.exports = async () => {
-  // (3) the latest schedule of «ruqya-notify» must wake up for every kind ruqya_notify_due sends
-  const dir = path.join(__dirname, "..", "..", "sql");
-  const files = fs.readdirSync(dir).filter((f) => /^2026-.*\.sql$/.test(f)).sort();
-  const job = files.filter((f) => /cron\.schedule\('ruqya-notify'/.test(fs.readFileSync(path.join(dir, f), "utf8"))).pop();
-  const due = files.filter((f) => /function public\.ruqya_notify_due/.test(fs.readFileSync(path.join(dir, f), "utf8"))).pop();
-  const jw = fs.readFileSync(path.join(dir, job), "utf8").match(/where p\.([^\n]*?)\)\s*\n/)[1];
-  const dw = fs.readFileSync(path.join(dir, due), "utf8").match(/prefs as \([\s\S]*?where \(([^)]*)\)/)[1];
-  const kinds = (s) => (s.match(/p\.(remind_min|on_new|report)/g) || []).map((x) => x.slice(2)).sort().join(",");
-  check(kinds("p." + jw) === kinds(dw), "job " + job + " wakes for [" + kinds("p." + jw) + "], " + due + " sends [" + kinds(dw) + "]");
-  check(fs.existsSync(path.join(dir, "rollback-" + job)), "rollback for " + job);
-
+  // (3) removed 08.12 with the notifications (sql/2026-12-drop-notify.sql)
   const s = await open(OWNER, { db: seed(), viewport: { width: 360, height: 780 } });
   try {
     const p = s.page; await s.context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: s.base });

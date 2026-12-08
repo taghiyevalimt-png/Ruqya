@@ -105,90 +105,23 @@ CQ=$(adb shell content query --uri content://com.android.contacts/data/phones --
   if [ "$C1" = "added=2 skipped=2" ] && [ "$C2" = "added=0 skipped=4" ] && echo "$CQ" | grep -q "display_name=Test Pasiyent Bir, data1=+994 55 111 22 33" && echo "$CQ" | grep -q "display_name=Test Iki, data1=0501112244" && ! echo "$CQ" | grep -q "Bir tekrar"; then echo "PASS: names and numbers in the phone's contacts, a number already there is not added twice"; else echo "FAIL"; fi
 } > "contacts-$API.txt"
 cat "contacts-$API.txt"
-# 24.11 (owner): notifications. The server's answer applied on the phone (no network): a notice for a new booking at once;
-# a reminder by an exact alarm 1 minute before a session 75 s away (= in 15 s); the 15-minute check is kept while
-# something is on; {"gone":true} (a token the server no longer knows) stops the check and the alarms.
-adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null || true
-NJ=$(printf '%s' '{"remind_min":1,"on_new":true,"news":[{"id":"n-1","text":"Sizə seans yazıldı: 25 noyabr, 14:00 — TEST YENI"}],"upcoming":[{"id":"u-1","in_s":75,"text":"1 dəqiqə sonra seans: 14:00 — TEST XATIRLAT"},{"id":"u-2","in_s":-30,"text":"OLD — must not show"}]}' | base64 -w0)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$NJ'" > /dev/null
+# 08.12 (owner): notifications removed. A phone as an older version left it (settings with a token and a patient's
+# name, a reminder's alarm, the three channels) is cleaned by the update's cleaning: nothing of it left, done once.
+adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.CLEANUP_TEST" > /dev/null
 sleep 4
-N1=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -E "TEST YENI|TEST XATIRLAT|must not show" | sort -u)
-A1=$(adb shell dumpsys alarm 2>/dev/null | tr -d '\r' | grep -c "$P" || true)
-# the job list: «JOB #u0a…/4711: … pkg/.NotifyJob» on Android 8+; Android 6 prints the component on its own
-JP="JOB #.*$P/.NotifyJob"; [ "$API" -lt 26 ] && JP="ComponentInfo{$P/$P.NotifyJob}"
-JD=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -i "notifyjob" | head -3)
-J1=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -c "$JP" || true)
-sleep 22
-N2=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -E "TEST YENI|TEST XATIRLAT|must not show" | sort -u)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)'" > /dev/null
-sleep 3
-J2=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -c "$JP" || true)
-NE=$(adb shell "run-as $P sh -c 'cat files/notify_test.txt 2>/dev/null'" | tr -d '\r')
-{ echo "notifications (API $API)"
-  echo "after 4 s:  $(echo "$N1" | grep -c 'TEST YENI') new, $(echo "$N1" | grep -c 'TEST XATIRLAT') reminder; alarms of the app: $A1; check scheduled: $J1"
-  echo "after 26 s: $(echo "$N2" | grep -c 'TEST YENI') new, $(echo "$N2" | grep -c 'TEST XATIRLAT') reminder, $(echo "$N2" | grep -c 'must not show') old"
-  echo "after gone: check scheduled: $J2 $NE"
-  echo "job lines: $JD"
-  if echo "$N1" | grep -q "TEST YENI" && ! echo "$N1" | grep -q "TEST XATIRLAT" && echo "$N2" | grep -q "TEST XATIRLAT" && ! echo "$N2" | grep -q "must not show" \
-     && [ "$J1" -ge 1 ] && [ "$J2" = "0" ] && [ -z "$NE" ]; then echo "PASS: a new booking at once, the reminder on time by its alarm, nothing for a past session; gone stops the check"; else echo "FAIL"; fi
-} > "notify-$API.txt"
-cat "notify-$API.txt"
-# 30.11: a phone left alone — the app not opened for 8 days (its page signs out only while it runs): the notices stop by
-# themselves (nothing shown, the check unscheduled, the token forgotten); opened again: counted from then.
-NI=$(printf '%s' '{"remind_min":1,"on_new":true,"news":[{"id":"n-idle","text":"TEST IDLE — must not show"}],"upcoming":[]}' | base64 -w0)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$NI' --el used_ago_s 691200" > /dev/null
-sleep 4
-NI1=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -c "TEST IDLE" || true)
-JI=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -c "$JP" || true)
-TI=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -c 'name="token"' || true)
-# the same with the app opened a minute ago: shown (the rule does not stop a phone in use)
-NU=$(printf '%s' '{"remind_min":1,"on_new":true,"news":[{"id":"n-used","text":"TEST USED"}],"upcoming":[]}' | base64 -w0)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$NU' --el used_ago_s 60" > /dev/null
-sleep 4
-NU1=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -c "TEST USED" || true)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)' --el used_ago_s 0" > /dev/null
-sleep 2
-{ echo "notifications after 8 days without opening the app (API $API)"
-  echo "idle: shown $NI1, check scheduled $JI, token kept $TI; in use: shown $NU1"
-  if [ "$NI1" = "0" ] && [ "$JI" = "0" ] && [ "$TI" = "0" ] && [ "$NU1" -ge 1 ]; then echo "PASS: 7 days without the app stop the notices on the phone itself; a phone in use still gets them"; else echo "FAIL"; fi
-} > "notify-idle-$API.txt"
-cat "notify-idle-$API.txt"
-# 28.11 (owner): notices at once with the app closed. LiveService keeps a WebSocket to the server and shows each broadcast
-# on the device's channel at once. (1) A stand-in server on this computer (android/test-live.py, reached from the
-# emulator as 10.0.2.2) answers the join and broadcasts a notice, the same one again (shown once) and a quiet one.
-# (2) The real Supabase Realtime: the service opens wss:// (TLS, host check) and its join on the public channel is accepted.
-[ "$API" -ge 23 ] && adb shell dumpsys deviceidle whitelist +$P > /dev/null 2>&1 || true   # as after «allow» in the battery question
-LT="e2000000-0000-4000-8000-00$(date +%s)"
-adb shell input keyevent KEYCODE_HOME > /dev/null 2>&1 || true   # the app off the screen (it shows messages itself while open)
-sleep 2
-python3 android/test-live.py 8765 live-server-$API.log 6 &
-LSP=$!
-sleep 1
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.LIVE_TEST --es token $LT --es url https://invalid.example --es key test-key-xx --es live 'ws://10.0.2.2:8765/realtime/v1/websocket?apikey=k&vsn=1.0.0'" > /dev/null
-sleep 16
-LD=$(adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r')
-LN=$(echo "$LD" | grep -c "TEST CANLI MESAJ" || true)
-LQ=$(echo "$LD" | grep -c "TEST SAKIT MESAJ" || true)
-LB=$(echo "$LD" | grep -c "TEST YENI SEANS" || true)
-LCH=$(echo "$LD" | grep -oE "channel=(sakit|fon|seans)" | sort | uniq -c | tr '\n' ' ')
-LS=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -o 'e1000000-0000-4000-8000-00000000000[12]' | sort | uniq -c | tr '\n' ' ')
-kill $LSP 2>/dev/null || true
-SBK=$(grep -o 'SB_KEY="[^"]*"' index.html | head -1 | cut -d'"' -f2)
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.LIVE_TEST --es token e3000000-0000-4000-8000-000000000000 --es url https://ldkhdeehrrajvgrtieal.supabase.co --es key $SBK" > /dev/null
-RK=""
-for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 3; RK=$(adb shell "run-as $P sh -c 'cat shared_prefs/ruqya.notify.xml 2>/dev/null'" | tr -d '\r' | grep -o 'name="live_ok"' || true); [ -n "$RK" ] && break; done
-adb shell "am broadcast -f 32 -n $P/.WidgetTest -a $P.NOTIFY_TEST --es b64 '$(printf '{"gone":true}' | base64 -w0)'" > /dev/null
-{ echo "instant notices (API $API)"
-  echo "stand-in server: $(tr '\n' '|' < live-server-$API.log)"
-  echo "shown: canli=$LN sakit=$LQ seans=$LB; channels: $LCH; marked once: $LS"
-  echo "real Supabase Realtime join: ${RK:-no}"
-  QOK=1; if [ "$API" -ge 26 ]; then echo "$LCH" | grep -q "channel=sakit" && echo "$LCH" | grep -q "channel=fon" || QOK=0; fi
-  if [ "$LN" -ge 1 ] && [ "$LQ" -ge 1 ] && [ "$LB" -ge 1 ] && [ "$QOK" = 1 ] && grep -q "join realtime:ntf:$LT private=False" live-server-$API.log && grep -q "^sent" live-server-$API.log \
-     && ! grep -q "UNMASKED" live-server-$API.log && echo "$LS" | grep -q "1 e1000000-0000-4000-8000-000000000001" && [ -n "$RK" ]; then
-    echo "PASS: a broadcast is shown at once with the app closed, once, the quiet one on the quiet channel, a permanent notice keeps the line; the real server accepts the join over TLS"
+CU=$(adb shell "run-as $P sh -c 'cat files/cleanup_test.txt 2>/dev/null'" | tr -d '\r')
+CF=$(adb shell "run-as $P sh -c 'ls shared_prefs 2>/dev/null'" | tr -d '\r' | tr '\n' ' ')
+CJ=$(adb shell dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -ci "notifyjob" || true)
+CP=$(adb shell dumpsys package $P 2>/dev/null | tr -d '\r' | grep -cE "POST_NOTIFICATIONS|FOREGROUND_SERVICE|RECEIVE_BOOT_COMPLETED|USE_EXACT_ALARM|WAKE_LOCK" || true)
+{ echo "notifications removed (API $API)"
+  echo "cleaning: $CU"
+  echo "settings files: $CF; old check jobs: $CJ; notification permissions asked: $CP"
+  CHOK=1; if [ "$API" -ge 26 ]; then echo "$CU" | grep -q "channels_after=0" || CHOK=0; fi
+  if echo "$CU" | grep -q "prefs_left=0 alarm_left=false done=true" && [ "$CHOK" = 1 ] && ! echo "$CF" | grep -q "ruqya.notify.xml" && [ "$CJ" = "0" ] && [ "$CP" = "0" ]; then
+    echo "PASS: the old settings (token, names), the alarm and the channels are gone; no notification permission is asked"
   else echo "FAIL"; fi
-} > "live-$API.txt"
-cat "live-$API.txt"
+} > "cleanup-$API.txt"
+cat "cleanup-$API.txt"
 # 24.11 (owner, evening): two looks — night (#303147, default) and sand (#CEBBA0), chosen in the app (Ayarlar →
 # Görünüş → Vidcetin rəngi) and sent as "t". "sand" draws sand; "night", an old "dark", or nothing draws night.
 JL=$(sed 's/"u":/"t":"sand","u":/' android/test-widget.json | base64 -w0)

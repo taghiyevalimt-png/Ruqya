@@ -2,7 +2,7 @@
 //  (4) Statistika: ↑↓ % against the period before (last week ↔ the week before; this week ↔ the same days of last week).
 //  (3) new and returning patients among the period's sessions.
 //  (2) «⬇ PDF» (admins): the period's report as a real PDF (pages drawn with the app's fonts), downloadable.
-//  (1) «Axşam hesabatı (22:00)» in Bildirişlər for admins (also without a column of their own); agents cannot.
+//  (1) «Axşam hesabatı (22:00)» — removed 08.12 with the notifications.
 const { open, check, OWNER, AGENT, seed, R1, R2, bakuToday, uuid } = require("../lib");
 const fakePush = () => { const fake = { endpoint: "https://push.example/rep", toJSON() { return { endpoint: this.endpoint, keys: { p256dh: "B" + "A".repeat(86), auth: "AAAAAAAAAAAAAAAAAAAAAA" } }; }, unsubscribe() { window.__sub = null; return Promise.resolve(true); } };
   window.__sub = null; if (window.PushManager) { PushManager.prototype.subscribe = function () { window.__sub = fake; return Promise.resolve(fake); }; PushManager.prototype.getSubscription = function () { return Promise.resolve(window.__sub); }; } };
@@ -47,14 +47,7 @@ module.exports = async () => {
     check(pdf.xref && +pdf.xref[1] === pdf.xrefAt, "the cross-reference offset is right");
     check(pdf.name === "Merkez-statistika-" + t + ".pdf", "named like the Excel file (owner 25.11: the PDF is the Excel file on paper): " + pdf.name);
     await p.click('[data-act="close"]'); await p.waitForTimeout(300);
-    // evening report
-    await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="notify"]'); await p.waitForTimeout(800);
-    check(await p.isVisible('[data-act="ntf-rep"][data-id="2"]') && !(await p.$('[data-act="ntf-rem"]')), "the admin without a column: only the evening report");
-    check(await p.getAttribute('[data-act="ntf-rep"][data-id="0"]', "aria-pressed") === "true", "off by default");
-    await p.click('[data-act="ntf-rep"][data-id="2"]'); await p.waitForTimeout(1500);
-    const N = s.db.notify || {};
-    check(N.prefs && N.prefs[OWNER] && N.prefs[OWNER].report === true && N.subs.some((x) => x.user === OWNER), "saved and this browser subscribed: " + JSON.stringify(N.prefs));
-    check(await p.getAttribute('[data-act="ntf-rep"][data-id="2"]', "aria-pressed") === "true", "shown on");
+    // (the evening report: removed 08.12 with the notifications)
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
   // an agent: no PDF, no report
@@ -64,6 +57,6 @@ module.exports = async () => {
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(500);
     check(!(await p.$('[data-act="pdf"]')), "an agent has no PDF button");
     await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(300);
-    check(!(await p.$('#top [data-act="set-sec"][data-id="notify"]')), "an agent has no Bildirişlər (29.11: no message notices any more)");
+    check(!(await p.$('#top [data-act="set-sec"][data-id="notify"]')), "no Bildirişlər (08.12: no notifications at all)");
   } finally { await a.close(); }
 };

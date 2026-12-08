@@ -57,21 +57,10 @@ public class MainActivity extends Activity {
 
     private WebView web;
 
-    /** 28.11: the line must live with the screen off — ask once to leave «Mərkəz» out of battery saving */
-    void askBattery() {
-        if (Build.VERSION.SDK_INT < 23) return;
-        android.content.SharedPreferences p = Notify.prefs(this);
-        if (p.getBoolean("asked_battery", false)) return;
-        try {
-            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
-            if (pm == null || pm.isIgnoringBatteryOptimizations(getPackageName())) return;
-            p.edit().putBoolean("asked_battery", true).apply();
-            startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
-        } catch (Exception ignored) { }
-    }
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Cleanup.once(this);   // 08.12: notifications removed — clean what an earlier version set up (once)
         web = new WebView(this);
         applyLook();   // no flash before the page paints: the colour of the chosen look
         setContentView(web);
@@ -163,7 +152,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        Notify.used(this);   // 30.11: opening the app is use — the notices stop by themselves after 7 days without it
     }
 
     @Override
@@ -210,7 +198,6 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
-        if (code == 31) askBattery();   // after «allow notifications»: keep the line alive with the screen off
         if (code != CONTACTS_REQ) return;
         boolean ok = res.length > 0;
         for (int r : res) ok = ok && r == android.content.pm.PackageManager.PERMISSION_GRANTED;
@@ -291,23 +278,6 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return false;
             }
-        }
-
-        /** 24.11 notifications: start or stop the check (see Notify); asks Android 13+ for permission to show them */
-        @JavascriptInterface
-        public void notifyConfig(final String json) {
-            Notify.config(MainActivity.this, json);
-            if (json != null && json.contains("\"on\":true") && Build.VERSION.SDK_INT >= 33
-                    && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 31); } });
-            } else if (json != null && json.contains("\"on\":true")) {
-                runOnUiThread(new Runnable() { public void run() { askBattery(); } });
-            }
-        }
-
-        @JavascriptInterface
-        public void notifyTest(String text) {
-            Notify.show(MainActivity.this, 1, text == null || text.isEmpty() ? "✓" : text);
         }
 
         @JavascriptInterface

@@ -2,12 +2,12 @@
 // «satış N ədəd — M ₼» — now it has only «yazıldı, seans, ləğv»; product sales on the day change nothing; the product
 // tables are untouched; the report text stays closed to everybody; the rollback brings the old text back.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, U, R } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, U, R, upTo } = require("../dbcopy"), { check } = require("../lib");
 const SQL = (f) => fs.readFileSync(path.join(__dirname, "..", "..", "sql", f), "utf8");
 module.exports = async () => {
   const pg = await start(54397); let c;
   try {
-    c = await build(pg, "repnok");
+    c = await build(pg, "repnok", { after: upTo("2026-12-report-no-kassa.sql") });   /* 08.12: the copy before the notifications were dropped */
     await c.query(SQL("2026-11-report-hidden.sql"));
     if (!process.env.RED) await c.query(SQL("2026-12-report-no-kassa.sql"));
     const bd = "(now() at time zone 'Asia/Baku')::date";

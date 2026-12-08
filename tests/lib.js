@@ -223,24 +223,11 @@ async function attach(context, db, ctl) {
         hit.forEach((r) => Object.assign(r, { name: "Anonim", phone: "", note: "" }));
         return send(route, 200, hit.length);
       }
-      // 24.11 notifications (sql/2026-11-notify.sql): settings per user, browser subscriptions, Android device tokens
-      if (/^ruqya_(notify|push)_/.test(fn) && ctl.noNotify) return send(route, 404, { code: "PGRST202", message: "Could not find the function public." + fn });
-      if (/^ruqya_(notify|push)_/.test(fn)) {
-        const N = (db.notify = db.notify || { prefs: {}, subs: [], devices: [] }), me = N.prefs[uid] || { remind_min: null, on_new: false };
-        const staffMe = (db.staff || []).find((x) => x.id === uid), nm = staffMe && staffMe.role !== "agent" ? String(staffMe.name || "").trim().toLowerCase() : "";
-        if (fn === "ruqya_notify_quiet") { if (["new", "rep"].indexOf(a.p_kind) < 0) return send(route, 400, { code: "22023", message: "kind" }); N.prefs[uid] = Object.assign({ remind_min: null, on_new: false }, me, { ["quiet_" + a.p_kind]: !!a.p_quiet }); return send(route, 200, null); }
-        if (fn === "ruqya_notify_get") return send(route, 200, { quiet_new: !!me.quiet_new, quiet_rep: !!me.quiet_rep, remind_min: me.remind_min, on_new: me.on_new, linked: !!nm && db.readers.some((r) => String(r.name).trim().toLowerCase() === nm), vapid: "BPmockVapidKey_" + "A".repeat(72), subs: N.subs.filter((x) => x.user === uid).length, report: !!me.report, admin: uid === OWNER || !!(staffMe && staffMe.role === "admin") });
-        if (fn === "ruqya_notify_set") { N.prefs[uid] = Object.assign({}, me, { remind_min: a.p_remind, on_new: !!a.p_new, lang: a.p_lang, report: !!me.report }); return send(route, 200, null); }
-        if (fn === "ruqya_notify_report") { if (!(uid === OWNER || (staffMe && staffMe.role === "admin"))) return send(route, 403, { code: "42501", message: "Yalniz admin" }); N.prefs[uid] = Object.assign({}, me, { report: !!a.p_on, lang: a.p_lang }); return send(route, 200, null); }
-        if (fn === "ruqya_push_sub") { N.subs = N.subs.filter((x) => x.endpoint !== a.p_endpoint).concat({ user: uid, endpoint: a.p_endpoint, p256dh: a.p_p256dh, auth: a.p_auth }); return send(route, 200, null); }
-        if (fn === "ruqya_push_unsub") { N.subs = N.subs.filter((x) => x.endpoint !== a.p_endpoint); return send(route, 200, null); }
-        if (fn === "ruqya_notify_device") { const t = "d0000000-0000-4000-8000-" + String(N.devices.length + 1).padStart(12, "0"); N.devices.push({ token: t, user: uid }); return send(route, 200, t); }
-      }
+      // 08.12: notifications removed (sql/2026-12-drop-notify.sql) — the functions are gone, as on the live server
+      if (/^ruqya_(notify|push)_/.test(fn)) return send(route, 404, { code: "PGRST202", message: "Could not find the function public." + fn });
       return send(route, 200, null);
     }
     const t = p.replace("/rest/v1/", "");
-    // 29.11: one's own device tokens (RLS notify_devices_own), kept with the notification fakes
-    if (t === "notify_devices" && m === "GET") { const N = (db.notify = db.notify || { prefs: {}, subs: [], devices: [] }); return send(route, 200, N.devices.filter((x) => x.user === uid && parseFilters(url).every((f) => test({ token: x.token }, f))).map((x) => ({ token: x.token }))); }
     if (!db[t]) return send(route, 404, { code: "42P01", message: "relation does not exist" });
     if (ctl.expired) return send(route, 401, { code: "PGRST301", message: "JWT expired" });
     if (ctl.failWrite && m !== "GET" && m !== "HEAD") { const f = ctl.failWrite; ctl.failWrite = null; return f === "net" ? route.abort("connectionreset") : send(route, f.status, f.body); }
@@ -319,7 +306,6 @@ async function open(who = OWNER, opt = {}) {
     await context.addInitScript(([k, v, lang]) => { try { if (location.protocol !== "http:") return; } catch (e) { return; } if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, v); if (lang) localStorage.setItem("ruqya.lang", lang); sessionStorage.setItem("seeded", "1"); } }, [tokenKey, JSON.stringify(s), opt.lang || ""]);
   }
   // 28.11: the start-up window asking for notification permission is put off, unless a test wants it
-  if (!opt.ntfAsk) await context.addInitScript(() => { try { localStorage.setItem("ruqya.ntfask", "9999-12-31"); } catch (e) {} });   // «not before» that day
   if (opt.init) await context.addInitScript(opt.init[0], opt.init[1]);
   if (opt.clock) {
     // the app corrects its clock by the server's Date header: answer without one so the fake time stands

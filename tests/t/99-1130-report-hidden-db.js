@@ -4,12 +4,12 @@
 //  2) the VIP mark counts a cancelled booking marked «Satış edildi» (follow = 3) as a visit, like the patient's card;
 //  rights unchanged; the rollback brings back the old texts.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U, R } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, as, U, R, upTo } = require("../dbcopy"), { check } = require("../lib");
 const SQL = (f) => fs.readFileSync(path.join(__dirname, "..", "..", "sql", f), "utf8");
 module.exports = async () => {
   const pg = await start(54396); let c;
   try {
-    c = await build(pg, "rephid");
+    c = await build(pg, "rephid", { after: upTo("2026-12-report-no-kassa.sql") });   /* 08.12: the copy before the notifications were dropped */
     await c.query(SQL(process.env.RED ? "rollback-2026-11-report-hidden.sql" : "2026-11-report-hidden.sql"));   // RED=1: the code before the fix (the copy carries the fix)
     const bd = "(now() at time zone 'Asia/Baku')::date";
     await c.query("set session_replication_role = replica");

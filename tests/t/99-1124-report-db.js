@@ -4,11 +4,11 @@
 //  sent once at 22:00 (Web Push via ruqya_notify_due), not at 21:59; the Android poll gets it once too and keeps
 //  polling when only the report is on; ruqya_notify_get tells «admin» and «report»; the rollback restores it all.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U, R } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, as, U, R, upTo } = require("../dbcopy"), { check } = require("../lib");
 module.exports = async () => {
   const pg = await start(54394); let c;
   try {
-    c = await build(pg, "report");
+    c = await build(pg, "report", { after: upTo("2026-12-reader-name.sql") });   /* 08.12: the copy before the report lost its product part and the notifications were dropped */
     const clock = (hm) => c.query(`create or replace function private.ruqya_now() returns timestamptz language sql stable set search_path to '' as $$ select ((now() at time zone 'Asia/Baku')::date + time '${hm}') at time zone 'Asia/Baku' $$`);
     const commit = async (who, sql, params) => { await c.query("begin"); try { await c.query("set local role authenticated");
       await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: U[who], role: "authenticated" })]); const r = await c.query(sql, params); await c.query("commit"); return { ok: true, rows: r.rows }; }

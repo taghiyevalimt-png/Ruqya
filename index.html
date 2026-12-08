@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-Hy/KCQ2UqTMoAIX4mkPqoQZg1G0rfffC43qwPEaHxAg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hnJVBzNpHRjIoCba7sjvFiCWpL5qjY2CqFfnkHJLOHk=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-Xk9PiVQoZytqyTEe8b3YWOcb0Tkig11mRbqaan+/6xQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -310,11 +310,6 @@ main.gridmode>.note,main.gridmode>.empty,main.gridmode>.sumline{margin:4px 16px 
 .axis{position:sticky;left:0;z-index:3;width:54px;flex:none;background:var(--surface)}
 .axis span{position:absolute;right:5px;font-size:10.5px;color:var(--muted);transform:translateY(-50%);font-variant-numeric:tabular-nums}
 .axis span.hh{font-size:9px;opacity:.55}
-#ntfask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
-#ntfask .nabox{width:100%;max-width:420px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-#ntfask p{margin:0 0 14px;font-size:15px;line-height:1.45}#ntfask p b{display:block;font-size:17px;margin-bottom:6px}
-#ntfask .row{display:flex;gap:8px}#ntfask .row button{flex:1;margin:0}
-.seg.ntf3 button{font-size:13px}.ntfq{display:inline-flex;align-items:center;gap:5px}.ntfq svg{flex:none}
 .svt{font-weight:600}
 .col{flex:1 0 56px;width:56px;position:relative;border-left:1px solid var(--line);cursor:pointer;
   background-image:linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 100%),
@@ -2505,7 +2500,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208054828";
+var APP_VERSION="20261208062325";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2636,7 +2631,7 @@ function fail(id,msg){var e=byId(id);if(e){e.textContent=msg;e.hidden=false}}
 var today=bk().d;
 var ui={tab:"day",date:today,sel:[],q:"",view:"grid",regMine:false,stOff:0,stMOff:0,stDOff:0,stAOff:0,stSec:"cweek",stPer:"cweek",stTOff:0};
 ui.pf=pfRead();ui.psec="all";try{var ps0=localStorage.getItem("ruqya.psec");if(/^(cancel|conf|lost|mine|nophone)$/.test(ps0||""))ui.psec=ps0}catch(e){}
-ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|notify|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
+ui.setSec="spec";try{var se0=localStorage.getItem("ruqya.setsec");if(/^(spec|breaks|staff|view|acc)$/.test(se0||""))ui.setSec=se0}catch(e){}
 try{var ss0=localStorage.getItem("ruqya.stsec");if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(ss0||""))ui.stSec=ss0;var sp0=localStorage.getItem("ruqya.stper");if(/^(today|week|month|cweek|cmonth)$/.test(sp0||""))ui.stPer=sp0}catch(e){}
 try{var pv=localStorage.getItem("ruqya.view");if(pv==="list"||pv==="grid")ui.view=pv}catch(e){}
 /* Specialists picked at the top of the calendar (none picked = all); several can be picked, kept on this phone. */
@@ -3450,9 +3445,7 @@ function apkGate(){
 setTimeout(apkGate,0);
 /* the Android window (status bar, the colour behind the page at start) follows the chosen look */
 try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(e){}
-/* notices on the Android app: a phone that turned them on before re-arms its check at every start (it stops by itself when they are off);
-   30.11: only while a session is kept — a signed-out phone shows no patient names */
-try{var ntk=localStorage.getItem("ruqya.ntok");if(ntk&&localStorage.getItem(SB_TOKEN)&&NATIVE&&typeof NATIVE.notifyConfig==="function")NATIVE.notifyConfig(JSON.stringify({on:true,token:ntk,url:SB_URL,key:SB_KEY}))}catch(e){}
+ntfGone();   /* 08.12: notifications removed — clean what an earlier version set up on this device */
 function widgetSoon(){if(!NATIVE)return;clearTimeout(wTimer);wTimer=setTimeout(pushWidget,1500)}
 function pushWidget(){
   if(!NATIVE)return;
@@ -3749,7 +3742,6 @@ function idleOut(){
   dropCache();dropDraft();
   if(sb){try{sb.auth.signOut({scope:"local"}).then(null,function(){})}catch(e){}}
   idled=true;clearTimeout(msgTimer);
-  ntfOff();   /* 30.11: a lost phone stops showing patients in its notices too (they come back by themselves at the next sign-in) */
   if(auth.user)signedOut();
   auth.msg=IDLE_12H?L("12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun."):L("7 gün istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.");render();
   return true;
@@ -3762,16 +3754,14 @@ window.addEventListener("storage",function(e){
 /* Everything that must happen on sign-out, with or without internet. */
 function signedOut(){
   if(!idled)keepTyping();   /* 25.11: the sign-in ran out with a booking form open: its typing is kept (it was lost) */
-  /* 30.11: every sign-out (also the automatic ones: 7 days unused, the sign-in could not be renewed) stops this device's
-     notices — «Çıxış» did, the others left the Android check running; ntfAuto turns them on again after signing in */
-  ntfOff();marks={};marksT=0;
-  dropCache();tabForget();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;regT=0;ntfAutoDone=false;
+  marks={};marksT=0;
+  dropCache();tabForget();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;regT=0;
   wLast="";if(NATIVE){try{NATIVE.setWidgetData('{"out":1,"l":"'+LANG+'"}');wLast='{"out":1,"l":"'+LANG+'"}'}catch(e){}}
   stopSync();hideSheet();auth.msg="";byId("main").innerHTML="";byId("top").innerHTML="";render();
 }
 function stopSync(){
   if(rt&&sb){try{sb.removeChannel(rt)}catch(e){}rt=null}
-  state=blank();tabForget();regT=0;regWant="";ntfAutoDone=false;lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;rfRun=null;rfNext=null;oxRows=null;oxFrom="";oxAt=0;oxFail=false;cxLim=300;pLinks=null;pLinksAt=0;   /* 03.12: one account's data does not serve the next */
+  state=blank();tabForget();regT=0;regWant="";lastFull=0;maxUpd=0;secWarn="";secDone=false;auth.loaded=false;auth.fixed=false;auth.asked=false;auth.filterInit=false;ui.sel=[];saveSel();seq++;rfRun=null;rfNext=null;oxRows=null;oxFrom="";oxAt=0;oxFail=false;cxLim=300;pLinks=null;pLinksAt=0;   /* 03.12: one account's data does not serve the next */
 }
 
 function reader(id){for(var i=0;i<state.readers.length;i++)if(state.readers[i].id===id)return state.readers[i];return null}
@@ -4004,7 +3994,7 @@ var dayPreOn=false,dayDir=1;
 function idleDo(fn,t){if(window.requestIdleCallback)return window.requestIdleCallback(fn,{timeout:t});return setTimeout(function(){fn({didTimeout:true,timeRemaining:function(){return 0}})},60)}
 function dayPreSoon(){if(dayPreOn)return;dayPreOn=true;setTimeout(function(){idleDo(dayPreOne,1500)},150)}
 function dayPreOne(dl){dayPreOn=false;
-  if(ui.tab!=="day"||!auth.user||!auth.loaded||sheet||lp||document.hidden||byId("ntfask")||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+  if(ui.tab!=="day"||!auth.user||!auth.loaded||sheet||lp||document.hidden||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
   /* a finger is on the screen, or a day is still sliding: a moment later (taking the calendar out for a moment
      would stop its slide) */
   var cal9=byId("cal");if(Date.now()-touchAt<200||sw&&sw.mode||cal9&&/\b(pg|pgout|pgback|inR|inL)\b/.test(cal9.className)){dayPreSoon();return}
@@ -4028,7 +4018,7 @@ var dayPreBusy=false,dayNoCheck=false,slideIn=0,slideT=null;
 var preDone={},preOn=false;
 function prerenderSoon(ms){if(preOn)return;preOn=true;setTimeout(function(){idleDo(prerenderOne,6000)},ms||3000)}
 function prerenderOne(){preOn=false;
-  if(!auth.user||!auth.loaded||auth.provisional||pendingMe()||sheet||lp||document.hidden||Date.now()-touchAt<3000||byId("ntfask")||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){prerenderSoon(3000);return}
+  if(!auth.user||!auth.loaded||auth.provisional||pendingMe()||sheet||lp||document.hidden||Date.now()-touchAt<3000||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){prerenderSoon(3000);return}
   var vis=[].filter.call(document.querySelectorAll("#tabs button"),function(b){return !b.hidden}).map(function(b){return b.dataset.tab});
   var t=vis.filter(function(x){return x!=="day"&&x!==ui.tab&&!tabKeep[x]&&!preDone[x]})[0];if(!t)return;
   preDone[t]=1;var cur=ui.tab;
@@ -4064,7 +4054,7 @@ function renderScreen(){
     for(var i=0;i<tb0.length;i++){var on=tb0[i]===mid;if(tb0[i].classList.contains("fabgap")!==on)tb0[i].classList.toggle("fabgap",on)}})();
   spBar(!byId("fab").hidden&&(ui.view!=="grid"||ui.sel.length>0));
   if(gate||ui.tab==="patients"||ui.tab==="reg")main.classList.remove("gridmode");
-  if(!gate&&auth.loaded){setTimeout(regLoad,0);if(!ntf.loaded&&!ntf.loading&&!ntf.err&&!pendingMe())setTimeout(ntfLoad,0)}
+  if(!gate&&auth.loaded)setTimeout(regLoad,0)
   if(gate){
     if(byId("l-mail")&&auth.ready&&sb){var le=byId("l-err");le.textContent=auth.msg;le.hidden=!auth.msg;return}
     top.innerHTML='<div class="brand"><picture><source srcset="logo-hq.webp" type="image/webp"><img src="logo-hq.png" width="112" height="112" alt=""></picture><h1>Mərkəz</h1></div>';
@@ -5758,125 +5748,20 @@ function regStats(r,per){
       '</tbody><tfoot><tr><td>'+L("Cəmi")+'</td><td class="num">'+T+'</td></tr></tfoot></table></div></div>'}
   return h}
 
-/* a device whose person asked for notices registers by itself at the start (a browser only when it already allowed
-   notices; asking needs a tap — the «Bildirişləri aç» window) */
-var ntfAutoDone=false;
-function ntfAuto(){
-  if(ntfAutoDone||!ntf.loaded||ntf.missing||!(ntf.nw||ntf.rem||ntf.rep)||!auth.user||pendingMe())return;ntfAutoDone=true;
-  var k=ntfKind();
-  if(k==="app"||(k==="web"&&ntfPerm()==="granted"&&ntf.vapid))ntfDevice(true).then(null,function(){});
-  else ntfAsk()}
-/* 28.11 (owner): «по дефолту у всех должны быть включены уведомления». A browser / the iPhone app may ask only after a
-   tap, so a small window asks at the start (over the page: it never moves the calendar) until the person allows or
-   says «Sonra» (asked again the next day). On iPhone in Safari it says how to add the app to the home screen. */
-function ntfAsk(){var k=ntfKind(),el=byId("ntfask"),day="";try{day=localStorage.getItem("ruqya.ntfask")||""}catch(e){}
-  var want=ntf.loaded&&!ntf.missing&&(ntf.nw||ntf.rem||ntf.rep)&&auth.user&&!pendingMe()&&!(day>=today)&&
-    ((k==="web"&&ntfPerm()==="default"&&!!ntf.vapid)||k==="ios");
-  if(!want){if(el)el.parentNode.removeChild(el);return}
-  if(el)return;el=document.createElement("div");el.id="ntfask";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",L("Bildirişlər"));
-  el.innerHTML='<div class="nabox"><p><b>'+L("Bildirişlər")+'</b> '+(k==="ios"?L("iPhone-da bildirişlər üçün: Safari-də «Paylaş» → «Ana ekrana» ilə tətbiqi əlavə edin və onu ekrandakı nişandan açın."):L("Seanslar haqqında dərhal xəbər almaq üçün bildirişlərə icazə verin."))+'</p>'+
-    '<div class="row">'+(k==="ios"?'':'<button class="primary" data-act="ntf-allow">'+L("Bildirişləri aç")+'</button>')+'<button class="ghost" data-act="ntf-later">'+(k==="ios"?L("Bağla"):L("Sonra"))+'</button></div></div>';
-  document.body.appendChild(el)}
+/* 08.12 (owner, queue 14): notifications are removed entirely. A phone or browser that had them on is cleaned at every
+   start: an older Android app stops its check and open line (notifyConfig off), a browser drops its push subscription
+   and the service worker that showed them; the device token and the «ask later» day are forgotten. */
+function ntfGone(){try{localStorage.removeItem("ruqya.ntok");localStorage.removeItem("ruqya.ntfask")}catch(e){}
+  try{if(NATIVE&&typeof NATIVE.notifyConfig==="function")NATIVE.notifyConfig('{"on":false}')}catch(e){}
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(gs){gs.forEach(function(g){
+    var un=function(){try{g.unregister().then(null,function(){})}catch(e){}};
+    try{if(g.pushManager)g.pushManager.getSubscription().then(function(sub){return sub&&sub.unsubscribe()}).then(un,un);else un()}catch(e){un()}})}).then(null,function(){})}catch(e){}}
 
 /* Ayarlar: one section at a time, chosen with the buttons on top (like Statistika) */
-function setSecs(){var x=[["spec","Mütəxəssislər"]];if(state.hasBreaks&&!pendingMe())x.push(["breaks","Fasilələr"]);if(isAdmin())x.push(["staff","İşçilər"]);x.push(["view","Görünüş"]);if(myCols().length||isAdmin())x.push(["notify","Bildirişlər"]);x.push(["acc","Hesab"]);return x}
+function setSecs(){var x=[["spec","Mütəxəssislər"]];if(state.hasBreaks&&!pendingMe())x.push(["breaks","Fasilələr"]);if(isAdmin())x.push(["staff","İşçilər"]);x.push(["view","Görünüş"]);x.push(["acc","Hesab"]);return x}
 function curSetSec(){var ss=setSecs();if(pendingMe()&&!ui.setSecPicked)return "acc";return ss.some(function(x){return x[0]===ui.setSec})?ui.setSec:"spec"}
 function setSecBar(){var ss=setSecs(),cur=curSetSec();
   return '<div class="chips stsec setsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="set-sec" data-id="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>'}
-/* ---------- 24.11 (owner): «Bildirişlər» — off by default; for the person whose name is a calendar column (a specialist):
-   a reminder N minutes before each of his sessions, and a notice when a session is booked for him.
-   Delivery: the Android app (native alarms + a check every 15 min), or Web Push (iPhone home-screen app, computers). ---------- */
-function myCols(){if(!auth.user||state.roles[auth.user.id]==="agent")return [];var nm=low(String(state.staff[auth.user.id]||"").trim());if(!nm)return [];
-  return allReaders().filter(function(r){return low(String(r.name||"").trim())===nm})}
-var ntf={loaded:false,busy:false};
-/* what this device can do: "app" (Android app), "oldapp" (an older Android app), "web", "ios" (Safari, not on the home screen), "none" */
-function ntfKind(){
-  if(NATIVE)return typeof NATIVE.notifyConfig==="function"?"app":"oldapp";
-  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  var push=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
-  if(ios&&!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)))return "ios";
-  return push?"web":"none"}
-function ntfLoad(){if(ntf.loading)return;ntf.loading=true;
-  sb.rpc("ruqya_notify_get").then(function(r){ntf.loading=false;
-    /* the server without the notification functions yet (sql/2026-11-notify.sql not applied): say so, nothing to choose */
-    if(r.error&&(r.error.code==="PGRST202"||r.error.code==="42883"||r.status===404)){ntf.missing=true;ntf.loaded=true;ntf.err=false}
-    else if(r.error||!r.data){ntfFail()}else{ntf.missing=false;var d=r.data;ntf.loaded=true;ntf.err=false;ntf.rem=d.remind_min;ntf.nw=!!d.on_new;ntf.rep=!!d.report;ntf.qNew=!!d.quiet_new;ntf.qRep=!!d.quiet_rep;ntf.admin=!!d.admin;ntf.linked=!!d.linked;ntf.vapid=d.vapid||""}
-    ntfAuto();
-    if(ui.tab==="readers"&&curSetSec()==="notify")render()},function(){ntf.loading=false;ntfFail();if(ui.tab==="readers")render()})}
-/* 07.12: a failed load (weak network at start, busy server) is tried again by itself in 30 s — it stayed failed until the
-   page was reloaded, so a phone signed in again never armed its notices (ntfAuto) and Bildirişlər said «Yüklənmədi» */
-var ntfRetryT=null;
-function ntfFail(){ntf.err=true;clearTimeout(ntfRetryT);ntfRetryT=setTimeout(ntfRetry,30000)}
-function ntfRetry(){clearTimeout(ntfRetryT);ntfRetryT=null;if(!ntf.err||ntf.loaded||ntf.loading)return;ntf.err=false;if(auth.user)render()}
-function ntfPerm(){try{return "Notification" in window?window.Notification.permission:""}catch(e){return ""}}
-/* 28.11 (owner): «тихие уведомления» between off and on: ✕ · Səssiz · ✓ */
-function ntf3(act,on,q,dis){var m=on?(q?1:2):0,lab=[L("Bağlı"),L("Səssiz"),L("Bəli")];
-  return [0,1,2].map(function(i){return '<button data-act="'+act+'" data-id="'+i+'" aria-pressed="'+(m===i)+'" aria-label="'+lab[i]+'"'+(dis?' disabled':'')+'>'+(i===0?'✕':i===2?'✓':'<span class="ntfq">'+ICO_MUTE+lab[1]+'</span>')+'</button>'}).join("")}
-var ICO_MUTE='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 21a2 2 0 0 1-3.4 0M18.6 13A17.9 17.9 0 0 1 18 8M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.3-5M2 2l20 20"/></svg>';
-/* the quiet flag after the on/off was saved (old servers without it: the on/off still counts) */
-function ntfQuiet(kind,q,field){var was=ntf[field];ntf[field]=q;render();
-  return sb.rpc("ruqya_notify_quiet",{p_kind:kind,p_quiet:q}).then(function(r){if(r.error){ntf[field]=was;if(!(r.error.code==="PGRST202"||r.error.code==="42883"))ntf.msg=L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin.");render()}},function(){ntf[field]=was;render()})}
-function notifyMain(){
-  if(!ntf.loaded){if(!ntf.err)ntfLoad();return '<p class="hint">'+(ntf.err?L("Yüklənmədi. İnterneti yoxlayın."):L("Yüklənir…"))+'</p>'}
-  var k=ntfKind(),dis=ntf.busy||ntf.missing||k==="oldapp"||k==="ios"||k==="none",h='';
-  var cols=myCols().length>0;
-  /* 24.11 wave 3: admins — the day's report at 22:00 */
-  if(ntf.admin||isAdmin())h+='<h3 class="sec">'+L("Axşam hesabatı (22:00)")+'</h3><p class="hint">'+L("Hər axşam saat 22:00-da günün qısa hesabatı: yazılan qəbullar, seanslar, ləğvlər.")+'</p>'+'<div class="seg ntf ntf3" style="grid-template-columns:1fr 1.25fr 1fr">'+ntf3('ntf-rep',!!ntf.rep,ntf.qRep,dis)+'</div>';
-  if(cols){h+='<p class="hint">'+L("Bildirişlər yalnız sizin adınızla olan sütunun seansları üçündür. Hamısı əvvəlcə bağlıdır.")+'</p>';
-  h+='<h3 class="sec">'+L("Seansdan neçə dəqiqə əvvəl xatırlatsın")+'</h3><div class="seg ntf" style="grid-template-columns:repeat(6,1fr)">'+
-    [0,10,15,30,60,120].map(function(m){var on=m?ntf.rem===m:!ntf.rem;return '<button data-act="ntf-rem" data-id="'+m+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+(m?'':' aria-label="'+L("Bağlı")+'"')+'>'+(m?'<b class="num">'+m+'</b>':'✕')+'</button>'}).join("")+'</div>';
-  h+='<h3 class="sec">'+L("Mənə seans yazılanda xəbər ver")+'</h3>'+'<div class="seg ntf ntf3" style="grid-template-columns:1fr 1.25fr 1fr">'+ntf3('ntf-new',!!ntf.nw,ntf.qNew,dis)+'</div>';}
-  var st="";
-  if(ntf.missing)st=L("Bildirişlər serverdə hələ qoşulmayıb — tezliklə işləyəcək.");
-  else if(k==="ios")st=L("iPhone-da bildirişlər üçün: Safari-də «Paylaş» → «Ana ekrana» ilə tətbiqi əlavə edin və onu ekrandakı nişandan açın.");
-  else if(k==="oldapp")st=L("Bildirişlər üçün tətbiqin yeni versiyasını quraşdırın.")+' <a class="link" href="https://github.com/taghiyevalimt-png/Ruqya/releases/latest/download/Ruqya.apk">'+L("Yeni versiyanı yüklə")+'</a>';
-  else if(k==="none")st=L("Bu brauzer bildirişləri göstərə bilmir.");
-  else if(k==="web"&&ntfPerm()==="denied")st=L("Bu cihazda bildirişlərə icazə verilməyib — brauzerin və ya telefonun ayarlarında «Mərkəz» üçün bildirişləri açın.");
-  if(ntf.msg)st=(st?st+" ":"")+ntf.msg;
-  if(st)h+='<p class="hint" role="status">'+st+'</p>';
-  if(k==="web"&&(ntf.rem||ntf.nw||ntf.rep)&&ntfPerm()==="default")h+='<button class="primary" data-act="ntf-allow">'+L("Bildirişləri aç")+'</button>';
-  if((ntf.rem||ntf.nw||ntf.rep)&&(k==="web"||k==="app"))h+='<button class="ghost" data-act="ntf-test">'+L("Sınaq bildirişi")+'</button>';
-  h+='<p class="hint small">'+L("«Səssiz» — bildiriş gəlir, amma səs və titrəmə olmadan.")+'</p>';
-  if(k==="app")h+='<p class="hint small">'+L("Bildirişlər dərhal gəlir, tətbiq bağlı olanda da. Telefon «Mərkəz» üçün batareya qənaətini söndürməyi soruşsa, «İcazə ver» seçin.")+'</p>';
-  return h}
-/* «Çıxış» on this device: its notices stop (the Android app forgets its token; the browser drops its subscription) */
-function ntfOff(){try{localStorage.removeItem("ruqya.ntok")}catch(e){}ntf={loaded:false,busy:false};ntfAsk();
-  try{if(NATIVE&&typeof NATIVE.notifyConfig==="function")NATIVE.notifyConfig('{"on":false}')}catch(e){}
-  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(g){return g&&g.pushManager.getSubscription()}).then(function(sub){if(sub)sub.unsubscribe()}).then(null,function(){})}catch(e){}}
-function urlKey(b){var p=b.replace(/-/g,"+").replace(/_/g,"/");p+="===".slice((p.length+3)%4);var r=atob(p),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
-/* this device starts or stops receiving; resolves true when it can receive */
-function ntfDevice(on){var k=ntfKind();
-  if(k==="app"){var cfg=function(tok){try{NATIVE.notifyConfig(JSON.stringify({on:on,token:tok||"",url:SB_URL,key:SB_KEY}))}catch(e){}return true};
-    if(!on)return Promise.resolve(cfg(""));
-    var t0="";try{t0=localStorage.getItem("ruqya.ntok")||""}catch(e){}
-    /* 29.11: the token kept on this phone may be gone on the server (the phone was off for 60 days, or it belonged to
-       another account): then a new one — the phone would otherwise stay registered with a dead token for ever */
-    var fresh=function(){return sb.rpc("ruqya_notify_device").then(function(r){if(r.error||!r.data)throw r.error||new Error("token");try{localStorage.setItem("ruqya.ntok",r.data)}catch(e){}return cfg(r.data)})};
-    if(t0&&/^[0-9a-f-]{36}$/i.test(t0))return sb.from("notify_devices").select("token").eq("token",t0).then(function(r){if(!r.error&&r.data&&!r.data.length){try{localStorage.removeItem("ruqya.ntok")}catch(e){}return fresh()}return cfg(t0)},function(){return cfg(t0)});
-    return sb.rpc("ruqya_notify_device").then(function(r){if(r.error||!r.data)throw r.error||new Error("token");try{localStorage.setItem("ruqya.ntok",r.data)}catch(e){}return cfg(r.data)})}
-  if(k!=="web")return Promise.resolve(false);
-  var reg=function(){return navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready})};
-  if(!on)return reg().then(function(g){return g.pushManager.getSubscription()}).then(function(sub){if(!sub)return true;var ep=sub.endpoint;return sub.unsubscribe().then(function(){return sb.rpc("ruqya_push_unsub",{p_endpoint:ep})}).then(function(){return true})});
-  var ask=ntfPerm()==="granted"?Promise.resolve("granted"):new Promise(function(res){try{var q=window.Notification.requestPermission(res);if(q&&q.then)q.then(res)}catch(e){res("denied")}});
-  return ask.then(function(pm){if(pm!=="granted")return false;
-    return reg().then(function(g){return g.pushManager.getSubscription().then(function(sub){return sub||g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlKey(ntf.vapid)})})})
-      .then(function(sub){var j=sub.toJSON?sub.toJSON():JSON.parse(JSON.stringify(sub));
-        return sb.rpc("ruqya_push_sub",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)}).then(function(r){if(r.error)throw r.error;return true})})})}
-/* the evening report: this device must receive (web push / the app's poll) while anything is on */
-function ntfRep(on){
-  var was=!!ntf.rep;ntf.busy=true;ntf.msg="";ntf.rep=on;render();
-  var back=function(m){ntf.busy=false;ntf.rep=was;ntf.msg=m;render()};
-  ntfDevice(!!(on||ntf.rem||ntf.nw)).then(function(ok){
-    if(on&&!ok){back(ntfKind()==="web"?L("Bildirişlərə icazə verilmədi."):L("Bu cihaz bildiriş göstərə bilmir."));return}
-    return sb.rpc("ruqya_notify_report",{p_on:!!on,p_lang:LANG}).then(function(r){if(r.error)throw r.error;ntf.busy=false;ntf.msg=on?L("Yadda saxlanıldı ✓"):"";render()})
-  }).then(null,function(){back(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))})}
-function ntfSave(rem,nw){
-  var was={rem:ntf.rem,nw:ntf.nw},any=!!(rem||nw);ntf.busy=true;ntf.msg="";ntf.rem=rem;ntf.nw=nw;render();
-  var back=function(m){ntf.busy=false;ntf.rem=was.rem;ntf.nw=was.nw;ntf.msg=m;render()};
-  ntfDevice(any||!!ntf.rep).then(function(ok){
-    if(any&&!ok){back(ntfKind()==="web"?L("Bildirişlərə icazə verilmədi."):L("Bu cihaz bildiriş göstərə bilmir."));return}
-    return sb.rpc("ruqya_notify_set",{p_remind:rem||null,p_new:!!nw,p_lang:LANG}).then(function(r){if(r.error)throw r.error;ntf.busy=false;ntf.msg=any?L("Yadda saxlanıldı ✓"):"";render()})
-  }).then(null,function(){back(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))})}
 function readersMain(){
   var rs=activeReaders(),adm=isAdmin(),h="",sec=curSetSec();
   if(adm&&secWarn)h+=L('<div class="note warnbox" role="status"><p>Təhlükəsizlik: ')+esc(secWarn)+L('. Supabase-də bunu söndürün, yoxsa kənar şəxs pasiyent məlumatlarını görə bilər.</p><a class="ghost" href="https://supabase.com/dashboard/project/ldkhdeehrrajvgrtieal/auth/providers" target="_blank" rel="noopener">Aç</a></div>');
@@ -5921,7 +5806,6 @@ function readersMain(){
   if(sec==="staff"&&isAdmin()&&state.hasPresets&&state.hasRole){var ng=Object.keys(state.grants||{}).filter(function(k){return grantCount(k)>0}).length;
     h+='<button class="ghost" data-act="grants">'+L("Kim kimin seansını dəyişə bilər")+(ng?' · '+tf(L("{n} icazə"),{n:ng}):'')+'</button>'}
   if(sec==="staff"&&adm&&state.hasAudit)h+=L('<button class="ghost" data-act="audit">Dəyişikliklər jurnalı (kim nəyi dəyişib və ya silib)</button>');
-  if(sec==="notify")h+=notifyMain();
   if(sec==="view"){
   h+=lookSeg("look",isNight());
   h+=widthSeg();
@@ -6716,11 +6600,6 @@ document.addEventListener("click",function(e){
   if(act==="undo"){var uf=undoFn;undoHide();if(uf)uf();return}
   if(act==="colw"){setColW(+id);render();return}
   if(act==="hourh"){setHour(id==="fit"?"fit":+id);render();return}
-  if(act==="ntf-rem"){ntfSave(+id||null,ntf.nw);return}
-  if(act==="ntf-new"){if(id!=="0")ntfQuiet("new",id==="1","qNew");if(!!ntf.nw!==(id!=="0"))ntfSave(ntf.rem,id!=="0");return}
-  if(act==="ntf-rep"){if(!isAdmin())return;if(id!=="0")ntfQuiet("rep",id==="1","qRep");if(!!ntf.rep!==(id!=="0"))ntfRep(id!=="0");return}
-  if(act==="ntf-later"){try{localStorage.setItem("ruqya.ntfask",today)}catch(e){}ntfAsk();return}
-  if(act==="ntf-allow"){var ae=byId("ntfask");if(ae)ae.parentNode.removeChild(ae);ntfDevice(true).then(function(ok){if(!ok)flash(L("Bildirişlərə icazə verilmədi."),true);render()},function(){flash(L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."),true)});return}
   if(act==="reg-add"){regAdd();return}
   if(act==="reg-who"){ui.regMine=id==="mine";render();return}
   if(act==="reg-vis"){if(isAdmin())openSheet({type:"reghide"});return}
@@ -6737,10 +6616,6 @@ document.addEventListener("click",function(e){
     closeSheet();regHideSave(rm);render();return}
   if(act==="reg-del"){openSheet({type:"regdel",id:id});return}
   if(act==="reg-del-go"){regDel(id);return}
-  if(act==="ntf-test"){var tk=ntfKind(),tt=L("Bildirişlər işləyir ✓");
-    if(tk==="app"){try{NATIVE.notifyTest(tt)}catch(err){}}
-    else if(tk==="web")navigator.serviceWorker.ready.then(function(g){return g.showNotification("Mərkəz",{body:tt,icon:"icon-192.png",tag:"test"})}).then(null,function(){});
-    return}
   if(act==="look"||act==="wlook"){
     try{localStorage.setItem("ruqya."+act,id==="sand"?"sand":"night")}catch(err){}
     if(act==="look"){applyTheme();tabForget();fitMem={};   /* kept pictures carry sizes measured in the other look */try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(err){}}
@@ -7029,7 +6904,7 @@ document.addEventListener("click",function(e){
     if(id==="appt"&&sheet.type==="brk"&&sheet.kinds){brkKeep();var bb2=sheet.b,r1=Object.keys(bb2.rids)[0];openSheet({type:"appt",id:null,vals:sheet.av,pre:{date:bb2.date,time:bb2.all?"":bb2.start,reader:r1||(sheet.av&&sheet.av.readerId)||""}});return}
     return;
   }
-  else if(act==="set-sec"){if(/^(spec|breaks|staff|view|notify|acc)$/.test(id)){ui.setSec=id;ui.setSecPicked=true;try{localStorage.setItem("ruqya.setsec",id)}catch(err){}var mm3=byId("main");if(mm3)mm3.scrollTop=0}}
+  else if(act==="set-sec"){if(/^(spec|breaks|staff|view|acc)$/.test(id)){ui.setSec=id;ui.setSecPicked=true;try{localStorage.setItem("ruqya.setsec",id)}catch(err){}var mm3=byId("main");if(mm3)mm3.scrollTop=0}}
   else if(act==="brk-edit-all"){var ba=brkById(id);if(ba&&canBrk(brkSiblings(ba).map(function(y){return y.rid}))){var oc=ba.from&&ba.from>today?ba.from:today;openSheet({type:"brk",edit:ba.id,occ:oc,whole:1,b:brkFromRow(ba,oc)})}return}
   else if(act==="brk-open"){var bp=String(id).split("|");var bg=brkGroupsCache[+bp[0]];if(bg&&canBrk(bg.rids))openSheet({type:"brkview",rids:bg.rids.slice(),k:bp.slice(1).join("|")});return}
   else if(act==="del-breaks"){
@@ -7131,7 +7006,7 @@ document.addEventListener("click",function(e){
       try{localStorage.removeItem(SB_TOKEN)}catch(err){}signedOut()};
     /* 23.11 (found in the sign-in log): «Çıxış» signs out THIS device only — the library's default signed the account
        out on every phone and computer (an admin checking an employee's account on his own phone signed the employee out) */
-    dropDraft();ntfOff();pdelFlush();marks={};marksT=0;state.noMarks=false;sb.auth.signOut({scope:"local"}).then(lo,function(){lo({error:1})});return;
+    dropDraft();pdelFlush();marks={};marksT=0;state.noMarks=false;sb.auth.signOut({scope:"local"}).then(lo,function(){lo({error:1})});return;
   }
   else return;
   render();
@@ -7174,7 +7049,6 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&(e.target.id==="l-mail"||e.target.id==="l-pass")){var lb=document.querySelector('[data-act="login"]');if(lb)lb.click()}
   if(e.key==="Enter"&&e.target.id==="reg-phone"){e.preventDefault();regAdd()}
   /* a computer: Enter sends, Shift+Enter is a new line; a phone keeps Enter for a new line (the button sends) */
-  if(e.key==="Escape"&&byId("ntfask")){try{localStorage.setItem("ruqya.ntfask",today)}catch(err){}ntfAsk();return}
   if(e.key==="Escape"&&sheet)closeSheet();
   /* Tab stays inside an open window */
   if(e.key==="Tab"&&sheet&&!byId("overlay").hidden){
@@ -7273,7 +7147,7 @@ window.addEventListener("popstate",function(){
   hideSheet();
 });
 window.addEventListener("offline",function(){offline=true;render()});
-window.addEventListener("online",function(){offline=false;if(ntf.err)ntfRetry();if(/^(İnternet yoxdur|Нет интернета)/.test(auth.msg))auth.msg="";render();refresh()});
+window.addEventListener("online",function(){offline=false;if(/^(İnternet yoxdur|Нет интернета)/.test(auth.msg))auth.msg="";render();refresh()});
 function rollDay(){
   var t=bk().d;if(t===today)return false;
   if(ui.date===today)ui.date=t;
