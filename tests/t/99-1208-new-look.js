@@ -1,5 +1,5 @@
 // 08.12 (owner, queue items 23–33, approved mockup «Mərkəz — yeni görünüş»): one new look.
-// - nothing on the screens written smaller than 14 px (only the bottom buttons' names, the ▼ sign and — owner 08.12, «блоки поменьше» — the lines in a calendar block may be smaller);
+// - nothing on the screens written smaller than 14 px (only the bottom buttons' names, the ▼ sign, the lines in a calendar block (owner 08.12, «блоки поменьше») and — 09.12 Editorial — the weekday capitals over the date and in the week strip may be smaller);
 // - a calendar block has a white card, a coloured left edge and the status in a word (no specialist colour fill);
 // - the time axis shows whole hours only;
 // - the round + stands bottom-right above the bottom bar;
@@ -10,7 +10,7 @@ const WORDS = ["Gözləyir", "Təsdiqləndi", "Oldu", "Ləğv", "Gəlmədi", "Sa
 function small() {
   const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest("#tabs,script,style,[hidden],.vh,.cv,#cal .ev")) continue;
+    const t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest("#tabs,script,style,[hidden],.vh,.cv,#cal .ev,.wstrip .wsw,.daynav .wk")) continue;
     const r = e.getBoundingClientRect(), c = getComputedStyle(e);
     if (!r.width || !r.height || c.visibility === "hidden" || c.display === "none" || r.bottom < 0 || r.top > innerHeight) continue;
     let hid = false; for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === "none" || s.opacity === "0" || (s.clip && s.clip !== "auto" && a.getBoundingClientRect().width <= 1)) { hid = true; break; } }

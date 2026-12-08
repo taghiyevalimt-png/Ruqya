@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FmyYkWEZO5XDcBf5qSqOVHagzqZ3ckDoN6ujQpWqUYo=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-dbqwjnt3wpUKJEBmUMgeXCuLFrjke7mS8TMzHjPjGyM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FmyYkWEZO5XDcBf5qSqOVHagzqZ3ckDoN6ujQpWqUYo=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-mbZzkxPZRcAcBzY+iBEwIrPVVjteS3FnLazcr+qOMXg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1589,6 +1589,27 @@ html #sheet .chip{opacity:1}
 #sheet .qacts .qbad .qi{background:#121212;color:#FFFFFF}
 #sheet .qacts .qa.on{background:transparent!important;color:var(--ink)!important;border:0!important}
 #sheet .qacts .qa.on .qi{background:var(--ok);color:#FFFFFF}
+
+/* ===== 08.12 (owner: «Paris+ · Editorial»): a magazine cover — the day's number big in the serif, the month in
+   italics, the week as a strip under the date; in a booking's window the time big ===== */
+html .top .daynav .label .dt{font-size:30px}
+html .top .daynav .label .wk{letter-spacing:.1em;font-size:12px}
+html .top .daynav .label .wk:not(.lc){text-transform:uppercase!important}
+html .top .daynav .label .wk.lc{letter-spacing:0}   /* small capitals; a long weekday on a narrow phone is made smaller, then written in ordinary letters (fitTop) */
+.wstrip{display:flex;gap:2px;margin:10px -4px 0}
+.wstrip .wsd{flex:1;min-width:0;min-height:56px;border:0;border-radius:16px;background:transparent;color:var(--head-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;position:relative}
+.wstrip .wsw{font-size:12px;font-weight:700;color:var(--head-muted)}
+.wstrip .wsn{font-family:var(--serif);font-size:19px;font-weight:600;line-height:22px}
+.wstrip .wsd[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink)}
+.wstrip .wsd[aria-pressed="true"] .wsw{color:var(--brass-ink)}
+.wstrip .wsd.tday:not([aria-pressed="true"])::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:3px;background:var(--brass)}
+html .top .daynav .label .dt .dn{font-size:1.45em;line-height:.85;font-weight:600;letter-spacing:-.03em}
+html .top .daynav .label .dt .dm{font-style:italic;font-weight:500}
+#sheet .vhead .vtop{display:flex;align-items:flex-start;gap:12px}
+#sheet .vhead .vtime,#sheet .vhead .vtime.num{font-family:var(--serif)!important;font-size:44px;line-height:46px;font-weight:600;letter-spacing:-.02em;flex:none}
+#sheet .vhead .vmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
+#sheet .vhead .vmain h2{font-size:23px;line-height:27px}
+#sheet .vhead .vtop>.icon-btn{margin-left:auto;background:rgba(0,0,0,.2)!important;border:0!important;color:inherit!important;flex:none}
 </style>
 </head>
 <body>
@@ -2735,7 +2756,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261208205436";
+var APP_VERSION="20261208220859";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4411,7 +4432,7 @@ function navHtml(title,small,sw,noTdy){
   return '<div class="daynav'+(sw?' withsw':'')+'">'+
     '<button class="icon-btn" data-act="shift" data-n="-1" aria-label="'+L("Geri")+'">‹</button>'+(sw?'<div class="dlab">':'')+
     /* Design 3.0: «ÇƏRŞƏNBƏ AXŞAMI» small and gold above, «24 noyabr» big (the text stays «Çərşənbə axşamı, 24 noyabr») */
-    L('<button class="label" data-act="month" aria-label="Ayı aç, tarix seç">').replace('class="label"','class="label'+(ui.date===today?' istoday" aria-current="date"':'"')+(sw?' data-d="'+ui.date+'"':''))+(function(){var k=String(title).indexOf(", ");return k>0?'<span class="wk">'+esc(title.slice(0,k))+'<span class="cm">, </span></span><span class="dt">'+esc(title.slice(k+2))+'</span>':esc(title)})()+'<span class="cv">▼</span>'+(sw?'':'<small>'+esc(small)+'</small>')+'</button>'+
+    L('<button class="label" data-act="month" aria-label="Ayı aç, tarix seç">').replace('class="label"','class="label'+(ui.date===today?' istoday" aria-current="date"':'"')+(sw?' data-d="'+ui.date+'"':''))+(function(){var k=String(title).indexOf(", ");return k>0?'<span class="wk">'+esc(title.slice(0,k))+'<span class="cm">, </span></span><span class="dt">'+(sw?esc(title.slice(k+2)).replace(/^(\d+) (.*)$/,'<b class="dn">$1</b> <i class="dm">$2</i>'):esc(title.slice(k+2)))+'</span>':esc(title)})()+'<span class="cv">▼</span>'+(sw?'':'<small>'+esc(small)+'</small>')+'</button>'+
     /* owner 24.11: on the calendar the Təqvim / Siyahı switch stands on the right of the date; «Bugün» goes under the date */
     /* owner 29.11: on the bookings screen no «Bugün» at all — neither the word under today's date nor the button;
        the year of another year stays (small); the month window (▼) leads back to today */
@@ -4505,8 +4526,14 @@ function yearWord(y){return LANG==="ru"?y+" "+L("il").replace(/^\s+/,""):y+"-"+a
 function dayTop(){
   /* 29.11: the year only when it is not this year (as calendar apps do) — «2026-ci il» beside «Bugün» broke in two lines */
   var yr=parse(ui.date).getFullYear();
-  return navHtml(fmtDay(ui.date,"w"),yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw(),true);
+  return navHtml(fmtDay(ui.date,"w"),yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw(),true)+weekStrip();
 }
+/* 08.12 (owner, «Paris+ · Editorial» chosen): under the date the week as a strip — weekday and the day's number in the
+   serif; a tap opens that day; the open day in brass, today marked with a dot */
+function weekStrip(){var d0=addDays(ui.date,1-wdOf(ui.date)),h="";
+  for(var i=0;i<7;i++){var d=addDays(d0,i),on=d===ui.date;
+    h+='<button type="button" class="wsd'+(d===today?' tday':'')+'" data-act="goto" data-d="'+d+'" aria-pressed="'+on+'" aria-label="'+esc(fmtDay(d,"w"))+'"><span class="wsw">'+esc(WD[i])+'</span><span class="wsn">'+parse(d).getDate()+'</span></button>'}
+  return '<div class="wstrip" role="group" aria-label="'+esc(L("Həftə"))+'">'+h+'</div>'}
 
 /* «Bütün gün»: measure the drawn calendar; if 09:00–22:00 does not fill it exactly, set the hour height and draw again
    (once: the second drawing has the same size). Returns true when it drew again. */
@@ -4717,7 +4744,8 @@ function viewSheet(){
   if(canEdit(a)&&!gone(a))qa+='<button class="qa qbad" data-act="cancel-appt" data-id="'+esc(a.id)+'"><span class="qi" aria-hidden="true">✕</span><span>'+L("Ləğv et")+'</span></button>';
   /* 08.12 (Paris look): the window's top in the specialist's colour — the state, the name, who and when */
   var vw=stWord(a),vcls=gone(a)?" gone":isVip(a)?" vip":"";
-  var vhead='<div class="vhead'+vcls+'" style="--vh:'+evFill(rcolor(a.readerId))+'"><span class="vpill">'+esc(vw[0])+'</span><h2>'+folMark(a)+esc(a.name)+CLOSE+'</h2>'+
+  /* Editorial: the time big in the serif beside the name */
+  var vhead='<div class="vhead'+vcls+'" style="--vh:'+evFill(rcolor(a.readerId))+'"><div class="vtop"><span class="vtime num">'+esc(a.time)+'</span><div class="vmain"><span class="vpill">'+esc(vw[0])+'</span><h2>'+folMark(a)+esc(a.name)+'</h2></div>'+CLOSE+'</div>'+
     '<span class="vsub">'+esc([r?r.name:"",fmtDay(a.date,"w")+", "+a.time+"–"+endOf(a)].filter(function(x){return x}).join(" · "))+'</span></div>';
   return '<div class="detail" style="display:flex;flex-direction:column;gap:12px">'+vhead+(qa?'<div class="qacts">'+qa+'</div>':'')+glance(a)+
     L('<div class="row2"><span>Vaxt</span><b class="num">')+fmtDay(a.date,"w")+', '+esc(a.time)+'–'+endOf(a)+'</b></div>'+
