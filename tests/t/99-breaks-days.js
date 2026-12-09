@@ -79,7 +79,7 @@ module.exports = async () => {
     const dis = await p.evaluate(() => [...document.querySelectorAll('[data-act="brk-open"]')].map((b) => b.textContent.replace(/\s+/g, " ").trim() + "=" + b.disabled));
     check(dis.some((x) => /Nahar.*=true/.test(x)) && dis.some((x) => /Dərs.*=false/.test(x)), "the shared «Nahar» is closed for him, his own «Dərs» opens: " + JSON.stringify(dis));
     await p.click('[data-act="brk-open"]:has-text("Dərs")'); await p.locator('#sheet [data-act="del-breaks"], #sheet [data-act="del-break"]').first().waitFor();
-    const del = p.locator('#sheet [data-act="del-breaks"]').first(); await del.click(); await p.waitForTimeout(5800);   // 08.12: one tap; the delete goes after the 5 s of «Geri al»
+    const del = p.locator('#sheet [data-act="del-breaks"]').first(); await del.click(); await p.waitForTimeout(700); await del.click(); await p.waitForTimeout(500);   // the second tap counts after 0.6 s (double-tap guard)
     check(!s.db.breaks.some((x) => x.title === "Dərs"), "the specialist deleted his own break");
     check(s.db.breaks.some((x) => x.title === "Nahar"), "the shared break is still there");
     check(!s.errors.length, "specialist: no page errors: " + s.errors.join("; "));

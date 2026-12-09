@@ -19,7 +19,7 @@ module.exports = async () => {
     const inCancelled = async () => { await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.waitForTimeout(400); return /Satış Pasiyent/.test(await p.textContent("#plist")); };
     const goldIn = async () => (await p.locator("#plist .card.sold").count()) === 1 && /Satış Pasiyent/.test(await p.textContent("#plist .card.sold"));
     const b0 = await block(), st0 = await stats();
-    check(b0 && /\bcancel\b/.test(b0.cls), "before: the cancelled booking is black on the calendar: " + JSON.stringify(b0));
+    check(!b0, "before: the cancelled booking is not in the calendar (09.12): " + JSON.stringify(b0));
     check(await inCancelled(), "before: in «Ləğv olunanlar»");
     // press «Satış edildi» in its card
     await p.click("#plist >> text=Satış Pasiyent"); await p.locator(".folbtns").waitFor();

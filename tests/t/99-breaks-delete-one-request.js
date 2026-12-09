@@ -10,7 +10,7 @@ module.exports = async () => {
     const dels = []; p.on("request", (r) => { if (r.method() === "DELETE" && /\/rest\/v1\/breaks/.test(r.url())) dels.push(r.url()); });
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="breaks"]'); await p.waitForTimeout(300);
     await p.click('[data-act="brk-open"]:has-text("Namaz")'); await p.locator('#sheet button.danger[data-act="del-breaks"]').waitFor();
-    const b = p.locator('#sheet button.danger[data-act="del-breaks"]'); await b.click(); await p.waitForTimeout(5800);   // 08.12: one tap; the delete goes after the 5 s of «Geri al»
+    const b = p.locator('#sheet button.danger[data-act="del-breaks"]'); await b.click(); await p.waitForTimeout(700); await b.click(); await p.waitForTimeout(800);
     check(dels.length === 1, "one delete request for the whole group: " + dels.length);
     check(s.db.breaks.length === 0, "both breaks deleted: " + s.db.breaks.length);
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));

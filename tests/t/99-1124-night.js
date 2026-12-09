@@ -16,23 +16,23 @@ module.exports = async () => {
         return { night: document.documentElement.classList.contains("night"), bg: cs(document.body).backgroundColor, btn: cs(document.documentElement).getPropertyValue("--btn"),
           meta: document.querySelector('meta[name="theme-color"]').content, cancel: c && cs(c).backgroundColor, native: window.__look.slice(), w: window.__w.length ? JSON.parse(window.__w[window.__w.length - 1]).t : null }; });
       let m = await look();
-      check(m.night && m.bg === "rgb(48, 49, 71)" && /405577/i.test(m.btn) && m.meta === "#303147", tag + "Gecə is the default again (09.12 17:01, owner: #303147, buttons #405577), even with an old «light» left: " + JSON.stringify(m));
-      check(m.native[0] === "gece", tag + "the Android window is told: gece " + JSON.stringify(m.native));
+      check(m.night && m.bg === "rgb(48, 49, 71)" && /405577/i.test(m.btn) && m.meta === "#303147", tag + "night is the default (#303147, buttons #405577), even with an old «light» left: " + JSON.stringify(m));
+      check(m.native[0] === "night", tag + "the Android window is told: night " + JSON.stringify(m.native));
       check(m.w === "night", tag + "the widget draws night by default: " + m.w);
-      check(!!m.cancel && /rgb\(0, 0, 0\)/.test(m.cancel), tag + "a cancelled block is black (08.12 21:29, owner: «отмененные клиенты черный цвет»): " + m.cancel);
+      check(!m.cancel, tag + "09.12: a cancelled session is not in the calendar: " + m.cancel);
       await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(300);
       const segs = await p.evaluate(() => ["look", "wlook"].map((a) => [...document.querySelectorAll('[data-act="' + a + '"]')].map((b) => b.dataset.id + ":" + b.getAttribute("aria-pressed") + ":" + b.textContent.trim())));
-      check(segs[0].length === 4 && segs[0][0].startsWith("gece:true") && segs[0].some((x) => x.startsWith("qum:")) && segs[1].length === 2 && segs[1][0].startsWith("night:true"), tag + "Ayarlar → Görünüş: Gecə / Qum / Tünd / Açıq for the app (09.12 17:01), Gecə / Qum and for the widget: " + JSON.stringify(segs));
+      check(segs[0].length === 2 && segs[0][0].startsWith("night:true") && segs[1].length === 2 && segs[1][0].startsWith("night:true"), tag + "Ayarlar → Görünüş: Gecə / Qum for the app and for the widget: " + JSON.stringify(segs));
       await p.click('[data-act="look"][data-id="sand"]'); await p.waitForTimeout(300);
       m = await look();
-      check(!m.night && m.bg === "rgb(241, 243, 248)" && m.meta === "#FFFFFF" && m.native[m.native.length - 1] === "sand", tag + "«Qum» → sand at once, the Android window too: " + JSON.stringify(m));
+      check(!m.night && m.bg === "rgb(206, 187, 160)" && m.meta === "#CEBBA0" && m.native[m.native.length - 1] === "sand", tag + "«Qum» → sand at once, the Android window too: " + JSON.stringify(m));
       check(m.w === "night", tag + "the widget keeps its own choice: " + m.w);
       await p.click('[data-act="wlook"][data-id="sand"]'); await p.waitForTimeout(300);
       check((await look()).w === "sand", tag + "the widget → sand");
       await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       m = await look();
-      check(!m.night && m.bg === "rgb(241, 243, 248)", tag + "the choice stays after a reload");
-      await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.click('[data-act="look"][data-id="gece"]'); await p.waitForTimeout(300);
+      check(!m.night && m.bg === "rgb(206, 187, 160)", tag + "the choice stays after a reload");
+      await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.click('[data-act="look"][data-id="night"]'); await p.waitForTimeout(300);
       check((await look()).night, tag + "back to night");
       check(!s.errors.length, tag + "no page errors: " + s.errors.join("; "));
     } finally { await s.close(); }

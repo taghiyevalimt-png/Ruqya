@@ -16,7 +16,7 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(500);
       // the old «+» is placed by the tab after it: next to «Pasiyentlər» now
       const fab = await p.evaluate(() => { const b = document.querySelector('#tabs [data-tab="patients"]'); return b ? parseFloat(getComputedStyle(b).marginLeft) : -1 });
-      check(fab === 0, "08.12: the + is no longer in the bar (bottom-right over the screen), the buttons have no gap: " + fab);
+      check(fab >= 60 || !(await p.evaluate(() => document.body.classList.contains("withfab"))), "the round «+» has its room before «Pasiyentlər»: " + fab);
       // a sale made on another phone (an old app) — nothing is shown, nothing is reloaded
       const before = s.ctl.log.length;
       await p.evaluate(() => window.__rtEmit && window.__rtEmit({ table: "product_sales", eventType: "INSERT", new: { id: "x1", date: "2026-12-07", amount: 5 } }));

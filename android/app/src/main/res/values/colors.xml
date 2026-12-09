@@ -4,9 +4,5 @@
     <color name="sand">#CEBBA0</color>
     <color name="brown">#9A765E</color>
     <color name="night">#303147</color>
-    <!-- 08.12 (owner: «Парижскую квартиру сделай»): the Paris look — night blue bars, cream / deep blue window -->
-    <color name="nightbar">#303147</color>
-    <color name="cream">#F7F2EA</color>
-    <color name="parisblue">#26324A</color>
     <color name="dusk">#405577</color>
 </resources>

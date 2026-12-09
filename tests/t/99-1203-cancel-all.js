@@ -30,12 +30,9 @@ module.exports = async () => {
     check(!/Köhnə Gəlib/.test(t), "not the old visits that took place");
     check(!/Son iki ayın/.test(t) && /Cəmi 308 ləğv olunan qəbul/.test(t), "the count of all: " + (t.match(/Cəmi \d+[^.]*/) || [""])[0]);
     check(s.ctl.log.some((x) => /^GET \/rest\/v1\/appts\?/.test(x) && /status=in\.%28cancel%2Cnoshow%29|status=in\.\(cancel,noshow\)/.test(x) && /date=lt\./.test(x)), "only cancelled older rows are read: " + s.ctl.log.filter((x) => /status=in/.test(x)).join(" | "));
-    // 09.12 (smoothness on old Android): the first 60 at once, then by 120 — by «Daha çox göstər» or by scrolling to the end
-    check((await p.locator("#plist .card").count()) === 60 && (await p.locator('[data-act="cx-more"]').count()) === 1, "60 at first");
+    check((await p.locator("#plist .card").count()) === 300 && (await p.locator('[data-act="cx-more"]').count()) === 1, "300 at a time");
     await p.click('[data-act="cx-more"]'); await p.waitForTimeout(500);
-    check((await p.locator("#plist .card").count()) === 180, "the button: 120 more");
-    for (let i = 0; i < 6; i++) { await p.evaluate(() => { const m = document.getElementById("main"); m.scrollTop = m.scrollHeight; }); await p.waitForTimeout(400); }
-    check((await p.locator("#plist .card").count()) === 308 && !(await p.locator('[data-act="cx-more"]').count()), "scrolled to the end: the rest, by itself");
+    check((await p.locator("#plist .card").count()) === 308 && !(await p.locator('[data-act="cx-more"]').count()), "then the rest");
     // the stats count all of them (8 = 3 new-ish + Köhnə Ləğv … all by Nurlana: ✅ 1, ✅✅✅ 1, none 306)
     const row = await p.$$eval("#plist .cstat tbody tr", (tr) => tr.map((r) => [...r.children].map((c) => c.textContent.trim()).join(",")));
     check(row.length === 1 && row[0] === "Nurlana,1,0,1,306", "table over all: " + JSON.stringify(row));

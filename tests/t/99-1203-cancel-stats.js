@@ -33,7 +33,7 @@ module.exports = async () => {
     const order = await p.evaluate(() => { const t = document.querySelector("#plist .cstat"), c = document.querySelector("#plist .card"); return !!(t && c && (t.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)); });
     check(order, "the table is above the list");
     const fs = await p.$eval("#plist .cstat table", (e) => parseFloat(getComputedStyle(e).fontSize));
-    check(fs >= 14, "the table is readable (08.12: nothing under 14 px): " + fs + "px");
+    check(fs <= 12.5, "the table is small: " + fs + "px");
     // the filter applies to the table too (specialist İlkin: only «Nur Sıfır İki»)
     await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.click('#sheet [data-act="pf-tog"][data-g="r"][data-id="' + R2 + '"]'); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400);
     const r2 = await p.$$eval("#plist .cstat tbody tr", (tr) => tr.map((r) => [...r.children].map((c) => c.textContent.trim()).join(",")));

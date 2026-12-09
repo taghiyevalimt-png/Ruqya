@@ -30,12 +30,12 @@ module.exports = async () => {
       check(by("Yazdı").n === "4" && by("Yazdı").d === "↑ 100%" && /good/.test(by("Yazdı").cls), "Yazdı 4 against 2: ↑ 100%: " + JSON.stringify(tl));
       check(by("Uğurlu").n === "3" && by("Uğurlu").d === "↑ 50%", "Uğurlu 3 against 2: ↑ 50%");
       check(by("Ləğv").n === "1" && by("Ləğv").d === "↑ +1" && /bad/.test(by("Ləğv").cls), "more cancelled is shown red: " + JSON.stringify(by("Ləğv")));
-      check(/keçən dövrə görə/.test(await p.textContent(".cmpnote")), "says it is compared with the period before (08.12: in 4 words)");
+      check(/keçən dövrlə müqayisə/.test(await p.textContent(".cmpnote")), "says what it is compared with");
     }
     check(by("Yeni pasiyent").n === "2" && by("Qayıdan").n === (prevOk ? "1" : "0") || !prevOk, "new 2, returning 1 (Köhnə came the week before): " + JSON.stringify(tl));
     // this week: compared with the same days of last week
     await p.click('[data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(1200);
-    check(/keçən dövrə görə/.test(await p.textContent(".cmpnote")), "a running week: the same short note: " + await p.textContent(".cmpnote"));
+    check(/eyni sayda gün/.test(await p.textContent(".cmpnote")), "a running week is compared with the same number of days: " + await p.textContent(".cmpnote"));
     // PDF
     await goSec(p, "week"); await p.waitForTimeout(600);
     await p.click('[data-act="pdf"]'); await p.locator('#sheet a.primary[download$=".pdf"]').waitFor({ timeout: 20000 });

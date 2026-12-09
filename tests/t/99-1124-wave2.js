@@ -28,8 +28,8 @@ module.exports = async () => {
     const blocks = () => p.evaluate(() => [...document.querySelectorAll("#cal .ev")].map((e) => ({ t: e.textContent, vip: e.classList.contains("vip"), cancel: e.classList.contains("cancel"), bg: getComputedStyle(e).backgroundImage })));
     let b = await blocks();
     const v5 = b.find((x) => /Vip Xanım/.test(x.t) && !x.cancel), vc = b.find((x) => /Vip Xanım/.test(x.t) && x.cancel), az = b.find((x) => /Az Gələn/.test(x.t));
-    check(v5 && v5.vip && /⭐VIP/.test(v5.t), "the 5th visit: ⭐VIP in the block (08.12: no gold block — colour only on what is pressed): " + JSON.stringify(v5));
-    check(vc && !vc.vip, "her cancelled booking is not marked VIP");
+    check(v5 && v5.vip && /gradient/.test(v5.bg) && /⭐/.test(v5.t), "the 5th visit: a gold block with ⭐VIP: " + JSON.stringify(v5));
+    check(!vc, "09.12: her cancelled booking is not in the calendar (not gold either)");
     check(az && !az.vip && !/⭐/.test(az.t), "3 visits: not VIP");
     check((s.ctl.rpc || []).includes("ruqya_patient_marks"), "the count is asked from the database");
     // (12) at a glance

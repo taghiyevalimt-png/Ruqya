@@ -11,7 +11,6 @@ module.exports = async () => {
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3000);
     const probe = () => p.evaluate(() => {
-      document.documentElement.classList.add("tzoff");   // 08.12: the invisible tap zones are not content
       const out = [], kids = [...document.querySelectorAll("main > *")].filter((e) => e.offsetParent !== null && getComputedStyle(e).position !== "absolute" && getComputedStyle(e).position !== "fixed");
       kids.forEach((e, i) => {
         const r = e.getBoundingClientRect(), grow = parseFloat(getComputedStyle(e).flexGrow) > 0;

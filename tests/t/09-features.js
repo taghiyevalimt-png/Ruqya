@@ -7,11 +7,13 @@ module.exports = async () => {
     const p = s.page; await ready(p);
     // 1. cancel instead of delete
     await p.click("#cal >> text=Test Pasiyent");
-    await p.click('[data-act="cancel-appt"]');   /* 08.12 (queue 9): one tap, «Geri al» */
+    await p.click('[data-act="cancel-appt"]');
+    check(s.db.appts[0].status === "wait", "first press only asks");
+    await p.waitForTimeout(700);
+    await p.click('[data-act="cancel-appt"]');
     await p.waitForTimeout(900);
     check(s.db.appts.length === 1 && s.db.appts[0].status === "cancel", "booking kept as cancelled, not deleted");
-    const bg = await p.$eval("#cal .ev.cancel", (e) => getComputedStyle(e).backgroundColor);
-    check(bg === "rgb(0, 0, 0)" && await p.evaluate(() => { const e = document.querySelector("#cal .ev.cancel"); return !!e && /Ləğv|Отмена/.test(e.textContent) && getComputedStyle(e).backgroundColor === "rgb(0, 0, 0)"; }), "a cancelled block says «Ləğv», black (08.12 21:29, owner: «отмененные клиенты черный цвет»; «Ləğv»): " + bg);
+    /* 09.12 (owner, kept on the return to 06.12): the calendar shows no cancelled sessions */ check(!(await p.$("#cal .ev.cancel")) && !/Test Pasiyent/.test(await p.textContent("#cal")), "a cancelled booking leaves the calendar");
     // another patient can take that time
     await p.click("#fab"); await p.waitForSelector("#f-reader");
     await p.selectOption("#f-reader", R1);
@@ -37,8 +39,8 @@ module.exports = async () => {
     const col = await p.$('#cal .col[data-id="' + R2 + '"]');
     const bx = await col.boundingBox();
     await col.scrollIntoViewIfNeeded(); await p.evaluate(() => { const c = document.getElementById("cal"); c.scrollTop = 400; }); const b2 = await col.boundingBox(); await p.mouse.click(b2.x + b2.width / 2, Math.max(b2.y, 0) + 420);
-    await p.waitForSelector("#f-sum");   /* 08.12 (queue 8): a tap on the calendar opens the short form */
-    check((await p.inputValue("#f-reader")) === R2 && /İlkin/.test(await p.textContent("#f-sum")), "tapped specialist is chosen (in the one-line summary)");
+    await p.waitForSelector("#f-reader");
+    check((await p.inputValue("#f-reader")) === R2, "tapped specialist is chosen");
     check((await p.inputValue("#f-dur")) === "90", "1 h 30 min after a tap too");
     await p.click('[data-act="close"]'); await p.click('[data-act="draft-drop"]').catch(() => {});
     // 4. (product sale) — Kassa removed by the owner 07.12

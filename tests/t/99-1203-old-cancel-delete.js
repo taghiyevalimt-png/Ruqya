@@ -17,12 +17,12 @@ module.exports = async () => {
     check(/Silinən Köhnə/.test(t) && /Uzaqda Silinən/.test(t) && /Qalan Köhnə/.test(t), "three older cancelled: " + t.slice(0, 200));
     // delete here: gone at once; «Geri al» brings it back; deleted for good after the undo time
     await p.click("#plist >> text=Silinən Köhnə"); await p.waitForSelector('#sheet [data-act="del-appt"]');
-    await p.click('#sheet [data-act="del-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(500);
+    await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(500);
     check(!/Silinən Köhnə/.test(await p.textContent("#plist")), "deleted here: gone from the list at once");
     await p.click('#undo [data-act="undo"]'); await p.waitForTimeout(500);
     check(/Silinən Köhnə/.test(await p.textContent("#plist")), "«Geri al»: back in the list");
     await p.click("#plist >> text=Silinən Köhnə"); await p.waitForSelector('#sheet [data-act="del-appt"]');
-    await p.click('#sheet [data-act="del-appt"]');   /* 08.12: one tap */ await p.waitForTimeout(6500);
+    await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(6500);
     check(!s.db.appts.some((x) => x.id === a1.id), "deleted in the database");
     check(!/Silinən Köhnə/.test(await p.textContent("#plist")), "and still not in the list");
     // deleted on another phone: the live DELETE takes it away

@@ -44,7 +44,8 @@ module.exports = async () => {
     const a = Object.assign({}, s.db.appts[0]);
     await p.waitForTimeout(2500);
     await p.click("#cal >> text=Test Pasiyent");
-    await p.click('[data-act="del-appt"]');   /* 08.12: one tap */
+    await p.click('[data-act="del-appt"]'); await p.waitForTimeout(700);
+    await p.click('[data-act="del-appt"]');
     await p.waitForTimeout(5800);
     check(s.db.appts.length === 0, "deleted on the server");
     s.ctl.rt("UPDATE", "appts", Object.assign({}, a, { note: "late" }), { id: a.id });

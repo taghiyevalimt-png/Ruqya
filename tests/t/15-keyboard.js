@@ -16,12 +16,10 @@ module.exports = async () => {
     const top1 = await p.$eval("#sheet", (e) => Math.round(e.getBoundingClientRect().top));
     check(Math.abs(top1 - top0) <= 1, "window stays where it was: " + top0 + " -> " + top1);
     for (const f of ["f-name", "f-phone", "f-note"]) {
-      if (f === "f-note") { await p.focus("#f-note"); await p.waitForTimeout(400); }   /* 08.12 (queue 4): the note is the last field now — tapped, it comes into sight */
       const b = await p.$eval("#" + f, (e) => Math.round(e.getBoundingClientRect().bottom));
       check(b < 500, f + " stays above the keyboard: bottom " + b);
     }
     check(top0 < 140, "the booking window opens high: top " + top0);
-    await p.focus("#f-name"); await p.waitForTimeout(200);
     await p.keyboard.type("Klaviatura");
     await p.setViewportSize({ width: 412, height: 860 });   // keyboard closes
     await p.waitForTimeout(300); await settle();

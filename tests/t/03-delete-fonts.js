@@ -12,9 +12,11 @@ module.exports = async () => {
     await p.click("#cal >> text=Test Pasiyent");
     await p.dblclick('[data-act="del-appt"]');
     await p.waitForTimeout(500);
-    check(s.db.appts.length === 1 && await p.isVisible("#undo.on"), "08.12: one tap — gone here, «Geri al» for 5 s, not yet on the server");
+    check(s.db.appts.length === 1, "double tap did not delete");
+    await p.waitForTimeout(700);
+    await p.click('[data-act="del-appt"]');
     await p.waitForTimeout(5800);   /* 24.11: the delete goes after the 5 s of «Geri al» */
-    check(s.db.appts.length === 0, "deleted after the 5 s (a double tap does no harm)");
+    check(s.db.appts.length === 0, "a deliberate second press deletes");
     const f = await p.evaluate(() => document.fonts.check('600 16px "Golos Text"'));
     check(f, "Golos Text loaded from vendor/fonts");
     check(!ext.length, "no requests to Google: " + ext.join(", "));
