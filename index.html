@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-3/7ywSoTt0FDIjekHXMT3OXNCFw5xc48fQEEhaL0edI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-eiylez9xk23es570TobYYzQQmCc5QhZ1jxTyXCW3c58='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2527,7 +2527,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209191822";
+var APP_VERSION="20261209201843";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -6575,6 +6575,8 @@ function sumDraw(){var sm=byId("f-sum");if(!sm)return;var rid=val("f-reader"),r=
   sm.innerHTML='<span>'+esc(bits.join(" · "))+'</span><em>'+L("Dəyiş")+'</em>'}
 /* 08.12 (queue 36): «Aysel 050 111 22 33 sabah 14:00 Əli» → name, number, day, time, specialist (and service, place
    when named); what is not understood is shown in red; every field can still be changed by hand */
+var CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"ts","ч":"c","ш":"s","щ":"s","ъ":"","ы":"i","ь":"","э":"e","ю":"yu","я":"ya"};
+function latW(w){return String(w).replace(/[а-яё]/g,function(c){return CYR[c]})}
 function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
   /* the time first (14:00; 14.30 with minutes 00/15/30/45 — 10.12 is a date), so its digits never join the number */
   var tm=/(^|\s)([01]?\d|2[0-3])(?::([0-5]\d)|\.(00|15|30|45))(?=\s)/.exec(t);if(tm){out.time=("0"+tm[2]).slice(-2)+":"+(tm[3]||tm[4]);t=t.replace(tm[0]," ")}
@@ -6591,7 +6593,8 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
     if(!out.date&&/^(birigun|послезавтра)$/.test(w)){out.date=addDays(today,2);used[i]=1;continue}
     var wd=w2&&DW[w2.replace(/[^a-zа-я ]/g,"")]&&/ /.test(w2)?DW[w2.replace(/[^a-zа-я ]/g,"")]:0;if(wd&&!out.date){var k=0,dd2=today;while(k++<8&&wdOf(dd2)!==wd)dd2=addDays(dd2,1);out.date=dd2;used[i]=used[i+1]=1;continue}
     wd=DW[w];if(wd&&!out.date&&w.length>2){var k2=0,dd3=today;while(k2++<8&&wdOf(dd3)!==wd)dd3=addDays(dd3,1);out.date=dd3;used[i]=1;continue}
-    var rr=null;if(!out.reader&&w.length>=3)rs.forEach(function(r){var rn=fold(r.name).replace(/[^a-zа-я0-9]/g,"");if(!rr&&rn&&(rn===w.replace(/[^a-zа-я0-9]/g,"")||(w.length>=3&&rn.indexOf(w.replace(/[^a-zа-я0-9]/g,""))===0&&w.replace(/[^a-zа-я0-9]/g,"").length>=3&&rn.length-w.replace(/[^a-zа-я0-9]/g,"").length<=3)))rr=r});
+    /* 09.12 (check): a specialist typed in Russian letters («Али», «Логман») is found too; «ə» may be typed as «a» */
+    var wl=latW(w).replace(/[^a-z0-9]/g,""),rr=null;if(!out.reader&&wl.length>=3)rs.forEach(function(r){[fold(r.name),fold(String(r.name).replace(/[\u0259\u018f]/g,"a"))].forEach(function(f0){var rn=latW(f0).replace(/[^a-z0-9]/g,"");if(!rr&&rn&&(rn===wl||(rn.indexOf(wl)===0&&rn.length-wl.length<=3)))rr=r})});
     if(rr){out.reader=rr.id;used[i]=1;continue}
     var sv=null;SERVICES.forEach(function(x){var xn=fold(x).replace(/[^a-zа-я]/g,"");if(!sv&&xn&&(xn===w.replace(/[^a-zа-я]/g,"")||fold(L(x)).replace(/[^a-zа-я]/g,"")===w.replace(/[^a-zа-я]/g,"")))sv=x});
     if(sv&&!out.service){out.service=sv;used[i]=1;continue}
@@ -6599,6 +6602,7 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
     if(/^(unvan|unvanda|evde|адрес|выезд)$/.test(w)){out.place="unvan";used[i]=1;continue}
     if(/^(ofis|ofisde|офис)$/.test(w)){out.place="ofis";used[i]=1;continue}
     if(/\d/.test(words[i])){out.bad.push(words[i]);used[i]=1;continue}
+    if(/^(в|во|на|к)$/.test(w)&&i+1<words.length){used[i]=1;continue}   /* 09.12: «в пятницу», «на завтра» — the little word is not part of the name */
     out.rest.push(words[i])}
   if(out.rest.length)out.name=out.rest.join(" ");
   return out}
@@ -6606,7 +6610,9 @@ function lineApply(txt){var p=lineParse(txt),info=byId("f-lineinfo"),set=functio
   /* 09.12 (check): what the line put in earlier and is no longer in it goes back (a wrong number typed, then corrected,
      stayed in the field); a field changed by hand since is left alone */
   var F=["f-name","f-phone","f-date","f-time","f-reader"],K=["name","phone","date","time","reader"];
-  if(!sheet.l0){sheet.l0={};sheet.ls={};F.forEach(function(id){var e=byId(id);sheet.l0[id]=e?e.value:""})}
+  var rv=function(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:""},rset=function(n,v){[].forEach.call(document.querySelectorAll('input[name="'+n+'"]'),function(e){e.checked=e.value===v})};
+  if(!sheet.l0){sheet.l0={"f-service":rv("f-service"),"f-place":rv("f-place")};sheet.ls={};F.forEach(function(id){var e=byId(id);sheet.l0[id]=e?e.value:""})}
+  [["f-service","service"],["f-place","place"]].forEach(function(x){var v=p[x[1]];if(!v&&sheet.ls[x[0]]&&rv(x[0])===sheet.ls[x[0]])rset(x[0],sheet.l0[x[0]]);sheet.ls[x[0]]=v||null});
   F.forEach(function(id,i){var e=byId(id),v=p[K[i]];if(!e)return;if((v==null||v==="")&&sheet.ls[id]!=null&&e.value===sheet.ls[id])e.value=sheet.l0[id];sheet.ls[id]=v!=null&&v!==""?String(v):null});
   set("f-name",p.name);set("f-phone",p.phone);set("f-date",p.date);set("f-time",p.time);
   if(p.reader){var fr=byId("f-reader");if(fr){fr.value=p.reader;if(!sheet.id)putPreset(readerPreset(p.reader))}}
