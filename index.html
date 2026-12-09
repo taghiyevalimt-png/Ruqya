@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LyK2HU7DV0JHpfILlw8wDoRiQSahGpUaoit9Fj4EBNg=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-YM9aYeZJuSY94RMQml9AP/i4YMvBenbXFWtY3DBkS6s='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LyK2HU7DV0JHpfILlw8wDoRiQSahGpUaoit9Fj4EBNg=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-jikbf9+Y9d+D0nL5fX63ZI4KQEt9iKAllPPaBAjAXrM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1835,6 +1835,10 @@ html.flat #cal .ev.v2.v2.v2{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!imp
 html.flat .top .daynav .label .dt .dn,html.flat #sheet .vhead .vtime{background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
 .sw.sw-gece{background:linear-gradient(135deg,#303147 0 50%,#405577 50% 100%)!important}
 .sw.sw-qum{background:linear-gradient(135deg,#CEBBA0 0 50%,#9A765E 50% 100%)!important}
+/* Gecə: a plain button on a card had its edge in the card's own colour — it read as bare text (17:46 check) */
+html.lk-gece .ghost{border-color:#5A5E82!important}
+/* the day list (17:46 check): cards out of sight are not laid out until they come near (as in Pasiyentlər) */
+@supports (overflow-clip-margin:12px){#main>.card.compact{content-visibility:auto;contain-intrinsic-size:auto 96px;overflow-clip-margin:12px}}   /* only where the invisible tap zones of the buttons at the edge stay whole */
 /* the opening in the window's own colour (no flash between the Android window / iPhone start screen and the page) */
 html.lk-gece #splash{background:#303147!important}html.lk-qum #splash{background:#CEBBA0!important}
 /* the marks in a block (09.12 17:01): emoji keep their own colours */
@@ -2990,7 +2994,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209133935";
+var APP_VERSION="20261209145835";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4444,7 +4448,9 @@ function waLink(phone,text){
    (a name ending in «ə» or a usual female name), a job title («Psixoloq») no title; the session's own kind is named. */
 var FEM_N=["günel","aysel","leyla","nigar","sevinc","könül","gülnar","aynur","ülviyyə","nərmin","lalə","səbinə","vüsalə","aygün","sevda","günay","aytən","nurlana","nuranə","fidan","şəbnəm","aydan","gülər","zəhra","fatimə","mələk","xədicə","aişə","aida","dilarə","nərgiz","samirə","rəna","elnarə","esmira","ilahə","jalə","kamalə","nailə","səidə","türkan","ulduz","yeganə","zərifə","zümrüd","ruhanə","təranə"];
 var MALE_E=["mirzə","zəkəriyyə","yəhyə","mustafə","musə","isə","yəhya"],JOB_N=["psixoloq","həkim","terapevt","masajist","hicaməçi"];
-function rTitle(n){var w=fold(String(n||"").replace(/^\s*(dr|prof)\.?\s*/i,"")).split(" ")[0]||"",lw=low(String(n||"").replace(/^\s*(dr|prof)\.?\s*/i,"").split(/\s+/)[0]||"");
+var rTitleM={};   /* the same few names again and again: kept (the list draws a reminder per row) */
+function rTitle(n){var k=String(n||"");if(rTitleM.hasOwnProperty(k))return rTitleM[k];return (rTitleM[k]=rTitle0(n))}
+function rTitle0(n){var w=fold(String(n||"").replace(/^\s*(dr|prof)\.?\s*/i,"")).split(" ")[0]||"",lw=low(String(n||"").replace(/^\s*(dr|prof)\.?\s*/i,"").split(/\s+/)[0]||"");
   if(JOB_N.some(function(x){return fold(x)===w}))return "job";
   if(MALE_E.some(function(x){return fold(x)===w}))return "m";
   return FEM_N.some(function(x){return fold(x)===w})||/ə$/.test(lw)?"f":"m"}
@@ -4585,7 +4591,7 @@ function tabForget(){tabKeep={};preDone={};dayKeep={}}
    drawn ahead while the phone is idle, so ‹ › is only a swap. */
 var dayKeep={},dayKeepN=0,dayTried={},dayTriedN=0,dataGen=0;
 /* what else a day's picture depends on besides the data (dataGen) and its HTML: filters, view, language, sizes, the minute */
-function dayCtx(){return [ui.sel.join(","),ui.view,today,LANG,FIT?1:0,PXM,isNight()?1:0,LITE?1:0,auth.user&&auth.user.id,Math.floor(Date.now()/60000)].join("|")}
+function dayCtx(){return [ui.sel.join(","),ui.view,today,LANG,FIT?1:0,PXM,lookOf(),LITE?1:0,auth.user&&auth.user.id,Math.floor(Date.now()/60000)].join("|")}
 function dayStashCur(){var tp=byId("top"),mm=byId("main"),cal=byId("cal");if(!tp||!mm||!mm.firstChild)return;
   var ok=function(e){return e.__h!=null&&e.__n===e.firstChild&&e.childNodes.length===e.__c};if(!ok(tp)||!ok(mm))return;
   if(mm.__dayh!==mm.__h||!mm.__day)return;var d=mm.__day;if(cal){pgClear(cal);cal.style.removeProperty("--din")}
@@ -4785,7 +4791,7 @@ function navHtml(title,small,sw,noTdy){
 /* 29.11 (smoothness): the measured sizes of a top bar are kept by its HTML, the width and the font state; the same bar
    again (back to a day, a tab) gets them without any measuring */
 var fitMem={},fitMemN=0;
-function fitKey(top){return top.__h==null?"":VW+"|"+(document.fonts&&document.fonts.status||"")+"|"+(isNight()?1:0)+"|"+top.__h}
+function fitKey(top){return top.__h==null?"":VW+"|"+(document.fonts&&document.fonts.status||"")+"|"+lookOf()+"|"+top.__h}
 function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.daynav .label .dt"))}
 function fitNav(top){if(!top)return;var key=fitKey(top),m=key&&fitMem[key];
   if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two");if(v[3])e.classList.add("lc");else e.classList.remove("lc")});return}}
@@ -6715,7 +6721,7 @@ function brkSheet(){
 function isNight(){var l=lookOf();return l==="gece"||l==="night"}
 function lookSeg(act,night){
   return (act==="look"?'<h3 class="sec">'+L("Tətbiqin rəngi")+'</h3>':'<p class="hint" style="margin:6px 0 4px">'+L("Vidcetin rəngi")+'</p>')+'<div class="seg looks" style="grid-template-columns:1fr 1fr">'+
-    /* 09.12: the app's two looks are «Tünd» (Midnight, everybody by default) and «Açıq» (Pearl); the widget keeps its own two */
+    /* 09.12 17:01: the app's four looks — Gecə (everybody by default), Qum, Tünd (Midnight), Açıq (Pearl); the widget keeps its own two */
     (act==="look"?[["gece","Gecə","gece"],["qum","Qum","qum"],["night","Tünd","mid"],["sand","Açıq","pearl"]]:[["night","Gecə","night"],["sand","Qum","sand"]]).map(function(x){var on=act==="look"?lookOf()===x[0]:(x[0]==="night")===night;
       return '<button data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+on+'"><i class="sw sw-'+x[2]+'"></i>'+L(x[1])+'</button>'}).join("")+'</div>'}
 function langSeg(){
