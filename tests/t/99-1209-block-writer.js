@@ -20,7 +20,7 @@ module.exports = async () => {
       const big = g.find((x) => /Aysel/.test(x.txt));
       const wl = lang ? "Записал(а): " : "Yazdı: ";
       check(big && big.kids.some((k) => /wby/.test(k.cls) && k.txt === wl + agent), tag + "a tall block shows who wrote it: " + JSON.stringify(big && big.kids));
-      check(big.kids.map((k) => k.cls.split(" ")[0]).join(",") === ",stw,wby", tag + "only the name, the status and who wrote it, in that order: " + JSON.stringify(big.kids.map((k) => k.cls)));
+      check(big.kids.map((k) => k.cls.replace(/\bnwm\b/, "").trim().split(" ")[0]).join(",") === ",stw,wby"   /* nwm: the name measured whole (19:01) */, tag + "only the name, the status and who wrote it, in that order: " + JSON.stringify(big.kids.map((k) => k.cls)));
       check(g.every((x) => !/050 111 22 33/.test(x.txt)), tag + "no phone in any block");
       check(g.every((x) => x.kids.filter((k) => /stw|wby/.test(k.cls)).every((k) => !k.cut)), tag + "a line is shown wholly or not at all: " + JSON.stringify(g.map((x) => x.kids)));
       check(!s.errors.length, tag + "no page errors: " + s.errors.join(" | "));

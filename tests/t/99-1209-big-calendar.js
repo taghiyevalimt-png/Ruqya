@@ -38,7 +38,7 @@ module.exports = async () => {
         // Ayarlar → Görünüş
         await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(400); await L.goSec(p, "view", "set-sec"); await p.waitForTimeout(400);
         const st = await p.evaluate(() => [[...document.querySelectorAll('[data-act="calsize"]')].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")), [...document.querySelectorAll('[data-act="calcols"]')].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : ""))]);
-        check(JSON.stringify(st) === JSON.stringify([["Bütün gün*", "Orta", "Böyük"], ["3*", "4", "5"]]), "the size choices, «Bütün gün» and 3 by default: " + JSON.stringify(st));
+        check(JSON.stringify(st) === JSON.stringify([["Bütün gün*", "Orta", "Böyük"], ["3", "4", "5*"]]), "the size choices, «Bütün gün» and 5 by default (09.12 19:01, owner): " + JSON.stringify(st));
         await p.click('[data-act="calsize"][data-id="m"]'); await p.click('[data-act="calcols"][data-id="4"]'); await p.waitForTimeout(300);
         await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(1200);
         const m = await p.evaluate(() => { const a = [...document.querySelectorAll("#cal .axis span")]; const col = document.querySelector("#cal .col"); return { hour: Math.round(a[1].getBoundingClientRect().top - a[0].getBoundingClientRect().top), colW: Math.round(col.getBoundingClientRect().width), ls: [localStorage.getItem("ruqya.calsize"), localStorage.getItem("ruqya.calcols")] }; });

@@ -26,7 +26,7 @@ module.exports = async () => {
     // 09.12 (owner): the default is the new «Bütün gün» — 09:00…22:00 on one screen (40 px an hour on 390×844), the
     // letters and columns as usual (not the old «Bütün gün» of 17.11 with tiny letters and every specialist squeezed in)
     check(!g.fit && g.hour >= 36 && g.hour <= 52, "default: 09:00–22:00 on one screen, not the old squeezed «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
-    check(g.colW === 112, "one fixed width (112 px columns since 08.12, 3 a screen): " + g.colW);
+    check(g.colW === 67, "one fixed width (09.12 19:01: 5 specialists a screen by default — 67 px on 390): " + g.colW);
     check(g.topNames === 0 && g.foot === 2 && Math.abs(g.footBottom) <= 1, "names at the bottom in «Kiçik» too: " + JSON.stringify({ top: g.topNames, foot: g.foot, at: g.footBottom }));
     const t = g.blocks.find((b) => b.name === "Terane"), m = g.blocks.find((b) => b.name === "Maya");
     // 08.12 (approved new look): the status in a word instead of the ✅ mark; the agent's name is no longer in the block
@@ -42,7 +42,7 @@ module.exports = async () => {
     await p.evaluate(() => { localStorage.setItem("ruqya.hour", "111"); localStorage.setItem("ruqya.colw", "130"); localStorage.setItem("ruqya.view18", "1"); localStorage.setItem("ruqya.fit", "0"); });
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const b = await cal();
-    check(!b.fit && b.hour === g.hour && b.colW === 112, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
+    check(!b.fit && b.hour === g.hour && b.colW === 67, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
     check(await p.evaluate(() => ["ruqya.fit", "ruqya.hour", "ruqya.colw", "ruqya.view18"].every((k) => localStorage.getItem(k) === null)), "the old choice is forgotten on the phone");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }
