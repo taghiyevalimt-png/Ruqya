@@ -11,7 +11,8 @@ module.exports = async () => {
     db.appts = [];
     const mk = (rid, time, dur, name, phone, st, conf) => db.appts.push({ id: L.uuid(), reader_id: rid, date: t, time, duration: dur, name, phone, price: 0, share: 0, status: st, note: "", settled: false, service: "Ruqya", confirmed: conf, place: "ofis", follow: 0, created_by: L.AGENT, created_at: now, updated_at: now });
     mk(ids[0], "10:00", 60, "Leyla", "+994 50 210 29 26", "wait", true); mk(ids[1], "10:00", 90, "Rəvanə", "0513930928", "cancel", false); mk(ids[2], "11:00", 60, "Yasəmən", "0776147374", "wait", false);
-    const s = await L.open(L.OWNER, { db, clock: t + "T05:30:00Z", viewport: { width: w, height: 760 } });
+    // 09.12: these sizes are «Orta» in Ayarlar → Görünüş (the default is now «Bütün gün», 99-1209-big-calendar.js)
+    const s = await L.open(L.OWNER, { db, clock: t + "T05:30:00Z", viewport: { width: w, height: 760 }, init: [() => localStorage.setItem("ruqya.calsize", "m"), 0] });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1800);
       const g = await p.evaluate(() => { const cols = [...document.querySelectorAll("#cal .col")].map((c) => c.getBoundingClientRect()); const ev = document.querySelector("#cal .ev");

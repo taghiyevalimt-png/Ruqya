@@ -2,7 +2,8 @@
 // 44 px (audit VP-1); icons 22–26 px tall, chips 38 px, the specialists' bar 34 px. Now a finger anywhere within ±22 px
 // of a control's centre hits that control (measured with elementFromPoint), on the day, list, card, statistics,
 // patients, settings and the booking form, sand and night. Exceptions: neighbours that touch (the view switch, ‹ ›:
-// at least 40 px each), and the 🟢 / 📋 pair that shares the 54 px corner under the hours (each its half, ~40 px tall: the calendar foot is 40 px).
+// at least 40 px each), and the 🟢 / 📋 pair that shares the 54 px corner under the hours (each its half); 09.12: the line of
+// names under the columns is 32 px (owner: the calendar as big as possible).
 const { open, check, OWNER, AGENT, seed } = require("../lib");
 function zones() {
   const sel = 'button,a[href],[data-act],input:not([type=hidden]),select,textarea,[role=button]';
@@ -18,11 +19,15 @@ function zones() {
     const fixedEl = !!el.closest("#tabs,#spbar,.cal-foot,#top,.top,.sheet .btns,.sheet .foot,#fab");
     if (!fixedEl && (cy - 24 < top || cy + 24 > low)) continue;   // too near the edge of what is shown: not measurable
     if (cx < 0 || cx > innerWidth) continue;
+    // 09.12: a chip cut by the edge of a row that scrolls sideways (the rest is one swipe away) is not measured
+    const row = el.parentElement && el.parentElement.closest(".calf,.prow,#spbar"); if (row) { const rr0 = row.getBoundingClientRect(); if (r.left < rr0.left - 1 || r.right > rr0.right + 1) continue; }
     const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && (e === el || el.contains(e)); };
     if (!hit(cx, cy)) continue;
     let l = 0, rr = 0, u = 0, d = 0; while (l < 22 && hit(cx - l - 1, cy)) l++; while (rr < 22 && hit(cx + rr + 1, cy)) rr++; while (u < 22 && hit(cx, cy - u - 1)) u++; while (d < 22 && hit(cx, cy + d + 1)) d++;
-    const w = l + rr + 1, h = u + d + 1, corner = !!el.closest(".cal-foot") && el.classList.contains("freec"), pair = !!el.closest(".vsw2,.daynav");
-    const ok = corner ? w >= 24 && h >= 38 : pair ? w >= 40 && h >= 44 : w >= 44 && h >= 44;
+    // 09.12 (owner, red lines: «сделай максимально меньше, чтобы календарь был большим»): the line of names under the
+    // columns is 32 px tall — its buttons (names, 🟢, 📋) are as tall as the line, the full width of their column
+    const w = l + rr + 1, h = u + d + 1, foot = !!el.closest(".cal-foot"), corner = foot && el.classList.contains("freec"), pair = !!el.closest(".vsw2,.daynav");
+    const ok = corner ? w >= 24 && h >= 30 : foot ? w >= 44 && h >= 30 : pair ? w >= 40 && h >= 44 : w >= 44 && h >= 44;
     if (!ok) out.push((el.dataset.act || el.tagName) + "«" + (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 14) + "» " + w + "×" + h);
   }
   return out;

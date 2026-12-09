@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-KNErLvRDNKPSFLbHjQaiNSDQ0T4Gb6Z7SYgGWx/7gTU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-irS0RGRuE6xnoB7/hyGK3n+cgMdWzBrzhNyxTMzj1XQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1745,7 +1745,7 @@ html.lite #cal .ev.v2.v2.v2,html.lite #cal .ev.v2.v2.v2.sk-bad{box-shadow:inset 
 .sw.sw-mid{background:radial-gradient(120% 90% at 50% 0%,#2B3F6E,#0E1630)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .sw.sw-pearl{background:radial-gradient(120% 90% at 50% 0%,#FFFFFF,#E7EBF2)!important;box-shadow:inset 0 0 0 1px #C9D0DE}
 /* 09.12 (owner): the third line of a block — who wrote it («Yazdı: Nərmin»), shown only when it fits wholly */
-html #cal .ev.v2.v2.v2 .wby,html.night #cal .ev.v2.v2.v2 .wby{display:block;font-size:13px;line-height:15px;font-weight:600;color:#fff!important;opacity:.9!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.1px;margin-top:1px}
+html #cal .ev.v2.v2.v2 .wby,html.night #cal .ev.v2.v2.v2 .wby{display:block;font-size:13px;line-height:15px;font-weight:600;color:#fff!important;opacity:1!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.1px;margin-top:1px}
 html #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby,html.night #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby{color:#2b1d03!important}
 html #cal .ev.v2.v2.v2.silv .wby,html.night #cal .ev.v2.v2.v2.silv .wby{color:#1f2329!important}
 #cal .cal-foot .fn i{background:var(--line)!important}
@@ -1753,6 +1753,24 @@ html #cal .ev.v2.v2.v2.silv .wby,html.night #cal .ev.v2.v2.v2.silv .wby{color:#1
 /* 09.12 (smoothness on old Android): the light motion («lite», weak phones) draws no soft shadows — the floating bar,
    the +, the chosen day and the round buttons stay flat */
 html.lite .tabs,html.lite #fab.fab,html.lite .wstrip .wsd[aria-pressed="true"],html.lite #sheet .vhead .vmono,html.lite .reader.prow .pmono,html.lite .sviz .sm{box-shadow:none!important}
+/* ===== 09.12 (owner, screenshot with red lines: «эти части… убери или сделай максимально меньше, чтобы календарь был
+   большим»): the day line is gone, the week strip and the chips lower, the specialists' row moved up into the chips,
+   the names under the columns in one thin line ===== */
+html .top{padding-bottom:6px!important}
+.wstrip{margin-top:4px!important}
+.wstrip .wsd{min-height:46px!important;gap:0!important}
+.wstrip .wsn{font-size:18px!important;line-height:20px!important}
+#main .calf{padding:0 16px 4px!important;gap:5px!important;align-items:center}
+#main .calf .chip{min-height:44px!important;min-width:44px;justify-content:center;padding:0 11px!important}
+#main .calf .calsep{flex:none;width:1px;align-self:stretch;margin:6px 3px;background:var(--line)}
+#main .calf .chip.spall{gap:5px}#main .calf .chip.spall svg{flex:none}
+#main .calf .chip.freec,#main .calf .freec{min-width:44px;min-height:44px;padding:0 8px!important;font-size:16px}
+html #cal .cal-foot{height:32px!important;box-shadow:none!important;border-top:1px solid var(--line)!important}
+html #cal .cal-foot .fn{padding:0 1px!important}
+html #cal .cal-foot .fn i{display:none!important}
+#cal .cal-foot .fn .fm{width:24px!important;height:24px!important;font-size:14px!important;line-height:24px!important}
+html .cal-foot .fn span{font-size:14px!important;line-height:18px!important}
+html #cal .cal-foot .corner .freec{font-size:14px;min-height:30px}
 </style>
 </head>
 <body>
@@ -2592,6 +2610,10 @@ var RUD=LANG==="ru"?{"Nömrəsiz":"Без номера","Bütün qəbullarda mob
 " (siyahıdan çıxarılıb)":" (убран из списка)",
 "fasilə yoxdur, bu mütəxəssisə istənilən saata yazmaq olar.":"перерывов нет, к этому специалисту можно записать на любое время.",
 "Hamısı":"Все",
+"Bütün mütəxəssislər":"Все специалисты",
+"Təqvimin ölçüsü":"Размер календаря",
+"«Bütün gün» — 09:00-dan 22:00-dək hamısı bir ekranda. «Orta» və «Böyük» — bloklar daha hündür, təqvim sürüşdürülür.":"«Весь день» — с 09:00 до 22:00 на одном экране. «Средняя» и «Большая» — блоки выше, календарь прокручивается.",
+"Ekranda neçə mütəxəssis":"Сколько специалистов на экране",
 "<div class=\"field\"><label>Kim üçün?</label><div class=\"chips\" style=\"flex-wrap:wrap\">":"<div class=\"field\"><label>Для кого?</label><div class=\"chips\" style=\"flex-wrap:wrap\">",
 "<p class=\"hint\">Fasilə hər gün seçilən mütəxəssislərin təqvimində göstərilir və bu vaxta onlara qəbul yazmaq olmur. «Hamısı» — bütün mütəxəssislər üçün.</p>":"<p class=\"hint\">Перерыв каждый день показывается в календаре выбранных специалистов, и на это время к ним нельзя записать. «Все» — для всех специалистов.</p>",
 "<p class=\"hint\">Fasiləni ayrıca mütəxəssis üçün qoymaq üçün bazada 2026-11-breaks.sql faylını bir dəfə işə salın.</p>":"<p class=\"hint\">Чтобы ставить перерыв отдельному специалисту, один раз запустите в базе файл 2026-11-breaks.sql.</p>",
@@ -2899,7 +2921,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209064103";
+var APP_VERSION="20261209081703";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2958,10 +2980,25 @@ function findRes(q){var Q=qPrep(q);if(!Q.f)return '<p class="hint">'+L("Adın bi
     return '<button type="button" class="visit findrow" data-act="patient" data-id="'+esc(p.key)+'"><span><b>'+esc(p.name)+'</b><small class="num">'+esc([p.phone,nx?L("Növbəti: ")+fmtDayShort(nx.date)+", "+nx.time:(p.last?L("Son: ")+fmtDayShort(p.last):"")].filter(function(z){return z}).join(" · "))+'</small></span><span aria-hidden="true">›</span></button>'}).join("")}
 function evF(a){var f=[];if(gone(a))f.push("c");else if(state.hasConf&&!a.conf&&!a.sold&&a.status==="wait"&&!ended(a))f.push("u");if(digits(a.phone).length<9)f.push("n");return f.join(" ")}
 function calfRow(list){var n={u:0,c:0,n:0};list.forEach(function(a){evF(a).split(" ").forEach(function(k){if(k)n[k]++})});
-  if(!n.u&&!n.c&&!n.n)return '<div class="calf">'+findBtn()+'</div>';
+  var sp=spChips();
+  if(!list.length)return '<div class="calf">'+findBtn()+sp+'</div>';
   var it=[["","Hamısı"]].concat(n.u?[["u","Təsdiqlənməyib"]]:[]).concat(n.c?[["c","Ləğv olunanlar"]]:[]).concat(n.n?[["n","Nömrəsiz"]]:[]);
-  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+(x[0]?' <span class="num">'+n[x[0]]+'</span>':'')+'</button>'}).join("")+'</div>'}
+  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+' <span class="num">'+(x[0]?n[x[0]]:list.length)+'</span></button>'}).join("")+sp+'</div>'}
+/* 09.12 (owner, the same screenshot): the specialists' row that stood at the bottom (the list view, or one specialist
+   chosen on the calendar) is now in this one row of chips, after the filters — one row less under the calendar */
+function spChips(){if(ui.tab!=="day"||(ui.view==="grid"&&!ui.sel.length)||pendingMe())return "";var pick=ui.sel.length>0;
+  return '<span class="calsep" aria-hidden="true"></span><button type="button" class="chip spall" data-act="filter" data-id="all" aria-pressed="'+!pick+'" aria-label="'+esc(L("Bütün mütəxəssislər"))+'">'+ICO_PEOPLE+'<span>'+L("Hamısı")+'</span></button>'+
+    activeReaders().map(function(r){var on=pick&&ui.sel.indexOf(r.id)>=0;return '<button type="button" class="chip sp" data-act="filter" data-id="'+esc(r.id)+'" aria-pressed="'+on+'">'+esc(r.name)+'</button>'}).join("")+
+    (ui.view!=="grid"?(ui.date===today?'<button type="button" class="chip freec" data-act="free" aria-label="'+esc(L("Kim boşdur"))+'" title="'+esc(L("Kim boşdur"))+'">🟢</button>':'')+dlBtn(ui.date):'')}
+var ICO_PEOPLE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.7.8 2.7 2.5 3 4.9"/></svg>';
 /* the chosen filter lives on <main> (data-calf), so a kept picture of a day never shows another choice */
+/* 09.12: the row of filters keeps where it was scrolled to; a chosen specialist (now in this row) is always in sight */
+var calfX={};   /* per view: the calendar's row and the list's row are not the same row */
+function calfFix(){var c=document.querySelector("#main .calf");if(!c)return;var k=ui.view+(ui.sel.length?"s":"");c.__k=k;
+  if(c.__fx!==1){c.__fx=1;c.addEventListener("scroll",function(){calfX[c.__k]=c.scrollLeft},{passive:true})}
+  if(Math.abs(c.scrollLeft-(calfX[k]||0))>1)c.scrollLeft=calfX[k]||0;
+  var on=c.querySelector('.chip.sp[aria-pressed="true"]');if(!on)return;var l0=on.offsetLeft-c.offsetLeft,r0=l0+on.offsetWidth;
+  if(l0<c.scrollLeft)c.scrollLeft=Math.max(0,l0-16);else if(r0>c.scrollLeft+c.clientWidth)c.scrollLeft=r0-c.clientWidth+16;calfX[k]=c.scrollLeft}
 function calfSync(){var m=byId("main");if(!m)return;var f=ui.calF||"";if(m.getAttribute("data-calf")!==f)m.setAttribute("data-calf",f);
   var bs=m.querySelectorAll('.calf [data-act="calf"]');for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String((bs[i].getAttribute("data-f")||"")===f))}
 function done(a){return !gone(a)&&ended(a)}
@@ -3093,7 +3130,21 @@ var FIT=false,FIT_H=0,FIT_W=0,FIT_FS=0,FIT_FS2=0,FIT_NFS=0,FIT_N=7,FIT0=9*60,FIT
 FIT=false;HOUR=54;COLW=112;   /* 08.12 (queue 23): 16 px names need taller hours and wider columns (3 specialists a screen) */
 /* 08.12 (owner: «Размер блоков слишком большой… при открытии хотя бы 3 специалиста было видно»): smaller blocks
    (54 px an hour, 15 px names) and the column width from the screen: at least 3 specialists in sight on any phone */
-function colW(){var w=Math.min(window.innerWidth||390,document.documentElement.clientWidth||9999);return Math.max(80,Math.min(140,Math.floor((w-AXW)/3)))}
+/* 09.12 (owner: «в настройках добавь изменение размера блоков и календаря, чтобы можно было даже смотреть весь календарь
+   с 9:00 до 22:00 сразу… Дефолтным для всех сделай тот размер, при котором с 9 до 22 всё видно»): Ayarlar → Görünüş →
+   «Təqvimin ölçüsü»: «Bütün gün» (09:00–22:00 on one screen — the hour height follows the calendar's own height, the
+   default for everybody), «Orta» (54 px an hour, the 08.12 size), «Böyük» (72 px); «Sütunlar»: 3 (default), 4 or 5
+   specialists across the screen. The names and blocks keep their usual letters (no tiny writing as in the old FIT). */
+var CALSIZE="fit",CALCOLS=3,FITH=0;
+try{CALSIZE=({m:"m",l:"l"})[localStorage.getItem("ruqya.calsize")]||"fit";CALCOLS=+localStorage.getItem("ruqya.calcols")||3;if([3,4,5].indexOf(CALCOLS)<0)CALCOLS=3}catch(e){}
+function calHour(){if(CALSIZE==="m")return 54;if(CALSIZE==="l")return 72;
+  return FITH||Math.max(22,Math.min(80,Math.floor(((window.innerHeight||700)-300)/13)))}
+/* «Bütün gün»: the drawn calendar is measured; 09:00–22:00 (13 hours) and a little room fill what is left above the
+   names; drawn again only when the hour changes by a whole pixel (the second drawing has the same height) */
+function fitHour(cal){var foot=cal.querySelector(".cal-foot"),V=cal.clientHeight-(foot?foot.offsetHeight:0);if(!(V>120))return false;
+  var hh=Math.max(22,Math.min(80,Math.floor((V-24)/13))),drawn=Math.round(PXM*60);FITH=hh;if(hh===drawn)return false;   /* the first guess was right: nothing to draw again */
+  render();return true}
+function colW(){var w=Math.min(window.innerWidth||390,document.documentElement.clientWidth||9999);return Math.max(50,Math.min(140,Math.floor((w-AXW)/CALCOLS)))}
 try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var PXM=HOUR/60;
 /* One fixed scale everywhere: a 30-minute session (the shortest allowed) is the standard block, about 53 px,
@@ -3136,9 +3187,20 @@ var DARKER={"#d9480f":"#c43e0c","#00897b":"#00796b"};
 /* 08.12: a block wholly in its specialist's colour keeps white text readable: a colour too light for that (under
    4.5:1, e.g. camel #9a7046) is drawn a shade darker, the same hue */
 var evFillC={};
+/* 09.12 (owner: «цвета блоков какие-то мертвые, более живыми пусть будут»): the same hue, as a jewel — more saturated,
+   a little lighter; then darkened again only as far as white text needs (4.6:1). Worked out once per colour (cached):
+   nothing extra for the phone to draw */
+function vivid(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s0=0;
+  if(d<0.0001)return c;s0=l>0.5?d/(2-mx-mn):d/(mx+mn);
+  if(mx===r)h=((g-b)/d+(g<b?6:0))/6;else if(mx===g)h=((b-r)/d+2)/6;else h=((r-g)/d+4)/6;
+  if(s0<0.08)return c;
+  var S=Math.min(0.76,s0*1.45+0.1),Lt=Math.min(Math.max(l*1.08,0.34),0.44),q=Lt<0.5?Lt*(1+S):Lt+S-Lt*S,pp=2*Lt-q,
+    f=function(t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?pp+(q-pp)*6*t:t<1/2?q:t<2/3?pp+(q-pp)*(2/3-t)*6:pp};
+  return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
 function evFill(hex){if(evFillC[hex])return evFillC[hex];var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex||""));if(!m)return hex;
   var c=[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)],lin=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)},
     lum=function(x){return 0.2126*lin(x[0])+0.7152*lin(x[1])+0.0722*lin(x[2])},k=0;
+  c=vivid(c);
   while(k++<30&&1.05/(lum(c)+0.05)<4.6)c=c.map(function(v){return Math.round(v*0.94)});
   var out="#"+c.map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("");evFillC[hex]=out;return out}
 function rcolor(id){var i=0;for(;i<state.readers.length;i++)if(state.readers[i].id===id)break;
@@ -4137,7 +4199,7 @@ var cacheLast=0,touchAt=0,cacheGen=0;
 document.addEventListener("pointerdown",function(){touchAt=Date.now()},{passive:true,capture:true});
 function cacheIdle(){cacheT=null;var wait=Math.max(0,2000-(Date.now()-touchAt),20000-(Date.now()-cacheLast));
   if(wait>50){cacheT=setTimeout(cacheIdle,wait);return}
-  var g0=cacheGen,go=function(){if(g0!==cacheGen)return;cacheT=null;if(Date.now()-touchAt<2000){cacheT=setTimeout(cacheIdle,2000);return}cacheLast=Date.now();saveCache()};
+  var g0=cacheGen,go=function(){if(g0!==cacheGen)return;cacheT=null;if(Date.now()-touchAt<2000||handsBusy()){cacheT=setTimeout(cacheIdle,2000);return}cacheLast=Date.now();saveCache()};
   if(window.requestIdleCallback){cacheT=-1;window.requestIdleCallback(go,{timeout:4000})}else go()}
 function cacheSoon(){if(!cacheT&&auth.loaded&&!auth.provisional)cacheT=setTimeout(cacheIdle,2500)}
 document.addEventListener("visibilitychange",function(){if(document.hidden&&cacheT&&auth.loaded){if(cacheT>0)clearTimeout(cacheT);cacheT=null;cacheLast=Date.now();saveCache()}});
@@ -4461,7 +4523,11 @@ function daySwap(th,mh,grid){var k=ui.date+"|"+dayV(grid),c=dayKeep[k];if(!c)ret
 var dayPreOn=false,dayDir=1;
 /* 29.11 (bug hunt): Safari (every iPhone) has no requestIdleCallback — the days and tabs ahead were never drawn there;
    a short timer stands in for it (the guards inside still wait for the finger, a window, a slide) */
-function idleDo(fn,t){if(window.requestIdleCallback)return window.requestIdleCallback(fn,{timeout:t});return setTimeout(function(){fn({didTimeout:true,timeRemaining:function(){return 0}})},60)}
+/* 09.12 (owner's video: the list jerked while being scrolled on an iPhone): the work done «while idle» (the next days and
+   tabs drawn ahead) waits while a finger is on the screen or the list is gliding — on an iPhone (no idle callback) its
+   60 ms timer used to fire in the middle of a scroll */
+function idleDo(fn,t){var go=function(dl){if(handsBusy())return setTimeout(function(){idleDo(fn,t)},250);fn(dl)};
+  if(window.requestIdleCallback)return window.requestIdleCallback(go,{timeout:t});return setTimeout(function(){go({didTimeout:true,timeRemaining:function(){return 0}})},60)}
 function dayPreSoon(){if(dayPreOn)return;dayPreOn=true;setTimeout(function(){idleDo(dayPreOne,1500)},150)}
 function dayPreOne(dl){dayPreOn=false;
   if(ui.tab!=="day"||!auth.user||!auth.loaded||sheet||lp||document.hidden||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
@@ -4534,7 +4600,7 @@ function renderScreen(){
   /* 28.11: the + stands in the gap in the middle of the visible tabs (7 tabs: 3 on its left, 4 on its right) */
   (function(){var vis=[].filter.call(tb0,function(b){return !b.hidden}),mid=vis.length>1?vis[Math.floor(vis.length/2)]:null;
     for(var i=0;i<tb0.length;i++){var on=tb0[i]===mid;if(tb0[i].classList.contains("fabgap")!==on)tb0[i].classList.toggle("fabgap",on)}})();
-  spBar(!byId("fab").hidden&&(ui.view!=="grid"||ui.sel.length>0));
+  spBar(false);   /* 09.12: its chips are in the row of filters above (spChips) */
   if(gate||ui.tab==="patients"||ui.tab==="reg")main.classList.remove("gridmode");
   if(!gate&&auth.loaded)setTimeout(regLoad,0)
   if(gate){
@@ -4589,7 +4655,7 @@ function renderScreen(){
   else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+findBar()+statSecBar(),1))fitNav(top);mch=putHTML(main,banner+statsMain(),1)}
   else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+findBar()+setSecBar(),1))fitNav(top);mch=putHTML(main,banner+readersMain(),1)}
   if(grid)nowPos();
-  if(ui.tab==="day")calfSync();
+  if(ui.tab==="day"){calfSync();calfFix()}
   /* the new day slides in from the side it comes from (‹ › a little, a swipe from farther) */
   if(slideIn&&!dayPreBusy){var sd=slideIn;slideIn=0;var sc0=grid?byId("cal"):null;
     if(sc0&&mch&&!REDUCED){pgClear(sc0);sc0.style.setProperty("--din",(sd>0?1:-1)*(Math.abs(sd)>1?Math.min(160,(sc0.clientWidth||360)*.4):26)+"px");
@@ -4599,6 +4665,7 @@ function renderScreen(){
     cal=byId("cal");
     if(cal){
       if(FIT){if(!swapped&&fitDay(cal))return;cal.scrollTop=Math.round((FIT0-DAY0)*PXM);cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
+      else if(CALSIZE==="fit"){if(!swapped&&!dayPreBusy&&fitHour(cal))return;   /* a day drawn ahead was drawn at this very hour */cal.scrollTop=Math.max(0,Math.round((9*60-DAY0)*PXM));cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
       else if(keep&&keep.d===ui.date){cal.scrollTop=keep.t;cal.scrollLeft=keep.l}
       else{var nowM=bk().m;
         cal.scrollTop=Math.max(0,((ui.date===today?nowM-60:9*60)-DAY0)*PXM);
@@ -4717,13 +4784,10 @@ function weekStrip(){var d0=addDays(ui.date,1-wdOf(ui.date)),h="";
   for(var i=0;i<7;i++){var d=addDays(d0,i),on=d===ui.date;
     var dot=d>=today&&apOn(d).some(function(a){return mineOnly(a.readerId)&&evF(a).indexOf("u")>=0});
     h+='<button type="button" class="wsd'+(d===today?' tday':'')+(dot?' udot':'')+'" data-act="goto" data-d="'+d+'" aria-pressed="'+on+'" aria-label="'+esc(fmtDay(d,"w"))+'"><span class="wsw">'+esc(WD[i])+'</span><span class="wsn">'+parse(d).getDate()+'</span></button>'}
-  return '<div class="wstrip" role="group" aria-label="'+esc(L("Həftə"))+'">'+h+'</div>'+daySum()}
-/* 09.12 (Editorial 2.0): the day in one line — sessions · not confirmed yet · free windows (inside the İş qrafiki) */
-function daySum(){if(!auth.loaded||pendingMe())return "";
-  var l=apOn(ui.date).filter(function(a){return mineOnly(a.readerId)}),n=0,u=0,w=0,anyW=false;
-  l.forEach(function(a){if(!gone(a))n++;if(evF(a).indexOf("u")>=0)u++});
-  activeReaders().forEach(function(r){var wk=workOf(r.id,ui.date);if(wk){anyW=true;w+=freeGaps(r.id,ui.date,wk).length}});
-  return '<div class="dsum"><span><b class="num">'+n+'</b> '+(LANG==="ru"?(n%10===1&&n%100!==11?"\u0441\u0435\u0430\u043d\u0441":n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?"\u0441\u0435\u0430\u043d\u0441\u0430":"\u0441\u0435\u0430\u043d\u0441\u043e\u0432"):"seans")+'</span>'+(u?'<span><b class="num u">'+u+'</b> '+L("təsdiqsiz")+'</span>':'')+(anyW?'<span><b class="num">'+w+'</b> '+L("boş pəncərə")+'</span>':'')+'</div>'}
+  return '<div class="wstrip" role="group" aria-label="'+esc(L("Həftə"))+'">'+h+'</div>'}
+/* 09.12 (owner, screenshot with red lines: «убери или сделай максимально меньше, чтобы календарь был большим»): the
+   day line under the week (sessions · not confirmed · free windows) is gone — the count is on «Hamısı», «Təsdiqlənməyib»
+   carries its own, the free windows are seen in the calendar */
 
 /* «Bütün gün»: measure the drawn calendar; if 09:00–22:00 does not fill it exactly, set the hour height and draw again
    (once: the second drawing has the same size). Returns true when it drew again. */
@@ -4847,7 +4911,7 @@ function gridMain(){
   state.appts.forEach(function(a){if(a.date===ui.date&&ids.indexOf(a.readerId)<0&&shown(a.readerId)){var o=reader(a.readerId);if(o){rs.push(o);ids.push(o.id)}}});
   var day=state.appts.filter(function(a){return a.date===ui.date&&ids.indexOf(a.readerId)>=0});
   var h=pendingMe()?"":calfRow(day);   /* 08.12 (queue 35): «Təsdiqlənməyib · Ləğv olunanlar · Nömrəsiz» on the calendar */
-  curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):Math.max(HOUR,curMinHour);PXM=hEff/60;
+  curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):CALSIZE==="fit"?calHour():Math.max(calHour(),curMinHour);PXM=hEff/60;
   var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*colW();
   h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
   h+='<div class="cal-body" style="height:'+(H+20)+'px;padding:10px 0"><div class="axis">';
@@ -6474,7 +6538,11 @@ function readersMain(){
   if(sec==="staff"&&adm&&state.hasAudit)h+=L('<button class="ghost" data-act="audit">Dəyişikliklər jurnalı (kim nəyi dəyişib və ya silib)</button>');
   if(sec==="view"){
   h+=lookSeg("look",isNight());
-  /* 08.12 (owner, queue 21): no «Blokların eni» / «Blokların hündürlüyü» — the calendar sizes itself */
+  /* 09.12 (owner): the calendar's size again — «Bütün gün» (09:00–22:00 at once) for everybody, «Orta», «Böyük»; and how
+     many specialists across the screen (08.12 had taken the choice away; the owner asked for it back) */
+  h+='<h3 class="sec">'+L("Təqvimin ölçüsü")+'</h3><div class="seg calsz" style="grid-template-columns:1fr 1fr 1fr">'+[["fit","Bütün gün"],["m","Orta"],["l","Böyük"]].map(function(x){return '<button data-act="calsize" data-id="'+x[0]+'" aria-pressed="'+(CALSIZE===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>'+
+    '<p class="hint">'+L("«Bütün gün» — 09:00-dan 22:00-dək hamısı bir ekranda. «Orta» və «Böyük» — bloklar daha hündür, təqvim sürüşdürülür.")+'</p>'+
+    '<h3 class="sec">'+L("Ekranda neçə mütəxəssis")+'</h3><div class="seg calcl" style="grid-template-columns:1fr 1fr 1fr">'+[3,4,5].map(function(x){return '<button data-act="calcols" data-id="'+x+'" aria-pressed="'+(CALCOLS===x)+'">'+x+'</button>'}).join("")+'</div>';
   h+=langSeg();
   var wh=widgetHelp();
   /* 08.12 (owner's screenshot from an iPhone: «the dark theme does not work»): the widgets' colour stood under the app's
@@ -6559,7 +6627,7 @@ function colorSheet(){
   var r=reader(sheet.id);if(!r)return L('<h2>Rəng')+CLOSE+'</h2>';
   var cur=rcolor(r.id),h='<h2>'+esc(r.name)+L(' — rəng')+CLOSE+'</h2>';
   if(!state.hasColor)return h+L('<p class="hint">Rəng seçmək üçün baza bir dəfə yenilənməlidir. ')+(isOwner()?L('Bunun üçün SQL faylını işə salın.'):L('Bunu admin edir.'))+'</p>';
-  h+='<div class="swatches">'+PALETTE.map(function(c){return '<button data-act="pick-color" data-id="'+c+'" style="background:'+c+'" aria-pressed="'+(c.toLowerCase()===cur.toLowerCase())+'" aria-label="'+c+'"></button>'}).join("")+'</div>';
+  h+='<div class="swatches">'+PALETTE.map(function(c){return '<button data-act="pick-color" data-id="'+c+'" style="background:'+evFill(c)+'" aria-pressed="'+(c.toLowerCase()===cur.toLowerCase())+'" aria-label="'+c+'"></button>'}).join("")+'</div>';
   return h+L('<p class="hint">Bu mütəxəssisin bütün seansları təqvimdə bu rəngdə görünəcək. Rəng bütün işçilərin telefonunda dəyişir.</p>');
 }
 function monthSheet(){
@@ -7358,6 +7426,10 @@ document.addEventListener("click",function(e){
     closeSheet();regHideSave(rm);render();return}
   if(act==="reg-del"){openSheet({type:"regdel",id:id});return}
   if(act==="reg-del-go"){regDel(id);return}
+  if(act==="calsize"||act==="calcols"){
+    if(act==="calsize"){CALSIZE=/^(fit|m|l)$/.test(id)?id:"fit";FITH=0}else CALCOLS=[3,4,5].indexOf(+id)>=0?+id:3;
+    try{localStorage.setItem("ruqya."+act,String(act==="calsize"?CALSIZE:CALCOLS))}catch(err){}
+    tabForget();render();return}
   if(act==="look"||act==="wlook"){
     try{localStorage.setItem("ruqya."+act,id==="sand"?"sand":"night")}catch(err){}
     if(act==="look"){applyTheme();tabForget();fitMem={};   /* kept pictures carry sizes measured in the other look */try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(err){}}

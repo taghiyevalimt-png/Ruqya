@@ -19,14 +19,14 @@ module.exports = async () => {
       check(g.night === !look, tag + "the look: " + g.night);
       check(rgb(g.bg) === (look ? "rgb(241,243,248)" : "rgb(14,22,48)") && g.meta === (look ? "#FFFFFF" : "#24365F"), tag + "Midnight / Pearl page and bar: " + g.bg + " " + g.meta);
       check(/gradient/.test(g.tab) && /gradient/.test(g.top), tag + "the open tab platinum / navy, the top a sky / pearl: " + g.tab.slice(0, 60));
-      check(rgb(g.ev) === "rgb(79,107,85)" && rgb(g.fm) !== "rgb(79,107,85)" && rgb(g.fi || "") !== "rgb(79,107,85)", tag + "the specialist's colour in the block, not under the column (initial, line): " + [g.ev, g.fm, g.fi]);
+      check(/^rgb\(/.test(rgb(g.ev)) && rgb(g.fm) !== rgb(g.ev) && rgb(g.fi || "") !== rgb(g.ev), tag + "the specialist's colour in the block (09.12: livelier), not under the column (initial, line): " + [g.ev, g.fm, g.fi]);
       await p.click("#cal .ev"); await p.locator("#sheet .vhead").waitFor();
       const vh = await p.evaluate(() => getComputedStyle(document.querySelector("#sheet .vhead")).backgroundColor + "|" + getComputedStyle(document.querySelector("#sheet .vhead")).backgroundImage);
-      check(!/79,\s*107,\s*85/.test(vh), tag + "the booking's window is not in the specialist's colour: " + vh);
+      check(vh.indexOf(g.ev.replace(/\s+/g, " ")) < 0, tag + "the booking's window is not in the specialist's colour: " + vh);
       await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
       await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(700);
       const pm = await p.evaluate(() => [...document.querySelectorAll("#plist .pmono")].map((e) => getComputedStyle(e).backgroundColor + "|" + getComputedStyle(e).backgroundImage));
-      check(pm.length && pm.every((x) => !/79,\s*107,\s*85/.test(x)), tag + "a patient's initials not in the specialist's colour: " + pm[0]);
+      check(pm.length && pm.every((x) => x.indexOf(g.ev) < 0), tag + "a patient's initials not in the specialist's colour: " + pm[0]);
       // Ayarlar → Görünüş: «Tünd» / «Açıq»
       await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(500); await L.goSec(p, "view", "set-sec").catch(() => {}); await p.waitForTimeout(500);
       const btns = await p.evaluate(() => [...document.querySelectorAll('[data-act="look"]')].map((b) => b.textContent.trim() + (b.getAttribute("aria-pressed") === "true" ? "*" : "")));

@@ -23,7 +23,9 @@ module.exports = async () => {
       return { fit: c.classList.contains("fit"), hour: parseFloat(getComputedStyle(col).backgroundSize.split(" ")[1]), colW: Math.round((parseFloat(c.querySelector(".cal-in").style.minWidth) - 54) / c.querySelectorAll(".col").length), /* the chosen width (columns may grow to fill the screen) */ topNames: c.querySelectorAll(".cal-head .ch").length, foot: !!foot && foot.querySelectorAll('[data-act="filter"]').length, footBottom: foot && Math.round(foot.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom), blocks };
     });
     const g = await cal();
-    check(!g.fit && g.hour === 54, "default after the update: one fixed size (54 px an hour since 08.12, owner: smaller), not «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
+    // 09.12 (owner): the default is the new «Bütün gün» — 09:00…22:00 on one screen (40 px an hour on 390×844), the
+    // letters and columns as usual (not the old «Bütün gün» of 17.11 with tiny letters and every specialist squeezed in)
+    check(!g.fit && g.hour >= 36 && g.hour <= 44, "default: 09:00–22:00 on one screen, not the old squeezed «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
     check(g.colW === 112, "one fixed width (112 px columns since 08.12, 3 a screen): " + g.colW);
     check(g.topNames === 0 && g.foot === 2 && Math.abs(g.footBottom) <= 1, "names at the bottom in «Kiçik» too: " + JSON.stringify({ top: g.topNames, foot: g.foot, at: g.footBottom }));
     const t = g.blocks.find((b) => b.name === "Terane"), m = g.blocks.find((b) => b.name === "Maya");
@@ -35,11 +37,11 @@ module.exports = async () => {
     // 08.12: Görünüş has no block size choice; a phone that had «Böyük» + «Geniş» chosen draws the default too
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(300);
     const vt = await p.textContent("#main");
-    check(!(await p.$('[data-act="hourh"]')) && !(await p.$('[data-act="colw"]')) && !/Blokların|Высота блоков|Ширина блоков|Bütün gün/.test(vt), "Görünüş: no block size choice: " + vt.slice(0, 200));
+    check(!(await p.$('[data-act="hourh"]')) && !(await p.$('[data-act="colw"]')) && (await p.$$('[data-act="calsize"]')).length === 3, "Görünüş: the old choices are gone, the new «Təqvimin ölçüsü» is there (09.12): " + vt.slice(0, 200));
     await p.evaluate(() => { localStorage.setItem("ruqya.hour", "111"); localStorage.setItem("ruqya.colw", "130"); localStorage.setItem("ruqya.view18", "1"); localStorage.setItem("ruqya.fit", "0"); });
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     const b = await cal();
-    check(!b.fit && b.hour === 54 && b.colW === 112, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
+    check(!b.fit && b.hour === g.hour && b.colW === 112, "an old «Böyük» + «Geniş» choice: the default size all the same: " + JSON.stringify({ fit: b.fit, hour: b.hour, w: b.colW }));
     check(await p.evaluate(() => ["ruqya.fit", "ruqya.hour", "ruqya.colw", "ruqya.view18"].every((k) => localStorage.getItem(k) === null)), "the old choice is forgotten on the phone");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

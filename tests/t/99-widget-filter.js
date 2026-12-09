@@ -21,8 +21,8 @@ module.exports = async () => {
     check(n1.length === 1 && n1[0] === "Əlinin pasiyenti", "Əli picked: only his session in the widget: " + n1);
     check(await p.locator("#cal .ev").count() === 1, "and only his in the calendar");
     await p.click('[data-act="view"][data-id="list"]'); await p.waitForTimeout(300);
-    check(await p.locator('#spbar [data-act="filter"][data-id="all"]').count() === 1, "the list has «Hamısı»");
-    await p.click('#spbar [data-act="filter"][data-id="all"]'); await p.waitForTimeout(2200);
+    check(await p.locator('#main .calf [data-act="filter"][data-id="all"]').count() === 1, "the list has «Hamısı» (09.12: in the row of filters)");
+    await p.click('#main .calf [data-act="filter"][data-id="all"]'); await p.waitForTimeout(2200);
     check((await names()).length === 2, "«Hamısı»: both again: " + (await names()));
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }
