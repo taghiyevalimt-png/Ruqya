@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LyK2HU7DV0JHpfILlw8wDoRiQSahGpUaoit9Fj4EBNg=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-Bn3QDBp2BvU33B0JKK9xU7cV7csrMF9yMO9qkAntwp4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LyK2HU7DV0JHpfILlw8wDoRiQSahGpUaoit9Fj4EBNg=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-uu4gYODFxmpdErOnxHQbGKA3Hcb2swPouDEiZA4KlwU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1467,7 +1467,7 @@ html #cal .ev.v2.v2.v2.silv b,html #cal .ev.v2.v2.v2.silv .stw,html #cal .ev.v2.
 
 /* 08.12 (owner): smaller calendar blocks — name 15 px, status and phone 13 px, less padding */
 html #cal .ev.v2.v2.v2{padding:2px 4px!important;border-radius:6px!important}
-html #cal .ev.v2.v2.v2 b{font-size:13.5px;line-height:1.19}   /* 09.12 19:01 (owner): the names a little smaller */
+html #cal .ev.v2.v2.v2 b{font-size:12px;line-height:1.2}   /* 09.12 19:01, 19:37 (owner): the names smaller, then smaller again */
 html #cal .ev.v2.v2.v2 .stw,html #cal .ev.v2.v2.v2 .num{font-size:13px;line-height:15px}
 html #cal .ev.v2.v2.v2 .num{overflow:hidden;letter-spacing:-.2px}
 
@@ -1752,7 +1752,7 @@ html.lite #cal .ev.v2.v2.v2,html.lite #cal .ev.v2.v2.v2.sk-bad{box-shadow:inset 
 .sw.sw-mid{background:radial-gradient(120% 90% at 50% 0%,#2B3F6E,#0E1630)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .sw.sw-pearl{background:radial-gradient(120% 90% at 50% 0%,#FFFFFF,#E7EBF2)!important;box-shadow:inset 0 0 0 1px #C9D0DE}
 /* 09.12 (owner): the third line of a block — who wrote it («Yazdı: Nərmin»), shown only when it fits wholly */
-html #cal .ev.v2.v2.v2 .wby,html.night #cal .ev.v2.v2.v2 .wby{display:block;font-size:13px;line-height:15px;font-weight:600;color:#fff!important;opacity:1!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.1px;margin-top:1px}
+html #cal .ev.v2.v2.v2 .wby,html.night #cal .ev.v2.v2.v2 .wby{display:block;font-size:11px;line-height:13px;font-weight:600;color:#fff!important;opacity:1!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.1px;margin-top:1px}
 html #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby,html.night #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby{color:#2b1d03!important}
 html #cal .ev.v2.v2.v2.silv .wby,html.night #cal .ev.v2.v2.v2.silv .wby{color:#1f2329!important}
 #cal .cal-foot .fn i{background:var(--line)!important}
@@ -1843,7 +1843,7 @@ html.lk-gece .ghost{border-color:#5A5E82!important}
 html.lk-gece #splash{background:#303147!important}html.lk-qum #splash{background:#CEBBA0!important}
 html #cal .ev b.nwm{overflow-wrap:normal!important;word-break:normal!important}
 /* the marks in a block (09.12 17:01): emoji keep their own colours */
-html #cal .ev.v2.v2.v2 .stw,html #cal .ev.v2.v2.v2 .stw [aria-hidden]{font-size:10.5px!important;line-height:14px!important;letter-spacing:1px}   /* 19:01: the ✅ smaller */
+html #cal .ev.v2.v2.v2 .stw,html #cal .ev.v2.v2.v2 .stw [aria-hidden]{font-size:9.5px!important;line-height:13px!important;letter-spacing:1px}   /* 19:01: the ✅ smaller */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -2995,7 +2995,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209153120";
+var APP_VERSION="20261209160720";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4974,7 +4974,7 @@ function fitNames(){
   /* 29.11 (smoothness): the biggest size that fits, found for all the long names together — one measuring of the
      page per step (5 steps) instead of one per block and per half pixel */
   var f0=over.map(function(b){return parseFloat(getComputedStyle(b).fontSize)||11}),
-    lo=over.map(function(b){return b.scrollWidth>b.clientWidth+1?20:24}),hi=f0.map(function(f){return Math.floor(f*2)-1}),fitsB=function(b){return !(b.scrollHeight>b.parentNode.clientHeight-2||b.scrollWidth>b.clientWidth+1)};
+    lo=over.map(function(b){return b.scrollWidth>b.clientWidth+1?18:20}),hi=f0.map(function(f){return Math.floor(f*2)-1}),fitsB=function(b){return !(b.scrollHeight>b.parentNode.clientHeight-2||b.scrollWidth>b.clientWidth+1)};
   for(var rd=0;rd<6;rd++){var mid=[],any=false;
     over.forEach(function(b,ix){if(lo[ix]<hi[ix]){mid[ix]=Math.ceil((lo[ix]+hi[ix])/2);b.style.fontSize=mid[ix]/2+"px";any=true}});
     if(!any)break;

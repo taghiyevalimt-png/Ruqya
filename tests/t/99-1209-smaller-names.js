@@ -1,6 +1,6 @@
 // 09.12 19:01 (owner, iPhone screenshot): «размер имён пациентов в блоках и размер эмодзи ✅✅ уменьши немного, слишком
-// большие»; «ekranda mütəxəssis 5 был дефолтным для всех». Checked: a name in a block is 13.5 px (was 15), the marks
-// 10.5 px (were 13–14); 5 specialists across by default and in Ayarlar (an own choice of 3 stays); a name word wider
+// большие»; «ekranda mütəxəssis 5 был дефолтным для всех». 19:37 (owner): «шрифт в блоках ещё меньше». Checked: a name in a block is 12 px (was 15), «Yazdı» 11 px, the marks
+// 9.5 px (were 13–14); 5 specialists across by default and in Ayarlar (an own choice of 3 stays); a name word wider
 // than its narrow column gets a smaller letter instead of being broken in the middle («Şahmur|ad»).
 const L = require("../lib");
 const { check, OWNER, seed, uuid, bakuToday, R1, R2 } = L;
@@ -16,12 +16,12 @@ module.exports = async () => {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       const g = await p.evaluate(() => { const ev = (n) => [...document.querySelectorAll("#cal .ev")].find((e) => e.firstElementChild.textContent.indexOf(n) === 0);
         const j = ev("Jale"), b = j.firstElementChild, mk = j.querySelector(".stw [aria-hidden]"), sh = ev("Şahmurad").firstElementChild;
-        return { cls: document.getElementById("cal").className, cols: document.querySelectorAll("#cal .col").length, name: getComputedStyle(b).fontSize, mark: mk && getComputedStyle(mk).fontSize,
+        return { cls: document.getElementById("cal").className, cols: document.querySelectorAll("#cal .col").length, name: getComputedStyle(b).fontSize, mark: mk && getComputedStyle(mk).fontSize, wby: getComputedStyle(j.querySelector(".wby") || b).fontSize,
           sh: { lines: Math.round(sh.getBoundingClientRect().height / parseFloat(getComputedStyle(sh).lineHeight)), fits: sh.scrollWidth <= sh.clientWidth + 1, fs: parseFloat(getComputedStyle(sh).fontSize) } }; });
       if (!cols) {
         check(/\bcols5\b/.test(g.cls), tag + ": 5 specialists across by default: " + g.cls);
-        check(g.name === "13.5px" && g.mark === "10.5px", tag + ": the name 13.5 px, the ✅ 10.5 px: " + JSON.stringify([g.name, g.mark]));
-        check(g.sh.lines === 1 && g.sh.fits && g.sh.fs >= 10, tag + ": «Şahmurad» on one line, a little smaller, not broken: " + JSON.stringify(g.sh));
+        check(g.name === "12px" && g.mark === "9.5px" && g.wby === "11px", tag + ": the name 12 px, the ✅ 9.5 px, «Yazdı» 11 px (19:37: smaller again): " + JSON.stringify([g.name, g.mark]));
+        check(g.sh.lines === 1 && g.sh.fits && g.sh.fs >= 9, tag + ": «Şahmurad» on one line, a little smaller, not broken: " + JSON.stringify(g.sh));
         await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(400); await L.goSec(p, "view", "set-sec"); await p.waitForTimeout(400);
         const st = await p.evaluate(() => [...document.querySelectorAll('[data-act="calcols"]')].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")));
         check(JSON.stringify(st) === JSON.stringify(["3", "4", "5*"]), tag + ": Ayarlar shows 5 chosen: " + JSON.stringify(st));
