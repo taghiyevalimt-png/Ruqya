@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-AbKK1BtGZ+8SB8wwN2Qs/3zBM51X6G6zvo0WB14DGvM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-9qmlrf5SIaQbcDe4Ars2i2rZRSK0v9za1QlQim9ebpw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1798,6 +1798,15 @@ html.nogap #main .calf .chip{margin-right:5px}
 html #cal .cal-foot .fn span.fnp{display:inline-flex!important;align-items:center;gap:4px;max-width:calc(100% - 6px);padding:2px 10px;border-radius:13px;color:#fff!important;font-weight:700;line-height:20px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html #cal .cal-foot .fn span.fnp .fc{color:#fff!important;opacity:1!important;font-style:normal;font-weight:600}
 html #cal .cal-foot .fn[aria-pressed="true"] span.fnp{text-decoration:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)!important}
+/* 09.12 (bug hunt): in the light motion the chosen chip lost its colour to the flat chip colour (white on white in
+   Pearl, navy on navy in Midnight) — the chosen one keeps the look's chosen colour */
+html.lite.night #main .calf .chip[aria-pressed="true"],html.lite.night #main .prow[role="group"] .chip[aria-pressed="true"],
+html.lite:not(.night) #main .calf .chip[aria-pressed="true"],html.lite:not(.night) #main .prow[role="group"] .chip[aria-pressed="true"]{background:var(--brass)!important;color:var(--brass-ink)!important;border-color:transparent!important}
+/* a name too long for its pill under a narrow column ends in «…» (it was cut on the left) */
+html #cal .cal-foot .fn span.fnp{display:inline-block!important;text-align:center}
+/* 4 or 5 specialists across (Ayarlar → Görünüş): the pills under the narrow columns keep the name, not the count */
+html #cal.cols4 .cal-foot .fn span.fnp,html #cal.cols5 .cal-foot .fn span.fnp{padding:2px 6px}
+html #cal.cols4 .cal-foot .fn span.fnp .fc,html #cal.cols5 .cal-foot .fn span.fnp .fc{display:none}
 </style>
 </head>
 <body>
@@ -2948,7 +2957,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209111907";
+var APP_VERSION="20261209123806";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3185,7 +3194,11 @@ function fitRange(day){var r0=540,r1=1320;day.forEach(function(a){if(gone(a))ret
 function fitHour(cal){var foot=cal.querySelector(".cal-foot"),V=cal.clientHeight-(foot?foot.offsetHeight:0);if(!(V>120))return false;
   FITV=V;var hh=calHour(),drawn=Math.round(PXM*60);FITH=hh;if(hh===drawn)return false;   /* the first guess was right: nothing to draw again */
   render();return true}
-function colW(){var w=Math.min(window.innerWidth||390,document.documentElement.clientWidth||9999);return Math.max(50,Math.min(140,Math.floor((w-AXW)/CALCOLS)))}
+/* 09.12 (smoothness): the screen's width is remembered (and renewed on resize) — reading it right after the screen was
+   rebuilt made the phone lay out the whole new screen in the middle of the work, then once more */
+var VW=window.innerWidth||0,VCW=document.documentElement.clientWidth||0;
+window.addEventListener("resize",function(){VW=window.innerWidth||0;VCW=document.documentElement.clientWidth||0},true);
+function colW(){var w=Math.min(VW||390,VCW||9999);return Math.max(50,Math.min(140,Math.floor((w-AXW)/CALCOLS)))}
 try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var PXM=HOUR/60;
 /* One fixed scale everywhere: a 30-minute session (the shortest allowed) is the standard block, about 53 px,
@@ -3194,7 +3207,11 @@ var PXM=HOUR/60;
 var MIN_DUR=30,curMinHour=HMIN;
 function dayMinHour(){return HMIN}
 var fitT=null;
-window.addEventListener("resize",function(){clearTimeout(fitT);fitT=setTimeout(function(){if(ui.tab==="day"&&!sheet)render()},250)});
+window.addEventListener("resize",function(){clearTimeout(fitT);fitT=setTimeout(function(){if(ui.tab==="day"&&!sheet){render();refit()}},250)});
+/* 09.12 (bug hunt): «Bütün gün» measured the calendar only when its picture changed — a change of the screen's height
+   alone (the browser's bar folding away, a split screen, turning the phone while a window was open) left the day
+   larger or smaller than the screen. Measured again after every resize and when a window closes. */
+function refit(){var c=byId("cal");if(c&&CALSIZE==="fit"&&!FIT&&ui.tab==="day"&&ui.view==="grid"&&!sheet&&!dayPreBusy)fitHour(c)}
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(ui.tab==="day")fitBlocks()})}catch(e){}
 function fitBlocks(){
   /* a name too long for its pill gets a smaller letter instead of being cut */
@@ -4542,7 +4559,7 @@ function dayCtx(){return [ui.sel.join(","),ui.view,today,LANG,FIT?1:0,PXM,isNigh
 function dayStashCur(){var tp=byId("top"),mm=byId("main"),cal=byId("cal");if(!tp||!mm||!mm.firstChild)return;
   var ok=function(e){return e.__h!=null&&e.__n===e.firstChild&&e.childNodes.length===e.__c};if(!ok(tp)||!ok(mm))return;
   if(mm.__dayh!==mm.__h||!mm.__day)return;var d=mm.__day;if(cal){pgClear(cal);cal.style.removeProperty("--din")}
-  var c={th:tp.__h,mh:mm.__h,w:window.innerWidth,cl:cal?cal.scrollLeft:0,gen:mm.__gen,ctx:mm.__ctx,bn:mm.__bn,top:document.createDocumentFragment(),main:document.createDocumentFragment(),at:++dayKeepN};
+  var c={th:tp.__h,mh:mm.__h,w:VW,cl:cal?cal.scrollLeft:0,gen:mm.__gen,ctx:mm.__ctx,bn:mm.__bn,top:document.createDocumentFragment(),main:document.createDocumentFragment(),at:++dayKeepN};
   while(tp.firstChild)c.top.appendChild(tp.firstChild);while(mm.firstChild)c.main.appendChild(mm.firstChild);
   tp.__h=mm.__h=null;mm.__dayh=null;dayKeep[d+"|"+mm.__v]=c;
   var ks=Object.keys(dayKeep);if(ks.length>8){ks.sort(function(a,b){return dayKeep[a].at-dayKeep[b].at});delete dayKeep[ks[0]]}}
@@ -4551,10 +4568,10 @@ function dayV(grid){return grid?"g":ui.view||"list"}
 /* the same, without even building the day's HTML: the picture was made after the last change of any data, in this
    minute, with these filters — then it is the picture; a check redraws it a moment later anyway (idle) */
 function dayFast(th,bn,grid){var c=dayKeep[ui.date+"|"+dayV(grid)];
-  if(!c||c.gen!==dataGen||c.ctx!==dayCtx()||c.bn!==bn||c.th!==th||c.w!==window.innerWidth)return false;
+  if(!c||c.gen!==dataGen||c.ctx!==dayCtx()||c.bn!==bn||c.th!==th||c.w!==VW)return false;
   var ok=daySwap(th,c.mh,grid);if(ok&&!dayNoCheck){var d=ui.date,v=dayV(grid);if(window.requestIdleCallback)window.requestIdleCallback(function(){if(ui.tab==="day"&&ui.date===d&&byId("main").__v===v)render()},{timeout:900});else setTimeout(render,150)}return ok}
 function daySwap(th,mh,grid){var k=ui.date+"|"+dayV(grid),c=dayKeep[k];if(!c)return false;
-  if(c.th!==th||c.mh!==mh||c.w!==window.innerWidth){delete dayKeep[k];return false}
+  if(c.th!==th||c.mh!==mh||c.w!==VW){delete dayKeep[k];return false}
   var tp=byId("top"),mm=byId("main"),cal0=byId("cal"),cl=cal0?cal0.scrollLeft:c.cl;
   dayStashCur();
   delete dayKeep[k];tp.textContent="";mm.textContent="";tp.appendChild(c.top);mm.appendChild(c.main);
@@ -4736,7 +4753,7 @@ function navHtml(title,small,sw,noTdy){
 /* 29.11 (smoothness): the measured sizes of a top bar are kept by its HTML, the width and the font state; the same bar
    again (back to a day, a tab) gets them without any measuring */
 var fitMem={},fitMemN=0;
-function fitKey(top){return top.__h==null?"":window.innerWidth+"|"+(document.fonts&&document.fonts.status||"")+"|"+(isNight()?1:0)+"|"+top.__h}
+function fitKey(top){return top.__h==null?"":VW+"|"+(document.fonts&&document.fonts.status||"")+"|"+(isNight()?1:0)+"|"+top.__h}
 function fitEls(top){return [].slice.call(top.querySelectorAll(".daynav .label .wk,.chip,.tdy,.daynav .label .dt"))}
 function fitNav(top){if(!top)return;var key=fitKey(top),m=key&&fitMem[key];
   if(m){var es=fitEls(top);if(es.length===m.length){es.forEach(function(e,i){var v=m[i];e.style.fontSize=v[0];e.style.letterSpacing=v[1];if(v[2])e.classList.add("two");else e.classList.remove("two");if(v[3])e.classList.add("lc");else e.classList.remove("lc")});return}}
@@ -4767,7 +4784,7 @@ var tabsFit="";
 /* 09.12 (owner, «Editorial 2.0», approved: «сделай всё сразу»): the bottom bar a floating pill — the open tab with its
    name, the others their picture (the name stays for screen readers); replaces 08.12 item 22 (every name shown) */
 var EDIT2=true;
-function tabsKey(){return window.innerWidth+"|"+LANG+"|"+(document.fonts&&document.fonts.status||"")}
+function tabsKey(){return VW+"|"+LANG+"|"+(document.fonts&&document.fonts.status||"")}
 /* the names are measured again when a font arrives (the first measure may be in the fallback font) and once after the start */
 try{if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(function(){tabsFit="";fitTabs()});if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){tabsFit="";fitTabs()})}}catch(e){}
 setTimeout(function(){tabsFit="";fitTabs()},1500);setTimeout(function(){tabsFit="";fitTabs()},4000);
@@ -4950,7 +4967,7 @@ function gridMain(){
   if(CALSIZE==="fit")fitRange(day);
   curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):CALSIZE==="fit"?calHour():Math.max(calHour(),curMinHour);PXM=hEff/60;
   var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*colW();
-  h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'" data-r0="'+(CALSIZE==="fit"?FITR[0]:540)+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
+  h+='<div class="cal cols'+CALCOLS+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'" data-r0="'+(CALSIZE==="fit"?FITR[0]:540)+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
   h+='<div class="cal-body" style="height:'+(H+20)+'px;padding:10px 0"><div class="axis">';
   for(var m=DAY0;m<=DAY1;m+=30){if(m%60)continue;   /* 08.12 (owner, queue 27): whole hours only (28.11 had the half hours named too) */
     h+='<span'+(m%60?' class="hh"':'')+' style="top:'+((m-DAY0)*PXM)+'px">'+(m>=24*60?"00:00":hhmm(m))+'</span>'}
@@ -7210,7 +7227,7 @@ function closeSheet(){
      network profile) */
   var drop=false;try{drop=!!(history.state&&history.state.sheet&&!backing)}catch(e){}
   if(drop)backing=true;
-  hideSheet();
+  hideSheet();setTimeout(refit,0);
   if(drop)afterPaint(function(){try{if(history.state&&history.state.sheet)history.back()}catch(e){}setTimeout(function(){backing=false},1500)});
 }
 /* B-13 (audit 6): slotGrid() — the old grid of free half-hours — is removed; the form shows «Ən yaxın boş vaxtlar» */
