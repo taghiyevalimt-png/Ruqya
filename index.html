@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-irS0RGRuE6xnoB7/hyGK3n+cgMdWzBrzhNyxTMzj1XQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-Ez8rZNRaucOv5t5Ww6rpoIaU+cLD0qY/PIvpiLCjJqs='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1771,6 +1771,26 @@ html #cal .cal-foot .fn i{display:none!important}
 #cal .cal-foot .fn .fm{width:24px!important;height:24px!important;font-size:14px!important;line-height:24px!important}
 html .cal-foot .fn span{font-size:14px!important;line-height:18px!important}
 html #cal .cal-foot .corner .freec{font-size:14px;min-height:30px}
+/* 09.12: five actions in a booking's window (Zəng · WhatsApp · Təsdiq · Təsdiq aldı · Ləğv et) in one row */
+#sheet .qacts{grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
+@media (max-width:359px){#sheet .qacts{grid-template-columns:repeat(3,1fr)!important;row-gap:10px!important}}
+#sheet .qacts .qa{font-size:13px!important;line-height:15px;text-align:center;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}
+#sheet .qacts .qa .qi svg{width:22px;height:22px;padding:0;background:none!important;box-shadow:none!important}
+#sheet .qacts .qa.qmsg .qi{background:var(--fill)!important;background-color:var(--brass)!important;color:var(--brass-ink)!important}
+#sheet .qacts .qa.conf:not(.on) .qi{background:var(--glass)!important;color:var(--ink)!important}
+/* 09.12 (owner: «нужно чтобы təqvim был максимально большим, а остальное сверху и снизу маленьким»): the date row lower */
+html .top{padding-top:8px!important}
+html .top .daynav .label .dt{font-size:24px;line-height:1.1}   /* no !important: on a narrow phone fitTop makes it smaller */
+html .top .daynav .label .wk{font-size:11px;line-height:13px}
+/* 09.12 (smoothness on old Android and iPhone): the light motion paints flat colours instead of gradients on the many
+   cards, chips and blocks — the same look, much less to draw */
+html.lite.night .card,html.lite.night #main .calf .chip,html.lite.night #main .prow[role="group"] .chip,html.lite.night .tabs{background:#17213F!important}
+html.lite:not(.night) .card,html.lite:not(.night) #main .calf .chip,html.lite:not(.night) #main .prow[role="group"] .chip,html.lite:not(.night) .tabs{background:#FFFFFF!important}
+html.lite .tabs button[aria-current="page"],html.lite #fab.fab,html.lite #main .chip[aria-pressed="true"],html.lite #main .calf [aria-pressed="true"],html.lite .primary{background:var(--brass)!important}
+html.lite #cal .ev.v2.v2.v2{box-shadow:none!important}
+html.nogap #main .calf .chip{margin-right:5px}
+/* 09.12 (owner): cancelled / not come are not on the calendar — only with «Ləğv olunanlar» on */
+#main:not([data-calf="c"]) #cal .ev.gn{display:none!important}
 </style>
 </head>
 <body>
@@ -2921,7 +2941,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209081703";
+var APP_VERSION="20261209093208";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2994,11 +3014,15 @@ var ICO_PEOPLE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 /* the chosen filter lives on <main> (data-calf), so a kept picture of a day never shows another choice */
 /* 09.12: the row of filters keeps where it was scrolled to; a chosen specialist (now in this row) is always in sight */
 var calfX={};   /* per view: the calendar's row and the list's row are not the same row */
+/* 09.12 (smoothness): nothing is measured when the row is at its start and no specialist is chosen (the usual case);
+   otherwise after the frame is drawn — measuring at once made the phone lay out the whole new list first (¼ s) */
 function calfFix(){var c=document.querySelector("#main .calf");if(!c)return;var k=ui.view+(ui.sel.length?"s":"");c.__k=k;
   if(c.__fx!==1){c.__fx=1;c.addEventListener("scroll",function(){calfX[c.__k]=c.scrollLeft},{passive:true})}
-  if(Math.abs(c.scrollLeft-(calfX[k]||0))>1)c.scrollLeft=calfX[k]||0;
-  var on=c.querySelector('.chip.sp[aria-pressed="true"]');if(!on)return;var l0=on.offsetLeft-c.offsetLeft,r0=l0+on.offsetWidth;
-  if(l0<c.scrollLeft)c.scrollLeft=Math.max(0,l0-16);else if(r0>c.scrollLeft+c.clientWidth)c.scrollLeft=r0-c.clientWidth+16;calfX[k]=c.scrollLeft}
+  var want=calfX[k]||0,on=c.querySelector('.chip.sp[aria-pressed="true"]');if(!want&&!on)return;
+  afterFrame(function(){if(!c.parentNode)return;if(Math.abs(c.scrollLeft-want)>1)c.scrollLeft=want;if(!on||!on.parentNode)return;
+    var l0=on.offsetLeft-c.offsetLeft,r0=l0+on.offsetWidth;
+    if(l0<c.scrollLeft)c.scrollLeft=Math.max(0,l0-16);else if(r0>c.scrollLeft+c.clientWidth)c.scrollLeft=r0-c.clientWidth+16;calfX[k]=c.scrollLeft})}
+function afterFrame(fn){if(window.requestAnimationFrame)requestAnimationFrame(function(){fn()});else setTimeout(fn,16)}
 function calfSync(){var m=byId("main");if(!m)return;var f=ui.calF||"";if(m.getAttribute("data-calf")!==f)m.setAttribute("data-calf",f);
   var bs=m.querySelectorAll('.calf [data-act="calf"]');for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String((bs[i].getAttribute("data-f")||"")===f))}
 function done(a){return !gone(a)&&ended(a)}
@@ -3054,11 +3078,14 @@ var OLDAND=(function(){var m=/Android (\d+)/.exec(navigator.userAgent||"");retur
    or ≤ 4 cores on Android, or a phone that once showed slow frames (remembered in ruqya.lite). */
 var LITE=false;
 (function(){try{var m=/Android (\d+)/.exec(navigator.userAgent||""),nav=navigator;
-  LITE=OLDAND||!!(m&&+m[1]<10)||!!(nav.deviceMemory&&nav.deviceMemory<=3)||!!(m&&nav.hardwareConcurrency&&nav.hardwareConcurrency<=4)||localStorage.getItem("ruqya.lite")==="1";
+  /* 09.12 (owner: «в самых старых айфон тоже»): an iPhone on iOS below 16 (6s, 7, SE of 2016 — they stop at iOS 15) */
+  var io=/(iPhone|iPad|iPod).* OS (\d+)_/.exec(navigator.userAgent||"");
+  LITE=OLDAND||!!(m&&+m[1]<10)||!!(io&&+io[2]<16)||!!(nav.deviceMemory&&nav.deviceMemory<=3)||!!(m&&nav.hardwareConcurrency&&nav.hardwareConcurrency<=4)||localStorage.getItem("ruqya.lite")==="1";
   if(LITE)document.documentElement.className+=" lite"}catch(e){}})();
 /* an Android phone not caught above: 4 s after start, 40 frames of an idle screen; a median over 24 ms (under 42 fps)
    switches it to the light motion now and on every next start */
-(function(){try{if(LITE||!/Android/.test(navigator.userAgent||"")||!window.requestAnimationFrame)return;
+/* 09.12: iPhones too (an older one on a newer iOS) */
+(function(){try{if(LITE||!/Android|iPhone|iPad|iPod/.test(navigator.userAgent||"")||!window.requestAnimationFrame)return;
   setTimeout(function(){var t=[],f=function(x){t.push(x);if(t.length<41)requestAnimationFrame(f);else{var d=[];for(var i=1;i<t.length;i++)d.push(t[i]-t[i-1]);d.sort(function(a,b){return a-b});
     if(d[20]>24&&!document.hidden){LITE=true;document.documentElement.className+=" lite";try{tabForget();fitMem={}}catch(e){}try{localStorage.setItem("ruqya.lite","1")}catch(e){}}}};if(!document.hidden)requestAnimationFrame(f)},4000)}catch(e){}})();
 var CUR=OLDAND?"AZN":"\u20bc",G_OK=OLDAND?"+ ":"\u2705\u00a0",G_OK2=OLDAND?"++ ":"\u2705\u2705\u00a0",G_NO=OLDAND?"\u2013 ":"\u2717 ";
@@ -4649,7 +4676,7 @@ function renderScreen(){
       /* leaving a day for another one (or the other view): keep its picture for coming back */
       if(main.__h!==mh&&main.__dayh===main.__h&&(main.__day!==ui.date||main.__v!==dayV(grid)))dayStashCur();
       main.classList.toggle("gridmode",grid);
-      if(putHTML(top,th))fitNav(top);mch=putHTML(main,mh);main.__day=ui.date;main.__dayh=mh;main.__v=dayV(grid)}
+      if(putHTML(top,th))fitNav(top);mch=putHTML(main,mh,!grid&&main.__day===ui.date&&main.__v===dayV(grid));main.__day=ui.date;main.__dayh=mh;main.__v=dayV(grid)}   /* 09.12: the same day's list — only what differs changes (the rest of a long list is added) */
     if(!fast){main.__gen=dataGen;main.__ctx=dayCtx();main.__bn=banner}   /* checked against the data of now */
     if(!dayPreBusy)dayPreSoon()}
   else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+findBar()+statSecBar(),1))fitNav(top);mch=putHTML(main,banner+statsMain(),1)}
@@ -4776,15 +4803,10 @@ function yearWord(y){return LANG==="ru"?y+" "+L("il").replace(/^\s+/,""):y+"-"+a
 function dayTop(){
   /* 29.11: the year only when it is not this year (as calendar apps do) — «2026-ci il» beside «Bugün» broke in two lines */
   var yr=parse(ui.date).getFullYear();
-  return navHtml(fmtDay(ui.date,"w"),yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw(),true)+weekStrip();
+  /* 09.12 (owner): no week strip — «можно же просто нажать на 9 декабря и оттуда уже выбрать»; the calendar takes the room */
+  return navHtml(fmtDay(ui.date,"w"),yr!==parse(today).getFullYear()?yearWord(yr):"",viewSw(),true);
 }
-/* 08.12 (owner, «Paris+ · Editorial» chosen): under the date the week as a strip — weekday and the day's number in the
-   serif; a tap opens that day; the open day in brass, today marked with a dot */
-function weekStrip(){var d0=addDays(ui.date,1-wdOf(ui.date)),h="";
-  for(var i=0;i<7;i++){var d=addDays(d0,i),on=d===ui.date;
-    var dot=d>=today&&apOn(d).some(function(a){return mineOnly(a.readerId)&&evF(a).indexOf("u")>=0});
-    h+='<button type="button" class="wsd'+(d===today?' tday':'')+(dot?' udot':'')+'" data-act="goto" data-d="'+d+'" aria-pressed="'+on+'" aria-label="'+esc(fmtDay(d,"w"))+'"><span class="wsw">'+esc(WD[i])+'</span><span class="wsn">'+parse(d).getDate()+'</span></button>'}
-  return '<div class="wstrip" role="group" aria-label="'+esc(L("Həftə"))+'">'+h+'</div>'}
+/* (08.12 the week strip under the date; 09.12 removed by the owner: the date itself opens the choice of a day) */
 /* 09.12 (owner, screenshot with red lines: «убери или сделай максимально меньше, чтобы календарь был большим»): the
    day line under the week (sessions · not confirmed · free windows) is gone — the count is on «Hamısı», «Təsdiqlənməyib»
    carries its own, the free windows are seen in the calendar */
@@ -4929,18 +4951,21 @@ function gridMain(){
         if(e1>s1)h+='<div class="offw" style="top:'+((s1-DAY0)*PXM)+'px;height:'+((e1-s1)*PXM)+'px"></div>'});
       if(wkC&&!pendingMe())freeGaps(r.id,ui.date,wkC).forEach(function(g){var gt=(g[1]-g[0])*PXM;if(gt<20)return;
         h+='<button type="button" class="freew" data-act="newfree" data-id="'+esc(r.id)+'" data-t="'+hhmm(g[0])+'" data-e="'+g[1]+'" style="top:'+((g[0]-DAY0)*PXM+1)+'px;height:'+(gt-2)+'px" aria-label="'+esc(L("Yeni qəbul")+": "+r.name+", "+hhmm(g[0]))+'">+ '+hhmm(g[0])+'–'+(g[1]>=24*60?"00:00":hhmm(g[1]))+'</button>'})}
-    var evs=day.filter(function(a){return a.readerId===r.id}).sort(function(a,b){return (a.status==="cancel")-(b.status==="cancel")||mins(a.time)-mins(b.time)});
-    var lanes=[];evs.forEach(function(a){
+    /* 09.12 (owner): «на главном экране в календаре пусть не показывает отмененные сеансы» — cancelled / not come are
+       drawn only with the «Ləğv olunanlar» filter on (they take no room from the others any more) */
+    /* the cancelled ones are laid out among themselves (their own lanes) and hidden unless «Ləğv olunanlar» is on: they
+       take no room from the others, and the filter shows them at once (no redrawing) */
+    var evs=day.filter(function(a){return a.readerId===r.id}).sort(function(a,b){return mins(a.time)-mins(b.time)});
+    var lanesA=[],lanesG=[];evs.forEach(function(a){var lanes=gone(a)?lanesG:lanesA;
       var s1=mins(a.time),e1=s1+(a.dur||90),LN=0;
       while(lanes[LN]&&lanes[LN].some(function(x){return s1<x[1]&&x[0]<e1}))LN++;(lanes[LN]=lanes[LN]||[]).push([s1,e1]);a._lane=LN});
-    var nl=Math.max(1,lanes.length);
-    evs.sort(function(a,b){return (b.status==="cancel")-(a.status==="cancel")});
+    var nlA=Math.max(1,lanesA.length),nlG=Math.max(1,lanesG.length);
     evs.forEach(function(a){
       var s1=Math.max(mins(a.time),DAY0),e1=Math.min(mins(a.time)+(a.dur||90),DAY1);if(e1<=DAY0||s1>=DAY1)return;
-      var top=(s1-DAY0)*PXM,ht=Math.max((e1-s1)*PXM-2,14),w=a._lane<0?100:100/nl,ln=a._lane<0?0:a._lane;
+      var gn=gone(a),nl=gn?nlG:nlA,top=(s1-DAY0)*PXM,ht=Math.max((e1-s1)*PXM-2,14),w=a._lane<0?100:100/nl,ln=a._lane<0?0:a._lane;
       /* 03.12 (owner): a cancelled booking marked «Satış edildi» is silver on the calendar */
       var vip=isVip(a),bg=a.sold?SILVER:vip?VIPC:rcolor(r.id);
-      h+='<button class="ev v2 '+stOf(a)+' sk-'+stWord(a)[1]+(a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" data-f="'+evF(a)+'" style="--evbg:'+evFill(rcolor(r.id))+';top:'+top+'px;height:'+ht+'px;left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(a.status==="cancel"?';z-index:0':';z-index:1')+'">'+
+      h+='<button class="ev v2 '+stOf(a)+' sk-'+stWord(a)[1]+(a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+(gn?' gn':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" data-f="'+evF(a)+'" style="--evbg:'+evFill(rcolor(r.id))+';top:'+top+'px;height:'+ht+'px;left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(gn?';z-index:2':';z-index:1')+'">'+
         /* every mode the same (owner 18.11): ✅ and the name, the phone (on to a second line if needed), the agent's
            name — under the name only what fits the block wholly (fitNames).
            09.12 (owner): «только эти три вещи … по мере того сколько помещается: имя клиента, его статус и имя агента
@@ -4999,7 +5024,13 @@ function viewSheet(){
   var tel=String(a.phone||"").replace(/[^\d+]/g,""),wa=gone(a)?"":waLink(a.phone,""),qa="";
   if(!gone(a)&&tel.replace(/\D/g,"").length>=5)qa+='<a class="qa" href="tel:'+esc(tel)+'">'+ICO.tel+'<span>'+L("Zəng")+'</span></a>';
   if(wa)qa+='<a class="qa" href="'+esc(wa)+'" target="_blank" rel="noopener">'+ICO.wa+'<span>WhatsApp</span></a>';
-  if(state.hasConf&&!gone(a)&&!done(a))qa+='<button class="qa conf'+(a.conf?' on':'')+'" data-act="conf" data-id="'+esc(a.id)+'" aria-pressed="'+!!a.conf+'"><span class="qi" aria-hidden="true">✓</span><span>'+(a.conf?L("Təsdiqləyib"):L("Təsdiq"))+'</span></button>';
+  /* 09.12 (owner, a WhatsApp screenshot: «Раньше была кнопка «təsdiq» с автоматическим сообщением, это обязательно
+     нужно»): «Təsdiq» opens WhatsApp with the confirmation request already written (remindText, as in the list);
+     «Təsdiq aldı» / «Təsdiqləyib» marks that the patient confirmed. Nothing is sent by itself: the person presses
+     «Send» in WhatsApp. */
+  var wt=a.status!=="cancel"&&!gone(a)&&!ended(a)?waLink(a.phone,remindText(a)):"";
+  if(wt)qa+='<a class="qa qmsg" href="'+esc(wt)+'" target="_blank" rel="noopener"><span class="qi" aria-hidden="true">'+ICO.wa+'</span><span>'+L("Təsdiq")+'</span></a>';
+  if(state.hasConf&&!gone(a)&&!done(a))qa+='<button class="qa conf'+(a.conf?' on':'')+'" data-act="conf" data-id="'+esc(a.id)+'" aria-pressed="'+!!a.conf+'"><span class="qi" aria-hidden="true">✓</span><span>'+(a.conf||LANG==="ru"?L("Təsdiqləyib"):L("Təsdiq aldı"))+'</span></button>';
   if(canEdit(a)&&!gone(a))qa+='<button class="qa qbad" data-act="cancel-appt" data-id="'+esc(a.id)+'"><span class="qi" aria-hidden="true">✕</span><span>'+L("Ləğv et")+'</span></button>';
   /* 08.12 (Paris look): the window's top in the specialist's colour — the state, the name, who and when */
   var vw=stWord(a),vcls=gone(a)?" gone":isVip(a)?" vip":"";
@@ -5061,7 +5092,10 @@ function dayMain(){
   var pm=patients();
   var items=list.map(function(a){return{t:a.time,a:a}}).concat(bl.map(function(g){return{t:g[0].start,g:g}}))
     .sort(function(x,y){return x.t<y.t?-1:x.t>y.t?1:(x.g?-1:1)});
-  items.forEach(function(it){
+  /* 09.12 (smoothness on old phones): a long day's list shows its first 12 rows at once and the rest one frame later
+     (added to what is shown — nothing is rebuilt); a day drawn ahead is drawn whole */
+  var cut=LCUT&&!dayPreBusy&&items.length>16?12:items.length;
+  items.slice(0,cut).forEach(function(it){
     if(it.g){var b0=it.g[0],ad=brkAll(b0);
       h+='<div class="card compact brkrow"><div class="row"><div class="time num">'+(ad?'—':esc(b0.start)+'<small>'+esc(b0.end)+'</small>')+'</div>'+
         '<button class="who" data-act="brk-one" data-id="'+esc(b0.id)+'"><b>'+esc(b0.title||L("Fasilə"))+'</b><span>'+esc((ad?L("Bütün gün")+" · ":"")+brkWho(it.g))+'</span></button></div></div>';
@@ -5089,8 +5123,11 @@ function dayMain(){
     }
     h+='</div>';
   });
+  if(cut<items.length)listRest();
   return h;
 }
+var LCUT=true,listRestOn=false;
+function listRest(){if(listRestOn)return;listRestOn=true;afterFrame(function(){afterFrame(function(){listRestOn=false;if(ui.tab!=="day"||ui.view==="grid")return;LCUT=false;try{render()}finally{LCUT=true}})})}
 
 function isSpec(uid){return state.roles[uid]==="specialist"}
 
@@ -7679,7 +7716,8 @@ document.addEventListener("click",function(e){
   else if(act==="pick-day"){var pd=b.getAttribute("data-d"),fdd=byId("f-date");if(fdd&&okDate(pd)){fdd.value=pd;whenDraw();svtShow()}return}
   else if(act==="pick-time"){var pt=b.getAttribute("data-t"),ftt=byId("f-time");if(ftt&&/^\d{2}:\d{2}$/.test(pt)){ftt.value=pt;whenDraw();svtShow()}return}
   else if(act==="f-more"){var fm0=byId("f-more"),fs0=byId("f-sum");if(fm0){fm0.hidden=false;if(sheet)sheet.open=1}if(fs0)fs0.hidden=true;return}
-  else if(act==="calf"){var cf=b.getAttribute("data-f")||"";ui.calF=ui.calF===cf?"":cf;calfSync();return}
+  else if(act==="calf"){var cf=b.getAttribute("data-f")||"",was=ui.calF;ui.calF=ui.calF===cf?"":cf;calfSync();
+    if(ui.calF==="c"&&was!=="c"&&byId("cal"))afterFrame(fitBlocks);   /* the cancelled ones, shown now, get their letters fitted */return}
   else if(act==="newfree"){var ft=b.dataset.t;if(!/^\d{2}:\d{2}$/.test(ft||""))return;
     /* the half hour under the finger, inside the window */
     var frc=b.getBoundingClientRect(),fm=mins(ft)+Math.floor(Math.max(0,e.clientY-frc.top)/PXM/30)*30,fe=+b.dataset.e||fm+30;ft=hhmm(Math.max(mins(ft),Math.min(fm,fe-30)));afterPaint(function(){openSheet({type:"appt",id:null,pre:{reader:id,date:ui.date,time:ft}})});return}

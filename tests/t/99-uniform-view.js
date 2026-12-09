@@ -25,7 +25,7 @@ module.exports = async () => {
     const g = await cal();
     // 09.12 (owner): the default is the new «Bütün gün» — 09:00…22:00 on one screen (40 px an hour on 390×844), the
     // letters and columns as usual (not the old «Bütün gün» of 17.11 with tiny letters and every specialist squeezed in)
-    check(!g.fit && g.hour >= 36 && g.hour <= 44, "default: 09:00–22:00 on one screen, not the old squeezed «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
+    check(!g.fit && g.hour >= 36 && g.hour <= 52, "default: 09:00–22:00 on one screen, not the old squeezed «Bütün gün»: " + JSON.stringify({ fit: g.fit, hour: g.hour }));
     check(g.colW === 112, "one fixed width (112 px columns since 08.12, 3 a screen): " + g.colW);
     check(g.topNames === 0 && g.foot === 2 && Math.abs(g.footBottom) <= 1, "names at the bottom in «Kiçik» too: " + JSON.stringify({ top: g.topNames, foot: g.foot, at: g.footBottom }));
     const t = g.blocks.find((b) => b.name === "Terane"), m = g.blocks.find((b) => b.name === "Maya");

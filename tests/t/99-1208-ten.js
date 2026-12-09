@@ -41,7 +41,8 @@ module.exports = async () => {
       // the card: Zəng · WhatsApp · Təsdiq · Ləğv et in one row at the top
       await p.click("#cal >> text=Təsdiqsiz Bir"); await p.waitForTimeout(600);
       const q = await p.evaluate(() => [...document.querySelectorAll("#sheet .qacts .qa")].map((e) => e.dataset.act || (e.getAttribute("href") || "").slice(0, 4)));
-      check(JSON.stringify(q) === '["tel:","http","conf","cancel-appt"]', "the card's actions in one row: " + JSON.stringify(q));
+      // 09.12 (owner): «Təsdiq» with the written WhatsApp message is back, beside «Təsdiq aldı» (99-1209-confirm-msg.js)
+      check(JSON.stringify(q) === '["tel:","http","http","conf","cancel-appt"]', "the card's actions in one row: " + JSON.stringify(q));
       await p.click('#sheet .qacts [data-act="conf"]'); await p.waitForTimeout(500);
       check(s.db.appts.find((a) => a.name === "Təsdiqsiz Bir").confirmed === true, "«Təsdiq aldı» from the row works");
       await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);

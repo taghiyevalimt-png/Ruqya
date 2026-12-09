@@ -24,7 +24,7 @@ module.exports = async () => {
       return { sum: q("#top .dsum") && [...q("#top .dsum").children].map((e) => e.textContent.trim()).join(" "), dot: !!q("#top .wsd.udot"), evt: ev && ev.querySelector(".evt") && ev.querySelector(".evt").textContent, evFont: ev && getComputedStyle(ev.querySelector("b")).fontFamily,
         hourStyle: getComputedStyle(q("#cal .axis span")).fontStyle, nowt: q("#cal .axis b.nowt") && q("#cal .axis b.nowt").textContent, foot: [...document.querySelectorAll("#cal .cal-foot .fn")].map((b) => b.textContent.replace(/\s+/g, " ").trim()), fm: !!q("#cal .cal-foot .fn .fm"), tabs }; });
     // 09.12 (owner, red lines): the day line is gone — the count is on «Hamısı» (99-1209-big-calendar.js)
-    check(g.sum === null && g.dot, "no day line; a dot on the week strip: " + g.sum);
+    check(g.sum === null && !g.dot, "no day line and no week strip (owner 09.12): " + g.sum);
     check(!g.evt && /Noto Serif/.test(g.evFont) && g.hourStyle === "italic" && g.nowt === "09:20", "the calendar: no time in the block, the serif name, italic hours, now on the side: " + JSON.stringify([g.evt, g.hourStyle, g.nowt]));
     check(g.fm && g.foot.some((x) => /Əli 1$/.test(x)) && g.foot.some((x) => /İlkin 1$/.test(x)), "the initial and the day's sessions under each column: " + JSON.stringify(g.foot));
     const on = g.tabs.find((x) => x.on), off = g.tabs.filter((x) => !x.on);

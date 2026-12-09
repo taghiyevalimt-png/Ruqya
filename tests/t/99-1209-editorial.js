@@ -14,14 +14,9 @@ module.exports = async () => {
           dn: dn && [dn.textContent, parseFloat(getComputedStyle(dn).fontSize), getComputedStyle(dn).fontFamily], dm: dm && [parseFloat(getComputedStyle(dm).fontSize), getComputedStyle(dm).fontStyle],
           cut: (() => { const l = document.querySelector("#top .daynav .label"); return l.scrollWidth > l.clientWidth + 1; })() }; });
       const t = L.bakuToday();
-      check(g.n === 7 && g.on.length === 1 && g.on[0] === t && g.today === 1, tag + "the week strip: 7 days, today open: " + JSON.stringify(g));
-      check(g.min >= 44 && g.h >= 44, tag + "each day a finger wide: " + g.min + "×" + g.h);
+      // 09.12 (owner): the week strip is gone — «можно же просто нажать на 9 декабря и оттуда уже выбрать»
+      check(g.n === 0, tag + "no week strip under the date: " + g.n);
       check(g.dn && g.dn[0] === String(+t.slice(8)) && /Noto Serif/.test(g.dn[2]) && g.dn[1] > g.dm[0] * 1.3 && g.dm[1] === "italic" && !g.cut, tag + "the day's number big in the serif, the month in italics, nothing cut: " + JSON.stringify([g.dn, g.dm, g.cut]));
-      // a tap on another day opens it
-      const other = await p.evaluate(() => [...document.querySelectorAll("#top .wstrip .wsd")].find((b) => b.getAttribute("aria-pressed") !== "true").dataset.d);
-      await p.click('#top .wstrip [data-d="' + other + '"]'); await p.waitForTimeout(700);
-      check(await p.evaluate(() => document.querySelector('#top .wstrip [aria-pressed="true"]').dataset.d) === other && await p.getAttribute("#cal", "data-d") === other, tag + "a tap opens that day: " + other);
-      await p.click('#top .wstrip [data-d="' + t + '"]'); await p.waitForTimeout(700);
       await p.click("#cal .ev >> nth=0"); await p.locator("#sheet .vtime").waitFor();
       const vt = await p.evaluate(() => { const e = document.querySelector("#sheet .vtime"); return [e.textContent.trim(), getComputedStyle(e).fontFamily, parseFloat(getComputedStyle(e).fontSize)]; });
       check(/^\d{2}:\d{2}$/.test(vt[0]) && /Noto Serif/.test(vt[1]) && vt[2] >= 36, tag + "the booking's time big in its window: " + JSON.stringify(vt));
