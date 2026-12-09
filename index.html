@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-j5A8hv8UA++ubra0A8OyaVzc7n+xhati/G38dHIzGHw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-AbKK1BtGZ+8SB8wwN2Qs/3zBM51X6G6zvo0WB14DGvM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1772,8 +1772,9 @@ html #cal .cal-foot .fn i{display:none!important}
 html .cal-foot .fn span{font-size:14px!important;line-height:18px!important}
 html #cal .cal-foot .corner .freec{font-size:14px;min-height:30px}
 /* 09.12: five actions in a booking's window (Zəng · WhatsApp · Təsdiq · Təsdiq aldı · Ləğv et) in one row */
-#sheet .qacts{grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
-@media (max-width:359px){#sheet .qacts{grid-template-columns:repeat(3,1fr)!important;row-gap:10px!important}}
+#sheet .qacts{display:flex!important;flex-wrap:wrap;gap:10px 4px!important}
+#sheet .qacts .qa{flex:1 1 0;min-width:0}
+@media (max-width:359px){#sheet .qacts .qa{flex:1 1 30%}}
 #sheet .qacts .qa{font-size:13px!important;line-height:15px;text-align:center;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}
 #sheet .qacts .qa .qi svg{width:22px;height:22px;padding:0;background:none!important;box-shadow:none!important}
 #sheet .qacts .qa.qmsg .qi{background:var(--fill)!important;background-color:var(--brass)!important;color:var(--brass-ink)!important}
@@ -2947,7 +2948,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209100706";
+var APP_VERSION="20261209111907";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3008,8 +3009,10 @@ function evF(a){var f=[];if(gone(a))f.push("c");else if(state.hasConf&&!a.conf&&
 function calfRow(list){var n={u:0,c:0,n:0};list.forEach(function(a){evF(a).split(" ").forEach(function(k){if(k)n[k]++})});
   var sp=spChips();
   if(!list.length)return '<div class="calf">'+findBtn()+sp+'</div>';
+  /* the calendar does not draw the cancelled ones (09.12): «Hamısı» counts what it shows; the list shows them all */
+  var all=ui.view==="grid"?list.filter(function(a){return !gone(a)}).length:list.length;
   var it=[["","Hamısı"]].concat(n.u?[["u","Təsdiqlənməyib"]]:[]).concat(n.c?[["c","Ləğv olunanlar"]]:[]).concat(n.n?[["n","Nömrəsiz"]]:[]);
-  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+' <span class="num">'+(x[0]?n[x[0]]:list.length)+'</span></button>'}).join("")+sp+'</div>'}
+  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+' <span class="num">'+(x[0]?n[x[0]]:all)+'</span></button>'}).join("")+sp+'</div>'}
 /* 09.12 (owner, the same screenshot): the specialists' row that stood at the bottom (the list view, or one specialist
    chosen on the calendar) is now in this one row of chips, after the filters — one row less under the calendar */
 function spChips(){if(ui.tab!=="day"||(ui.view==="grid"&&!ui.sel.length)||pendingMe())return "";var pick=ui.sel.length>0;
@@ -3168,14 +3171,19 @@ FIT=false;HOUR=54;COLW=112;   /* 08.12 (queue 23): 16 px names need taller hours
    «Təqvimin ölçüsü»: «Bütün gün» (09:00–22:00 on one screen — the hour height follows the calendar's own height, the
    default for everybody), «Orta» (54 px an hour, the 08.12 size), «Böyük» (72 px); «Sütunlar»: 3 (default), 4 or 5
    specialists across the screen. The names and blocks keep their usual letters (no tiny writing as in the old FIT). */
-var CALSIZE="fit",CALCOLS=3,FITH=0;
+var CALSIZE="fit",CALCOLS=3,FITH=0,FITV=0,FITR=[540,1320];
 try{CALSIZE=({m:"m",l:"l"})[localStorage.getItem("ruqya.calsize")]||"fit";CALCOLS=+localStorage.getItem("ruqya.calcols")||3;if([3,4,5].indexOf(CALCOLS)<0)CALCOLS=3}catch(e){}
 function calHour(){if(CALSIZE==="m")return 54;if(CALSIZE==="l")return 72;
-  return FITH||Math.max(22,Math.min(80,Math.floor(((window.innerHeight||700)-300)/13)))}
+  var V=FITV||((window.innerHeight||700)-276);return Math.max(18,Math.min(80,Math.floor((V-24)*60/(FITR[1]-FITR[0]))))}
+/* 09.12 (bug hunt): a session before 09:00 or after 22:00 stayed out of sight in «Bütün gün» — the day's range grows to
+   its first and last session (whole hours), so everything of the day is on the one screen */
+function fitRange(day){var r0=540,r1=1320;day.forEach(function(a){if(gone(a))return;var s1=mins(a.time),e1=s1+(a.dur||90);
+    r0=Math.min(r0,Math.floor(s1/60)*60);r1=Math.max(r1,Math.ceil(e1/60)*60)});
+  FITR=[Math.max(DAY0,r0),Math.min(DAY1,r1)]}
 /* «Bütün gün»: the drawn calendar is measured; 09:00–22:00 (13 hours) and a little room fill what is left above the
    names; drawn again only when the hour changes by a whole pixel (the second drawing has the same height) */
 function fitHour(cal){var foot=cal.querySelector(".cal-foot"),V=cal.clientHeight-(foot?foot.offsetHeight:0);if(!(V>120))return false;
-  var hh=Math.max(22,Math.min(80,Math.floor((V-24)/13))),drawn=Math.round(PXM*60);FITH=hh;if(hh===drawn)return false;   /* the first guess was right: nothing to draw again */
+  FITV=V;var hh=calHour(),drawn=Math.round(PXM*60);FITH=hh;if(hh===drawn)return false;   /* the first guess was right: nothing to draw again */
   render();return true}
 function colW(){var w=Math.min(window.innerWidth||390,document.documentElement.clientWidth||9999);return Math.max(50,Math.min(140,Math.floor((w-AXW)/CALCOLS)))}
 try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
@@ -4698,7 +4706,7 @@ function renderScreen(){
     cal=byId("cal");
     if(cal){
       if(FIT){if(!swapped&&fitDay(cal))return;cal.scrollTop=Math.round((FIT0-DAY0)*PXM);cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
-      else if(CALSIZE==="fit"){if(!swapped&&!dayPreBusy&&fitHour(cal))return;   /* a day drawn ahead was drawn at this very hour */cal.scrollTop=Math.max(0,Math.round((9*60-DAY0)*PXM));cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
+      else if(CALSIZE==="fit"){if(!swapped&&!dayPreBusy&&fitHour(cal))return;   /* a day drawn ahead was drawn at this very hour */cal.scrollTop=Math.max(0,Math.round(((+cal.getAttribute("data-r0")||540)-DAY0)*PXM));cal.scrollLeft=keep&&keep.d===ui.date?keep.l:0}
       else if(keep&&keep.d===ui.date){cal.scrollTop=keep.t;cal.scrollLeft=keep.l}
       else{var nowM=bk().m;
         cal.scrollTop=Math.max(0,((ui.date===today?nowM-60:9*60)-DAY0)*PXM);
@@ -4939,9 +4947,10 @@ function gridMain(){
   state.appts.forEach(function(a){if(a.date===ui.date&&ids.indexOf(a.readerId)<0&&shown(a.readerId)){var o=reader(a.readerId);if(o){rs.push(o);ids.push(o.id)}}});
   var day=state.appts.filter(function(a){return a.date===ui.date&&ids.indexOf(a.readerId)>=0});
   var h=pendingMe()?"":calfRow(day);   /* 08.12 (queue 35): «Təsdiqlənməyib · Ləğv olunanlar · Nömrəsiz» on the calendar */
+  if(CALSIZE==="fit")fitRange(day);
   curMinHour=dayMinHour(day);var hEff=FIT?(FIT_H||40):CALSIZE==="fit"?calHour():Math.max(calHour(),curMinHour);PXM=hEff/60;
   var H=(DAY1-DAY0)*PXM,W=FIT?(rs.length>FIT_N&&FIT_W?AXW+rs.length*FIT_W:0):AXW+rs.length*colW();
-  h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
+  h+='<div class="cal'+(FIT?' fit':'')+'" id="cal" data-d="'+ui.date+'" data-r0="'+(CALSIZE==="fit"?FITR[0]:540)+'"'+(FIT&&FIT_FS?' style="--fitfs:'+FIT_FS+'px;--fitfs2:'+(FIT_FS2||FIT_FS)+'px"':'')+'><div class="cal-in" style="min-width:'+W+'px">';
   h+='<div class="cal-body" style="height:'+(H+20)+'px;padding:10px 0"><div class="axis">';
   for(var m=DAY0;m<=DAY1;m+=30){if(m%60)continue;   /* 08.12 (owner, queue 27): whole hours only (28.11 had the half hours named too) */
     h+='<span'+(m%60?' class="hh"':'')+' style="top:'+((m-DAY0)*PXM)+'px">'+(m>=24*60?"00:00":hhmm(m))+'</span>'}
