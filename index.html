@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-SxSSwtOW7uyjKDXSRr0DYdTLdr/iwRp0fOfU6GZDJMc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-+aN1rfKtHtKPE/129O9HLP5OF4qadfucMd+eOeTWwHk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2527,7 +2527,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209174940";
+var APP_VERSION="20261209183023";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -7342,7 +7342,10 @@ function tick(){
   if(offline)return;
   /* 29.11: while the live line is down (a network that blocks it), each minute asks only what changed (poll: a few
      hundred bytes) and the whole copy every 10 minutes — it was the whole copy every minute (~1 MB a minute later on) */
-  if(auth.user&&(Date.now()-lastFull>60*60000||(rtDown&&(!state.hasUpd||Date.now()-lastFull>10*60000))))refresh();
+  /* 09.12 21:54 (owner: the free 500 MB / 5 GB traffic for two more years): the whole copy (~0.5 MB, read ~440 times a
+     day by 15 phones) every 3 hours instead of every hour while the live line and «what changed» (poll, every 3 minutes)
+     keep it fresh; without them, as before */
+  if(auth.user&&(Date.now()-lastFull>(state.hasUpd&&!rtDown?3*3600000:60*60000)||(rtDown&&(!state.hasUpd||Date.now()-lastFull>30*60000))))refresh();   /* rtDown: «what changed» each minute, the whole copy every 30 min (was 10) */
   else if(rtDown||ticks%3===2)poll();
   if(++ticks%10===1)checkUpdate();
 }
@@ -7353,7 +7356,9 @@ document.addEventListener("visibilitychange",function(){
   if(idleOut())return;touchSeen();
   if(rollDay())render();
   /* Back in the app: after a long break reload everything; after a short one ask only for what changed. */
-  if(auth.user&&!offline&&away>30*60000)refresh();
+  /* 09.12 21:54 (traffic): back after more than 30 minutes — the whole copy only if the last one is older than 2 hours
+     (specialists, breaks and settings edited meanwhile come with it); otherwise only what changed */
+  if(auth.user&&!offline&&away>30*60000&&Date.now()-lastFull>2*3600000)refresh();
   else if(auth.user&&!offline&&away>20000)catchUp();
   if(!offline)checkUpdate();
 });

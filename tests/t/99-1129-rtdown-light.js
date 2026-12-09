@@ -1,6 +1,6 @@
 // 29.11 (future traffic): while the live line is down (here it always is — the test closes every WebSocket), the app
 // read the whole copy of bookings every minute. Now each minute only «what changed» (updated_at), and the whole copy
-// at most every 10 minutes; a change made on another phone still shows within a minute.
+// at most every 10 minutes (09.12: 30 minutes); a change made on another phone still shows within a minute.
 const { open, check, OWNER, seed, bakuToday } = require("../lib");
 module.exports = async () => {
   const db = seed();
@@ -16,9 +16,12 @@ module.exports = async () => {
     r0.name = "Dəyişdi Başqa Telefonda"; r0.updated_at = new Date(Date.now() + 5 * 60000).toISOString();
     await p.clock.runFor(61000); await p.waitForTimeout(800);
     check(/Dəyişdi Başqa Telefonda/.test(await p.textContent("body")) || r0.date !== bakuToday(), "a change elsewhere shows within a minute");
+    // 09.12 21:54 (traffic of the free plan): the whole copy every 30 minutes now (was 10)
     for (let i = 0; i < 6; i++) { await p.clock.runFor(60000); await p.waitForTimeout(300); }
+    check(s.ctl.log.filter((x) => /^GET \/rest\/v1\/appts\?select=\*&date=gte/.test(x)).length === 0, "no whole copy after 12 minutes any more");
+    for (let i = 0; i < 4; i++) { await p.clock.fastForward(5 * 60000); await p.waitForTimeout(300); }
     const full2 = s.ctl.log.filter((x) => /^GET \/rest\/v1\/appts\?select=\*&date=gte/.test(x));
-    check(full2.length >= 1 && full2.length <= 2, "the whole copy again after 10 minutes: " + full2.length);
+    check(full2.length >= 1 && full2.length <= 2, "the whole copy again after 30 minutes: " + full2.length);
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
 };
