@@ -20,7 +20,7 @@ module.exports = async () => {
   check(/'sw\.js'/.test(cfg) && /'\.svg'/.test(cfg), "the backup copy of the site takes logo.svg and sw.js");
   const { PNG } = (() => { try { return require("pngjs"); } catch (e) { return {}; } })();
   for (const look of ["night", "sand"]) {
-    const s = await open(null, { db: seed(), viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, init: [(k) => { try { if (k === "sand") localStorage.setItem("ruqya.look", "sand"); } catch (e) {} }, look] });
+    const s = await open(null, { db: seed(), viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, init: [(k) => { try { if (k === "sand") localStorage.setItem("ruqya.look3", "sand"); } catch (e) {} }, look] });
     try {
       const p = s.page; await p.waitForTimeout(900);
       const m = await p.evaluate(() => { const i = document.querySelector("#splash img"); return i ? { src: i.currentSrc || i.getAttribute("src"), ok: i.complete && i.naturalWidth > 0, w: Math.round(i.getBoundingClientRect().width), bg: getComputedStyle(document.getElementById("splash")).backgroundColor } : null; });

@@ -7,7 +7,7 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebK
 const view = async (p) => { await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(400); };
 module.exports = async () => {
   for (const lang of ["", "ru"]) {
-    const s = await open(OWNER, { db: seed(), lang, userAgent: IPHONE, init: [() => { try { if (!sessionStorage.getItem("o")) { sessionStorage.setItem("o", "1"); localStorage.setItem("ruqya.look", "sand"); } } catch (e) {} }, null] });
+    const s = await open(OWNER, { db: seed(), lang, userAgent: IPHONE, init: [() => { try { if (!sessionStorage.getItem("o")) { sessionStorage.setItem("o", "1"); localStorage.setItem("ruqya.look3", "sand"); } } catch (e) {} }, null] });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       check(/iPhone/.test(await p.evaluate(() => navigator.userAgent)), "an iPhone");
@@ -17,7 +17,7 @@ module.exports = async () => {
       check(/Tətbiqin rəngi|Цвет приложения/.test(m), lang + ": the app's colour is named as such");
       check(!(await p.evaluate(() => document.documentElement.classList.contains("night"))), "sand at first (as on the screenshot)");
       await p.click('[data-act="look"][data-id="night"]'); await p.waitForTimeout(500);
-      const n = await p.evaluate(() => ({ night: document.documentElement.classList.contains("night"), bg: getComputedStyle(document.body).backgroundColor, kept: localStorage.getItem("ruqya.look") }));
+      const n = await p.evaluate(() => ({ night: document.documentElement.classList.contains("night"), bg: getComputedStyle(document.body).backgroundColor, kept: localStorage.getItem("ruqya.look3") }));
       check(n.night && n.kept === "night", lang + ": «Gecə» turns the app night at once: " + JSON.stringify(n));
       await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(800);
       check(await p.evaluate(() => document.documentElement.classList.contains("night")), lang + ": still night after a restart");

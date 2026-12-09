@@ -13,7 +13,7 @@ module.exports = async () => {
     // tap the lower half of the 16:00 box: the button says 16:30 before saving
     const y = await p.evaluate(() => { const c = document.getElementById("cal"), sp = [...c.querySelectorAll(".axis span")].find((x) => x.textContent.trim() === "16:30");
       sp.scrollIntoView({ block: "center" }); const r = sp.getBoundingClientRect(); return r.top + r.height / 2 + 6; });
-    await p.mouse.click(250, y); await p.locator("#f-time").waitFor();
+    await p.mouse.click(250, y); await p.locator("#f-sum").waitFor(); await p.click("#f-sum"); await p.locator("#f-time").waitFor();   /* 09.12 21:05: short form, opened */
     const t0 = await p.inputValue("#f-time"), b0 = (await p.textContent('#sheet [data-act="save-appt"]')).trim();
     check(t0 === "16:30" && b0 === "Yaz · 16:30", "the button shows the time under the finger: " + t0 + " / " + b0);
     await p.fill("#f-time", "16:00");

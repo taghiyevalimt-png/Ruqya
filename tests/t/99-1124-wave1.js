@@ -81,7 +81,7 @@ module.exports = async () => {
     const fr = await p.evaluate(() => [...document.querySelectorAll("#sheet h3.sec")].map((h) => h.textContent + ": " + [...h.nextElementSibling.querySelectorAll("b")].map((b) => b.textContent).join(",")));
     if (work) {
       check(fr.some((x) => /İndi boşdur/.test(x) && /İlkin/.test(x) && !/Əli/.test(x)) && fr.some((x) => /Məşğuldur/.test(x) && /Əli/.test(x)), "İlkin free, Əli busy: " + JSON.stringify(fr));
-      await p.click('#sheet [data-act="free-go"][data-id="' + R2 + '"]'); await p.locator("#f-reader").waitFor();
+      await p.click('#sheet [data-act="free-go"][data-id="' + R2 + '"]'); await p.locator("#f-sum").waitFor();   /* 09.12 21:05: the short form */
       check(await p.inputValue("#f-reader") === R2 && await p.inputValue("#f-date") === bakuToday() && /^\d\d:\d[05]$/.test(await p.inputValue("#f-time")), "a tap opens a booking for İlkin now");
     } else check(fr.length > 0, "the sheet lists the specialists: " + JSON.stringify(fr));
     await p.click('[data-act="close"]'); await p.waitForTimeout(300);
