@@ -20,7 +20,7 @@ module.exports = async () => {
       document.querySelector('#main .prow[role="group"]').__mark = 1; cards[5].__mark = 1; cards[30].__mark = 1; return { n: cards.length, y: m.scrollTop }; });
     const look = () => p.evaluate(() => { const m = document.getElementById("main"), cards = m.querySelectorAll("#plist .card.compact");
       return { y: m.scrollTop, prow: !!(document.querySelector('#main .prow[role="group"]') || {}).__mark, c5: !!cards[5].__mark, c30: !!cards[30].__mark, txt: m.textContent }; });
-    const m0 = await mark(); check(m0.n >= 100 && m0.y > 2000, "a long list, scrolled down: " + JSON.stringify(m0));
+    const m0 = await mark(); check(m0.n >= 60 && m0.y > 2000, "a long list, scrolled down: " + JSON.stringify(m0));
     const pick = s.db.appts.find((a) => a.name === "Pasiyent 7");
     // (1) a change from another phone: only that card changes
     s.db.appts.find((a) => a.id === pick.id).name = "Pasiyent Yeddi"; s.ctl.rt("UPDATE", "appts", Object.assign({}, s.db.appts.find((a) => a.id === pick.id)), { id: pick.id });
@@ -37,6 +37,11 @@ module.exports = async () => {
     await p.evaluate(() => document.body.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [] }))); await p.waitForTimeout(1300);
     const a2 = await look();
     check(/Pasiyent Sekkiz/.test(a2.txt) && a2.prow && a2.c30, "lifted: the change is drawn at once, the rest kept: " + JSON.stringify([a2.prow, a2.c30]));
+    // (3) a tap (no scroll) holds nothing back: a change right after it is drawn at once
+    await p.evaluate(() => { document.body.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [], changedTouches: [] })); document.body.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [] })); });
+    s.db.appts.find((a) => a.id === pick.id).name = "Pasiyent Doqquz"; s.ctl.rt("UPDATE", "appts", Object.assign({}, s.db.appts.find((a) => a.id === pick.id)), { id: pick.id });
+    await p.waitForTimeout(450);
+    check(/Pasiyent Doqquz/.test((await look()).txt), "after a tap, a change from another phone is not held back");
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
 };

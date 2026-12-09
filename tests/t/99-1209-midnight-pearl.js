@@ -14,12 +14,12 @@ module.exports = async () => {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       const g = await p.evaluate(() => { const cs = (q, k) => { const e = document.querySelector(q); return e ? getComputedStyle(e)[k] : null; };
         return { night: document.documentElement.classList.contains("night"), bg: cs("body", "backgroundColor"), tab: cs('#tabs [aria-current="page"]', "backgroundImage"), top: cs("#top", "backgroundImage"),
-          fm: cs("#cal .cal-foot .fn .fm", "backgroundColor"), ev: cs("#cal .ev", "backgroundColor"), meta: document.querySelector('meta[name="theme-color"]').content }; });
+          fm: cs("#cal .cal-foot .fn .fm", "backgroundColor"), fi: cs("#cal .cal-foot .fn i", "backgroundColor"), ev: cs("#cal .ev", "backgroundColor"), meta: document.querySelector('meta[name="theme-color"]').content }; });
       const tag = (look || "default") + ": ";
       check(g.night === !look, tag + "the look: " + g.night);
       check(rgb(g.bg) === (look ? "rgb(241,243,248)" : "rgb(14,22,48)") && g.meta === (look ? "#FFFFFF" : "#24365F"), tag + "Midnight / Pearl page and bar: " + g.bg + " " + g.meta);
       check(/gradient/.test(g.tab) && /gradient/.test(g.top), tag + "the open tab platinum / navy, the top a sky / pearl: " + g.tab.slice(0, 60));
-      check(rgb(g.ev) === "rgb(79,107,85)" && rgb(g.fm) !== "rgb(79,107,85)", tag + "the specialist's colour in the block, not under the column: " + [g.ev, g.fm]);
+      check(rgb(g.ev) === "rgb(79,107,85)" && rgb(g.fm) !== "rgb(79,107,85)" && rgb(g.fi || "") !== "rgb(79,107,85)", tag + "the specialist's colour in the block, not under the column (initial, line): " + [g.ev, g.fm, g.fi]);
       await p.click("#cal .ev"); await p.locator("#sheet .vhead").waitFor();
       const vh = await p.evaluate(() => getComputedStyle(document.querySelector("#sheet .vhead")).backgroundColor + "|" + getComputedStyle(document.querySelector("#sheet .vhead")).backgroundImage);
       check(!/79,\s*107,\s*85/.test(vh), tag + "the booking's window is not in the specialist's colour: " + vh);

@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-r2f2f318CELNcwwmI+g5cBqp/rUmMvsQbPBxZVVyLRA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-KNErLvRDNKPSFLbHjQaiNSDQ0T4Gb6Z7SYgGWx/7gTU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1702,7 +1702,7 @@ html .top .vsw2{background:transparent!important;border:1px solid var(--glass-li
 html .top .chip,html .top .findbar,html .top input,html .top .search{background:var(--glass)!important;border:1px solid var(--glass-line)!important;color:var(--head-ink)!important}
 html .top .findbar{color:var(--head-muted)!important}
 .top .dsum{border-top-color:var(--glass-line)!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
+@supports ((-webkit-background-clip:text) or (background-clip:text)) and (--x:0){
   html .top .daynav .label .dt .dn,#sheet .vhead .vtime,#sheet .vhead .vtime.num{background:var(--date);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
 /* what is chosen: platinum (night) / navy (day) */
 html .tabs button[aria-current="page"],.wstrip .wsd[aria-pressed="true"],#fab.fab,html .top .chip[aria-pressed="true"],html .top .vsw2 button[aria-pressed="true"],
@@ -1744,6 +1744,15 @@ html.lite #cal .ev.v2.v2.v2,html.lite #cal .ev.v2.v2.v2.sk-bad{box-shadow:inset 
 .top .dsum b{display:block;font-size:24px;line-height:28px;letter-spacing:0;font-weight:600}
 .sw.sw-mid{background:radial-gradient(120% 90% at 50% 0%,#2B3F6E,#0E1630)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .sw.sw-pearl{background:radial-gradient(120% 90% at 50% 0%,#FFFFFF,#E7EBF2)!important;box-shadow:inset 0 0 0 1px #C9D0DE}
+/* 09.12 (owner): the third line of a block — who wrote it («Yazdı: Nərmin»), shown only when it fits wholly */
+html #cal .ev.v2.v2.v2 .wby,html.night #cal .ev.v2.v2.v2 .wby{display:block;font-size:13px;line-height:15px;font-weight:600;color:#fff!important;opacity:.9!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.1px;margin-top:1px}
+html #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby,html.night #cal .ev.v2.v2.v2.vip:not(.sk-bad) .wby{color:#2b1d03!important}
+html #cal .ev.v2.v2.v2.silv .wby,html.night #cal .ev.v2.v2.v2.silv .wby{color:#1f2329!important}
+#cal .cal-foot .fn i{background:var(--line)!important}
+#cal .cal-foot .fn[aria-pressed="true"] i{background:var(--brass)!important}
+/* 09.12 (smoothness on old Android): the light motion («lite», weak phones) draws no soft shadows — the floating bar,
+   the +, the chosen day and the round buttons stay flat */
+html.lite .tabs,html.lite #fab.fab,html.lite .wstrip .wsd[aria-pressed="true"],html.lite #sheet .vhead .vmono,html.lite .reader.prow .pmono,html.lite .sviz .sm{box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -2890,7 +2899,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209053957";
+var APP_VERSION="20261209064103";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4397,10 +4406,11 @@ function morphEl(x,y){var i,n,at=y.attributes,ax=x.attributes;
    is still gliding, and is drawn the moment it stops; the person's own taps are drawn at once as before */
 var handOn=0,scrollAt=0,handOff=0,wheelAt=0,dataRT=0;
 document.addEventListener("touchstart",function(){handOn=Date.now()},{passive:true,capture:true});
-document.addEventListener("touchend",function(){handOn=0;handOff=scrollAt=Date.now()},{passive:true,capture:true});
-document.addEventListener("touchcancel",function(){handOn=0;handOff=scrollAt=Date.now()},{passive:true,capture:true});
+document.addEventListener("touchend",function(){handOn=0;handOff=Date.now()},{passive:true,capture:true});
+document.addEventListener("touchcancel",function(){handOn=0;handOff=Date.now()},{passive:true,capture:true});
 document.addEventListener("wheel",function(){wheelAt=Date.now()},{passive:true,capture:true});
-/* only a scroll made by the person (the finger, its glide after it, the mouse wheel) counts — not the app's own scrolls */
+/* only a scroll made by the person (the finger, its glide after it, the mouse wheel) counts — not the app's own scrolls;
+   a tap (no scroll) holds nothing back */
 document.addEventListener("scroll",function(){var t=Date.now();if(handOn||t-handOff<3000||t-wheelAt<1000)scrollAt=t},{passive:true,capture:true});
 function handsBusy(){var t=Date.now();return (handOn&&t-handOn<8000)||t-scrollAt<600}
 function dataRender(){clearTimeout(dataRT);if(handsBusy()){dataRT=setTimeout(dataRender,300);return}render();redrawCard()}
@@ -4811,7 +4821,7 @@ function fitNames(){
   over.forEach(function(b,ix){b.style.fontSize=lo[ix]/2+"px"});
   /* under the name (owner 18.11): phone, then who wrote it (no time, no «Yazdı:») — each only when it fits wholly */
   var trim=function(e){var H=e.clientHeight-1,ch=e.children,n=0;for(var q0=1;q0<ch.length;q0++)ch[q0].style.display="";
-    for(var g=2;g>=1;g--){var last=null;for(var k=ch.length-1;k>0;k--)if(ch[k].style.display!=="none"){last=ch[k];break}
+    for(var g=2;g>=1;g--){var last=null;for(var k=ch.length-1;k>0;k--)if(ch[k].style.display!=="none"&&ch[k].offsetParent!==null){last=ch[k];break}
       if(!last||(last.offsetTop+last.offsetHeight<=H&&last.scrollWidth<=last.clientWidth+1))break;
       for(var q=1;q<ch.length;q++)if(+ch[q].getAttribute("data-g")===g){ch[q].style.display="none";n++}}return n};
   /* 29.11 (smoothness): all blocks at once — show every line, measure once, hide what does not fit (a later line
@@ -4819,7 +4829,8 @@ function fitNames(){
   var es=[].filter.call(evs,function(e){return e.className.indexOf("vnm")<0});
   es.forEach(function(e){for(var q0=1;q0<e.children.length;q0++)e.children[q0].style.display=""});
   var hide=es.map(function(e){var H=e.clientHeight-1,ch=e.children,out={},fitsL=function(c){return c.offsetTop+c.offsetHeight<=H&&c.scrollWidth<=c.clientWidth+1};
-    for(var g=2;g>=1;g--){var last=null;for(var k=ch.length-1;k>0;k--){var gk=+ch[k].getAttribute("data-g");if(!out[gk]){last=ch[k];break}}
+    /* 09.12: a line the look itself hides (offsetParent null) is not «the last line» — it would always «fit» */
+    for(var g=2;g>=1;g--){var last=null;for(var k=ch.length-1;k>0;k--){var gk=+ch[k].getAttribute("data-g");if(!out[gk]&&ch[k].offsetParent!==null){last=ch[k];break}}
       if(!last||fitsL(last))break;out[g]=1}
     return out});
   es.forEach(function(e,ix){var ch=e.children,h=hide[ix];for(var q=1;q<ch.length;q++)if(h[+ch[q].getAttribute("data-g")])ch[q].style.display="none";
@@ -4867,10 +4878,12 @@ function gridMain(){
       var vip=isVip(a),bg=a.sold?SILVER:vip?VIPC:rcolor(r.id);
       h+='<button class="ev v2 '+stOf(a)+' sk-'+stWord(a)[1]+(a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" data-f="'+evF(a)+'" style="--evbg:'+evFill(rcolor(r.id))+';top:'+top+'px;height:'+ht+'px;left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(a.status==="cancel"?';z-index:0':';z-index:1')+'">'+
         /* every mode the same (owner 18.11): ✅ and the name, the phone (on to a second line if needed), the agent's
-           name — under the name only what fits the block wholly (fitNames) */
+           name — under the name only what fits the block wholly (fitNames).
+           09.12 (owner): «только эти три вещи … по мере того сколько помещается: имя клиента, его статус и имя агента
+           продаж (Yazdı: Nərmin)» — the phone is no longer in the block (it is one tap away, in the booking's window) */
         /* owner 24.11: «Bütün gün» — only the patient's name; the ✅ on their own small line under it, never over it */
         (FIT?'<b class="nm">'+(vip?'⭐':'')+esc(a.name)+'</b>'+(mark(a)?'<i class="okm">'+mark(a)+'</i>':''):
-        '<b>'+(vip?'<i class="vipt">⭐VIP</i> ':'')+esc(a.name)+'</b>'+'<span class="stw fx" data-g="1">'+esc(stWord(a)[0])+'</span>'+(a.phone?'<span class="num fx" data-g="2">'+esc(a.phone)+'</span>':''))+'</button>';
+        '<b>'+(vip?'<i class="vipt">⭐VIP</i> ':'')+esc(a.name)+'</b>'+'<span class="stw fx" data-g="1">'+esc(stWord(a)[0])+'</span>'+(state.staff[a.by]?'<span class="wby fx" data-g="2">'+esc(L("Yazdı: ")+state.staff[a.by])+'</span>':''))+'</button>';
     });
     if(ui.date===today)h+='<div class="nowline"></div>';   /* placed by nowPos() — the HTML stays the same all day */
     h+='</div>';
@@ -6103,7 +6116,15 @@ function freeShow(){var fb=byId("f-free");if(!fb)return;var fs=freeSlots();
   fb.innerHTML=fs.length?fs.map(function(x){return '<button type="button" class="chip" data-act="free-pick" data-r="'+esc(x.r.id)+'" data-d="'+x.d+'" data-t="'+x.t+'">'+esc((val("f-reader")?"":x.r.name+" · ")+(x.d===today?L("bugün"):x.d===addDays(today,1)?L("sabah"):fmtDayShort(x.d))+", "+x.t)+'</button>'}).join(""):'<p class="hint">'+L("Yaxın 3 həftədə boş vaxt tapılmadı.")+'</p>'}
 /* 03.12 (owner: «son iki ayın yox, hamısını göstər»): the cancelled bookings older than the loaded weeks are read
    when «Ləğv olunanlar» is opened (only cancelled ones, page by page; again after 10 minutes or a new edge) */
-var oxRows=null,oxAt=0,oxBusy=false,oxFrom="",oxFail=false,cxLim=300;
+/* 09.12 (smoothness on old Android): «Ləğv olunanlar» draws its first 60 cards at once and the next ones by 120 as the
+   list is scrolled towards its end (cxGrow) — before, 300 cards were built in one go (half a second on a weak phone) */
+var oxRows=null,oxAt=0,oxBusy=false,oxFrom="",oxFail=false,cxLim=60;
+function cxGrow(){var plx=byId("plist"),mm=byId("main");if(!plx||!mm||!plx.querySelector('[data-act="cx-more"]'))return;cxLim+=120;
+  var tpl=document.createElement("template");if(tpl.content){tpl.innerHTML=plistHtml();morphKids(plx,tpl.content)}else plx.innerHTML=plistHtml();
+  if(mm.__h!=null)mm.__h="~"}   /* the next redraw compares and changes only what differs (the scroll stays) */
+var cxT=0;
+document.addEventListener("scroll",function(e){var mm=e.target;if(cxT||!mm||mm.id!=="main"||ui.tab!=="patients"||ui.psec!=="cancel")return;
+  if(mm.scrollTop+mm.clientHeight<mm.scrollHeight-1500)return;cxT=setTimeout(function(){cxT=0;cxGrow()},60)},{passive:true,capture:true});
 function oxLoad(){
   var f0=state.loadedFrom;if(oxBusy||!sb||!auth.user||!auth.loaded||!f0)return;
   if(Date.now()-oxAt<(oxRows&&oxFrom===f0?10*60000:oxFail?60000:0))return;   /* fresh: 10 min; after a failure: again in a minute */
@@ -7667,9 +7688,9 @@ document.addEventListener("click",function(e){
   else if(act==="edit-reader"){if(isAdmin()&&reader(id))openSheet({type:"reader",id:id});return}
   else if(act==="close"){closeSheet();return}
   else if(act==="draft-open"){openDraft();return}
-  else if(act==="p-sec"){ui.psec=/^(cancel|conf|lost|mine|nophone)$/.test(id)?id:"all";try{localStorage.setItem("ruqya.psec",ui.psec)}catch(e){}}
+  else if(act==="p-sec"){if(ui.psec!==id)cxLim=60;ui.psec=/^(cancel|conf|lost|mine|nophone)$/.test(id)?id:"all";try{localStorage.setItem("ruqya.psec",ui.psec)}catch(e){}}
   else if(act==="draft-drop"){dropDraft();render();return}
-  else if(act==="cx-more"){cxLim+=300;var plx=byId("plist");if(plx){plx.innerHTML=plistHtml();byId("main").__h=null}return}
+  else if(act==="cx-more"){cxGrow();return}
   else if(act==="pf-open"){openSheet({type:"pfilter"});return}
   else if(act==="pf-tog"){var pg=b.dataset.g;if(!/^[ral]$/.test(pg)||!id)return;var ps=ui.pf[pg];if(ps[id])delete ps[id];else ps[id]=1;pfSave();
     if(sheet&&sheet.type==="pfilter"){var sy=byId("sheet").scrollTop;byId("sheet").innerHTML=pfSheet();byId("sheet").scrollTop=sy}render();return}

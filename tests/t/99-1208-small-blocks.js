@@ -21,7 +21,8 @@ module.exports = async () => {
       check(g.hourPx >= 50 && g.hourPx <= 56, w + ": a one-hour block is about 54 px tall (was 72): " + g.hourPx);
       check(g.nameFs <= 15, w + ": the name 15 px at most: " + g.nameFs);
       check(g.pageW <= w, w + ": the page itself does not scroll sideways");
-      if (w >= 390) check(await p.evaluate(() => { const e = [...document.querySelectorAll("#cal .ev")].find((x) => /Leyla/.test(x.textContent)); const n = e && e.querySelector(".num"); return !!n && n.offsetParent !== null && n.scrollWidth <= n.clientWidth + 1; }), w + ": the long phone number is shown whole (written smaller)");
+      // 09.12 (owner): no phone in a block any more — the name, the status and «Yazdı: …» (99-1209-block-writer.js)
+      check(await p.evaluate(() => !document.querySelector("#cal .ev .num")), w + ": no phone number in the blocks");
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

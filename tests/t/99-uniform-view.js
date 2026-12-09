@@ -28,9 +28,10 @@ module.exports = async () => {
     check(g.topNames === 0 && g.foot === 2 && Math.abs(g.footBottom) <= 1, "names at the bottom in «Kiçik» too: " + JSON.stringify({ top: g.topNames, foot: g.foot, at: g.footBottom }));
     const t = g.blocks.find((b) => b.name === "Terane"), m = g.blocks.find((b) => b.name === "Maya");
     // 08.12 (approved new look): the status in a word instead of the ✅ mark; the agent's name is no longer in the block
-    check(t && JSON.stringify(t.lines.slice(1)) === JSON.stringify(["Oldu", "+994 55 717 12 34"]), "block: name, status word, phone: " + JSON.stringify(t && t.lines));
+    // 09.12 (owner): the name, the status and who wrote it («Yazdı: …») — the phone no longer in the block
+    check(t && JSON.stringify(t.lines.slice(1)) === JSON.stringify(["Oldu", "Yazdı: Nurlana"]), "block: name, status word, who wrote it: " + JSON.stringify(t && t.lines));
     const all = g.blocks.map((b) => b.lines.join("|")).join(" ");
-    check(!/Yazdı/.test(all) && !/\b\d\d:\d\d\b/.test(all), "no time and no «Yazdı:» in any block: " + all);
+    check(!/\b\d\d:\d\d\b/.test(all), "no time in any block (09.12: «Yazdı: …» is wanted again, owner): " + all);
     // 08.12: Görünüş has no block size choice; a phone that had «Böyük» + «Geniş» chosen draws the default too
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="view"]'); await p.waitForTimeout(300);
     const vt = await p.textContent("#main");
