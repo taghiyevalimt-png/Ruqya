@@ -56,7 +56,7 @@ module.exports = async () => {
     check(s.db.appts.some((a) => a.name === "Gecə Pasiyent" && a.time === "19:30"), "18: saved on the second tap");
     // 17: the patients' sections in one row
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(700);
-    const pr = await p.evaluate(() => { const r = document.querySelector("#main .prow"); if (!r) return null; const b = [...r.children]; return { n: b.length, first: b[0].textContent.trim(), rows: new Set(b.map((x) => Math.round(x.getBoundingClientRect().top))).size }; });
+    const pr = await p.evaluate(() => { const r = document.querySelector("#main .psrow"); if (!r) return null; const b = [...r.children]; return { n: b.length, first: b[0].textContent.trim(), rows: new Set(b.map((x) => Math.round(x.getBoundingClientRect().top))).size }; });
     check(pr && pr.n >= 5 && /^Filtr/.test(pr.first) && pr.rows === 1, "17: the sections in one row, «Filtr» first: " + JSON.stringify(pr));
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }

@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-+aN1rfKtHtKPE/129O9HLP5OF4qadfucMd+eOeTWwHk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-3/7ywSoTt0FDIjekHXMT3OXNCFw5xc48fQEEhaL0edI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1365,11 +1365,11 @@ html.night #cal .offw{background:rgba(0,0,0,.28)}
 .wkrow .chkrow{margin:0;min-height:44px}
 .wkrow select{min-width:84px}
 
-/* 08.12 (queue 11): the patients' sections in one row that scrolls sideways, «Filtr» first; edge to edge of the screen */
-#main .prow{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px 2px;padding:2px 16px;flex:none}
-#main .prow::-webkit-scrollbar{display:none}
-#main .prow .chip,#main .prow .pfbtn{flex:none;white-space:nowrap;min-height:44px;margin:0;padding:0 16px;display:inline-flex;align-items:center;gap:4px;overflow:visible;text-overflow:clip}
-#main .prow .pfbtn::after{display:none}
+/* 08.12 (queue 11; 09.12: class psrow — «prow» is a patient's row, drawn only when near the screen): the patients' sections in one row that scrolls sideways, «Filtr» first; edge to edge of the screen */
+#main .psrow{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px 2px;padding:2px 16px;flex:none}
+#main .psrow::-webkit-scrollbar{display:none}
+#main .psrow .chip,#main .psrow .pfbtn{flex:none;white-space:nowrap;min-height:44px;margin:0;padding:0 16px;display:inline-flex;align-items:center;gap:4px;overflow:visible;text-overflow:clip}
+#main .psrow .pfbtn::after{display:none}
 #main .pfbar:empty{display:none}
 
 /* 09.12 (smoothness): the day list — cards out of sight are not laid out until they come near (Siyahı opens ~2× faster) */
@@ -2527,7 +2527,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209183023";
+var APP_VERSION="20261209191822";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4108,7 +4108,7 @@ function renderScreen(){
     var nc=confNeed().filter(function(a){return !a.conf}).length,np=noPhoneCan()?noPhoneAppts().length:0;
     /* 08.12 (queue 11): «Filtr» and the sections in one row that scrolls sideways (before: 3 rows of buttons + «Filtr»
        above the first patient); the chosen filter, if any, is written under the row */
-    putHTML(main,banner+'<div class="prow" role="group" aria-label="'+esc(L("Bölmələr"))+'">'+pfBtn()+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).concat(noPhoneCan()?[["nophone","Nömrəsiz"]]:[]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+(x[0]==="nophone"&&np?' <span class="badge num">'+np+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar(1)+
+    putHTML(main,banner+'<div class="psrow" role="group" aria-label="'+esc(L("Bölmələr"))+'">'+pfBtn()+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).concat(noPhoneCan()?[["nophone","Nömrəsiz"]]:[]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+(x[0]==="nophone"&&np?' <span class="badge num">'+np+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar(1)+
       '<div id="plist">'+plistHtml()+'</div>');
     prowFix();
     return;
@@ -5430,7 +5430,7 @@ function pfBar(noBtn){var n=pfCount(),bits=[];
 }
 function pfBtn(){var n=pfCount();return '<button class="ghost pfbtn'+(n?' on':'')+'" data-act="pf-open" aria-haspopup="dialog">'+L("Filtr")+(n?' <span class="badge num">'+n+'</span>':'')+'</button>'}
 /* the row keeps where it was scrolled to, and the chosen section is always in sight */
-function prowFix(){var pr=document.querySelector("#main .prow");if(!pr)return;
+function prowFix(){var pr=document.querySelector("#main .psrow");if(!pr)return;
   pr.onscroll=function(){ui.prowX=pr.scrollLeft};pr.scrollLeft=ui.prowX||0;
   var on=pr.querySelector('[aria-pressed="true"]');if(!on)return;var L0=on.offsetLeft-pr.offsetLeft,R0=L0+on.offsetWidth;
   if(L0<pr.scrollLeft)pr.scrollLeft=Math.max(0,L0-16);else if(R0>pr.scrollLeft+pr.clientWidth)pr.scrollLeft=R0-pr.clientWidth+16;ui.prowX=pr.scrollLeft}
@@ -6579,8 +6579,9 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
   /* the time first (14:00; 14.30 with minutes 00/15/30/45 — 10.12 is a date), so its digits never join the number */
   var tm=/(^|\s)([01]?\d|2[0-3])(?::([0-5]\d)|\.(00|15|30|45))(?=\s)/.exec(t);if(tm){out.time=("0"+tm[2]).slice(-2)+":"+(tm[3]||tm[4]);t=t.replace(tm[0]," ")}
   if(!out.time){var tm2=/(^|\s)(saat|в)\s+([01]?\d|2[0-3])(?=\s)/i.exec(t);if(tm2){out.time=("0"+tm2[3]).slice(-2)+":00";t=t.replace(tm2[0]," ")}}
-  var ph=/(\+?\d[\d\s()\-]{7,}\d)/.exec(t);if(ph&&String(ph[1]).replace(/\D/g,"").length>=9){out.phone=ph[1].trim();t=t.replace(ph[1]," ")}
+  /* 09.12 (check): the date «10.12» before the number — «+994 50 210 29 26 10.12» took the 10 into the number */
   var dm=/(^|\s)(\d{1,2})[.\/](\d{1,2})(?=\s)/.exec(t);if(dm){var y=+today.slice(0,4),mo=+dm[3],dd=+dm[2];if(mo>=1&&mo<=12&&dd>=1&&dd<=31){var cand=y+"-"+("0"+mo).slice(-2)+"-"+("0"+dd).slice(-2);if(cand<today)cand=(y+1)+cand.slice(4);if(okDate(cand)){out.date=cand;t=t.replace(dm[0]," ")}}}
+  var ph=/(\+?\d[\d\s()\-]{7,}\d)/.exec(t);if(ph&&String(ph[1]).replace(/\D/g,"").length>=9){out.phone=ph[1].trim();t=t.replace(ph[1]," ")}
   var DW={"bazar ertesi":1,"be":1,"cersenbe axsami":2,"ca":2,"cersenbe":3,"cume axsami":4,"ca2":4,"cume":5,"senbe":6,"bazar":7,"понедельник":1,"вторник":2,"среда":3,"среду":3,"четверг":4,"пятница":5,"пятницу":5,"суббота":6,"субботу":6,"воскресенье":7};
   var words=t.split(/\s+/).filter(function(w){return w}),used={},rs=activeReaders();
   for(var i=0;i<words.length;i++){if(used[i])continue;var w=fold(words[i]).replace(/[.,;!?]+$/,""),w2=i+1<words.length?w+" "+fold(words[i+1]).replace(/[.,;!?]+$/,""):"";
@@ -6602,6 +6603,11 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
   if(out.rest.length)out.name=out.rest.join(" ");
   return out}
 function lineApply(txt){var p=lineParse(txt),info=byId("f-lineinfo"),set=function(id,v){var e=byId(id);if(e&&v!=null&&v!=="")e.value=v};
+  /* 09.12 (check): what the line put in earlier and is no longer in it goes back (a wrong number typed, then corrected,
+     stayed in the field); a field changed by hand since is left alone */
+  var F=["f-name","f-phone","f-date","f-time","f-reader"],K=["name","phone","date","time","reader"];
+  if(!sheet.l0){sheet.l0={};sheet.ls={};F.forEach(function(id){var e=byId(id);sheet.l0[id]=e?e.value:""})}
+  F.forEach(function(id,i){var e=byId(id),v=p[K[i]];if(!e)return;if((v==null||v==="")&&sheet.ls[id]!=null&&e.value===sheet.ls[id])e.value=sheet.l0[id];sheet.ls[id]=v!=null&&v!==""?String(v):null});
   set("f-name",p.name);set("f-phone",p.phone);set("f-date",p.date);set("f-time",p.time);
   if(p.reader){var fr=byId("f-reader");if(fr){fr.value=p.reader;if(!sheet.id)putPreset(readerPreset(p.reader))}}
   if(p.service){[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===p.service});if(!sheet.id)putPreset(svcPreset(p.service))}
