@@ -14,7 +14,9 @@ module.exports = async () => {
       check(r.bs.every((b) => b.h >= 56 && b.w >= 34), tag + "each ≥ 56 px tall, ≥ 34 px wide: " + JSON.stringify(r.bs.map((b) => [b.t, Math.round(b.w), Math.round(b.h)])));
       // 08.12 (owner, approved new look): the + stands bottom-right over the screen, above the bar, covering no button
       check(r.fab.b <= Math.min(...r.bs.map((b) => b.top)) + 1 && r.fab.r > w * 0.7, tag + "the + is bottom-right above the bar: " + JSON.stringify([r.fab, r.bs[0].top]));
-      check(Math.max(...r.bs.map((b) => b.w)) - Math.min(...r.bs.map((b) => b.w)) <= 2, tag + "the buttons are the same width");
+      // 09.12 (Editorial 2.0): the open tab is wider (its name), the others share the rest equally
+      const ws = r.bs.slice(1).map((b) => b.w);
+      check(Math.max(...ws) - Math.min(...ws) <= 2 && r.bs[0].w > ws[0], tag + "the open one wider, the others the same width: " + r.bs.map((b) => Math.round(b.w)));
       const act = await p.evaluate(() => { const b = document.querySelector('#tabs [aria-current="page"]'); return b.scrollWidth <= b.clientWidth + 1; });
       check(act, tag + "the open button's name is not cut");
       for (const t of ["stats", "reg", "readers", "patients"]) { await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(500);
