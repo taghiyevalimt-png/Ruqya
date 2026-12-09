@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-Ez8rZNRaucOv5t5Ww6rpoIaU+cLD0qY/PIvpiLCjJqs='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-j5A8hv8UA++ubra0A8OyaVzc7n+xhati/G38dHIzGHw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -1791,6 +1791,12 @@ html.lite #cal .ev.v2.v2.v2{box-shadow:none!important}
 html.nogap #main .calf .chip{margin-right:5px}
 /* 09.12 (owner): cancelled / not come are not on the calendar — only with «Ləğv olunanlar» on */
 #main:not([data-calf="c"]) #cal .ev.gn{display:none!important}
+/* 09.12 13:35 (owner's screenshot): «имена специалистов сделай соответствующе их цвету, а эти буквы в круге убери… вообще
+   везде» — under the columns each name on a pill in the specialist's own colour (as his blocks), white letters; no
+   initials in circles anywhere (here, a booking's window, Pasiyentlər, Statistika) */
+html #cal .cal-foot .fn span.fnp{display:inline-flex!important;align-items:center;gap:4px;max-width:calc(100% - 6px);padding:2px 10px;border-radius:13px;color:#fff!important;font-weight:700;line-height:20px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #cal .cal-foot .fn span.fnp .fc{color:#fff!important;opacity:1!important;font-style:normal;font-weight:600}
+html #cal .cal-foot .fn[aria-pressed="true"] span.fnp{text-decoration:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)!important}
 </style>
 </head>
 <body>
@@ -2941,7 +2947,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209093208";
+var APP_VERSION="20261209100706";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4983,7 +4989,7 @@ function gridMain(){
   h+='<div class="cal-foot"><div class="corner">'+(ui.date===today?'<button type="button" class="freec" data-act="free" aria-label="'+esc(L("Kim boşdur"))+'" title="'+esc(L("Kim boşdur"))+'">🟢</button>':'')+dlBtn(ui.date)+'</div>'+
     rs.map(function(r){var on=ui.sel.indexOf(r.id)>=0,cnt=day.filter(function(a){return a.readerId===r.id&&!gone(a)}).length;
       /* 09.12 (Editorial 2.0): the specialist's initial in his colour and his sessions of the day */
-      return '<button type="button" class="fn" data-act="filter" data-id="'+esc(r.id)+'" aria-pressed="'+on+'" aria-label="'+esc(r.name)+'"><span><em class="fm" style="background:'+evFill(rcolor(r.id))+'">'+esc(String(r.name).charAt(0))+'</em>'+esc(r.name)+(cnt?' <em class="fc">'+cnt+'</em>':'')+'</span><i style="background:'+rcolor(r.id)+'"></i></button>'}).join("")+'</div>';
+      return '<button type="button" class="fn" data-act="filter" data-id="'+esc(r.id)+'" aria-pressed="'+on+'" aria-label="'+esc(r.name)+'"><span class="fnp" style="background:'+evFill(rcolor(r.id))+'">'+esc(r.name)+(cnt?' <em class="fc">'+cnt+'</em>':'')+'</span></button>'}).join("")+'</div>';
   h+='</div></div>';
   return h;
 }
@@ -5037,9 +5043,8 @@ function viewSheet(){
   /* Editorial: the time big in the serif beside the name */
   /* 09.12 (Editorial 2.0): the patient's initials, the name, the number; the time big; who and what on the right */
   var pk=patients()[pkey(a)],nth=pk?pk.list.filter(function(x){return !gone(x)&&(x.date<a.date||(x.date===a.date&&x.time<=a.time))}).length:0;
-  var ini=String(a.name).split(/\s+/).filter(function(x){return x}).slice(0,2).map(function(x){return x.charAt(0)}).join("");
   var vhead='<div class="vhead'+vcls+'" style="--vh:'+evFill(rcolor(a.readerId))+'"><div class="vrow"><span class="vpill">'+esc(vw[0])+(nth>1&&!gone(a)?' · '+tf(L("{n}-ci gəliş"),{n:nth}):'')+'</span>'+CLOSE+'</div>'+
-    '<div class="vtop"><span class="vmono" aria-hidden="true">'+esc(ini)+'</span><div class="vmain"><h2>'+folMark(a)+esc(a.name)+'</h2>'+(a.phone?'<span class="vph num">'+esc(a.phone)+'</span>':'')+'</div></div>'+
+    '<div class="vtop"><div class="vmain"><h2>'+folMark(a)+esc(a.name)+'</h2>'+(a.phone?'<span class="vph num">'+esc(a.phone)+'</span>':'')+'</div></div>'+
     '<div class="vwhen"><span class="vtime num">'+esc(a.time)+'</span><span class="vend">— '+esc(endOf(a))+'</span><span class="vwho">'+esc(r?r.name:"")+'<br>'+esc(L(svcName(a.service))+(state.hasPlace?" · "+placeName(a.place):""))+'</span></div>'+
     '<span class="vsub">'+esc(fmtDay(a.date,"w"))+'</span></div>';
   /* the patient's last visits («Tarixçə») */
@@ -5909,7 +5914,7 @@ function sessTable(r,per,full){
      day, the owner's rule: by the day it was written, cancelled ones too). The table under it, the copy and Excel stay */
   var mx=rows.reduce(function(m,x){return Math.max(m,x.n)},0),viz="";
   if(mx&&!full){var pal=["#4F6B55","#8E4F52","#2F4A78","#7E6233","#5F4458","#2E5E5C"];
-    viz+='<div class="sviz">'+rows.filter(function(x){return x.n}).slice(0,8).map(function(x,i){return '<div class="sb"><span class="sm" style="background:'+pal[i%pal.length]+'">'+esc(String(x.name).charAt(0))+'</span><span class="sn">'+esc(x.name)+'</span><span class="st"><i style="width:'+Math.max(3,Math.round(x.n/mx*100))+'%;background:'+pal[i%pal.length]+'"></i></span><b class="num">'+x.n+'</b></div>'}).join("")+'</div>';
+    viz+='<div class="sviz">'+rows.filter(function(x){return x.n}).slice(0,8).map(function(x,i){return '<div class="sb"><span class="sn">'+esc(x.name)+'</span><span class="st"><i style="width:'+Math.max(3,Math.round(x.n/mx*100))+'%;background:'+pal[i%pal.length]+'"></i></span><b class="num">'+x.n+'</b></div>'}).join("")+'</div>';
     var nd=Math.round((parse(r.end)-parse(r.s))/864e5)+1;
     if(nd>1&&nd<=8){var dc={},dmx=0,ds=[];for(var di=0;di<nd;di++){var dd=addDays(r.s,di);ds.push(dd);dc[dd]=0}
       state.appts.forEach(function(a){if(!a.created||!(a.created in dc)||stHidden(a.by))return;if(onlyMe&&a.by!==onlyMe)return;dc[a.created]++});
@@ -6314,11 +6319,10 @@ function patientsList(mine){
     var bits=[p.paid+L(" dəfə gəlib")];
     if(p.noshow)bits.push(L("gəlməyib: ")+p.noshow);
     if(p.cancel)bits.push(L("ləğv edib: ")+p.cancel);
-    /* 09.12 (Editorial 2.0): the initials in the colour of the patient's specialist (gold for VIP), the next or last visit */
-    var lastA=p.list.slice().sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time)})[0],nx=p.list.filter(function(x){return !gone(x)&&!ended(x)}).sort(function(x,y){return (x.date+x.time).localeCompare(y.date+y.time)})[0];
-    var mc=vipKey(p.key)?"#C99A3E":lastA&&gone(lastA)?"#0B0B0C":lastA?evFill(rcolor(lastA.readerId)):"#55575F",pini=String(p.name).split(/\s+/).filter(function(x){return x}).slice(0,2).map(function(x){return x.charAt(0)}).join("");
+    /* 09.12 (Editorial 2.0): the next or last visit (13:35 owner: no initials in circles anywhere) */
+    var nx=p.list.filter(function(x){return !gone(x)&&!ended(x)}).sort(function(x,y){return (x.date+x.time).localeCompare(y.date+y.time)})[0];
     var when=nx?L("növbəti: ")+(nx.date===today?L("bugün"):fmtDayShort(nx.date))+" "+nx.time:p.last?L("son: ")+fmtDayShort(p.last):"";
-    return '<div class="reader prow"><span class="pmono" aria-hidden="true" style="background:'+mc+'">'+esc(pini)+'</span><button class="open" data-act="patient" data-id="'+esc(p.key)+'"><b>'+(vipKey(p.key)?'<i class="vipt">⭐VIP</i> ':'')+esc(p.name)+'</b><span class="num">'+esc(p.phone||L("telefon yoxdur"))+' · '+bits.join(", ")+'</span>'+(when?'<em class="pwhen">'+esc(when)+'</em>':'')+'</button>'+
+    return '<div class="reader prow"><button class="open" data-act="patient" data-id="'+esc(p.key)+'"><b>'+(vipKey(p.key)?'<i class="vipt">⭐VIP</i> ':'')+esc(p.name)+'</b><span class="num">'+esc(p.phone||L("telefon yoxdur"))+' · '+bits.join(", ")+'</span>'+(when?'<em class="pwhen">'+esc(when)+'</em>':'')+'</button>'+
       '<button class="ghost" data-act="repeat" data-id="'+esc(p.key)+L('">Yaz</button></div>');
   }).join("")+(total>200?L('<p class="hint">Son 200 pasiyent göstərilir (cəmi ')+total+L('). Başqasını tapmaq üçün adı və ya nömrəni axtarın.</p>'):'');
 }

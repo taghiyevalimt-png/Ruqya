@@ -22,17 +22,18 @@ module.exports = async () => {
       const tabs = [...document.querySelectorAll("#tabs button")].filter((b) => !b.hidden).map((b) => ({ t: b.dataset.tab, on: b.getAttribute("aria-current") === "page", fs: parseFloat(getComputedStyle(b).fontSize), txt: b.textContent.trim(), w: b.getBoundingClientRect().width }));
       const ev = [...document.querySelectorAll("#cal .ev")].find((e) => /Aysel/.test(e.textContent));
       return { sum: q("#top .dsum") && [...q("#top .dsum").children].map((e) => e.textContent.trim()).join(" "), dot: !!q("#top .wsd.udot"), evt: ev && ev.querySelector(".evt") && ev.querySelector(".evt").textContent, evFont: ev && getComputedStyle(ev.querySelector("b")).fontFamily,
-        hourStyle: getComputedStyle(q("#cal .axis span")).fontStyle, nowt: q("#cal .axis b.nowt") && q("#cal .axis b.nowt").textContent, foot: [...document.querySelectorAll("#cal .cal-foot .fn")].map((b) => b.textContent.replace(/\s+/g, " ").trim()), fm: !!q("#cal .cal-foot .fn .fm"), tabs }; });
+        hourStyle: getComputedStyle(q("#cal .axis span")).fontStyle, nowt: q("#cal .axis b.nowt") && q("#cal .axis b.nowt").textContent, foot: [...document.querySelectorAll("#cal .cal-foot .fn")].map((b) => b.textContent.replace(/\s+/g, " ").trim()), fm: !!q("#cal .cal-foot .fn .fm"), pill: q("#cal .cal-foot .fn .fnp") && getComputedStyle(q("#cal .cal-foot .fn .fnp")).backgroundColor, tabs }; });
     // 09.12 (owner, red lines): the day line is gone — the count is on «Hamısı» (99-1209-big-calendar.js)
     check(g.sum === null && !g.dot, "no day line and no week strip (owner 09.12): " + g.sum);
     check(!g.evt && /Noto Serif/.test(g.evFont) && g.hourStyle === "italic" && g.nowt === "09:20", "the calendar: no time in the block, the serif name, italic hours, now on the side: " + JSON.stringify([g.evt, g.hourStyle, g.nowt]));
-    check(g.fm && g.foot.some((x) => /Əli 1$/.test(x)) && g.foot.some((x) => /İlkin 1$/.test(x)), "the initial and the day's sessions under each column: " + JSON.stringify(g.foot));
+    // 09.12 13:35 (owner): no initials in circles; the name on a pill in the specialist's colour
+    check(!g.fm && /^rgb/.test(g.pill || "") && g.foot.some((x) => /^Əli 1$/.test(x)) && g.foot.some((x) => /^İlkin 1$/.test(x)), "the name in its colour and the day's sessions under each column, no initial: " + JSON.stringify([g.foot, g.pill]));
     const on = g.tabs.find((x) => x.on), off = g.tabs.filter((x) => !x.on);
     check(on && on.fs >= 12 && on.w > 90 && off.every((x) => x.fs === 0 && x.txt.length > 0 && x.w >= 44 && x.w < on.w), "the bar: the open tab with its name, the others a picture (the name kept): " + JSON.stringify(g.tabs));
     // the booking's window
     await p.click("#cal >> text=Aysel"); await p.locator("#sheet .vhist").waitFor();
-    const c = await p.evaluate(() => ({ mono: document.querySelector("#sheet .vmono").textContent, time: document.querySelector("#sheet .vtime").textContent, hist: document.querySelectorAll("#sheet .vhist .vh1").length, pill: document.querySelector("#sheet .vpill").textContent }));
-    check(c.mono === "AM" && c.time === "10:00" && c.hist === 2 && /2-ci gəliş/.test(c.pill), "the booking's window: initials, time, the last visits, which visit: " + JSON.stringify(c));
+    const c = await p.evaluate(() => ({ mono: !!document.querySelector("#sheet .vmono"), time: document.querySelector("#sheet .vtime").textContent, hist: document.querySelectorAll("#sheet .vhist .vh1").length, pill: document.querySelector("#sheet .vpill").textContent }));
+    check(!c.mono && c.time === "10:00" && c.hist === 2 && /2-ci gəliş/.test(c.pill), "the booking's window: no initials (13:35), the time, the last visits, which visit: " + JSON.stringify(c));
     await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
     // Statistika
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(900); await L.goSec(p, "cweek"); await p.waitForTimeout(800);
@@ -40,8 +41,8 @@ module.exports = async () => {
     check(/Noto Serif/.test(st.big) && st.bars >= 1 && st.days === 7 && st.table, "Statistika: serif numbers, a bar per person, 7 day columns, the table kept: " + JSON.stringify(st));
     // Pasiyentlər
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(900);
-    const pt = await p.evaluate(() => ({ n: document.querySelector("#top .bigt b") && document.querySelector("#top .bigt b").textContent, mono: [...document.querySelectorAll("#plist .pmono")].map((e) => e.textContent), when: [...document.querySelectorAll("#plist .pwhen")].map((e) => e.textContent) }));
-    check(pt.n === "3" && pt.mono.indexOf("AM") >= 0 && pt.when.some((x) => /növbəti: bugün 10:00/.test(x)), "Pasiyentlər: the count, initials, the next visit: " + JSON.stringify(pt));
+    const pt = await p.evaluate(() => ({ n: document.querySelector("#top .bigt b") && document.querySelector("#top .bigt b").textContent, mono: document.querySelectorAll("#plist .pmono").length, when: [...document.querySelectorAll("#plist .pwhen")].map((e) => e.textContent) }));
+    check(pt.n === "3" && pt.mono === 0 && pt.when.some((x) => /növbəti: bugün 10:00/.test(x)), "Pasiyentlər: the count, no initials (13:35), the next visit: " + JSON.stringify(pt));
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
 };

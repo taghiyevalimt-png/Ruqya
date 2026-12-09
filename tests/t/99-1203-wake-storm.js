@@ -31,7 +31,8 @@ module.exports = async () => {
     await p.waitForTimeout(3000);
     check(s.ctl.log.some((x) => /^POST \/auth\/v1\/token/.test(x)), "the sign-in was renewed: " + s.ctl.log.slice(0, 8).join(" | "));
     check(!s.ctl.log.some((x) => /readers\?select=id%2Cname%2Carchived%2Ccreated_at&/.test(x)), "a refused load does not fall back to the list without colours: " + s.ctl.log.filter((x) => /readers/.test(x)).join(" | "));
-    check(await p.evaluate(() => [...document.querySelectorAll("#main [style*='#c9a24a' i], #main [style*='201, 162, 74']")].length > 0) || /#c9a24a/i.test(await p.innerHTML("#main")), "the specialist's colour is still drawn");
+    // 09.12: blocks and names are drawn in the livelier form of the chosen colour (#c9a24a → #916a15, evFill)
+    check(/#916a15/i.test(await p.innerHTML("#main")), "the specialist's colour is still drawn");
     check(/Token Sonrası/.test(await p.textContent("#main")), "loaded again at once after the renewal");
     check(!(await p.evaluate(() => window.__sawFail)), "no «could not load» message for a renewed token");
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
