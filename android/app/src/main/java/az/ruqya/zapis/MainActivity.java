@@ -32,21 +32,28 @@ public class MainActivity extends Activity {
     // 24.11 (evening): two looks — night (#303147, the default) and sand (#CEBBA0); the page tells which via setLook
     static final String LOOK_PREFS = "ruqya.look";
     static boolean sand(android.content.Context c) {
-        return "sand".equals(c.getSharedPreferences(LOOK_PREFS, 0).getString("look", "night"));
+        return "sand".equals(look(c));
+    }
+    // 09.12 (owner): four looks — «gece» (the default for everybody: #303147, buttons #405577), «qum» (sand #CEBBA0,
+    // brown #9A765E), «night» (Midnight) and «sand» (Pearl)
+    static String look(android.content.Context c) {
+        String l = c.getSharedPreferences(LOOK_PREFS, 0).getString("look2", "gece");
+        return "qum".equals(l) || "night".equals(l) || "sand".equals(l) ? l : "gece";
     }
     private void applyLook() {
-        boolean sand = sand(this);
-        // 09.12 (owner): «Midnight» — the night-blue sky (the default) and «Pearl» — pearl white; the phone's bars take the
-        // colour of the top and of the page. On a light bar the phone's icons turn dark (Android 6+ / 8+); older phones
-        // keep a navy bar with white icons
-        int bg = Color.parseColor(sand ? "#F1F3F8" : "#0E1630"), navy = Color.parseColor("#111B36");
+        String lk = look(this);
+        boolean sand = "sand".equals(lk) || "qum".equals(lk);   // a light look
+        // 09.12: the phone's bars take the colour of the top and of the page. On a light bar the phone's icons turn dark
+        // (Android 6+ / 8+); older phones keep a dark bar with white icons
+        int bg = Color.parseColor("sand".equals(lk) ? "#F1F3F8" : "qum".equals(lk) ? "#CEBBA0" : "night".equals(lk) ? "#0E1630" : "#303147"),
+            navy = Color.parseColor("qum".equals(lk) ? "#7A5A44" : "#111B36"), top = Color.parseColor("night".equals(lk) ? "#24365F" : "gece".equals(lk) ? "#303147" : "#111B36");
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
         if (Build.VERSION.SDK_INT >= 21) {
             android.view.View d = getWindow().getDecorView();
             int f = d.getSystemUiVisibility();
-            if (!sand) { getWindow().setStatusBarColor(Color.parseColor("#24365F")); getWindow().setNavigationBarColor(bg); }
+            if (!sand) { getWindow().setStatusBarColor(top); getWindow().setNavigationBarColor(bg); }
             else {
-                if (Build.VERSION.SDK_INT >= 23) { getWindow().setStatusBarColor(Color.WHITE); f |= 0x2000; } else getWindow().setStatusBarColor(navy);
+                if (Build.VERSION.SDK_INT >= 23) { getWindow().setStatusBarColor("qum".equals(lk) ? bg : Color.WHITE); f |= 0x2000; } else getWindow().setStatusBarColor(navy);
                 if (Build.VERSION.SDK_INT >= 26) { getWindow().setNavigationBarColor(bg); f |= 0x10; } else getWindow().setNavigationBarColor(navy);
             }
             if (!sand) f &= ~(0x2000 | 0x10);   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR / LIGHT_NAVIGATION_BAR off: white icons
@@ -55,7 +62,10 @@ public class MainActivity extends Activity {
         if (web != null) web.setBackgroundColor(bg);
     }
     private String offline() {
-        boolean sand = sand(this);
+        String lk = look(this);
+        if ("qum".equals(lk)) return OFFLINE;   // the offline page was drawn in the sand colours from the start
+        if ("gece".equals(lk)) return OFFLINE.replace("#CEBBA0", "#303147").replace("#3A2C22", "#EFEBF3").replace("#9A765E", "#C3C8EC");
+        boolean sand = "sand".equals(lk);
         return OFFLINE.replace("#CEBBA0", sand ? "#F1F3F8" : "#0E1630").replace("#3A2C22", sand ? "#111B36" : "#F1F3F8").replace("#9A765E", sand ? "#1A2A52" : "#DCE1EA");
     }
     private static final String OFFLINE =
@@ -292,8 +302,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setLook(final String look) {
-            String l = "sand".equals(look) ? "sand" : "night";
-            getSharedPreferences(LOOK_PREFS, 0).edit().putString("look", l).apply();
+            String l = "sand".equals(look) || "qum".equals(look) || "night".equals(look) ? look : "gece";
+            getSharedPreferences(LOOK_PREFS, 0).edit().putString("look2", l).putString("look", "sand".equals(l) || "qum".equals(l) ? "sand" : "night").apply();
             runOnUiThread(new Runnable() { public void run() { applyLook(); } });
         }
 

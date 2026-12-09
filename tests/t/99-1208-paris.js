@@ -9,7 +9,7 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
 module.exports = async () => {
   // 09.12: the Paris look gave way to «Pearl» (day) / «Midnight» (night, the default) — the checks follow the new looks
   for (const [look, bg, bar, meta] of [["sand", "rgb(241, 243, 248)", "rgb(241, 243, 248)", "#FFFFFF"], ["night", "rgb(14, 22, 48)", "rgb(14, 22, 48)", "#24365F"]]) {
-    const s = await L.open(L.OWNER, { db: L.seed(), viewport: { width: 390, height: 844 }, init: [(l) => { try { localStorage.setItem("ruqya.look", l); } catch (e) {} }, look] });
+    const s = await L.open(L.OWNER, { db: L.seed(), viewport: { width: 390, height: 844 }, init: [(l) => { try { localStorage.setItem("ruqya.look2", l)   /* 09.12 17:01: Gecə is the default now; Tünd / Açıq chosen */; } catch (e) {} }, look] });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       const g = await p.evaluate(() => { const cs = (q) => getComputedStyle(document.querySelector(q));

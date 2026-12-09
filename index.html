@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-9qmlrf5SIaQbcDe4Ars2i2rZRSK0v9za1QlQim9ebpw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LyK2HU7DV0JHpfILlw8wDoRiQSahGpUaoit9Fj4EBNg=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-YM9aYeZJuSY94RMQml9AP/i4YMvBenbXFWtY3DBkS6s='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -17,16 +17,23 @@ if(LANG==="ru")document.documentElement.setAttribute("lang","ru");
 /* Light / dark / automatic, chosen in Ayarlar and kept on this phone. */
 /* owner 24.11: «not one look by day and another in the evening — one for everybody»: always the one Mərkəz look
    (Design 3.0, night and gold); the phone's light/dark mode and the old choice in Ayarlar no longer change it */
+function lookOf(){var v="gece";try{v=localStorage.getItem("ruqya.look2")||"gece"}catch(e){}return /^(gece|qum|night|sand)$/.test(v)?v:"gece"}
 function applyTheme(){
   /* 24.11 (evening, owner): two looks — «Gecə» (night: #303147 with #405577 buttons, an evening room) for everybody by
      default, and «Qum» (sand #CEBBA0 with brown #9A765E) for whoever picks it in Ayarlar → Görünüş (kept on this phone) */
-  var r=document.documentElement,night=true;try{night=localStorage.getItem("ruqya.look")!=="sand"}catch(e){}
+  /* 09.12 (owner, 17:01): four looks in Ayarlar → Görünüş — «Gecə» (#303147, #405577; the default for everybody again),
+     «Qum» (#CEBBA0, #9A765E), «Tünd» (Midnight) and «Açıq» (Pearl). Gecə and Qum are drawn flat (no shadows, no
+     gradients) so the oldest phones draw them easily. Kept in ruqya.look2 (the earlier choice is not carried over:
+     everybody starts on Gecə). */
+  var r=document.documentElement,lk=lookOf(),night=lk==="gece"||lk==="night";
   r.setAttribute("data-theme","light");
-  if(r.classList){if(night)r.classList.add("night");else r.classList.remove("night")}
+  if(r.classList){if(night)r.classList.add("night");else r.classList.remove("night");
+    ["gece","qum","night","sand"].forEach(function(k){r.classList.remove("lk-"+k)});r.classList.add("lk-"+lk);
+    if(lk==="gece"||lk==="qum")r.classList.add("flat");else r.classList.remove("flat")}
   /* 08.12 (owner: «Парижскую квартиру сделай»): Paris — cream #F7F2EA under a night-blue #26324A top and bottom
      (day), deep night blue #161D2C with #10172A bars (night); the phone's own bar takes the colour of the top */
   /* 09.12: Midnight (night) / Pearl (day); the phone's bar takes the colour of the top of the sky / the pearl */
-  var bg=night?"#0E1630":"#F1F3F8",m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",night?"#24365F":"#FFFFFF");
+  var bg={gece:"#303147",qum:"#CEBBA0",night:"#0E1630",sand:"#F1F3F8"}[lk],m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",{gece:"#303147",qum:"#CEBBA0",night:"#24365F",sand:"#FFFFFF"}[lk]);
   r.style.background=bg;
   var cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.setAttribute("content",night?"dark":"light");
 }
@@ -1807,6 +1814,32 @@ html #cal .cal-foot .fn span.fnp{display:inline-block!important;text-align:cente
 /* 4 or 5 specialists across (Ayarlar → Görünüş): the pills under the narrow columns keep the name, not the count */
 html #cal.cols4 .cal-foot .fn span.fnp,html #cal.cols5 .cal-foot .fn span.fnp{padding:2px 6px}
 html #cal.cols4 .cal-foot .fn span.fnp .fc,html #cal.cols5 .cal-foot .fn span.fnp .fc{display:none}
+/* ===================== 09.12 17:01 (owner: «вот эти два дизайна добавь как выбор в настройки, а дизайн gecə сделай
+   дефолтным для всех»): the looks of 24.11 on today's app — «Gecə» (an evening room #303147, buttons #405577) and «Qum»
+   (sand #CEBBA0, brown #9A765E) — flat: one colour per thing, no shadows, no gradients (the oldest phones draw them
+   easily). The specialists' colours only in the blocks and the name pills. ===================== */
+html.night.lk-gece:root[data-theme]{--bg:#303147;--surface:#3A3C57;--surface2:#2A2B3F;--card:#3A3C57;--ink:#EFEBF3;--muted:#C3C6DE;--line:#4A4D6C;--line-soft:#3A3C57;--hatch:#3B3D58;
+  --accent:#C3C8EC;--accent-ink:#FFFFFF;--accent-soft:#3A3C57;--accent-line:#C3C8EC;--gold:#C3C8EC;--gold-soft:#3A3C57;--btn:#405577;--btn-ink:#FFFFFF;
+  --ok:#93B783;--ok-soft:#33453A;--warn:#E0B169;--warn-soft:#4A4234;--bad:#F0A096;--bad-soft:#4D3740;--info:#8FB4E8;--wait:#C3C6DE;--now:#F0A096;--sec:#C3C6DE;
+  --head:#2A2B3F;--head-ink:#EFEBF3;--head-muted:#C3C6DE;--brass:#405577;--brass-ink:#FFFFFF;--label:#C3C8EC;--fill:#405577;--date:none;
+  --glass:#3A3C57;--glass-line:#4A4D6C;--shadow:none;--evsh:none;--topbg:#303147;--sheen:none;--glow:none}
+/* text colours darkened for 4.5:1 on the sand (09.12 17:01); #9A765E stays for lines */
+html.lk-qum.lk-qum:root[data-theme]{--bg:#CEBBA0;--surface:#E9DFD0;--surface2:#E0D3C0;--card:#EFE6D8;--ink:#3A2C22;--muted:#4F3A2C;--line:#B9A285;--line-soft:#C8B497;--hatch:#C6B193;
+  --accent:#5E4332;--accent-ink:#FFF8EF;--accent-soft:#E0D3C0;--accent-line:#9A765E;--gold:#5E4332;--gold-soft:#E0D3C0;--btn:#7A5A44;--btn-ink:#FFF8EF;
+  --ok:#3E5634;--ok-soft:#DDE3D2;--warn:#6B4A14;--warn-soft:#EADFC9;--bad:#7E2E1E;--bad-soft:#EBD6CF;--info:#33465F;--wait:#4F3A2C;--now:#7E2E1E;--sec:#4F3A2C;
+  --head:#7A5A44;--head-ink:#3A2C22;--head-muted:#4F3A2C;--brass:#7A5A44;--brass-ink:#FFF8EF;--label:#5E4332;--fill:#7A5A44;--date:none;
+  --glass:#E9DFD0;--glass-line:#B9A285;--shadow:none;--evsh:none;--topbg:#CEBBA0;--sheen:none;--glow:none}
+html.flat .tabs,html.flat #fab.fab,html.flat #cal .ev.v2.v2.v2,html.flat #cal .ev.v2.v2.v2.sk-bad,html.flat .card,html.flat #sheet .qacts .qa .qi,html.flat #sheet .qacts .qa svg,
+html.flat #sheet .vhead,html.flat .chip,html.flat .primary,html.flat .ghost,html.flat .icon-btn,html.flat .sheet,html.flat .wstrip .wsd{box-shadow:none!important}
+html.flat #cal .ev.v2.v2.v2{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important}
+html.flat .top .daynav .label .dt .dn,html.flat #sheet .vhead .vtime{background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
+.sw.sw-gece{background:linear-gradient(135deg,#303147 0 50%,#405577 50% 100%)!important}
+.sw.sw-qum{background:linear-gradient(135deg,#CEBBA0 0 50%,#9A765E 50% 100%)!important}
+/* the opening in the window's own colour (no flash between the Android window / iPhone start screen and the page) */
+html.lk-gece #splash{background:#303147!important}html.lk-qum #splash{background:#CEBBA0!important}
+/* the marks in a block (09.12 17:01): emoji keep their own colours */
+html #cal .ev.v2.v2.v2 .stw{font-size:13px!important;line-height:16px!important;letter-spacing:1px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2957,7 +2990,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209123806";
+var APP_VERSION="20261209133935";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3016,19 +3049,11 @@ function findRes(q){var Q=qPrep(q);if(!Q.f)return '<p class="hint">'+L("Adın bi
     return '<button type="button" class="visit findrow" data-act="patient" data-id="'+esc(p.key)+'"><span><b>'+esc(p.name)+'</b><small class="num">'+esc([p.phone,nx?L("Növbəti: ")+fmtDayShort(nx.date)+", "+nx.time:(p.last?L("Son: ")+fmtDayShort(p.last):"")].filter(function(z){return z}).join(" · "))+'</small></span><span aria-hidden="true">›</span></button>'}).join("")}
 function evF(a){var f=[];if(gone(a))f.push("c");else if(state.hasConf&&!a.conf&&!a.sold&&a.status==="wait"&&!ended(a))f.push("u");if(digits(a.phone).length<9)f.push("n");return f.join(" ")}
 function calfRow(list){var n={u:0,c:0,n:0};list.forEach(function(a){evF(a).split(" ").forEach(function(k){if(k)n[k]++})});
-  var sp=spChips();
-  if(!list.length)return '<div class="calf">'+findBtn()+sp+'</div>';
+  if(!list.length)return '<div class="calf">'+findBtn()+'</div>';
   /* the calendar does not draw the cancelled ones (09.12): «Hamısı» counts what it shows; the list shows them all */
   var all=ui.view==="grid"?list.filter(function(a){return !gone(a)}).length:list.length;
   var it=[["","Hamısı"]].concat(n.u?[["u","Təsdiqlənməyib"]]:[]).concat(n.c?[["c","Ləğv olunanlar"]]:[]).concat(n.n?[["n","Nömrəsiz"]]:[]);
-  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+' <span class="num">'+(x[0]?n[x[0]]:all)+'</span></button>'}).join("")+sp+'</div>'}
-/* 09.12 (owner, the same screenshot): the specialists' row that stood at the bottom (the list view, or one specialist
-   chosen on the calendar) is now in this one row of chips, after the filters — one row less under the calendar */
-function spChips(){if(ui.tab!=="day"||(ui.view==="grid"&&!ui.sel.length)||pendingMe())return "";var pick=ui.sel.length>0;
-  return '<span class="calsep" aria-hidden="true"></span><button type="button" class="chip spall" data-act="filter" data-id="all" aria-pressed="'+!pick+'" aria-label="'+esc(L("Bütün mütəxəssislər"))+'">'+ICO_PEOPLE+'<span>'+L("Hamısı")+'</span></button>'+
-    activeReaders().map(function(r){var on=pick&&ui.sel.indexOf(r.id)>=0;return '<button type="button" class="chip sp" data-act="filter" data-id="'+esc(r.id)+'" aria-pressed="'+on+'">'+esc(r.name)+'</button>'}).join("")+
-    (ui.view!=="grid"?(ui.date===today?'<button type="button" class="chip freec" data-act="free" aria-label="'+esc(L("Kim boşdur"))+'" title="'+esc(L("Kim boşdur"))+'">🟢</button>':'')+dlBtn(ui.date):'')}
-var ICO_PEOPLE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.7.8 2.7 2.5 3 4.9"/></svg>';
+  return '<div class="calf" role="group" aria-label="'+esc(L("Süzgəc"))+'">'+findBtn()+it.map(function(x){return '<button type="button" class="chip" data-act="calf" data-f="'+x[0]+'">'+L(x[1])+' <span class="num">'+(x[0]?n[x[0]]:all)+'</span></button>'}).join("")+'</div>'}
 /* the chosen filter lives on <main> (data-calf), so a kept picture of a day never shows another choice */
 /* 09.12: the row of filters keeps where it was scrolled to; a chosen specialist (now in this row) is always in sight */
 var calfX={};   /* per view: the calendar's row and the list's row are not the same row */
@@ -3150,6 +3175,11 @@ function mark(a){return done(a)?G_OK2:a.status==="noshow"?G_NO:(a.conf&&!gone(a)
    cancelled / did not come; a cancelled one marked «Satış edildi» says so */
 /* 08.12: a place where a long Russian word may break with a hyphen in a narrow tile (320 px: «Вернув-шиеся») */
 function shy(t){return String(t).replace(/([Вв]ернув)(ш)/g,"$1\u00AD$2")}
+/* 09.12 17:01 (owner: «o təsdiqləndi zad hamısı eyni rəngdədir… ayırmaq olmur. Как раньше сделай через эмодзи»): in a
+   calendar block the state is a mark, as before 08.12 — ✅ confirmed, ✅✅ took place, ✅✅✅ sold, ✗ did not come,
+   ❌ cancelled; a session still waiting has none (it stands out by having none). The word stays for screen readers. */
+function bmark(a){if(a.sold)return OLDAND?"+++":"\u2705\u2705\u2705";if(a.status==="noshow")return OLDAND?"\u2013":"\u2717";if(gone(a))return OLDAND?"\u00d7":"\u274c";
+  if(done(a))return OLDAND?"++":"\u2705\u2705";if(a.conf)return OLDAND?"+":"\u2705";return ""}
 function stTag(a){var w=stWord(a);return ' <i class="stp sk-'+w[1]+'">'+esc(w[0])+'</i>'}
 function stWord(a){if(a.sold)return [L("Satış edildi"),"ok"];if(a.status==="noshow")return [L("Gəlmədi"),"bad"];if(gone(a))return [L("Ləğv"),"bad"];
   if(done(a))return [L("Oldu"),"ok"];if(a.conf)return [L("Təsdiqləndi"),"info"];return [L("Gözləyir"),"wait"]}
@@ -4000,7 +4030,7 @@ function apkGate(){
 }
 setTimeout(apkGate,0);
 /* the Android window (status bar, the colour behind the page at start) follows the chosen look */
-try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(e){}
+try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(lookOf())}catch(e){}
 ntfGone();   /* 08.12: notifications removed — clean what an earlier version set up on this device */
 function widgetSoon(){if(!NATIVE)return;clearTimeout(wTimer);wTimer=setTimeout(pushWidget,1500)}
 function pushWidget(){
@@ -4658,7 +4688,9 @@ function renderScreen(){
   /* 28.11: the + stands in the gap in the middle of the visible tabs (7 tabs: 3 on its left, 4 on its right) */
   (function(){var vis=[].filter.call(tb0,function(b){return !b.hidden}),mid=vis.length>1?vis[Math.floor(vis.length/2)]:null;
     for(var i=0;i<tb0.length;i++){var on=tb0[i]===mid;if(tb0[i].classList.contains("fabgap")!==on)tb0[i].classList.toggle("fabgap",on)}})();
-  spBar(false);   /* 09.12: its chips are in the row of filters above (spChips) */
+  /* 09.12 17:01 (owner: «adları yuxarı qaldırmısan, narahatdır, aşağı daha rahat idi. Çünki tez-tez dəyişəndə aşağıda
+     olmaq rahatdır»): the specialists' row is at the bottom again (the list view, or one specialist chosen) */
+  spBar(!byId("fab").hidden&&(ui.view!=="grid"||ui.sel.length>0));
   if(gate||ui.tab==="patients"||ui.tab==="reg")main.classList.remove("gridmode");
   if(!gate&&auth.loaded)setTimeout(regLoad,0)
   if(gate){
@@ -5004,7 +5036,7 @@ function gridMain(){
            продаж (Yazdı: Nərmin)» — the phone is no longer in the block (it is one tap away, in the booking's window) */
         /* owner 24.11: «Bütün gün» — only the patient's name; the ✅ on their own small line under it, never over it */
         (FIT?'<b class="nm">'+(vip?'⭐':'')+esc(a.name)+'</b>'+(mark(a)?'<i class="okm">'+mark(a)+'</i>':''):
-        '<b>'+(vip?'<i class="vipt">⭐VIP</i> ':'')+esc(a.name)+'</b>'+'<span class="stw fx" data-g="1">'+esc(stWord(a)[0])+'</span>'+(state.staff[a.by]?'<span class="wby fx" data-g="2">'+esc(L("Yazdı: ")+state.staff[a.by])+'</span>':''))+'</button>';
+        '<b>'+(vip?'<i class="vipt">⭐VIP</i> ':'')+esc(a.name)+'</b>'+(bmark(a)?'<span class="stw fx" data-g="1" title="'+esc(stWord(a)[0])+'"><span class="sr">'+esc(stWord(a)[0])+'</span><span aria-hidden="true">'+bmark(a)+'</span></span>':'')+(state.staff[a.by]?'<span class="wby fx" data-g="2">'+esc(L("Yazdı: ")+state.staff[a.by])+'</span>':''))+'</button>';
     });
     if(ui.date===today)h+='<div class="nowline"></div>';   /* placed by nowPos() — the HTML stays the same all day */
     h+='</div>';
@@ -6680,11 +6712,11 @@ function brkSheet(){
 }
 /* Language switch, written in both languages so anyone can find it. Changing it reloads the page. */
 /* the look: two swatches (night / sand); «wlook» is the same choice for the home-screen widgets */
-function isNight(){try{return localStorage.getItem("ruqya.look")!=="sand"}catch(e){return true}}
+function isNight(){var l=lookOf();return l==="gece"||l==="night"}
 function lookSeg(act,night){
   return (act==="look"?'<h3 class="sec">'+L("Tətbiqin rəngi")+'</h3>':'<p class="hint" style="margin:6px 0 4px">'+L("Vidcetin rəngi")+'</p>')+'<div class="seg looks" style="grid-template-columns:1fr 1fr">'+
     /* 09.12: the app's two looks are «Tünd» (Midnight, everybody by default) and «Açıq» (Pearl); the widget keeps its own two */
-    (act==="look"?[["night","Tünd","mid"],["sand","Açıq","pearl"]]:[["night","Gecə","night"],["sand","Qum","sand"]]).map(function(x){var on=(x[0]==="night")===night;
+    (act==="look"?[["gece","Gecə","gece"],["qum","Qum","qum"],["night","Tünd","mid"],["sand","Açıq","pearl"]]:[["night","Gecə","night"],["sand","Qum","sand"]]).map(function(x){var on=act==="look"?lookOf()===x[0]:(x[0]==="night")===night;
       return '<button data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+on+'"><i class="sw sw-'+x[2]+'"></i>'+L(x[1])+'</button>'}).join("")+'</div>'}
 function langSeg(){
   return '<h3 class="sec">Dil · Язык</h3><div class="seg" style="grid-template-columns:1fr 1fr">'+
@@ -7498,8 +7530,8 @@ document.addEventListener("click",function(e){
     try{localStorage.setItem("ruqya."+act,String(act==="calsize"?CALSIZE:CALCOLS))}catch(err){}
     tabForget();render();return}
   if(act==="look"||act==="wlook"){
-    try{localStorage.setItem("ruqya."+act,id==="sand"?"sand":"night")}catch(err){}
-    if(act==="look"){applyTheme();tabForget();fitMem={};   /* kept pictures carry sizes measured in the other look */try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(isNight()?"night":"sand")}catch(err){}}
+    try{if(act==="look")localStorage.setItem("ruqya.look2",/^(gece|qum|night|sand)$/.test(id)?id:"gece");else localStorage.setItem("ruqya.wlook",id==="sand"?"sand":"night")}catch(err){}
+    if(act==="look"){applyTheme();tabForget();fitMem={};   /* kept pictures carry sizes measured in the other look */try{if(NATIVE&&typeof NATIVE.setLook==="function")NATIVE.setLook(lookOf())}catch(err){}}
     wLast="";pushWidget();render();return}
   if(act==="lang"){
     if(id!=="ru")id="az";

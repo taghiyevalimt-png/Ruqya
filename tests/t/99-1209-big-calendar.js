@@ -29,11 +29,11 @@ module.exports = async () => {
       check(/^Hamısı \d+$/.test(g.calf[1]), tag + "the count is on «Hamısı»: " + JSON.stringify(g.calf));
       check(hsl(g.evbg).s > hsl("rgb(78,95,58)").s + 0.15 && 1.05 / (lum(g.evbg) + 0.05) >= 4.5, tag + "a livelier block colour, white text readable: " + g.evbg);
       if (w === 390) {
-        // one specialist chosen: the specialists are in the row of filters, no row at the bottom
+        // one specialist chosen: the row of specialists at the bottom (09.12 17:01, owner: «aşağı daha rahat idi»), none at the top
         await p.click('#cal .cal-foot .fn >> nth=1'); await p.waitForTimeout(700);
-        const f = await p.evaluate(() => ({ sp: document.getElementById("spbar").hidden, chips: [...document.querySelectorAll("#main .calf .chip.sp,#main .calf .chip.spall")].map((x) => x.textContent.trim() + (x.getAttribute("aria-pressed") === "true" ? "*" : "")), cols: document.querySelectorAll("#cal .col").length }));
-        check(f.sp && f.cols === 1 && f.chips.length === 6 && f.chips.some((x) => /\*$/.test(x)), "one specialist chosen: his name chosen in the row of filters, no row at the bottom: " + JSON.stringify(f));
-        await p.click('#main .calf .chip.spall'); await p.waitForTimeout(600);
+        const f = await p.evaluate(() => ({ sp: !document.getElementById("spbar").hidden, top: document.querySelectorAll("#main .calf .chip.sp,#main .calf .chip.spall").length, chips: [...document.querySelectorAll('#spbar [data-act="filter"]')].map((x) => x.textContent.trim() + (x.getAttribute("aria-pressed") === "true" ? "*" : "")), cols: document.querySelectorAll("#cal .col").length }));
+        check(f.sp && !f.top && f.cols === 1 && f.chips.length === 6 && f.chips.some((x) => /\*$/.test(x)), "one specialist chosen: his name chosen in the row at the bottom, none at the top: " + JSON.stringify(f));
+        await p.click('#spbar [data-act="filter"][data-id="all"]'); await p.waitForTimeout(600);
         check(await p.evaluate(() => document.querySelectorAll("#cal .col").length) === 5, "«Hamısı» brings every specialist back");
         // Ayarlar → Görünüş
         await p.click('#tabs [data-tab="readers"]'); await p.waitForTimeout(400); await L.goSec(p, "view", "set-sec"); await p.waitForTimeout(400);
