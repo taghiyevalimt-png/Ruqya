@@ -23,7 +23,7 @@ module.exports = async () => {
   const s = await open(OWNER, { db: seed(), viewport: { width: 390, height: 800 }, init: [() => { try { if (!sessionStorage.getItem("lk")) { localStorage.setItem("ruqya.look", "sand"); sessionStorage.setItem("lk", "1"); } } catch (e) {} }] });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
-    check(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(247, 242, 234)", "the light look: cream #F7F2EA (08.12 Paris; Qum chosen)");
+    check(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(241, 243, 248)", "the light look: pearl #F1F3F8 (09.12 Pearl; «Açıq» chosen)");
     const sm = await p.evaluate(small);
     check(!sm.length, "day: nothing under 14 px: " + sm.slice(0, 12).join(" | "));
     const ev = await p.evaluate(() => [...document.querySelectorAll("#cal .ev")].map((e) => ({ v2: e.classList.contains("v2"), w: (e.querySelector(".stw") || {}).textContent || "", bg: e.style.background || e.style.backgroundColor || "" })));

@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FmyYkWEZO5XDcBf5qSqOVHagzqZ3ckDoN6ujQpWqUYo=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-VzFcITdn7JA5swjP1jsT4mRKCQhD+kCjlpaiVSI1ZOo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8e8Tl1DoHlQipWcf/wxaBK5Is6gMlWz8YofL4BZJY0w=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-r2f2f318CELNcwwmI+g5cBqp/rUmMvsQbPBxZVVyLRA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10172A">
 <script>
@@ -25,7 +25,8 @@ function applyTheme(){
   if(r.classList){if(night)r.classList.add("night");else r.classList.remove("night")}
   /* 08.12 (owner: «Парижскую квартиру сделай»): Paris — cream #F7F2EA under a night-blue #26324A top and bottom
      (day), deep night blue #161D2C with #10172A bars (night); the phone's own bar takes the colour of the top */
-  var bg=night?"#161D2C":"#F7F2EA",m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",night?"#10172A":"#26324A");
+  /* 09.12: Midnight (night) / Pearl (day); the phone's bar takes the colour of the top of the sky / the pearl */
+  var bg=night?"#0E1630":"#F1F3F8",m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",night?"#24365F":"#FFFFFF");
   r.style.background=bg;
   var cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.setAttribute("content",night?"dark":"light");
 }
@@ -1361,6 +1362,8 @@ body.withfab .tabs button.fabgap{margin-left:66px!important}
 .regtot{grid-template-columns:1fr!important}
 /* 29.11 smoothness: long lists draw only the rows on the screen (the rest when scrolled to); taps answer at once */
 .prow,.card.regrow{content-visibility:auto;contain-intrinsic-size:auto 64px}
+/* 09.12 (owner's video, «Ləğv olunanlar» with hundreds of cards): the cards of the long lists too */
+#plist .card.compact{content-visibility:auto;contain-intrinsic-size:auto 100px}
 html{touch-action:manipulation}
 
 /* ============ 08.12 (owner, queue 23–33, mock-up approved): one calm, flat look ============
@@ -1618,7 +1621,7 @@ html .top .daynav .label .dt .dm{font-style:italic;font-weight:500}
 html #cal .ev.v2.v2.v2 b{font-family:var(--serif)!important;font-weight:600!important}
 html #cal .ev.v2.v2.v2 b .evt{display:block;font-family:"Golos Text",system-ui,sans-serif;font-style:normal;font-size:11.5px;line-height:14px;font-weight:700;opacity:.92}
 html .axis span{font-family:var(--serif);font-style:italic}
-#cal .axis b.nowt{position:absolute;left:2px;margin-top:-9px;padding:1px 6px;border-radius:10px;background:var(--now);color:var(--bg);font:800 11px/16px "Golos Text",system-ui,sans-serif;font-style:normal;z-index:3}
+#cal .axis b.nowt{position:absolute;left:0;margin-top:-10px;padding:1px 4px;border-radius:10px;background:var(--now);color:var(--bg);font:800 14px/18px "Golos Text",system-ui,sans-serif;font-style:normal;z-index:3}
 html #cal .cal-foot .fn span{display:flex;align-items:center;justify-content:center;gap:5px}
 #cal .cal-foot .fn .fm{flex:none;width:24px;height:24px;border-radius:12px;color:#FFFFFF;font:600 14px/24px var(--serif);font-style:normal;text-align:center}
 #cal .cal-foot .fn .fc{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--muted)}
@@ -1668,6 +1671,79 @@ html .pay.todaysum b.num{font-family:var(--serif)!important;font-size:40px!impor
 .schart .sc i{width:20px;border-radius:7px;background:var(--btn)}.schart .sc.on i{background:var(--brass)}
 .schart small{font-family:var(--serif);font-size:13px;color:var(--muted);min-height:16px}
 .schart span{font-size:12px;font-weight:700;color:var(--muted)}
+
+/* ===================== 09.12 (owner, chosen from the mock-up: «эти два последние варианта пусть будут только в
+   приложении. Одна темная, другая светлая. Темная у всех по дефолту») — «Midnight» (night, everybody by default):
+   a night-blue sky, platinum for what is chosen, champagne for small labels; «Pearl» (day, Ayarlar → Görünüş): pearl
+   white, deep navy for what is chosen. The specialists' colours only in the calendar's blocks (owner: «разноцветные
+   блоки пусть будут только в блоках, а не в названиях клиентов и в других местах»); VIP gold, cancelled black.
+   Only colours, lines and shadows: nothing to download. ===================== */
+html:root[data-theme]{--bg:#F1F3F8;--surface:#E7EBF2;--surface2:#F6F7FA;--card:#FFFFFF;--ink:#111B36;--muted:#525B73;
+  --line:#DCE1EA;--line-soft:#E8ECF2;--hatch:#E7EBF2;--accent:#1A2A52;--accent-ink:#FFFFFF;--accent-soft:#E7EBF2;--accent-line:#1A2A52;
+  --gold:#85662F;--gold-soft:#EFE8DA;--btn:#1A2A52;--btn-ink:#FFFFFF;
+  --ok:#2F6B45;--ok-soft:#E0ECE4;--warn:#7E6233;--warn-soft:#F2EBDD;--bad:#A03A3A;--bad-soft:#F6E2E2;--info:#2F4A8A;--wait:#525B73;
+  --now:#B33D36;--sec:#525B73;--head:#111B36;--head-ink:#111B36;--head-muted:#525B73;--brass:#1A2A52;--brass-ink:#FFFFFF;
+  --label:#85662F;--fill:linear-gradient(135deg,#2E4274 0%,#111B36 100%);--date:linear-gradient(135deg,#3A4E82 0%,#111B36 55%,#4A5E92 100%);
+  --glass:#FFFFFF;--glass-line:rgba(17,27,54,.08);--shadow:0 14px 32px rgba(17,27,54,.12);--evsh:0 10px 20px rgba(17,27,54,.16);
+  --topbg:radial-gradient(140% 120% at 50% -30%,#FFFFFF 0%,#F4F6FA 55%,#F1F3F8 100%)}
+html.night:root[data-theme]{--bg:#0E1630;--surface:#1A2544;--surface2:#131D3A;--card:#17213F;--ink:#F1F3F8;--muted:#A9B2C8;
+  --line:#2A3658;--line-soft:#212C4C;--hatch:#17213F;--accent:#DCE1EA;--accent-ink:#0F1830;--accent-soft:#1A2544;--accent-line:#C9D0DE;
+  --gold:#E3C99A;--gold-soft:#1A2544;--btn:#DCE1EA;--btn-ink:#0F1830;
+  --ok:#9CC3A0;--ok-soft:#1E3934;--warn:#E3C99A;--warn-soft:#38331F;--bad:#F3A098;--bad-soft:#3E2638;--info:#A9C1F0;--wait:#A9B2C8;
+  --now:#F3A098;--sec:#A9B2C8;--head:#111B36;--head-ink:#F1F3F8;--head-muted:#A9B2C8;--brass:#DCE1EA;--brass-ink:#0F1830;
+  --label:#E3C99A;--fill:linear-gradient(135deg,#FFFFFF 0%,#D9DEE8 45%,#A9B2C4 72%,#EEF1F6 100%);--date:linear-gradient(135deg,#FFFFFF 0%,#D9DEE8 45%,#A9B2C4 72%,#EEF1F6 100%);
+  --glass:linear-gradient(180deg,#1B2645,#141D37);--glass-line:rgba(255,255,255,.11);--shadow:0 16px 36px rgba(0,0,0,.45);--evsh:0 10px 22px rgba(0,0,0,.42);
+  --topbg:radial-gradient(140% 120% at 50% -30%,#2B3F6E 0%,#16234A 55%,#0E1630 100%)}
+/* the top: no box — the sky (night) or the pearl (day) runs into the page */
+html .top{background:var(--topbg)!important;border-radius:0!important}
+html .top .daynav .label .wk,html .top .daynav .label .cv,html .top .brand h1,html #splash .sp-name,.top .kick,.top .dsum b.u{color:var(--label)!important}
+html .top .icon-btn{background:transparent!important;border:1px solid var(--glass-line)!important;color:var(--head-ink)!important}
+html .top .vsw2{background:transparent!important;border:1px solid var(--glass-line)!important}
+html .top .chip,html .top .findbar,html .top input,html .top .search{background:var(--glass)!important;border:1px solid var(--glass-line)!important;color:var(--head-ink)!important}
+html .top .findbar{color:var(--head-muted)!important}
+.top .dsum{border-top-color:var(--glass-line)!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  html .top .daynav .label .dt .dn,#sheet .vhead .vtime,#sheet .vhead .vtime.num{background:var(--date);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
+/* what is chosen: platinum (night) / navy (day) */
+html .tabs button[aria-current="page"],.wstrip .wsd[aria-pressed="true"],#fab.fab,html .top .chip[aria-pressed="true"],html .top .vsw2 button[aria-pressed="true"],
+#sheet .qacts .qa.conf svg,#sheet .qacts .qa.conf .qi,html .primary,html #main .chip[aria-pressed="true"],html #main .calf [aria-pressed="true"]{background:var(--fill)!important;background-color:var(--brass)!important;color:var(--brass-ink)!important;border-color:transparent!important}
+.wstrip .wsd[aria-pressed="true"]{box-shadow:0 6px 16px rgba(0,0,0,.22)}
+#fab.fab{border-radius:50%!important;box-shadow:0 14px 30px rgba(0,0,0,.30)!important}
+.wstrip .wsd.tday:not([aria-pressed="true"])::after{background:var(--label)}
+/* the bottom bar: a floating pill of glass */
+html .tabs{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--shadow)}
+html .tabs button,html .tabs button:not([aria-current="page"]){color:var(--head-muted)!important}
+/* cards, windows: glass (night) / white (day) with a fine line */
+html .card{background:var(--glass)!important;border:1px solid var(--glass-line)!important}
+html.night .card.cancel{background:linear-gradient(180deg,#141B33,#10172D)!important}
+html #main .calf .chip,html #main .prow[role="group"] .chip{background:var(--glass);border:1px solid var(--glass-line)}
+/* the calendar: the blocks rounder, a soft gloss and a shadow (none on weak phones) */
+html #cal .ev.v2.v2.v2{border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.12),var(--evsh)!important}
+html #cal .ev.v2.v2.v2.sk-bad,html.night #cal .ev.v2.v2.v2.sk-bad{background:#000!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--evsh)!important}
+html.lite #cal .ev.v2.v2.v2,html.lite #cal .ev.v2.v2.v2.sk-bad{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
+#cal .freew,html.night #cal .freew{border-color:var(--label);color:var(--label);border-style:dashed;border-width:1px}
+/* the specialists' colours stay in the blocks: under the columns, a patient's initials, the booking's window, the
+   statistics and the free times are in the look's own colours */
+#cal .cal-foot .fn .fm{background:var(--glass)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--glass-line)}
+.reader.prow .pmono,.sviz .sm{background:var(--glass)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--glass-line),0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.sviz .st i{background:var(--fill)!important}
+#sheet .vhist .vh1.cur .vd{background:var(--label)!important}
+.freeb i{background:var(--label)!important}
+#sheet .vhead,#sheet .vhead.vip,#sheet .vhead.gone{background:var(--glass)!important;color:var(--ink)!important;box-shadow:inset 0 -1px 0 var(--glass-line)}
+#sheet .vhead .vpill{background:transparent;color:var(--label);padding:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+#sheet .vhead .vrow .icon-btn,#sheet .vhead h2 .icon-btn,#sheet .vhead .vtop>.icon-btn{background:transparent!important;border:1px solid var(--glass-line)!important}
+#sheet .vhead .vmono{background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent-line)}
+#sheet .vhead .vwhen{border-top:1px dashed var(--glass-line)}
+#sheet .vhead .vph,#sheet .vhead .vwho,#sheet .vhead .vsub,#sheet .vhead .vend{color:var(--muted)}
+#sheet .qacts .qa svg,#sheet .qacts .qa .qi{background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line)}
+#sheet .qacts .qbad .qi{background:#05070D;color:#FFFFFF}
+/* the day in one line: three numbers with their words under them */
+.top .dsum{font-style:normal}
+.top .dsum>span{flex:1;min-width:0;text-align:center;font:500 14px/18px "Golos Text",system-ui,sans-serif;color:var(--head-muted)}
+.top .dsum>span+span{border-left:1px solid var(--glass-line)}
+.top .dsum b{display:block;font-size:24px;line-height:28px;letter-spacing:0;font-weight:600}
+.sw.sw-mid{background:radial-gradient(120% 90% at 50% 0%,#2B3F6E,#0E1630)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw.sw-pearl{background:radial-gradient(120% 90% at 50% 0%,#FFFFFF,#E7EBF2)!important;box-shadow:inset 0 0 0 1px #C9D0DE}
 </style>
 </head>
 <body>
@@ -2814,7 +2890,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261209002245";
+var APP_VERSION="20261209053957";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3650,7 +3726,7 @@ function refreshNow(){
     if(!auth.filterInit){auth.filterInit=true;
       if(isSpec(auth.user.id)){var mine=activeReaders().filter(function(r){return r.name===state.staff[auth.user.id]})[0];if(mine&&!ui.sel.length)ui.sel=[mine.id]}}
     cleanSel();
-    auth.loaded=true;render();redrawCard();
+    var first=!auth.loaded;auth.loaded=true;if(first){render();redrawCard()}else dataRender();
     setP.then(function(rows){if(my!==seq||rows===undefined)return;setPresets(rows)});
     clearTimeout(errSendT);errSendT=setTimeout(sendErrs,4000);   /* S-06: errors kept while offline go now (no request when none is waiting) */
     if(isAdmin()&&!secDone){secDone=true;checkSecurity()}
@@ -3711,7 +3787,7 @@ function poll(){
     rows.forEach(function(x){var o=appt(x.id),u=x.updated_at?+new Date(x.updated_at):0;if(!o||o.upd!==u){upsertBy(state.appts,mapAppt(x));ch=true}});
     var local=state.appts.filter(function(a){return a.date>=from}).length;
     if(typeof res[1].count==="number"&&res[1].count!==local){refresh();return}
-    if(ch){render();redrawCard()}
+    if(ch)dataRender()
   },function(){});
 }
 function checkSecurity(){
@@ -4015,7 +4091,7 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   else if(t==="app_settings"&&row.id==="edit_grants"){setGrants(del?null:row.value);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=grantsSheet()}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
-  clearTimeout(rtRender);rtRender=setTimeout(function(){render();redrawCard()},120);
+  clearTimeout(rtRender);rtRender=setTimeout(dataRender,120);
 }
 function startSync(){
   if(!auth.loaded&&loadCache(auth.user.id))render();
@@ -4294,8 +4370,40 @@ function loadAllErrs(){
    screen had changed. Now the new HTML is compared with what is shown; equal → the screen is left alone (scroll,
    focus and measured sizes stay). Anything else that replaces the content (another tab, a partial redraw) is noticed
    by its first node / node count, or it clears the remembered HTML itself. */
-function putHTML(el,h){if(el.__h===h&&el.firstChild===el.__n&&el.childNodes.length===el.__c)return false;
-  el.innerHTML=h;el.__h=h;el.__n=el.firstChild;el.__c=el.childNodes.length;return true}
+function putHTML(el,h,keep){if(el.__h===h&&el.firstChild===el.__n&&el.childNodes.length===el.__c)return false;
+  var tpl=keep&&el.__h!=null&&el.firstChild&&el.firstChild===el.__n&&el.childNodes.length===el.__c&&document.createElement("template");
+  if(tpl&&tpl.content){tpl.innerHTML=h;morphKids(el,tpl.content)}else el.innerHTML=h;
+  el.__h=h;el.__n=el.firstChild;el.__c=el.childNodes.length;return true}
+/* 09.12 (owner's video: the patients list jumped and went blank for a moment while it was being scrolled): a redraw
+   no longer throws the screen away — only the parts that really differ are changed, the rest (and with it the
+   scroll, the row of sections, a running swipe) stays exactly as it is */
+function morphKids(a,b){var B=[].slice.call(b.childNodes),i,x,y;
+  for(i=0;i<B.length;i++){y=B[i];x=a.childNodes[i];
+    if(!x){a.appendChild(y);continue}
+    if(x.nodeType===3&&y.nodeType===3){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}
+    if(x.nodeType===1&&y.nodeType===1&&x.tagName===y.tagName&&x.namespaceURI===y.namespaceURI&&x.namespaceURI==="http://www.w3.org/1999/xhtml"){if(!x.isEqualNode(y))morphEl(x,y);continue}
+    if(x.isEqualNode(y))continue;
+    a.replaceChild(y,x)}
+  while(a.childNodes.length>B.length)a.removeChild(a.lastChild)}
+function morphEl(x,y){var i,n,at=y.attributes,ax=x.attributes;
+  for(i=ax.length-1;i>=0;i--){n=ax[i].name;if(!y.hasAttribute(n))x.removeAttribute(n)}
+  for(i=0;i<at.length;i++){n=at[i].name;if(x.getAttribute(n)!==at[i].value)x.setAttribute(n,at[i].value)}
+  var tg=x.tagName;
+  if(tg==="INPUT"||tg==="TEXTAREA"){if(x!==document.activeElement){if(x.type==="checkbox"||x.type==="radio")x.checked=y.hasAttribute("checked");else{var v=tg==="TEXTAREA"?y.value:(y.getAttribute("value")||"");if(x.value!==v)x.value=v}}
+    if(tg==="INPUT")return}
+  morphKids(x,y);
+  if(tg==="SELECT"&&x!==document.activeElement){var o=y.querySelector("option[selected]");x.value=o?o.value:(y.options&&y.options[0]?y.options[0].value:"")}}
+/* 09.12: news from other phones (realtime, the background check) waits while a finger is on the screen or the list
+   is still gliding, and is drawn the moment it stops; the person's own taps are drawn at once as before */
+var handOn=0,scrollAt=0,handOff=0,wheelAt=0,dataRT=0;
+document.addEventListener("touchstart",function(){handOn=Date.now()},{passive:true,capture:true});
+document.addEventListener("touchend",function(){handOn=0;handOff=scrollAt=Date.now()},{passive:true,capture:true});
+document.addEventListener("touchcancel",function(){handOn=0;handOff=scrollAt=Date.now()},{passive:true,capture:true});
+document.addEventListener("wheel",function(){wheelAt=Date.now()},{passive:true,capture:true});
+/* only a scroll made by the person (the finger, its glide after it, the mouse wheel) counts — not the app's own scrolls */
+document.addEventListener("scroll",function(){var t=Date.now();if(handOn||t-handOff<3000||t-wheelAt<1000)scrollAt=t},{passive:true,capture:true});
+function handsBusy(){var t=Date.now();return (handOn&&t-handOn<8000)||t-scrollAt<600}
+function dataRender(){clearTimeout(dataRT);if(handsBusy()){dataRT=setTimeout(dataRender,300);return}render();redrawCard()}
 /* 29.11: each tab keeps its last picture; coming back to it shows that picture at once (as in Instagram) — a quiet
    redraw a moment later changes only what is different (usually nothing, see putHTML) */
 var tabKeep={},renderLight=false;
@@ -4441,14 +4549,14 @@ function renderScreen(){
   if(!note&&!histLoading&&histFail&&!state.histLoaded&&ui.tab==="patients")note=L("Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…");
   var banner=(note?'<div class="note warnbox" role="status"><p>'+esc(note)+'</p></div>':(!auth.loaded?L('<div class="note" role="status"><p>Qəbullar yüklənir…</p></div>'):""))+(auth.loaded&&!pendingMe()?draftBox():"");
   if(ui.tab==="today"||ui.tab==="mine"){var tt0=ui.tab==="today"?L("Bugün"):L("Seanslarım");
-    if(putHTML(top,'<h1>'+tt0+'</h1>'+findBar()))fitNav(top);putHTML(main,banner+(ui.tab==="today"?todayMain():mineMain()));main.classList.remove("gridmode");return}
+    if(putHTML(top,'<h1>'+tt0+'</h1>'+findBar(),1))fitNav(top);putHTML(main,banner+(ui.tab==="today"?todayMain():mineMain()),1);main.classList.remove("gridmode");return}
   if(ui.tab==="patients"){
     if(!byId("q"))top.innerHTML='<h1>'+esc(L("Pasiyentlər"))+'</h1><div class="kick">'+esc(L("Pasiyentlər"))+'</div><div class="bigt"><b class="num">'+Object.keys(patients()).length+'</b> <i>'+esc(L("nəfər"))+'</i></div>'+'<input class="search" id="q" type="search" aria-label="'+esc(L("Ad və ya telefon ilə axtar"))+'" placeholder="'+esc(L("Ad və ya telefon ilə axtar"))+'" value="'+esc(ui.q)+'">';
     var nc=confNeed().filter(function(a){return !a.conf}).length,np=noPhoneCan()?noPhoneAppts().length:0;
     /* 08.12 (queue 11): «Filtr» and the sections in one row that scrolls sideways (before: 3 rows of buttons + «Filtr»
        above the first patient); the chosen filter, if any, is written under the row */
     putHTML(main,banner+'<div class="prow" role="group" aria-label="'+esc(L("Bölmələr"))+'">'+pfBtn()+[["all","Pasiyentlər"]].concat(canMine()?[["mine","Mənim"]]:[]).concat([["cancel","Ləğv olunanlar"]]).concat(state.hasConf?[["conf","Təsdiq"]]:[]).concat([["lost","Qayıtmayanlar"]]).concat(noPhoneCan()?[["nophone","Nömrəsiz"]]:[]).map(function(x){return '<button class="chip" data-act="p-sec" data-id="'+x[0]+'" aria-pressed="'+(ui.psec===x[0])+'">'+L(x[1])+(x[0]==="conf"&&nc?' <span class="badge num">'+nc+'</span>':'')+(x[0]==="nophone"&&np?' <span class="badge num">'+np+'</span>':'')+'</button>'}).join("")+'</div>'+pfBar(1)+
-      '<div id="plist">'+plistHtml()+'</div>');
+      '<div id="plist">'+plistHtml()+'</div>',1);
     prowFix();
     return;
   }
@@ -4468,8 +4576,8 @@ function renderScreen(){
       if(putHTML(top,th))fitNav(top);mch=putHTML(main,mh);main.__day=ui.date;main.__dayh=mh;main.__v=dayV(grid)}
     if(!fast){main.__gen=dataGen;main.__ctx=dayCtx();main.__bn=banner}   /* checked against the data of now */
     if(!dayPreBusy)dayPreSoon()}
-  else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+findBar()+statSecBar()))fitNav(top);mch=putHTML(main,banner+statsMain())}
-  else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+findBar()+setSecBar()))fitNav(top);mch=putHTML(main,banner+readersMain())}
+  else if(ui.tab==="stats"){if(putHTML(top,'<h1 class="vh">'+L("Statistika")+'</h1>'+findBar()+statSecBar(),1))fitNav(top);mch=putHTML(main,banner+statsMain(),1)}
+  else{if(putHTML(top,'<h1>'+L("Ayarlar")+'</h1>'+findBar()+setSecBar(),1))fitNav(top);mch=putHTML(main,banner+readersMain(),1)}
   if(grid)nowPos();
   if(ui.tab==="day")calfSync();
   /* the new day slides in from the side it comes from (‹ › a little, a swipe from farther) */
@@ -6419,8 +6527,9 @@ function brkSheet(){
 function isNight(){try{return localStorage.getItem("ruqya.look")!=="sand"}catch(e){return true}}
 function lookSeg(act,night){
   return (act==="look"?'<h3 class="sec">'+L("Tətbiqin rəngi")+'</h3>':'<p class="hint" style="margin:6px 0 4px">'+L("Vidcetin rəngi")+'</p>')+'<div class="seg looks" style="grid-template-columns:1fr 1fr">'+
-    [["night","Gecə"],["sand","Qum"]].map(function(x){var on=(x[0]==="night")===night;
-      return '<button data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+on+'"><i class="sw sw-'+x[0]+'"></i>'+L(x[1])+'</button>'}).join("")+'</div>'}
+    /* 09.12: the app's two looks are «Tünd» (Midnight, everybody by default) and «Açıq» (Pearl); the widget keeps its own two */
+    (act==="look"?[["night","Tünd","mid"],["sand","Açıq","pearl"]]:[["night","Gecə","night"],["sand","Qum","sand"]]).map(function(x){var on=(x[0]==="night")===night;
+      return '<button data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+on+'"><i class="sw sw-'+x[2]+'"></i>'+L(x[1])+'</button>'}).join("")+'</div>'}
 function langSeg(){
   return '<h3 class="sec">Dil · Язык</h3><div class="seg" style="grid-template-columns:1fr 1fr">'+
     [["az","Azərbaycanca"],["ru","Русский"]].map(function(x){return '<button data-act="lang" data-id="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';

@@ -36,18 +36,27 @@ public class MainActivity extends Activity {
     }
     private void applyLook() {
         boolean sand = sand(this);
-        // 08.12 (owner: «Парижскую квартиру сделай»): the Paris look — cream under night-blue bars (day), deep blue (night)
-        int bg = Color.parseColor(sand ? "#F7F2EA" : "#161D2C"), bar = Color.parseColor(sand ? "#26324A" : "#10172A");
+        // 09.12 (owner): «Midnight» — the night-blue sky (the default) and «Pearl» — pearl white; the phone's bars take the
+        // colour of the top and of the page. On a light bar the phone's icons turn dark (Android 6+ / 8+); older phones
+        // keep a navy bar with white icons
+        int bg = Color.parseColor(sand ? "#F1F3F8" : "#0E1630"), navy = Color.parseColor("#111B36");
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
         if (Build.VERSION.SDK_INT >= 21) {
-            getWindow().setStatusBarColor(bar);
-            getWindow().setNavigationBarColor(bar);
+            android.view.View d = getWindow().getDecorView();
+            int f = d.getSystemUiVisibility();
+            if (!sand) { getWindow().setStatusBarColor(Color.parseColor("#24365F")); getWindow().setNavigationBarColor(bg); }
+            else {
+                if (Build.VERSION.SDK_INT >= 23) { getWindow().setStatusBarColor(Color.WHITE); f |= 0x2000; } else getWindow().setStatusBarColor(navy);
+                if (Build.VERSION.SDK_INT >= 26) { getWindow().setNavigationBarColor(bg); f |= 0x10; } else getWindow().setNavigationBarColor(navy);
+            }
+            if (!sand) f &= ~(0x2000 | 0x10);   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR / LIGHT_NAVIGATION_BAR off: white icons
+            d.setSystemUiVisibility(f);
         }
         if (web != null) web.setBackgroundColor(bg);
     }
     private String offline() {
         boolean sand = sand(this);
-        return OFFLINE.replace("#CEBBA0", sand ? "#F7F2EA" : "#161D2C").replace("#3A2C22", sand ? "#1F2430" : "#F3EEE6").replace("#9A765E", sand ? "#26324A" : "#D8B67E");
+        return OFFLINE.replace("#CEBBA0", sand ? "#F1F3F8" : "#0E1630").replace("#3A2C22", sand ? "#111B36" : "#F1F3F8").replace("#9A765E", sand ? "#1A2A52" : "#DCE1EA");
     }
     private static final String OFFLINE =
             "<html><head><meta name='viewport' content='width=device-width, initial-scale=1'></head>"
