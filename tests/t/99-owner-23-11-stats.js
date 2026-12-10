@@ -24,7 +24,8 @@ module.exports = async () => {
     await p.click('#top [data-act="st-sec"][data-id="today"]'); await p.waitForTimeout(200);
     await p.click(back); await p.waitForTimeout(200);
     check(/Dünən/.test(await txt("#main .sthead")), "main «Bu gün»: ‹ shows yesterday");
-    check(await p.locator(back).isDisabled(), "no going further back than yesterday");
+    // 10.12 (owner): ‹ goes back through the last week, not only to yesterday (99-1210-stats-week.js)
+    check(!(await p.locator(back).isDisabled()), "10.12: further back than yesterday too");
     await p.click(fwd); await p.waitForTimeout(200);
     check(/Bugün/.test(await txt("#main .sthead")) && await p.locator(fwd).isDisabled(), "› back to today, no going past today");
     // Excel: no «Bu gün»

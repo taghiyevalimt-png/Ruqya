@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-AcUrtkKu3CWH/p4HvKhKKPtovZtoJyCBjxU0y5jyQu4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-y39nez8QzqZXp/n+nL4t6oeve9/cIFI/wwGEiNi4lzQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2527,7 +2527,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261210094658";
+var APP_VERSION="20261210120328";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -4670,8 +4670,11 @@ function statSecBar(){
   return '<div class="chips stsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="st-sec" data-id="'+x[0]+'" aria-pressed="'+chipOn(x[0],ui.stSec)+'">'+L(x[1])+'</button>'}).join("")+'</div>';
 }
 /* owner 23.11: every «Bugün» (the main one, in Pul and in Məhsul) can step back to yesterday — on the screen only, not in Excel */
-function tdRange(){var off=Math.max(0,Math.min(1,ui.stTOff|0)),d=addDays(today,-off);return{s:d,e:d,end:d,full:off>0,canBack:off<1,canFwd:off>0,off:off,label:fmtDay(d,"w")}}
-function tdHead(r){return statNav("st-tday",r,r.off?L("Dünən"):L("Bugün"),r.off?L("gün bitib"):L("gün hələ bitməyib — rəqəmlər artır"))}
+/* 10.12 (owner: «arxaya gedəndə ancaq dünənə baxmaq olur — son həftəyə baxmaq olsun»): ‹ goes back day by day through the
+   last week (7 days), not only to yesterday */
+var TDBACK=7;
+function tdRange(){var off=Math.max(0,Math.min(TDBACK,ui.stTOff|0)),d=addDays(today,-off);return{s:d,e:d,end:d,full:off>0,canBack:off<TDBACK,canFwd:off>0,off:off,label:fmtDay(d,"w")}}
+function tdHead(r){return statNav("st-tday",r,r.off>1?tf(L("{n} gün əvvəl"),{n:r.off}):r.off?L("Dünən"):L("Bugün"),r.off?L("gün bitib"):L("gün hələ bitməyib — rəqəmlər artır"))}
 function perRange(per){return per==="today"?tdRange():per==="week"?weekRange():per==="month"?monthRange():per==="cmonth"?curMonthRange():curWeekRange()}
 function perHead(per,r){
   if(per==="today")return tdHead(r);
@@ -6849,7 +6852,7 @@ document.addEventListener("click",function(e){
   else if(act==="st-sec"){if(/^(today|week|month|cweek|cmonth|prod|reg)$/.test(id)){ui.stSec=id;try{localStorage.setItem("ruqya.stsec",id)}catch(err){}var mm2=byId("main");if(mm2)mm2.scrollTop=0}}
   else if(act==="st-per"){if(/^(today|week|month|cweek|cmonth)$/.test(id)){ui.stPer=id;try{localStorage.setItem("ruqya.stper",id)}catch(err){}}}
   else if(act==="st-all"){ui.stAOff=Math.max(0,(ui.stAOff|0)-(+b.dataset.n||0));dayAllRange()}
-  else if(act==="st-tday"){ui.stTOff=Math.max(0,Math.min(1,(ui.stTOff|0)-(+b.dataset.n||0)))}   /* owner 23.11: «Bugün» ↔ «Dünən» */
+  else if(act==="st-tday"){ui.stTOff=Math.max(0,Math.min(TDBACK,(ui.stTOff|0)-(+b.dataset.n||0)))}   /* owner 23.11: «Bugün» ↔ «Dünən»; 10.12: the last week */
   else if(act==="st-day"){ui.stDOff=Math.max(0,Math.min(ST_DAYS-1,(ui.stDOff|0)-(+b.dataset.n||0)))}
   else if(act==="st-month"){ui.stMOff=Math.max(0,(ui.stMOff|0)-(+b.dataset.n||0))}
   else if(act==="st-wnav"||act==="st-mnav"){   /* 08.12: «Bu həftə» ‹ → the finished weeks, › back; the same for months */
