@@ -68,7 +68,8 @@ module.exports = async () => {
       await p.click('#plist .card.hold >> nth=0 >> [data-act="view-appt"]'); await p.waitForTimeout(500);
       await p.click('#sheet [data-act="hold-drop"]'); await p.waitForTimeout(600);
       const gv = s.db.appts.find((a) => a.name === "Geri Verilən");
-      check(gv.status === "hold" && +new Date(gv.hold_until) <= Date.now() + 60000, tag + "«Rezervi ləğv et»: the time is given back, the row stays a reserve: " + JSON.stringify([gv.status, gv.hold_until]));
+      const pnow = await p.evaluate(() => Date.now());   // 12.12: the page's clock (the test sets it), not this computer's
+      check(gv.status === "hold" && +new Date(gv.hold_until) <= pnow + 60000, tag + "«Rezervi ləğv et»: the time is given back, the row stays a reserve: " + JSON.stringify([gv.status, gv.hold_until]));
       await p.click('#sheet [data-act="close"]').catch(() => {}); await p.waitForTimeout(300);
       await p.click('#main .psrow [data-id="cancel"]'); await p.waitForTimeout(400);
       check(!/Geri Verilən/.test(await p.textContent("#plist")), tag + "it is not under «Ləğv olunanlar»");
