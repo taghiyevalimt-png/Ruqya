@@ -11,7 +11,7 @@ module.exports = async () => {
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(400);
     const secs = await p.evaluate(() => [...document.querySelectorAll('[data-act="st-sec"]')].map((b) => b.dataset.id));
     check(JSON.stringify(secs) === JSON.stringify(["today", "cweek", "cmonth", "reg"]), "«Bu gün» first, this week and this month (08.12: the finished ones behind ‹), then (28.11) «Qeydiyyat» (no «Pul» since 23.11, no «Məhsul» since 07.12): " + secs);
-    check(await p.locator(".pay.big table.big").count() === 1, "this week: one merged table (no day-by-day table)");
+    check(await p.locator(".pay.big:not(.svc) table.big").count() === 1 && await p.locator(".pay.big.svc").count() === 1, "this week: one merged table (no day-by-day table) + «Xidmətlər üzrə» (11.12)");
     const head = await p.evaluate(() => [...document.querySelectorAll('[data-st^="big-"] th.v span')].map((x) => x.textContent));
     check(["WP", "Yazdı", "Ruqya", "Hicama", "Ofis", "Onlayn"].every((x) => head.includes(x)), "requests, bookings, services and places in one table: " + head);
     check(await p.evaluate(() => getComputedStyle(document.querySelector("th.v span")).writingMode) === "horizontal-tb", "owner 22.11: column names written across again (the table scrolls sideways)");

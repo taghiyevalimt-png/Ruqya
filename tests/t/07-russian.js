@@ -11,7 +11,7 @@ module.exports = async () => {
     await p.click('[data-act="draft-drop"]');
     await p.click('#tabs [data-tab="stats"]'); await p.click('[data-act="xls"]');
     await p.waitForSelector("#sheet a[download]", { timeout: 15000 }); const x = await p.textContent("#sheet");
-    check(/В файле таблицы из статистики/.test(x) && /Эта неделя/.test(x) && !/Bu həftə|Hamısı/.test(x), "Excel window in Russian: " + x);
+    check(/В файле всё из статистики: Сегодня/.test(x) && /Эта неделя/.test(x) && !/Bu həftə|Hamısı/.test(x), "Excel window in Russian: " + x);
     await p.click('[data-act="close"]');
     await p.click('#tabs [data-tab="patients"]'); await p.click("#plist >> text=Test Pasiyent"); await p.waitForSelector(".pvisit");
     check(/Удалить данные пациента/.test(await p.textContent("#sheet")), "wipe button in Russian");

@@ -28,12 +28,12 @@ module.exports = async () => {
     check(!(await p.locator(back).isDisabled()), "10.12: further back than yesterday too");
     await p.click(fwd); await p.waitForTimeout(200);
     check(/Bugün/.test(await txt("#main .sthead")) && await p.locator(fwd).isDisabled(), "› back to today, no going past today");
-    // Excel: no «Bu gün»
+    // Excel: owner 11.12 — «всё что есть в статистике, и в Excel»: a «Bugün» sheet (today and the days back)
     await goSec(p, "week"); await p.waitForTimeout(200);
     await p.click('[data-act="xls"]'); await p.waitForSelector("a[download]", { timeout: 15000 });
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click("a[download]")]);
     const x = unzip(require("fs").readFileSync(await dl.path())), all = Object.keys(x).filter((k) => /^xl\/(worksheets|sharedStrings|workbook)/.test(k)).map((k) => x[k]).join("");
-    check(!/Bugün|Dünən/.test(all), "Excel has no «Bu gün» / «Dünən»");
+    check(/<sheet name="Bugün"/.test(x["xl/workbook.xml"]), "Excel has the «Bugün» sheet (owner 11.12)");
     check(!/Məhsul/.test(all), "Excel: no «Məhsul» (Kassa removed 07.12)");
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

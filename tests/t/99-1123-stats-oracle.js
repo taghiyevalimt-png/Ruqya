@@ -82,7 +82,7 @@ async function run(shiftDays, clocks, timezoneId) {
     const isGone = (a) => (a.status === "cancel" && !(a.follow >= 3)) || a.status === "noshow";
     const over = (a) => a.date < today || (a.date === today && +a.time.slice(0, 2) * 60 + +a.time.slice(3) + a.duration <= nowM);
     const key = (k) => (k && staff.some((x) => x.id === k) ? k : "-");
-    const sess = {}, sessR = {}, sales = {}, wr = {}, T = { a: 0, b: 0, d: 0, svc: {}, pl: {}, svcU: {}, plU: {} };
+    const sess = {}, sessR = {}, sales = {}, wr = {}, svS = {}, TS = {}, T = { a: 0, b: 0, d: 0, svc: {}, pl: {}, svcU: {}, plU: {} };
     for (const a of appts) {
       if (hidden(a.created_by)) continue;
       const k = key(a.created_by), c = bakuDay(a.created_at), inW = c >= r.s && c <= r.end, inD = a.date >= r.s && a.date <= r.end;
@@ -90,6 +90,9 @@ async function run(shiftDays, clocks, timezoneId) {
       if (role(k) !== "specialist") {
         const x = sales[k] || (sales[k] = { a: 0, b: 0, d: 0 });
         if (inW) { x.a++; T.a++; } if (inD && !isGone(a) && over(a)) { x.b++; T.b++; } if (inD && isGone(a)) { x.d++; T.d++; }
+        // owner 11.12: the same three for every service («Xidmətlər üzrə statistika»)
+        const sv = svcN(a.service), q = (svS[k] || (svS[k] = {}))[sv] || (svS[k][sv] = { a: 0, b: 0, d: 0 }), Q = TS[sv] || (TS[sv] = { a: 0, b: 0, d: 0 });
+        if (inW) { q.a++; Q.a++; } if (inD && !isGone(a) && over(a)) { q.b++; Q.b++; } if (inD && isGone(a)) { q.d++; Q.d++; }
       }
       if (inD && !isGone(a)) {
         const w = wr[k] || (wr[k] = { svc: {}, pl: {} }), sv = svcN(a.service), pl = plN(a.place);
@@ -113,7 +116,7 @@ async function run(shiftDays, clocks, timezoneId) {
         (P[sh.staff_id] || (P[sh.staff_id] = { q: 0, m: 0, sh: 0 })).sh += v; PT.sh += v;
       }
     }
-    return { sess, sessR, sales, wr, T, P, PP, PT };
+    return { sess, sessR, sales, wr, svS, TS, T, P, PP, PT };
   };
   const sales_ = sales;
 
@@ -176,6 +179,23 @@ async function run(shiftDays, clocks, timezoneId) {
           check(+tot[col(lab)] === (R.T.pl[pl] || 0), w + "Cəmi " + lab);
           check(+okv(lab) === (R.T.plU[pl] || 0), w + "Uğurlu seans " + lab + ": app " + okv(lab) + ", rules " + (R.T.plU[pl] || 0));
         }
+        // «Xidmətlər üzrə statistika» (owner 11.12): «Yazdı R» … «Ləğv G» per person, the letters from the legend under it
+        const lg = await p.textContent('[data-st^="svc-"] .legend'), ab = {};
+        lg.split(", ").forEach((z) => { const m = z.split(" — "); ab[m[0]] = m[1]; });
+        const sh2 = await p.evaluate(() => [...document.querySelectorAll('[data-st^="svc-"] thead tr.sub th')].map((x) => x.textContent.trim()));
+        const svR = await read('[data-st^="svc-"] tbody tr'), svF = await read('[data-st^="svc-"] tfoot tr');
+        const G = { "Yazdı": "a", "Uğurlu": "b", "Ləğv": "d" };
+        const cellOf = (h) => { const i = h.lastIndexOf(" "); return [G[h.slice(0, i)], ab[h.slice(i + 1)]]; };
+        const used = new Set(Object.keys(R.TS).filter((x) => R.TS[x].a + R.TS[x].b + R.TS[x].d > 0));
+        check(["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel"].every((x) => Object.values(ab).includes(x)) && [...used].every((x) => Object.values(ab).includes(x)), w + "a column for every service (and any older one in use): " + lg);
+        for (const r of svR) {
+          const nm = r[0], k = [...staff.map((x) => x.id), "-"].find((x) => name(x) === nm);
+          check(role(k) !== "specialist", w + nm + ": no specialist rows (as Yazdı/Uğurlu/Ləğv)");
+          sh2.forEach((h, i) => { const [c, sv] = cellOf(h), e = ((R.svS[k] || {})[sv] || { a: 0, b: 0, d: 0 })[c]; check(+r[i + 1] === e, w + nm + " " + h + " (" + sv + "): app " + r[i + 1] + ", rules " + e); checked++; });
+        }
+        for (const k of Object.keys(R.svS)) if (Object.values(R.svS[k]).some((x) => x.a + x.b + x.d)) check(svR.some((r) => r[0] === name(k)), w + name(k) + " is missing in «Xidmətlər üzrə»");
+        sh2.forEach((h, i) => { const [c, sv] = cellOf(h), e = (R.TS[sv] || { a: 0, b: 0, d: 0 })[c]; check(+svF[0][i + 1] === e, w + "Cəmi " + h + ": app " + svF[0][i + 1] + ", rules " + e); });
+        for (const c of ["a", "b", "d"]) { const sum = Object.values(R.TS).reduce((z, x) => z + x[c], 0); check(sum === R.T[c], w + "per-service " + c + " adds up to the Ümumi cədvəl total"); }
       }
       // («Məhsul» — Kassa removed by the owner 07.12)
       check(!s.errors.length, clock + ": no page errors: " + s.errors.join("; "));

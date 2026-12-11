@@ -40,7 +40,7 @@ module.exports = async () => {
     const pdfText = await p.$eval("#sheet", (x) => x.innerText);
     const D = await p.evaluate(() => { const cvs = []; window.__drawn.forEach((d) => { if (cvs.indexOf(d[0]) < 0) cvs.push(d[0]); }); return { pages: cvs.length, list: window.__drawn.map((d) => [cvs.indexOf(d[0]), d[1]]), deco: window.__deco }; });
     // the sheets come in the same order, each from a new page, every cell drawn in order (a long cell may be cut with …)
-    check(X.length === 5 && X.map((x) => x.name).join(",") === "Bu həftə,Keçən həftə,Bu ay,Keçən ay,Qeydiyyat", "Excel sheets: " + X.map((x) => x.name));
+    check(X.length === 6 && X.map((x) => x.name).join(",") === "Bugün,Bu həftə,Keçən həftə,Bu ay,Keçən ay,Qeydiyyat", "Excel sheets: " + X.map((x) => x.name));
     const drawn = D.list;   // the page head and foot, the tiles and a table head repeated on a new page are drawn apart (g.__deco)
     let k = 0, page = -1;
     for (const sh of X) {
