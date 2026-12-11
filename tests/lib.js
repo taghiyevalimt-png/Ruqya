@@ -107,7 +107,7 @@ function pick(row, sel) {
 const HHMM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/, HHMMS = /^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/;
 const len = (x) => String(x == null ? "" : x).length, nn = (x) => x === null || x === undefined, inR = (x, a, b) => nn(x) || (+x >= a && +x <= b);
 const DBCHECK = {
-  appts: (r) => (["wait", "paid", "cancel", "noshow"].includes(r.status) || nn(r.status) ? "" : "appts_status_check") || (!r.date || (r.date >= "2020-01-01" && r.date <= "2099-12-31") ? "" : "ruqya_appts_date") ||
+  appts: (r) => (["wait", "paid", "cancel", "noshow", "hold"].includes(r.status) || nn(r.status) ? "" : "appts_status_check") || (!r.date || (r.date >= "2020-01-01" && r.date <= "2099-12-31") ? "" : "ruqya_appts_date") ||
     (inR(r.duration, 5, 960) ? "" : "ruqya_appts_duration") || (inR(r.follow, 0, 3) ? "" : "ruqya_appts_follow") || (nn(r.place) || ["ofis", "onlayn", "unvan"].includes(r.place) ? "" : "ruqya_appts_place") ||
     (inR(r.price, 0, 1000000) ? "" : "ruqya_appts_price") || (len(r.service) <= 100 ? "" : "ruqya_appts_service") || (len(r.name) <= 200 && len(r.phone) <= 60 && len(r.note) <= 2000 ? "" : "ruqya_appts_text") ||
     (nn(r.time) || HHMM.test(r.time) ? "" : "ruqya_appts_time"),
@@ -271,7 +271,8 @@ async function attach(context, db, ctl) {
       const b = JSON.parse(req.postData() || "{}");
       const hit = db[t].filter((r) => fl.every((f) => test(r, f)));
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, hit.map((r) => ({ ...r, ...b }))); if (refused) return refused; }
-      hit.forEach((r) => Object.assign(r, b, { updated_at: new Date().toISOString() }));
+      // 11.12 (sql/2026-12-hold.sql): booked_at is the server's — stamped when a reserve becomes a booking
+      hit.forEach((r) => { const bb = { ...b }; delete bb.booked_at; if (t === "appts" && r.status === "hold" && bb.status && bb.status !== "hold") bb.booked_at = new Date().toISOString(); Object.assign(r, bb, { updated_at: new Date().toISOString() }); });
       return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204);
     }
     // like PostgREST: .select() after update/delete (Prefer: return=representation) answers with the rows it touched —
