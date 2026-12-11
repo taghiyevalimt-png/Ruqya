@@ -93,10 +93,12 @@ function test(row, f) {
   }
   return f.neg ? !r : r;
 }
+// 11.12: columns every appts row has on the server (null unless set) — seeded rows need not carry them
+const NULLCOLS = { hold_until: 1, booked_at: 1 };
 function pick(row, sel) {
   if (!sel || sel === "*") return { ...row };
   const o = {};
-  for (const c of sel.split(",")) { const k = c.trim(); if (!(k in row)) return null; o[k] = row[k]; }
+  for (const c of sel.split(",")) { const k = c.trim(); if (!(k in row)) { if (NULLCOLS[k]) { o[k] = null; continue; } return null; } o[k] = row[k]; }
   return o;
 }
 
@@ -188,7 +190,7 @@ async function attach(context, db, ctl) {
       if (fn === "ruqya_hist_patients_page" && ctl.noPage) return send(route, 404, { code: "PGRST202", message: "Could not find the function public.ruqya_hist_patients_page" });
       if (fn === "ruqya_hist_patients" || fn === "ruqya_hist_patients_page") {
         const g = {};
-        old().sort((x, y) => (x.date < y.date ? 1 : -1)).forEach((r) => {
+        old().filter((r) => r.status !== "hold").sort((x, y) => (x.date < y.date ? 1 : -1)).forEach((r) => {   // 11.12: as the server: a reserve is no visit
           const k = pkey(r), o = g[k] || (g[k] = { k, name: r.name, phone: r.phone, n: 0, noshow: 0, cancel: 0, last: r.date, first: null, lastok: ctl.noLastOk ? undefined : null });
           const st = r.status === "cancel" && (+r.follow || 0) >= 3 ? "wait" : r.status;   // «Satış edildi» counts as successful (as on the server)
           if (st === "cancel") o.cancel++; else if (st === "noshow") o.noshow++; else { o.n++; if (!o.first || r.date < o.first) o.first = r.date; if (!ctl.noLastOk && (!o.lastok || r.date > o.lastok)) o.lastok = r.date; }
@@ -204,7 +206,7 @@ async function attach(context, db, ctl) {
       // 24.11 wave 2 (sql/2026-11-wave2.sql): VIP (≥ min_vip visits not cancelled up to today) and «mine»; merging duplicates
       if (fn === "ruqya_patient_marks" && (ctl.noMarks || db.__noMarks)) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
       if (fn === "ruqya_patient_marks") { const g = {}, t = bakuToday();
-        db.appts.filter((r) => r.date >= bakuToday(-800)).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, n: 0, mine: false }); if ((!["cancel", "noshow"].includes(r.status) || (r.status === "cancel" && (+r.follow || 0) >= 3)) && r.date <= t) o.n++; if (r.created_by === uid) o.mine = true; });
+        db.appts.filter((r) => r.date >= bakuToday(-800) && r.status !== "hold").forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, n: 0, mine: false }); if ((!["cancel", "noshow"].includes(r.status) || (r.status === "cancel" && (+r.follow || 0) >= 3)) && r.date <= t) o.n++; if (r.created_by === uid) o.mine = true; });
         return send(route, 200, rpcPage(Object.values(g).filter((x) => x.n >= (a.min_vip || 5) || x.mine).map((x) => ({ k: x.k, vip: x.n >= (a.min_vip || 5), mine: x.mine })))); }
       if (fn === "ruqya_merge_patients") { if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin birlesdirir" });
         const nm = String(a.p_name || "").trim().replace(/\s+/g, " "); let n = 0; const now = new Date().toISOString();
