@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-WP9XGZiEPZLSkVKgM0MpVEm1MdxBMwa2Vd6sGKBtNZE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-1pevNOVoHJNjx2uv/nPQus5rX4vIMpKbQWBwPfhBnKk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2540,7 +2540,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261212082832";
+var APP_VERSION="20261213185707";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2791,7 +2791,19 @@ function tfetch(u,o){
   var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);o.signal=c.signal;
   return fetch(u,o).then(function(r){clearTimeout(t);return authFix(u,r)},function(e){clearTimeout(t);throw e});
 }
-var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch}}):null;
+/* 13.12 (Amina's two bookings were shown as saved but never reached the server): supabase-js 2.45 takes a browser lock
+   (navigator.locks) before every request and waits for it forever. On a phone, an app put in the background while the
+   sign-in was being renewed can keep that lock: from then on every request waits, nothing is sent, no error comes —
+   the booking stays on the screen as saved and is gone at the next start. Our own lock waits 10 s at most. */
+var sbLocks={};
+function sbLock(name,acq,fn){
+  var prev=sbLocks[name]||Promise.resolve();
+  var go=new Promise(function(res){var t=setTimeout(res,acq===0?0:10000);prev.then(function(){clearTimeout(t);res()},function(){clearTimeout(t);res()})});
+  var run=go.then(function(){return fn()});
+  sbLocks[name]=run.then(function(){},function(){});
+  return run;
+}
+var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch},auth:{lock:sbLock}}):null;
 function blank(){return{regHide:{},grants:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:""}}   /* 28.11: Qeydiyyat */
 var state=blank();
 var auth={user:null,ready:false,loaded:false,msg:""};
@@ -3614,8 +3626,12 @@ function db(q,onFail){dataGen++;apIdx=null;delMark(q,true);
      onFail (bookings) puts the local copy back and keeps what was typed as a draft, so nothing looks saved
      when it is not and nothing typed is lost. */
   pending++;writes++;
+  /* 13.12: no answer in 40 s (the request is cut off at 25 s, so this is a request that never left: a stuck library or
+     phone) — not «saved»: put the screen back, keep what was typed, say so and keep trying; a late answer is ignored */
+  var over=false,wd=setTimeout(function(){over=true;pending--;bad();unsaved();try{reportErr({message:"DB write: no answer in 40 s"},true)}catch(e){}},40000);
   var bad=function(){delMark(q,false);if(onFail){try{onFail()}catch(e){}}};
   return q.then(function(r){
+    clearTimeout(wd);if(over)return refresh();
     pending--;
     if(r.error&&r.status===0){bad();unsaved();return}   /* no answer from the server (supabase-js reports it as status 0) */
     if(r.error&&authGone(r)){bad();return authLost()}
@@ -3626,7 +3642,7 @@ function db(q,onFail){dataGen++;apIdx=null;delMark(q,true);
     /* A5-05: a change asks for the touched row back; none = the row is gone (deleted on another phone) or this user
        may not change it — not «saved»: say so and reload */
     if(Array.isArray(r.data)&&!r.data.length){bad();flash(L("Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi."),true);return refresh()}
-  },function(){pending--;bad();unsaved();return refresh()});
+  },function(){clearTimeout(wd);if(over)return;pending--;bad();unsaved();return refresh()});
 }
 /* The sign-in ran out (token expired and could not be renewed): the server refuses with 401 / PGRST301. */
 function authGone(r){var e=r&&r.error||{};return r.status===401||e.code==="PGRST301"||/JWT/i.test(String(e.message||""))}
