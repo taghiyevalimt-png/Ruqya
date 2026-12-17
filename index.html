@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-37MtZJLuBg4S4lUyx9Zo76BRPi7S2Qqk2gT+aKZSN/8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-K3PZFFEzx7MzhknckG6lP9uIO0qioWI1ScAN63QVaQo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -1546,7 +1546,7 @@ var RUD=LANG==="ru"?{"Bu qəbulda başqa pasiyent idi: {o} ({p}). Onu silib yeri
 "{a} qəbuldan {b}-i təsdiqlənib. «Təsdiq» WhatsApp-da hazır mesajı açır; cavab gələndə «Təsdiq aldı» basın.":"Подтверждено {b} из {a}. «Подтверждение» открывает готовое сообщение в WhatsApp; когда пациент ответит, нажмите «Получил подтверждение».",
 "Təsdiqləyənlər":"Подтвердили",
 "90 gündən çox gəlməyən və sonra yazılmayan pasiyent yoxdur.":"Нет пациентов, которых не было больше 90 дней и которые с тех пор не записались.",
-"{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb.":"{n} пациентов не было больше 90 дней, и они с тех пор не записаны.",
+"{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb.":"Не было больше 90 дней и с тех пор не записаны: {n}.",
 "gün":"дн.",
 "Son gəliş: ":"Последний визит: ",
 "{n} dəfə gəlib":"был(а) {n} раз",
@@ -2540,7 +2540,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261217160414";
+var APP_VERSION="20261217171112";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2789,7 +2789,10 @@ function authFix(u,r){
 function tfetch(u,o){
   o=o||{};if(!window.AbortController||o.signal)return fetch(u,o).then(function(r){return authFix(u,r)});
   var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);o.signal=c.signal;
-  return fetch(u,o).then(function(r){clearTimeout(t);return authFix(u,r)},function(e){clearTimeout(t);throw e});
+  /* 17.12: the 25 s limit covered only the wait for the answer's beginning; an answer that began and then stalled (a
+     phone losing the line mid-download) was waited for without end — older periods, history and marks stopped loading
+     with no error. The rest of the answer now has 60 s (an abort after it was read does nothing). */
+  return fetch(u,o).then(function(r){clearTimeout(t);setTimeout(function(){try{c.abort()}catch(e){}},60000);return authFix(u,r)},function(e){clearTimeout(t);throw e});
 }
 /* 13.12 (Amina's two bookings were shown as saved but never reached the server): supabase-js 2.45 takes a browser lock
    (navigator.locks) before every request and waits for it forever. On a phone, an app put in the background while the
@@ -3282,10 +3285,12 @@ var HAS=[{}];
 var rfRun=null,rfNext=null,rfAt=0,rfUid="",rfAuthAt=0;
 function refresh(){
   var uid=auth.user&&auth.user.id||"";
-  if(rfRun&&uid===rfUid&&Date.now()-rfAt<30000){if(!rfNext){var go1=function(){rfNext=null;return refreshGo()};rfNext=rfRun.then(go1,go1)}return rfNext}
+  if(rfRun&&uid===rfUid&&Date.now()-rfAt<30000){if(!rfNext){var tk=rfTok,go1=function(){if(tk!==rfTok)return rfRun||Promise.resolve();rfNext=null;return refreshGo()};rfNext=rfRun.then(go1,go1)}return rfNext}
   return refreshGo();
 }
+var rfTok=0;
 function refreshGo(){
+  rfTok++;rfNext=null;   /* 17.12: a reload queued behind a slow one that was since replaced does not start again (it threw away the newer run) */
   var p=refreshNow();rfRun=p;rfAt=Date.now();rfUid=auth.user&&auth.user.id||"";
   var end=function(){if(rfRun===p)rfRun=null};p.then(end,end);return p;
 }
@@ -3298,7 +3303,7 @@ function refreshNow(){
   if(pending){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,1500);return Promise.resolve()}
   /* 30.11 (future errors): the usual window, or older only while the screen shows an older period — it was the widest
      period ever loaded in this session, read again every hour (and kept in the phone's copy) */
-  var w0=winFrom(),nf0=neededFrom(),my=++seq,g=writes,from=nf0&&nf0<w0?nf0:w0,needHist=false;
+  var rt0=Date.now(),w0=winFrom(),nf0=neededFrom(),my=++seq,g=writes,from=nf0&&nf0<w0?nf0:w0,needHist=false;
   /* 23.11: prices and lengths of a new booking (Ayarlar → Qiymətlər); one tiny row, read beside the main load */
   var setP=soft(function(){return sb.from("app_settings").select("id,value")}).then(null,function(){return undefined});
   return Promise.all([
@@ -3362,6 +3367,7 @@ function refreshNow(){
     if(!auth.filterInit){auth.filterInit=true;
       if(isSpec(auth.user.id)){var mine=activeReaders().filter(function(r){return r.name===state.staff[auth.user.id]})[0];if(mine&&!ui.sel.length)ui.sel=[mine.id]}}
     cleanSel();
+    rtRe=true;try{rtLog.forEach(function(x){if(x.t>=rt0)onChange(x.pl)})}catch(e){}rtRe=false;clearTimeout(rtRender);   /* 17.12: see onChange */
     auth.loaded=true;render();redrawCard();
     setP.then(function(rows){if(my!==seq||rows===undefined)return;setPresets(rows)});
     clearTimeout(errSendT);errSendT=setTimeout(sendErrs,4000);   /* S-06: errors kept while offline go now (no request when none is waiting) */
@@ -3420,7 +3426,7 @@ function poll(){
     for(var i=0;i<5;i++){var c=res[2+i];if(c&&!c.error&&typeof c.count==="number"&&c.count!==have[i]){refresh();return}}
     var rows=res[0].data||[],ch=false;
     if(rows.length>=500){refresh();return}
-    rows.forEach(function(x){var o=appt(x.id),u=x.updated_at?+new Date(x.updated_at):0;if(!o||o.upd!==u){upsertBy(state.appts,mapAppt(x));ch=true}});
+    rows.forEach(function(x){var o=appt(x.id),u=x.updated_at?+new Date(x.updated_at):0;if(pdel[x.id])return;if(!o||!(o.upd>=u)){upsertBy(state.appts,mapAppt(x));ch=true}   /* 17.12: an older copy (the row was changed twice within the 90 s the check looks back) does not replace the newer one; a row waiting for «Geri al» is not put back */});
     var local=state.appts.filter(function(a){return a.date>=from}).length;
     if(typeof res[1].count==="number"&&res[1].count!==local){refresh();return}
     if(ch){render();redrawCard()}
@@ -3676,9 +3682,17 @@ function lsPut(k,v){try{localStorage.setItem(k,v)}catch(e){try{localStorage.remo
 function placeVal(){var e=document.querySelector('input[name="f-place"]:checked');return e?e.value:""}
 function formVals(){var g=function(i){var e=byId(i);return e?e.value:""};
   return{place:placeVal(),service:svcVal(),readerId:g("f-reader"),dur:g("f-dur"),date:g("f-date"),time:g("f-time"),name:g("f-name"),phone:g("f-phone"),note:g("f-note")}}
-function keepDraft(sh,v){if(!auth.user)return;lsPut(DK,JSON.stringify({u:auth.user.id,t:Date.now(),id:sh.id||null,orig:sh.orig||null,nid:sh.nid||null,v:v}))}
-function getDraft(){try{var d=JSON.parse(localStorage.getItem(DK)||"null");if(d&&d.v&&auth.user&&d.u===auth.user.id&&Date.now()-d.t<2*864e5)return d}catch(e){}return null}
-function dropDraft(){try{localStorage.removeItem(DK)}catch(e){}}
+/* 17.12: there was ONE place for a draft. A booking that failed to save («Yazdıqlarınız itməyib: Geri aç») was wiped by
+   the next booking saved, by a second failed one, or by any other form closed with typing in it — the first patient was
+   then nowhere. Now each form keeps its own draft (up to 5); saving or opening one removes only that one. */
+function draftList(){try{var l=JSON.parse(localStorage.getItem(DK)||"null");if(l&&!Array.isArray(l))l=[l];
+  return (l||[]).filter(function(d){return d&&d.v&&auth.user&&d.u===auth.user.id&&Date.now()-d.t<2*864e5})}catch(e){return []}}
+function draftKey(sh){return sh.dk||(sh.dk=uuid())}
+function keepDraft(sh,v){if(!auth.user)return;var k=draftKey(sh),l=draftList().filter(function(d){return d.k!==k&&!(sh.id&&d.id===sh.id)&&!(sh.nid&&d.nid===sh.nid)});
+  l.unshift({k:k,u:auth.user.id,t:Date.now(),id:sh.id||null,orig:sh.orig||null,nid:sh.nid||null,v:v});lsPut(DK,JSON.stringify(l.slice(0,5)))}
+function getDraft(k){var l=draftList();if(!k)return l[0]||null;for(var i=0;i<l.length;i++)if(l[i].k===k)return l[i];return null}
+function dropDraft(k){try{if(k==null){localStorage.removeItem(DK);return}
+  var l=draftList().filter(function(d){return d.k!==k});if(l.length)localStorage.setItem(DK,JSON.stringify(l));else localStorage.removeItem(DK)}catch(e){}}
 /* The phone may close the app while it is in the background (e.g. the user went to WhatsApp): the typing of an open
    booking form is kept as a draft each time the app goes to the background (B-05). */
 function keepTyping(){try{if(sheet&&sheet.type==="appt"&&!sheet.saved&&auth.user&&formTouched())keepDraft(sheet,formVals())}catch(e){}}
@@ -3697,14 +3711,15 @@ function formTouched(){
 }
 function fmtDayShort(s){var d=parse(s);return d.getDate()+" "+MON[d.getMonth()]}
 function draftBox(){
-  var d=getDraft();if(!d||(sheet&&sheet.type==="appt"))return "";
-  var v=d.v,t=[v.name,v.date&&okDate(v.date)?fmtDayShort(v.date):"",v.time].filter(Boolean).join(", ");
-  return '<div class="note warnbox draftbox" role="status"><p>'+L("Yadda saxlanmayan qəbul: ")+esc(t||"—")+'</p><div class="btns"><button class="primary" data-act="draft-open">'+L("Geri aç")+'</button><button class="ghost" data-act="draft-drop">'+L("Sil")+'</button></div></div>';
+  if(sheet&&sheet.type==="appt")return "";
+  return draftList().map(function(d){var k=typeof d.k==="string"?d.k:"";
+    var v=d.v,t=[v.name,v.date&&okDate(v.date)?fmtDayShort(v.date):"",v.time].filter(Boolean).join(", ");
+    return '<div class="note warnbox draftbox" role="status"><p>'+L("Yadda saxlanmayan qəbul: ")+esc(t||"—")+'</p><div class="btns"><button class="primary" data-act="draft-open" data-id="'+esc(k)+'">'+L("Geri aç")+'</button><button class="ghost" data-act="draft-drop" data-id="'+esc(k)+'">'+L("Sil")+'</button></div></div>'}).join("");
 }
-function openDraft(){
-  var d=getDraft();if(!d)return;
+function openDraft(k){
+  var d=getDraft(k);if(!d)return;
   var a=d.id?appt(d.id):null;
-  openSheet({type:"appt",id:a?d.id:null,orig:a?d.orig:null,nid:a?null:(typeof d.nid==="string"&&/^[0-9a-f-]{36}$/.test(d.nid)?d.nid:null),vals:d.v});
+  openSheet({type:"appt",id:a?d.id:null,orig:a?d.orig:null,nid:a?null:(typeof d.nid==="string"&&/^[0-9a-f-]{36}$/.test(d.nid)?d.nid:null),vals:d.v,dk:typeof d.k==="string"?d.k:"",dk0:typeof d.k!=="string"});
 }
 var retryT=null;
 function UNSAVED_MSG(){return L("Serverlə əlaqə yoxdur, son dəyişiklik yadda saxlanmadı. İnternet bərpa olanda yenidən edin.")}
@@ -3719,7 +3734,11 @@ function unsaved(){
     refresh().then(function(){if(Date.now()-lastFull<5000&&!dirty){flash(L("Əlaqə bərpa olundu. Yadda saxlanmayan son dəyişikliyi yoxlayın və lazım olsa yenidən edin."))}else retryT=setTimeout(again,10000)});
   },10000);
 }
-function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures are checked before they are shown */
+/* 17.12: a live change that came while a full reload was in flight was wiped by the reload's (older) answer — a new
+   booking vanished from the screen, a deleted one came back, until the next check 2–3 minutes later. The live changes of
+   bookings are remembered and put on again after the reload's answer; an older copy never replaces a newer one. */
+var rtLog=[],rtRe=false;
+function onChange(pl){if(!rtRe&&pl&&pl.table==="appts"){rtLog.push({t:Date.now(),pl:pl});if(rtLog.length>400)rtLog.splice(0,rtLog.length-400)}dataGen++;apIdx=null;   /* any change: kept day pictures are checked before they are shown */
   var t=pl.table,del=pl.eventType==="DELETE",row=del?pl.old:pl.new;
   if(/^(expenses|product_sales|products|product_shares|service_shares)$/.test(t))return;   /* 07.12 (owner): Kassa removed — its tables are not shown; 08.12: nor the service shares */
   if(!row||!row.id){clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
@@ -3729,7 +3748,7 @@ function onChange(pl){dataGen++;apIdx=null;   /* any change: kept day pictures a
   if(del)delMark1(row.id,true);else if(pl.eventType==="INSERT")delMark1(row.id,false);
   else if(pl.eventType==="UPDATE"&&delRecent(row.id)&&!rtHas(t,row.id))return;
   if(t==="appts"){var od0=(appt(row.id)||{}).date||"",nd0=del?"":String(row.date||"");
-    if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id);removeBy(oxRows||[],row.id)}else upsertBy(state.appts,mapAppt(row));
+    if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id);removeBy(oxRows||[],row.id)}else{var nr0=mapAppt(row),cu0=rtRe?appt(row.id):null;if(!(cu0&&cu0.upd>nr0.upd))upsertBy(state.appts,nr0)}
     /* 30.11: a booking older than the history's edge changed: the history (and its copy on the phone) is read again */
     if(state.histTo&&((od0&&od0<state.histTo)||(nd0&&nd0<state.histTo))){histDrop();state.histLoaded=false}}
   else if(t==="readers"&&!del&&row.name!=null){upsertBy(state.readers,mapReader(row))}
@@ -3750,7 +3769,7 @@ function startSync(){
   if(rt||!sb)return;
   try{
     rt=sb.channel("all").on("postgres_changes",{event:"*",schema:"public"},onChange).subscribe(function(st){
-      if(st==="SUBSCRIBED"){if(rtDown){rtDown=false;catchUp()}}
+      if(st==="SUBSCRIBED"){if(rtDown){rtDown=false;catchUp()}else setTimeout(poll,4000)}   /* 17.12: a change made between the first copy and the live line coming up was seen only 2–3 minutes later */
       else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED")rtDown=true;
     });
   }catch(e){rt=null}
@@ -4439,14 +4458,18 @@ function gridMain(){
     /* 09.12 (owner): the calendar does not show cancelled sessions («Ləğv» / «Gəlmədi») — they are in Pasiyentlər →
        Ləğv olunanlar; a «Satış edildi» stays */
     var evs=day.filter(function(a){return a.readerId===r.id&&takes(a)}).sort(function(a,b){return (a.status==="cancel")-(b.status==="cancel")||mins(a.time)-mins(b.time)});
-    var lanes=[];evs.forEach(function(a){
+    /* 17.12: the blocks share the width only with those they really stand beside. One double time (a patient written on
+       the time of a «Satış edildi») made EVERY block of that specialist half-width for the whole day — names cut, numbers gone. */
+    var lanes=[],cl=[],clEnd=-1,clDone=function(){cl.forEach(function(x){x._nl=lanes.length});lanes=[];cl=[]};
+    evs.slice().sort(function(a,b){return mins(a.time)-mins(b.time)}).forEach(function(a){
       var s1=mins(a.time),e1=s1+(a.dur||90),LN=0;
-      while(lanes[LN]&&lanes[LN].some(function(x){return s1<x[1]&&x[0]<e1}))LN++;(lanes[LN]=lanes[LN]||[]).push([s1,e1]);a._lane=LN});
-    var nl=Math.max(1,lanes.length);
+      if(cl.length&&s1>=clEnd)clDone();
+      while(lanes[LN]&&lanes[LN].some(function(x){return s1<x[1]&&x[0]<e1}))LN++;(lanes[LN]=lanes[LN]||[]).push([s1,e1]);a._lane=LN;cl.push(a);if(e1>clEnd)clEnd=e1});
+    clDone();
     evs.sort(function(a,b){return (b.status==="cancel")-(a.status==="cancel")});
     evs.forEach(function(a){
       var s1=Math.max(mins(a.time),DAY0),e1=Math.min(mins(a.time)+(a.dur||90),DAY1);if(e1<=DAY0||s1>=DAY1)return;
-      var top=(s1-DAY0)*PXM,ht=Math.max((e1-s1)*PXM-2,14),w=a._lane<0?100:100/nl,ln=a._lane<0?0:a._lane;
+      var top=(s1-DAY0)*PXM,ht=Math.max((e1-s1)*PXM-2,14),w=a._lane<0?100:100/(a._nl||1),ln=a._lane<0?0:a._lane;
       /* 03.12 (owner): a cancelled booking marked «Satış edildi» is silver on the calendar */
       var vip=isVip(a),bg=a.sold?SILVER:vip?VIPC:rcolor(r.id);
       var hd=held(a);h+='<button class="ev '+stOf(a)+(hd?' hold':a.sold?' silv':vip?' vip':'')+(ht<26?' tiny':'')+'" data-act="view-appt" data-id="'+esc(a.id)+'" style="top:'+top+'px;height:'+ht+'px;background:'+bg+';'+evVars(bg)+';left:calc('+(ln*w)+'% + 2px);right:auto;width:calc('+w+'% - 4px)'+(a.status==="cancel"?';z-index:0':';z-index:1')+'">'+
@@ -6565,7 +6588,7 @@ function openSheet(s){
     var de=byId("f-dur");if(de&&dv.dur&&de.querySelector('option[value="'+(+dv.dur)+'"]'))de.value=String(+dv.dur);
     if(dv.place){var pe=document.querySelector('input[name="f-place"][value="'+String(dv.place).replace(/[^a-z]/g,"")+'"]');if(pe)pe.checked=true}
     if(dv.service&&SERVICES.indexOf(dv.service)>=0){[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===dv.service})}
-    dropDraft();
+    if(s.dk0||!s.dk)dropDraft();else dropDraft(s.dk);
   }
   if(s.type==="appt"){svtShow();sumDraw()}
   /* owner 22.11: the fields come in one by one only when the window opens, not on every redraw */
@@ -6728,8 +6751,16 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"")+" ";
   var tm=/(^|\s)([01]?\d|2[0-3])(?::([0-5]\d)|\.(00|15|30|45))(?=\s)/.exec(t);if(tm){out.time=("0"+tm[2]).slice(-2)+":"+(tm[3]||tm[4]);t=t.replace(tm[0]," ")}
   if(!out.time){var tm2=/(^|\s)(saat|в)\s+([01]?\d|2[0-3])(?=\s)/i.exec(t);if(tm2){out.time=("0"+tm2[3]).slice(-2)+":00";t=t.replace(tm2[0]," ")}}
   /* 09.12 (check): the date «10.12» before the number — «+994 50 210 29 26 10.12» took the 10 into the number */
-  var dm=/(^|\s)(\d{1,2})[.\/](\d{1,2})(?=\s)/.exec(t);if(dm){var y=+today.slice(0,4),mo=+dm[3],dd=+dm[2];if(mo>=1&&mo<=12&&dd>=1&&dd<=31){var cand=y+"-"+("0"+mo).slice(-2)+"-"+("0"+dd).slice(-2);if(cand<today)cand=(y+1)+cand.slice(4);if(okDate(cand)){out.date=cand;t=t.replace(dm[0]," ")}}}
-  var ph=/(\+?\d[\d\s()\-]{7,}\d)/.exec(t);if(ph&&String(ph[1]).replace(/\D/g,"").length>=9){out.phone=ph[1].trim();t=t.replace(ph[1]," ")}
+  /* 17.12: a date with its year («05.01.2027», «5.1.27») was not a date — the day stayed today and its «05» went into the
+     number; any group of digits after the number («17.12 9», «12 yanvar», «2 nəfər») was glued to the number too */
+  var dm=/(^|\s)(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?=\s)/.exec(t);
+  if(dm){var y=+today.slice(0,4),mo=+dm[3],dd=+dm[2],yy=dm[4]?(dm[4].length===2?2000+(+dm[4]):+dm[4]):0;
+    if(mo>=1&&mo<=12&&dd>=1&&dd<=31){var cand=(yy||y)+"-"+("0"+mo).slice(-2)+"-"+("0"+dd).slice(-2);if(!yy&&cand<today)cand=(y+1)+cand.slice(4);if(okDate(cand)){out.date=cand;t=t.replace(dm[0]," ")}}}
+  /* the number is as long as a number can be; a group of digits after it is left to the rest of the line */
+  var ph=/(\+?\d[\d\s()\-]{7,}\d)/.exec(t);
+  if(ph){var pv=ph[1],dg=function(x){return x.replace(/\D/g,"")},mx=function(x){var d0=dg(x);return /^00994/.test(d0)?14:/^994/.test(d0)?12:/^\s*\+/.test(x)||/^00/.test(d0)?15:d0.charAt(0)==="0"?10:9};
+    while(dg(pv).length>mx(pv)&&/[\s()\-]+\d+$/.test(pv)&&dg(pv.replace(/[\s()\-]+\d+$/,"")).length>=9)pv=pv.replace(/[\s()\-]+\d+$/,"");
+    if(dg(pv).length>=9){out.phone=pv.replace(/^\s+|\s+$/g,"");t=t.replace(pv," ")}}
   var DW={"bazar ertesi":1,"be":1,"cersenbe axsami":2,"ca":2,"cersenbe":3,"cume axsami":4,"ca2":4,"cume":5,"senbe":6,"bazar":7,"понедельник":1,"вторник":2,"среда":3,"среду":3,"четверг":4,"пятница":5,"пятницу":5,"суббота":6,"субботу":6,"воскресенье":7};
   var words=t.split(/\s+/).filter(function(w){return w}),used={},rs=activeReaders();
   for(var i=0;i<words.length;i++){if(used[i])continue;var w=fold(words[i]).replace(/[.,;!?]+$/,""),w2=i+1<words.length?w+" "+fold(words[i+1]).replace(/[.,;!?]+$/,""):"";
@@ -6764,7 +6795,7 @@ function lineApply(txt){var p=lineParse(txt),info=byId("f-lineinfo"),set=functio
   if(p.reader){var fr=byId("f-reader");if(fr){fr.value=p.reader;if(!sheet.id)putPreset(readerPreset(p.reader))}}
   if(p.service){[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===p.service});if(!sheet.id)putPreset(svcPreset(p.service))}
   if(p.place){var pe=document.querySelector('input[name="f-place"][value="'+p.place+'"]');if(pe)pe.checked=true}
-  if(info){var r=p.reader?reader(p.reader):null,ok=[p.name,p.phone,p.date?(p.date===today?L("bugün"):p.date===addDays(today,1)?L("sabah"):fmtDayShort(p.date)):"",p.time,r?r.name:"",p.service?L(p.service):"",p.place?placeName(p.place):""].filter(function(x){return x});
+  if(info){var r=p.reader?reader(p.reader):null,ok=[p.name,p.phone,p.date?(p.date===today?L("bugün"):p.date===addDays(today,1)?L("sabah"):fmtDayShort(p.date)+(p.date.slice(0,4)!==today.slice(0,4)?" "+p.date.slice(0,4):"")):"",p.time,r?r.name:"",p.service?L(p.service):"",p.place?placeName(p.place):""].filter(function(x){return x});
     info.innerHTML=(ok.length?'<span class="ok">✓ '+esc(ok.join(" · "))+'</span>':'')+(p.bad.length?' <span class="bad">'+esc(L("Anlaşılmadı")+": "+p.bad.join(" "))+'</span>':'')}
   sumDraw();svtShow()}
 function readerForm(){
@@ -6809,7 +6840,7 @@ function saveAppt(){
   var hEl=byId("f-hold"),hNew=!a&&hEl&&hEl.checked,hEnd=0;
   if(hNew){hEnd=holdEnd(date,time,+val("f-holdd")||HOLD_DEF);if(!hEnd)return fail("f-err",L("Seansa 1 gündən az qalıb — rezerv olmur. Qəbul yazın."))}
   if(a&&held(a)&&!holdLive(a)&&moved)return fail("f-err",L("Rezervin vaxtı bitib. Əvvəl «Qəbula çevir», sonra vaxtı dəyişin."));   /* the server refuses it */
-  if(a&&holdLive(a)&&moved){hEnd=Math.min(a.holdUntil,bkStamp(date,time)-24*3600000);if(hEnd<=Date.now()+skew+3600000)return fail("f-err",L("Seansa 1 gündən az qalıb — rezerv olmur. Qəbul yazın."))}
+  if(a&&holdLive(a)&&moved&&(o.date!==date||o.time!==time)){hEnd=Math.min(a.holdUntil,bkStamp(date,time)-24*3600000);if(hEnd<=Date.now()+skew+3600000)return fail("f-err",L("Seansa 1 gündən az qalıb — rezerv olmur. Qəbul yazın."))}
   if(clash)return fail("f-err",r.name+L(" bu vaxt məşğuldur: ")+clash.name+", "+clash.time+"–"+endOf(clash)+L(". Başqa vaxt seçin."));
   var br=status==="cancel"||!moved||(a&&gone(a)&&!holdLive(a))?null:inBreak(time,dur,rid,date);   /* 12.12: a standing reserve too */
   if(br)return fail("f-err",L("Bu vaxt fasilədir: ")+br.title+" "+br.start+"–"+br.end+".");
@@ -6830,7 +6861,7 @@ function saveAppt(){
   if(dup&&sheet.okDup!==dk){sheet.okDup=dk;sureBtn();var dr=reader(dup.readerId),dw=dup.by===(auth.user&&auth.user.id)?L("siz"):(state.staff[dup.by]||"");
     return fail("f-err",tf(held(dup)?L("Bu nömrəyə artıq rezerv var: {d}, {t}, {r}{w}. Müştəri təsdiq edibsə — o rezervdə «Qəbula çevir». Yenə də yazmaq üçün bir də basın."):L("Bu nömrəyə artıq qəbul var: {d}, {t}, {r}{w}. Yenə də yazmaq üçün bir də basın."),{d:fmtDay(dup.date),t:dup.time,r:dr?dr.name:"",w:dw?" ("+L("yazan")+": "+dw+")":""}))}
   /* If the server does not take it, the screen goes back to what the server has and the typing is kept as a draft. */
-  var dsh={id:sheet.id,orig:sheet.orig,nid:sheet.nid},dv=formVals(),before=a?JSON.parse(JSON.stringify(a)):null;dropDraft();
+  var dsh={id:sheet.id,orig:sheet.orig,nid:sheet.nid,dk:draftKey(sheet)},dv=formVals(),before=a?JSON.parse(JSON.stringify(a)):null;dropDraft(dsh.dk);   /* 17.12: only this form's own draft */
   var undo=function(newId){return function(){
     if(before)upsertBy(state.appts,before);else removeBy(state.appts,newId);
     keepDraft(dsh,dv);render();toast(L("Qəbul yadda saxlanmadı. Yazdıqlarınız itməyib: «Geri aç» basın."));
@@ -7294,7 +7325,7 @@ document.addEventListener("click",function(e){
   else if(act==="new-reader"){if(!isAdmin())return;openSheet({type:"reader",id:null});return}
   else if(act==="edit-reader"){if(isAdmin()&&reader(id))openSheet({type:"reader",id:id});return}
   else if(act==="close"){closeSheet();return}
-  else if(act==="draft-open"){openDraft();return}
+  else if(act==="draft-open"){openDraft(id||"");return}
   else if(act==="hold-ok"){var ho=appt(id);if(!ho||!held(ho)||!canEdit(ho))return;
     /* 11.12: «Qəbula çevir» — a run-out reserve only if its time is still free */
     var hc=holdLive(ho)?null:overlap(ho.readerId,ho.date,ho.time,ho.dur||90,ho.id);
@@ -7320,7 +7351,7 @@ document.addEventListener("click",function(e){
     db(sb.from("appts").update({hold_until:new Date(he).toISOString()}).eq("id",hm.id).select("id"),function(){hm.holdUntil=hpv;render();redrawCard()});
     toast(tf(L("Rezerv uzadıldı: {t}."),{t:holdTxt(hm)}));render();redrawCard();return}
   else if(act==="p-sec"){if(ui.psec!==id)cxLim=60;ui.psec=/^(cancel|conf|lost|mine|nophone|hold)$/.test(id)?id:"all";try{localStorage.setItem("ruqya.psec",ui.psec)}catch(e){}}
-  else if(act==="draft-drop"){dropDraft();render();return}
+  else if(act==="draft-drop"){if(id)dropDraft(id);else dropDraft();render();return}
   else if(act==="cx-more"){cxLim+=120;var plx=byId("plist");if(plx){plx.innerHTML=plistHtml();byId("main").__h=null}return}
   else if(act==="pf-open"){openSheet({type:"pfilter"});return}
   else if(act==="pf-tog"){var pg=b.dataset.g;if(!/^[ral]$/.test(pg)||!id)return;var ps=ui.pf[pg];if(ps[id])delete ps[id];else ps[id]=1;pfSave();

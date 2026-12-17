@@ -12,7 +12,7 @@ module.exports = async () => {
     s.ctl.authDown = true;                       // the refresh token is refused
     await p.clock.fastForward(2 * 3600e3);       // the access token expires, supabase-js tries to renew it and signs out
     await p.waitForSelector("#l-mail", { timeout: 15000 });
-    const d = await p.evaluate(() => JSON.parse(localStorage.getItem("ruqya.draft.v1") || "null"));
+    const d = await p.evaluate(() => [].concat(JSON.parse(localStorage.getItem("ruqya.draft.v1") || "null"))[0]);   // 17.12: a list of drafts (each form its own)
     check(d && d.v && d.v.name === "Yazılan Ad" && d.v.phone === "050 999 88 77", "typing kept as a draft: " + JSON.stringify(d));
     // signing in again offers it back
     s.ctl.authDown = false;

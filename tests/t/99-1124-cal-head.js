@@ -39,7 +39,8 @@ module.exports = async () => {
       check(!r.labelCut, tag + "the date next to the switch is not cut");
       check(/rgb\(|rgba\(.*,\s*1\)/.test(r.footBg) && !/rgba\(.*,\s*0(\.\d+)?\)/.test(r.footBg), tag + "the names strip is solid (" + r.footBg + "): blocks do not show through");
       const narrow = r.evs.filter((e) => e.W < 60);
-      check(narrow.length >= 4, tag + "narrow blocks on the day: " + narrow.length);
+      // 17.12: blocks share the width only with those they stand beside — the three at 10:00–12:30 are a third each, the pair at 14:00 a half (not narrow)
+      check(narrow.length >= 3, tag + "narrow blocks on the day: " + narrow.length);
       for (const e of narrow) {
         const tall = e.H >= e.W * 1.25 && e.H >= 44;
         if (tall) check(/\bvnm\b/.test(e.cls) && /vertical/.test(e.wm), tag + e.name + " (" + e.W + "×" + e.H + "): written top to bottom");
@@ -49,7 +50,8 @@ module.exports = async () => {
         check(!e.cut && e.broken === 0, tag + e.name + ": whole name, no word broken (cut " + e.cut + ", broken words " + e.broken + ", " + e.fs + " px)");
       }
       const wide = r.evs.filter((e) => e.W >= 60);
-      check(wide.length && wide.every((e) => !/\b(vnm|nnm)\b/.test(e.cls) && e.fx > 0), tag + "a wide block keeps its phone and agent, across");
+      // 17.12: a pair on one time is now a half each (not a third): the name whole and across; the phone only where it fits
+      check(wide.length && wide.every((e) => !/\b(vnm|nnm)\b/.test(e.cls) && !e.cut && (e.W < 100 || e.fx > 0)), tag + "a wide block keeps its phone and agent, across; a half-width one its whole name: " + JSON.stringify(wide.map((e) => [e.name, e.W, e.fx, e.cut])));
       check(r.fabKids === 1 && r.fabtW <= 1, tag + "the round «+» shows no text (label hidden): " + JSON.stringify(r.fabText));
       // the switch still works from its new place
       await p.click('#top .vsw2 [data-id="list"]'); await p.waitForTimeout(500);
