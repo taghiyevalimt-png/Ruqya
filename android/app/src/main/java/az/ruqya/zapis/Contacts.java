@@ -46,7 +46,8 @@ final class Contacts {
      * [[name, phone], …] → {added, skipped}. Written in batches of 100 contacts; a contact without a number or a
      * name is skipped.
      */
-    static int[] importAll(Context ctx, JSONArray list) throws Exception {
+    // 17.12: one import at a time — two quick taps read the same «existing» list and added the contacts twice
+    static synchronized int[] importAll(Context ctx, JSONArray list) throws Exception {
         ContentResolver cr = ctx.getContentResolver();
         HashSet<String> have = existing(cr);
         ArrayList<ContentProviderOperation> ops = new ArrayList<>();

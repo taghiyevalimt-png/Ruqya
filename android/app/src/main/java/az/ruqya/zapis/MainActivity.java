@@ -130,7 +130,10 @@ public class MainActivity extends Activity {
             }
         });
 
-        String jump = jump(getIntent());
+        // 17.12: a widget tap is used once — not again when the screen is rebuilt (renderer gone, process restored,
+        // reopened from Recents), which opened an old day or a fresh new-booking form again
+        String jump = state == null ? jump(getIntent()) : null;
+        setIntent(new Intent(Intent.ACTION_MAIN));
         if (jump != null) {
             web.loadUrl(HOME + "#" + jump);
         } else if (state == null || web.restoreState(state) == null) {
@@ -141,6 +144,7 @@ public class MainActivity extends Activity {
     /** From a widget tap: "d=2026-11-14" to open a day, "new=..." to start a booking, or null. */
     private static String jump(Intent i) {
         if (i == null || !"az.ruqya.zapis.OPEN".equals(i.getAction())) return null;
+        if ((i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
         String what = i.getStringExtra("what");
         String date = i.getStringExtra("date");
         if (date != null && !date.matches("\\d{4}-\\d{2}-\\d{2}")) date = null;
@@ -157,8 +161,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        setIntent(intent);
         String j = jump(intent);
+        setIntent(new Intent(Intent.ACTION_MAIN));
         if (j == null || web == null) return;
         String[] kv = j.split("=", 2);
         String js = "window.ruqyaOpen&&window.ruqyaOpen('" + (kv.length > 1 ? kv[1] : "") + "'," + ("new".equals(kv[0]) ? "true" : "false") + ")";

@@ -496,15 +496,13 @@ public class MonthWidget extends AppWidgetProvider {
                 if (it == null) continue;
                 String name = it.optString(0, "");
                 int col = parseColor(it.optString(1, ""), 0xFF4A4542);
-                String st = it.optString(2, "");
                 // A session counts as successful once it is over (the app sends its end minute): the widget
-                // marks it itself, so the tick appears even if nobody opened the app since.
-                int end = it.optInt(3, -1);
-                if (st.isEmpty() && end >= 0 && (day.compareTo(todayIso) < 0 || (day.equals(todayIso) && end <= nowMin))) st = "p";
+                // marks it itself, so the tick appears even if nobody opened the app since. 17.12: a reserve never does.
+                String st = AgendaDraw.status(it, day, todayIso, nowMin);
                 float t = top + i * (chipH + chipGap);
                 RectF rc = new RectF(cx + pad, t, cx + colW - pad, t + chipH);
                 p.setColor(col);
-                if ("n".equals(st)) p.setAlpha(150);
+                if ("n".equals(st) || "x".equals(st)) p.setAlpha(150);
                 if (!inMonth) p.setAlpha(110);
                 cv.drawRoundRect(rc, 4 * d, 4 * d, p);
                 p.setAlpha(255);

@@ -152,9 +152,12 @@ final class AgendaDraw {
         return (ru ? "Обновлено: " : "Yeniləndi: ") + s;
     }
 
-    /** "p" = over and not cancelled (✓), "n" = did not come (✗), "" = still ahead. The widget marks it itself. */
+    /** "p" = over and not cancelled (✓), "n" = did not come (✗), "x" = a reserve that ran out, "" = still ahead. The widget marks it itself. */
     static String status(JSONArray it, String day, String todayIso, int nowMin) {
         String st = it.optString(2, "");
+        // 17.12: a reserve ("h", its end in ms as the 7th item) is never a finished session (no ✓); once its time ran out
+        // it is drawn dimmed ("x") even if the app was not opened since
+        if ("h".equals(st)) { long hu = it.optLong(6, 0); return hu > 0 && hu <= System.currentTimeMillis() ? "x" : ""; }
         int end = it.optInt(3, -1);
         if (st.isEmpty() && end >= 0 && (day.compareTo(todayIso) < 0 || (day.equals(todayIso) && end <= nowMin))) st = "p";
         return st;

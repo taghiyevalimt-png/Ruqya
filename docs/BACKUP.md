@@ -11,7 +11,7 @@ a project:
 | `post-schema.sql` | the exact privileges and realtime membership of schema `public`, applied after `schema.sql` (a new project's default privileges would otherwise widen access, e.g. make `readers.price` readable) |
 | `auth-columns.sql` | `alter table auth.… add column if not exists …` for every sign-in column of the source: when Supabase has upgraded the hosted sign-in service and the target stack is older, the data still fits (structure only) |
 | `data.sql` | all rows, including the sign-in accounts `auth.users` (with password hashes) and `auth.identities` (`supabase db dump --data-only --use-copy`) |
-| `public-auth-storage.dump` | a second, standard `pg_dump -Fc` copy of schemas `public`, `auth`, `storage` (for `pg_restore`) |
+| `public-auth-storage.dump` | a second, standard `pg_dump -Fc` copy of schemas `public`, `private`, `auth`, `storage` (for `pg_restore`); since 09.12 WITHOUT the rows of `audit_log` (the journal) — restore the journal from the main copy |
 | `manifest-*.txt`, `manifest-query.sql` | row count and content hash (md5) per table, structure fingerprints; no personal data |
 
 Not in the database and so not in the backup: Authentication settings (sign-ups off, Site URL, e-mail templates),
@@ -65,3 +65,9 @@ the new project with `tools/configure.py`, see `.env.example`). Without the scri
     psql "$NEW_DB_URL" --single-transaction -v ON_ERROR_STOP=1 \
       --file roles.sql --file schema.sql --file post-schema.sql --file auth-columns.sql \
       --command 'SET session_replication_role = replica' --file data.sql
+
+
+## 17.12.2026
+- Schedule: four runs a day (05:17, 11:17, 17:17, 23:17 UTC) — GitHub had skipped or delayed runs (one a day 12–15.12).
+- `backup-watch.yml` (every 3 h) fails, and GitHub e-mails the owner, when the newest successful backup is older than 26 h.
+- The public log no longer prints row counts or content hashes (they stay in the encrypted artifact); a mismatch names only the tables.

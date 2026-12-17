@@ -20,7 +20,7 @@ const RULES = [
   ["keystore / signing material", /\b(ANDROID_KEYSTORE_B64|BACKUP_PASSPHRASE)\s*[:=]\s*["']?[A-Za-z0-9+/=]{16,}/],
 ];
 const INFO = [["supabase publishable key (public by design)", /sb_publishable_[A-Za-z0-9_-]{10,}/]];
-const SKIP = /(^|\/)(node_modules|tests\/out|evidence)\//;
+const SKIP = /(^|\/)node_modules\//;   // 17.12: evidence/ and tests/out are published too — scanned (only binary files are skipped)
 const hits = [], info = new Set();
 function scan(where, text) {
   text.split("\n").forEach((line, i) => {
@@ -28,7 +28,7 @@ function scan(where, text) {
     for (const [rule, re] of INFO) if (re.test(line)) info.add(rule + " in " + where.replace(/:\d+$/, ""));
   });
 }
-const files = execSync("git ls-files", { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n").filter((f) => !SKIP.test(f) && !/\.(png|jpg|woff2|apk|ico)$/.test(f));
+const files = execSync("git ls-files", { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n").filter((f) => !SKIP.test(f) && !/\.(png|jpe?g|gif|webp|woff2?|ttf|apk|ico|pdf|xlsx|zip|gz|mp4|webm|bin)$/i.test(f));
 for (const f of files) { try { scan(f, fs.readFileSync(f, "utf8")); } catch (e) {} }
 const log = execSync("git log -p --all --no-color --format=COMMIT%x20%H", { encoding: "utf8", maxBuffer: 1 << 30 });
 let commit = "", file = "", n = 0, added = [];

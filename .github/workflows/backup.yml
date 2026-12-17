@@ -17,7 +17,9 @@ on:
   schedule:
     # B-18: twice a day. GitHub starts scheduled jobs late (30-40 min seen), so once a day gave gaps over
     # 24 h (the RPO target); twice a day keeps the gap near 12 h even with delays or one skipped run
-    - cron: "17 11,23 * * *"
+    # 17.12: GitHub dropped or delayed runs (12–15.12 one a day, a 30 h gap): four slots a day, and backup-watch.yml
+    # fails (GitHub's e-mail) when the newest good backup is older than 26 h
+    - cron: "17 5,11,17,23 * * *"
   workflow_dispatch:
     inputs:
       break_check:
@@ -141,7 +143,8 @@ jobs:
             printf '%-28s %12s bytes\n' "$f" "$(stat -c %s "$f")"
           done
           grep -Eq '^COPY "?auth"?\."?users"? ' data.sql || { echo "::error::data.sql has no auth.users data"; exit 1; }
-          echo "Source manifest (table, rows, md5):"; cat manifest-source.txt
+          # 17.12: the repository is public — the log shows no row counts or hashes (they are in the encrypted artifact)
+          echo "Source manifest: $(wc -l < manifest-source.txt) tables"
 
       # B-20: the checks below may fail (e.g. B-16) — the copy is still encrypted and kept, marked UNVERIFIED, and
       # the run fails at the end, so a broken check never costs a night's copy
@@ -200,9 +203,9 @@ jobs:
           echo "restore ok ($(grep -c . restore.log || true) notice lines)"
           psql "$LOCAL_DB" -X -q -At -F $'\t' -v ON_ERROR_STOP=1 -f manifest-query.sql > manifest-restored.txt
           psql "$LOCAL_DB" -X -q -At -F $'\t' -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/backup-structure.sql" > manifest-structure-restored.txt
-          echo "Restored manifest (table, rows, md5):"; cat manifest-restored.txt
+          echo "Restored manifest: $(wc -l < manifest-restored.txt) tables"
           ok=1
-          if ! diff manifest-source.txt manifest-restored.txt; then echo "::error::row counts or content hashes of the restored copy differ from the source"; ok=0; fi
+          if ! cmp -s manifest-source.txt manifest-restored.txt; then echo "::error::row counts or content hashes of the restored copy differ from the source, tables: $(diff manifest-source.txt manifest-restored.txt | grep '^[<>]' | cut -f1 | cut -c3- | sort -u | tr '\n' ' ')"; ok=0; fi
           if ! diff manifest-structure-source.txt manifest-structure-restored.txt; then echo "::error::the structure of the restored copy differs from the source"; ok=0; fi
           [ "$ok" = 1 ]
           echo "Restored copy equals the source: $(wc -l < manifest-source.txt) tables, structure identical."

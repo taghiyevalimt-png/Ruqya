@@ -9,7 +9,7 @@ const ID = "c0000000-0000-4000-8000-000000000003";
 module.exports = async () => {
   const pg = await start(54392); let c;
   try {
-    c = await build(pg, "auditdetail");
+    c = await build(pg, "auditdetail", { after: require("../dbcopy").upTo("2026-12-edit-grants.sql") });   // 17.12: the copy now includes audit-detail; this test starts before it
     const change = async (note) => {
       await c.query("begin"); await c.query("set local role authenticated");
       await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: U.owner, role: "authenticated" })]);

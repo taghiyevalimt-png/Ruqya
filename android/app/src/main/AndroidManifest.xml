@@ -9,12 +9,13 @@
 
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="Mərkəz"
         android:theme="@style/AppTheme">
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
