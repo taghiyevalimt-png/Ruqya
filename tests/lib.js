@@ -129,7 +129,7 @@ const DBCHECK = {
 const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
 function rtServe(ws, ctl) {
   const out = (m) => { try { ws.send(JSON.stringify(m)); } catch (e) {} };
-  ctl.rtJoined = false;
+  ctl.rtJoined = false; ctl.rtWs = ws; ctl.rtConn = (ctl.rtConn || 0) + 1;   // 18.12: a test may cut the live line (ctl.rtWs.close())
   ws.onMessage((raw) => {
     let m; try { m = JSON.parse(String(raw)); } catch (e) { return; }
     if (m.event === "phx_join") {

@@ -12,6 +12,8 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(1500);
     check(await p.evaluate(() => !!localStorage.getItem("ruqya.hist.v1")), "the history kept for the day");
+    // 18.12: the data changes meanwhile — a start whose data equals the copy writes nothing (99-1218-speed)
+    s.db.appts[0].name = "Yeni Ad"; s.db.appts[0].updated_at = new Date(Date.now() + 1000).toISOString();
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1000);
     await p.clock.fastForward(45e3); await p.waitForTimeout(1500);   // the copy is written when the phone is idle
     const st = await p.evaluate(() => ({ c: !!localStorage.getItem("ruqya.cache.v1"), h: !!localStorage.getItem("ruqya.hist.v1") }));

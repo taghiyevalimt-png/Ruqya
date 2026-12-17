@@ -90,6 +90,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // 18.12 (4): the «save as» screen of Android 5–9 was open when the phone closed the app (1–2 GB phones)
+        if (state != null) pendingName = state.getString(SAVE_NAME);
         Cleanup.once(this);   // 08.12: notifications removed — clean what an earlier version set up (once)
         web = new WebView(this);
         box = new FrameLayout(this);
@@ -201,8 +203,13 @@ public class MainActivity extends Activity {
     private static String jump(Intent i) {
         if (i == null || !"az.ruqya.zapis.OPEN".equals(i.getAction())) return null;
         if ((i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
-        String what = i.getStringExtra("what");
-        String date = i.getStringExtra("date");
+        String what, date;
+        try {
+            what = i.getStringExtra("what");
+            date = i.getStringExtra("date");
+        } catch (RuntimeException badExtras) {
+            return null;   // 18.12 (4): the activity is exported — extras another app made unreadable must not close the app
+        }
         if (date != null && !date.matches("\\d{4}-\\d{2}-\\d{2}")) date = null;
         if ("new".equals(what)) return "new=" + (date == null ? "" : date);
         if ("day".equals(what) && date != null) return "d=" + date;
@@ -252,7 +259,7 @@ public class MainActivity extends Activity {
             try {
                 int[] r = Contacts.importAll(MainActivity.this, new org.json.JSONArray(json));
                 contactsDone(r[0], r[1], "");
-            } catch (Exception e) {
+            } catch (Throwable e) {   // 18.12 (4): also out of memory (a huge list on a 1 GB phone) — no app crash
                 contactsDone(0, 0, "error");
             }
         }).start();
@@ -392,24 +399,39 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 17.12 (3): saving on Android 5–9 — the file waits here while the phone's «save as» screen is open. */
+    /** 17.12 (3): saving on Android 5–9 — the file waits while the phone's «save as» screen is open.
+     *  18.12 (4): it waits in the app's cache folder, not in memory: on a 1–2 GB phone Android often closes the app
+     *  behind that screen, and the file (kept only in memory) was lost — an empty file was left and deleted. */
     private static final int SAVE_REQ = 78;
-    private byte[] pendingSave;
-    private String pendingMime, pendingName;
+    private static final String SAVE_NAME = "ruqya.saveName";
+    private String pendingName;   // the file's name while the screen is open (kept over a restart, onSaveInstanceState)
+
+    private java.io.File pendingFile() {
+        return new java.io.File(getCacheDir(), "pending-save");
+    }
+
+    private static String mimeOf(String name) {
+        return name != null && name.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    }
 
     private boolean askWhere(final String name, final String mime, final byte[] data) {
+        // called on the bridge's thread: the disk write here, not on the main thread
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(pendingFile())) {
+            o.write(data);
+        } catch (Exception e) {
+            return false;
+        }
         runOnUiThread(() -> {
             try {
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType(mime);
                 i.putExtra(Intent.EXTRA_TITLE, name);
-                pendingSave = data;
-                pendingMime = mime;
                 pendingName = name;
                 startActivityForResult(i, SAVE_REQ);
             } catch (Exception e) {
-                pendingSave = null;
+                pendingName = null;
+                pendingFile().delete();
                 saveDone("error");
             }
         });
@@ -437,28 +459,29 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
         if (code != SAVE_REQ) return;
-        final byte[] bytes = pendingSave;
-        final String mime = pendingMime, name = pendingName;
-        pendingSave = null;
-        pendingMime = null;
+        final String name = pendingName == null ? "" : pendingName, mime = mimeOf(name);
         pendingName = null;
+        final java.io.File src = pendingFile();
         final Uri uri = data == null ? null : data.getData();
         if (result != RESULT_OK || uri == null) {
+            new Thread(src::delete).start();
             saveDone("cancel");
             return;
         }
         new Thread(() -> {
             boolean ok = false;
-            if (bytes != null) {   // null: the app was closed while the screen was open — the file is gone
-                try (java.io.OutputStream o = getContentResolver().openOutputStream(uri, "w")) {
-                    if (o != null) {
-                        o.write(bytes);
-                        ok = true;
-                    }
-                } catch (Exception e) {
-                    ok = false;
+            // the waiting file (also after Android closed the app behind the screen); copied, not read whole into memory
+            try (java.io.InputStream in = new java.io.FileInputStream(src);
+                 java.io.OutputStream o = getContentResolver().openOutputStream(uri, "w")) {
+                if (o != null) {
+                    byte[] buf = new byte[65536];
+                    for (int n; (n = in.read(buf)) > 0; ) o.write(buf, 0, n);
+                    ok = true;
                 }
+            } catch (Throwable e) {
+                ok = false;
             }
+            src.delete();
             if (!ok) {
                 try { android.provider.DocumentsContract.deleteDocument(getContentResolver(), uri); } catch (Exception ignored) { }
             }
@@ -565,9 +588,36 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (pendingName != null) out.putString(SAVE_NAME, pendingName);
         if (web != null) {
-            web.saveState(out);
+            // 18.12 (4): Android 7+ closes the app when the saved state is over ~1 MB (TransactionTooLargeException); a
+            // long history of the page could pass that — then nothing is kept and the page simply starts again
+            Bundle s = new Bundle();
+            web.saveState(s);
+            android.os.Parcel p = android.os.Parcel.obtain();
+            try {
+                p.writeBundle(s);
+                if (p.dataSize() < 300000) out.putAll(s);
+            } catch (Throwable ignored) {
+                // not kept: a fresh start of the page
+            } finally {
+                p.recycle();
+            }
         }
+    }
+
+    /** 18.12 (4): the page and its timers end with the screen (Back on Android 5–11 closes it, the app's process stays):
+     *  before, the old page kept running in memory next to the new one on the next opening. */
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            ViewGroup parent = (ViewGroup) web.getParent();
+            if (parent != null) parent.removeView(web);
+            web.stopLoading();
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
     }
 
     @Override

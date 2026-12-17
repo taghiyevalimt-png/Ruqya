@@ -49,7 +49,7 @@ module.exports = async () => {
     // outside the hours: warned first, saved on the second tap
     await p.fill("#f-name", "Gecə Pasiyent"); await p.fill("#f-phone", "050 123 98 76");
     await p.evaluate(() => { const f = document.getElementById("f-time"); f.value = "19:30"; f.dispatchEvent(new Event("input", { bubbles: true })); f.dispatchEvent(new Event("change", { bubbles: true })); });
-    await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(400);
+    await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(400); await p.waitForTimeout(400);   // 18.12 (4): a second tap within 0.6 s is a double tap and is ignored
     const err = await p.evaluate(() => { const e = document.getElementById("f-err"); return e && !e.hidden ? e.textContent : ""; });
     check(/işləmir/.test(err) && !s.db.appts.some((a) => a.name === "Gecə Pasiyent"), "18: outside the hours — a warning first: " + err);
     await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(800);
