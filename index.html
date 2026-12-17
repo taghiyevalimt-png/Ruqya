@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-0lHRRq3jTSi8F4QV5KAxKNOEY/qAB9rRrBLGXQ/9lig='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dKeCktUkL2/lsq9PDNdh6fs0T+vdTJap+aG5Ne0tP/E=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-SEv4lzMa5HD8s/OVmQoFZrxtCwYcr9tCvmfLFW9twJc=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-37MtZJLuBg4S4lUyx9Zo76BRPi7S2Qqk2gT+aKZSN/8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <script>
@@ -2540,7 +2540,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261214181503";
+var APP_VERSION="20261217160414";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -3946,7 +3946,7 @@ var SVC_RU={Ruqya:"рукьи",Hicama:"хиджамы",Kombo:"комбо",Masaj:
 function holdTxt(a){if(!holdLive(a))return L("Rezerv bitib");var hu=bk(a.holdUntil);return tf(L("Rezerv · {d}, {t}-dək"),{d:hu.d===today?L("bugün"):fmtDay(hu.d),t:hhmm(hu.m)})}
 /* the longest a reserve may stand: the days chosen, but at the latest a day before the session (the server allows up to
    23 h before; 8 days at most) */
-var HOLD_DAYS=[1,3,7],HOLD_DEF=3;
+var HOLD_DAYS=[1,3,7,14,30],HOLD_DEF=3;   /* 17.12 (owner): up to 30 days — a long reserve instead of one-letter placeholder bookings («N», «.»), which were counted as sessions */
 function bkStamp(date,time){return +new Date(bakuStart(date))+mins(time)*60000}
 function holdEnd(date,time,days){var nw=Date.now()+skew,st=bkStamp(date,time),e=Math.min(nw+days*86400000,st-24*3600000);return e>nw+3600000?e:0}
 function remindText(a){var r=reader(a.readerId),rn=r&&r.name?String(r.name).trim():"",td=bk().d,sv=svcName(a.service),svc=sv==="Dr.Günel"?"":String(sv).replace(/\u0130/g,"i").replace(/I/g,"ı").toLowerCase();

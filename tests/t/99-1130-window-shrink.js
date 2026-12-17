@@ -16,7 +16,9 @@ module.exports = async () => {
     const visits = async () => { await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(1500);
       const t = await p.evaluate(() => [...document.querySelectorAll("#plist .prow")].filter((r) => /Köhnə Xanım/.test(r.textContent)).map((r) => r.textContent).join("")); const m = /(\d+) dəfə gəlib/.exec(t); return m ? +m[1] : -1; };
     check(await visits() === 4, "4 visits at the start");
-    const usual = bakuToday(-50);   // the usual window starts 45 days back or a week before the 1st of last month — never earlier than this
+    // the usual window as index.html winFrom has it: 45 days back or a week before the 1st of last month, whichever is earlier
+    // (17.12: «50 days back» was wrong from the 17th of a month on — the week before the 1st of last month is further back)
+    const t0 = bakuToday(), m1 = new Date(Date.UTC(+t0.slice(0, 4), +t0.slice(5, 7) - 2, 1) - 7 * 864e5).toISOString().slice(0, 10), usual = m1 < bakuToday(-45) ? m1 : bakuToday(-45);
     // back 5 months in the calendar, then back to today
     await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(300);
     for (let i = 0; i < 155; i++) await p.click('#top [data-act="shift"][data-n="-1"]').catch(() => {});
