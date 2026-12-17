@@ -1,14 +1,14 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
- "serialNumber": "urn:uuid:6aed499a-2c4e-403a-bbf9-566f01ffa72e",
+ "serialNumber": "urn:uuid:2c7838ee-3ca9-40ed-a303-5925269dda4c",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-11-22T20:03:13.074Z",
+  "timestamp": "2026-12-17T19:10:58.481Z",
   "component": {
    "type": "application",
    "name": "Mərkəz (Ruqya)",
-   "version": "20261122174545"
+   "version": "20261217184442"
   },
   "tools": [
    {
@@ -20,9 +20,9 @@
   {
    "type": "library",
    "name": "@supabase/supabase-js",
-   "version": "2.45.4",
+   "version": "2.84.0",
    "scope": "required",
-   "purl": "pkg:npm/%40supabase/supabase-js@2.45.4",
+   "purl": "pkg:npm/%40supabase/supabase-js@2.84.0",
    "licenses": [
     {
      "license": {
@@ -33,23 +33,23 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7"
+     "content": "0aec26d79a55efde8a617912fc8b9b9b5c9f9cfdc7b25dbb9a046afaec02405e"
     }
    ],
-   "description": "bundled UMD build in vendor/; contains @supabase/auth-js 2.65.0, realtime-js 2.10.2, storage-js 2.7.0, postgrest-js, functions-js",
+   "description": "bundled UMD build in vendor/; contains @supabase/auth-js, realtime-js, storage-js, postgrest-js, functions-js 2.84.0 (one monorepo release)",
    "properties": [
     {
      "name": "file",
-     "value": "vendor/supabase-2.45.4.js"
+     "value": "vendor/supabase-2.84.0.js"
     }
    ]
   },
   {
    "type": "library",
    "name": "@supabase/auth-js",
-   "version": "2.65.0",
+   "version": "2.84.0",
    "scope": "required",
-   "purl": "pkg:npm/%40supabase/auth-js@2.65.0",
+   "purl": "pkg:npm/%40supabase/auth-js@2.84.0",
    "licenses": [
     {
      "license": {
@@ -57,14 +57,14 @@
      }
     }
    ],
-   "description": "inside supabase-js bundle; GHSA-8r88-6cj9-9fh5 (LOW) applies to versions <= 2.69.1"
+   "description": "inside supabase-js bundle; GHSA-8r88-6cj9-9fh5 (LOW, versions <= 2.69.1) fixed in 2.70.0; this one is not affected"
   },
   {
    "type": "library",
    "name": "@supabase/realtime-js",
-   "version": "2.10.2",
+   "version": "2.84.0",
    "scope": "required",
-   "purl": "pkg:npm/%40supabase/realtime-js@2.10.2",
+   "purl": "pkg:npm/%40supabase/realtime-js@2.84.0",
    "licenses": [
     {
      "license": {
@@ -76,9 +76,9 @@
   {
    "type": "library",
    "name": "@supabase/storage-js",
-   "version": "2.7.0",
+   "version": "2.84.0",
    "scope": "required",
-   "purl": "pkg:npm/%40supabase/storage-js@2.7.0",
+   "purl": "pkg:npm/%40supabase/storage-js@2.84.0",
    "licenses": [
     {
      "license": {
@@ -2385,42 +2385,42 @@
   {
    "type": "application",
    "name": "actions/checkout",
-   "version": "v4",
+   "version": "v5",
    "scope": "excluded",
-   "purl": "pkg:github/actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
-   "description": "GitHub Action used by apk-release-check.yml (pinned to commit 11d5960a326750d5838078e36cf38b85af677262)"
+   "purl": "pkg:github/actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+   "description": "GitHub Action used by apk-release-check.yml (pinned to commit fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)"
   },
   {
    "type": "application",
    "name": "actions/setup-java",
-   "version": "v4",
+   "version": "v5",
    "scope": "excluded",
-   "purl": "pkg:github/actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
-   "description": "GitHub Action used by apk-release-check.yml (pinned to commit cf277c60eb25467037889841efdb72551f06f6c3)"
+   "purl": "pkg:github/actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+   "description": "GitHub Action used by apk-release-check.yml (pinned to commit b6effb05e454b25005698d916606bdc6ffcbf961)"
   },
   {
    "type": "application",
    "name": "softprops/action-gh-release",
-   "version": "v2",
+   "version": "v3",
    "scope": "excluded",
-   "purl": "pkg:github/softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65",
-   "description": "GitHub Action used by apk.yml (pinned to commit 3bb12739c298aeb8a4eeaf626c5b8d85266b0e65)"
+   "purl": "pkg:github/softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60",
+   "description": "GitHub Action used by apk.yml (pinned to commit 88b783939ccdbabad21b9a37510aed7fad5f2e60)"
   },
   {
    "type": "application",
    "name": "actions/setup-node",
-   "version": "v4",
+   "version": "v5",
    "scope": "excluded",
-   "purl": "pkg:github/actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
-   "description": "GitHub Action used by backup.yml (pinned to commit 49933ea5288caeca8642d1e84afbd3f7d6820020)"
+   "purl": "pkg:github/actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+   "description": "GitHub Action used by backup.yml (pinned to commit a0853c24544627f65ddf259abe73b1d18a591444)"
   },
   {
    "type": "application",
    "name": "actions/upload-artifact",
-   "version": "v4",
+   "version": "v6",
    "scope": "excluded",
-   "purl": "pkg:github/actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-   "description": "GitHub Action used by backup.yml (pinned to commit ea165f8d65b6e75b540449e92b4886f43607fa02)"
+   "purl": "pkg:github/actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+   "description": "GitHub Action used by backup.yml (pinned to commit b7c566a772e6b6bfb58ed0dc250532a479d7789f)"
   },
   {
    "type": "application",

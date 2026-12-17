@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
+  actions: write   # 17.12 (3), A6-R8: may start «Database backup» once more (workflow_dispatch); reads the run list
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: The newest good backup is at most 26 hours old
         env:
@@ -24,3 +24,18 @@ jobs:
           age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 3600 ))
           echo "newest good backup: $last ($age h ago)"
           if [ "$age" -gt 26 ]; then echo "::error::the newest good backup is $age hours old (limit 26 h) — start «Database backup» by hand and check why the schedule did not run"; exit 1; fi
+      # 17.12 (3), A6-R8: a scheduled backup that ended UNVERIFIED (its restore or app check failed or did not run)
+      # is made again at once — one retry only (a retry is a workflow_dispatch run, which is never retried itself)
+      - name: Retry a scheduled backup that ended unverified
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh api "repos/${{ github.repository }}/actions/workflows/backup.yml/runs?per_page=5" -q '[.workflow_runs[] | select(.status != "completed")] | length')
+          last=$(gh api "repos/${{ github.repository }}/actions/workflows/backup.yml/runs?status=completed&per_page=1" -q '.workflow_runs[0] | "\(.event) \(.conclusion) \(.id)"')
+          echo "newest finished backup run: $last; running now: $busy"
+          set -- $last
+          if [ "$busy" = 0 ] && [ "${1:-}" = schedule ] && [ "${2:-}" = failure ]; then
+            gh workflow run backup.yml --repo "${{ github.repository }}"
+            echo "::warning::backup run $3 ended UNVERIFIED or failed: «Database backup» started again"
+          fi

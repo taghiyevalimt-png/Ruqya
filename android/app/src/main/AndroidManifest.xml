@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 17.12 (3): is there a network at the start (no network: the saved copy of the app instead of the offline page) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- owner 18.11: «Kontaktlara əlavə et» — patients' names and numbers into the phone's contacts (asked on first use) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />

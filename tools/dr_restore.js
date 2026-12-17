@@ -75,7 +75,10 @@ const ROLES = ["anon", "authenticated", "service_role", "authenticator", "supaba
     try { await c.query(f); log("OK   " + name + " runs on the copy"); } catch (e) { bad0++; log("FAIL " + name + ": " + String(e.message).slice(0, 120)); }
   }
   // 4. compare
-  const live = {}; for (const l of fs.readFileSync(path.join(dir, "manifest.tsv"), "utf8").trim().split("\n")) { const [t, n, h] = l.split("|"); live[t] = { n, h }; }
+  // 17.12 (3), B-14: newer exports carry the manifest encrypted with the same key (manifest.tsv.enc); older ones in clear
+  const mfEnc = path.join(dir, "manifest.tsv.enc");
+  const mf = fs.existsSync(mfEnc) ? opensslDecrypt(fs.readFileSync(mfEnc), pass).toString("utf8") : fs.readFileSync(path.join(dir, "manifest.tsv"), "utf8");
+  const live = {}; for (const l of mf.trim().split("\n")) { const [t, n, h] = l.split("|"); live[t] = { n, h }; }
   const q = fs.readFileSync(path.join(__dirname, "dr_manifest.sql"), "utf8");
   await c.query("set timezone = 'UTC'");   /* timestamps print the same as on the live side (PGTZ=UTC) */
   const r = await c.query(q);

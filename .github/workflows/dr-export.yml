@@ -6,7 +6,9 @@ name: DR export (encrypted to an offline key)
 #    are dumped as plain INSERT statements and encrypted on the runner: a random AES-256 key encrypts the dump
 #    (openssl enc -aes-256-cbc -pbkdf2), and that key is encrypted with the RSA-4096 public key in
 #    .github/dr_public.pem (OAEP, SHA-256). Only the holder of the matching private key (kept offline, never in
-#    GitHub) can open it. Nothing readable leaves the runner except row counts and content hashes per table.
+#    GitHub) can open it. Nothing readable leaves the runner but the structure (schema.sql) and checksums.
+#    17.12 (3), B-14: the per-table manifest (row counts and content hashes) is encrypted with the same key
+#    (manifest.tsv.enc): artifacts of a public repository can be downloaded by any GitHub user.
 # Restore: DISASTER_RECOVERY.md (scenario B; drill: tools/dr_drill.js), tools/dr_restore.js.
 on:
   workflow_dispatch:
@@ -42,13 +44,15 @@ jobs:
           cat data-public.sql data-auth.sql > data.sql
           shred -u data-public.sql data-auth.sql
           # row count and content hash per table (same formula as tools/dr_restore.js)
-          PGTZ=UTC psql "$DB" -qAt -v ON_ERROR_STOP=1 -f tools/dr_manifest.sql > out/manifest.tsv
+          PGTZ=UTC psql "$DB" -qAt -v ON_ERROR_STOP=1 -f tools/dr_manifest.sql > manifest.tsv
           openssl rand -hex 32 > key.txt   # text key (hex + newline): openssl uses the line without its newline
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in data.sql -out out/data.sql.enc -pass file:key.txt
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in manifest.tsv -out out/manifest.tsv.enc -pass file:key.txt
+          echo "manifest: $(wc -l < manifest.tsv) tables (counts and hashes only in the encrypted manifest.tsv.enc)"
           openssl pkeyutl -encrypt -pubin -inkey .github/dr_public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -in key.txt -out out/key.txt.enc
           sha256sum data.sql | cut -d' ' -f1 > out/data.sql.sha256
-          (cd out && sha256sum data.sql.enc key.txt.enc schema.sql manifest.tsv > SHA256SUMS)
-          shred -u data.sql key.txt
+          (cd out && sha256sum data.sql.enc key.txt.enc schema.sql manifest.tsv.enc > SHA256SUMS)
+          shred -u data.sql key.txt manifest.tsv
           ls -la out
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

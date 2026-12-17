@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   vendor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -24,11 +24,13 @@ jobs:
 
       - name: Fetch supabase-js
         run: |
+          # 17.12: 2.84.0 is the newest release whose UMD build is still ES2017 (2.86+ need ES2020, old WebViews).
           mkdir -p vendor /tmp/sb
+          rm -f "$GITHUB_WORKSPACE"/vendor/supabase-*.js
           cd /tmp/sb
-          npm pack @supabase/supabase-js@2.45.4
-          tar -xzf supabase-supabase-js-2.45.4.tgz
-          cp package/dist/umd/supabase.js "$GITHUB_WORKSPACE/vendor/supabase-2.45.4.js"
+          npm pack --ignore-scripts @supabase/supabase-js@2.84.0
+          tar -xzf supabase-supabase-js-2.84.0.tgz
+          cp package/dist/umd/supabase.js "$GITHUB_WORKSPACE/vendor/supabase-2.84.0.js"
           ls -la "$GITHUB_WORKSPACE/vendor"
 
       - name: Commit
@@ -37,5 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vendor
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Vendor supabase-js 2.45.4"
+          git commit -m "Vendor supabase-js 2.84.0"
           git push

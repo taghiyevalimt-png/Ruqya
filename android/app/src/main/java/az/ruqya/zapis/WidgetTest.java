@@ -16,7 +16,13 @@ import java.io.FileOutputStream;
  */
 public class WidgetTest extends BroadcastReceiver {
     @Override
-    public void onReceive(Context ctx, Intent intent) {
+    public void onReceive(final Context ctx, final Intent intent) {
+        // 17.12 (3): the same widget thread as the real widgets (WidgetBg), so the check draws the way a phone does;
+        // «am broadcast» still waits until the broadcast is finished, i.e. until the files below are written
+        WidgetBg.run(goAsync(), () -> handle(ctx, intent));
+    }
+
+    void handle(Context ctx, Intent intent) {
         String a = intent.getAction();
         if ("az.ruqya.zapis.CLEANUP_TEST".equals(a)) {
             // 08.12 check: a phone as an older version left it (the notification settings with a token, the server
@@ -85,13 +91,21 @@ public class WidgetTest extends BroadcastReceiver {
                 if (now > 0) d = MonthWidget.fresh(d, now);
                 // owner 23.11: "kind" = day / week draws the new widgets; "at" = the date taken as today (sample data)
                 String kind = intent.getStringExtra("kind");
-                AgendaDraw.testToday = intent.getStringExtra("at");
                 int off = intent.getIntExtra("off", 0), w = intent.getIntExtra("w", 360), h = intent.getIntExtra("h", 380);
                 float dens = intent.getFloatExtra("density", 3f);
-                Bitmap bmp = "day".equals(kind) ? AgendaDraw.renderDay(d, off, w, h, dens, 2500000L, MonthWidget.dark(ctx, d))
-                        : "week".equals(kind) ? AgendaDraw.renderWeek(d, off, w, h, dens, 2500000L, MonthWidget.dark(ctx, d))
-                        : MonthWidget.render(ctx, d, off, w, h, dens, 2500000L);
-                AgendaDraw.testToday = null;
+                Bitmap bmp;
+                // 17.12 (3): the made-up «today» only for this picture — no real widget draws in between, and it is
+                // cleared even when drawing fails (before, a failure left it set for the real widgets)
+                synchronized (WidgetBg.LOCK) {
+                    AgendaDraw.testToday = intent.getStringExtra("at");
+                    try {
+                        bmp = "day".equals(kind) ? AgendaDraw.renderDay(d, off, w, h, dens, 2500000L, MonthWidget.dark(ctx, d))
+                                : "week".equals(kind) ? AgendaDraw.renderWeek(d, off, w, h, dens, 2500000L, MonthWidget.dark(ctx, d))
+                                : MonthWidget.render(ctx, d, off, w, h, dens, 2500000L);
+                    } finally {
+                        AgendaDraw.testToday = null;
+                    }
+                }
                 File f = new File(ctx.getFilesDir(), "widget_test.png");
                 FileOutputStream out = new FileOutputStream(f);
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, out);

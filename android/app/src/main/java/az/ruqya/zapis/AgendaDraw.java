@@ -30,7 +30,7 @@ final class AgendaDraw {
     static final String[] MONG = {"yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"};
 
     /** Only the build check (WidgetTest) sets this, to draw sample data on a fixed date. */
-    static String testToday = null;
+    static volatile String testToday = null;
 
     private AgendaDraw() {
     }
@@ -181,6 +181,12 @@ final class AgendaDraw {
     // ------------------------------------------------------------------ day
 
     static Bitmap renderDay(JSONObject data, int off, int wDp, int hDp, float density, long maxPixels, boolean dark) {
+        synchronized (WidgetBg.LOCK) {   // 17.12 (3): shared colours (MonthWidget.palette) — one picture at a time
+            return renderDayLocked(data, off, wDp, hDp, density, maxPixels, dark);
+        }
+    }
+
+    private static Bitmap renderDayLocked(JSONObject data, int off, int wDp, int hDp, float density, long maxPixels, boolean dark) {
         float[] s = size(wDp, hDp, density, maxPixels);
         int W = (int) s[0], H = (int) s[1];
         float d = s[2];
@@ -297,6 +303,12 @@ final class AgendaDraw {
     // ------------------------------------------------------------------ week
 
     static Bitmap renderWeek(JSONObject data, int off, int wDp, int hDp, float density, long maxPixels, boolean dark) {
+        synchronized (WidgetBg.LOCK) {   // 17.12 (3): shared colours (MonthWidget.palette) — one picture at a time
+            return renderWeekLocked(data, off, wDp, hDp, density, maxPixels, dark);
+        }
+    }
+
+    private static Bitmap renderWeekLocked(JSONObject data, int off, int wDp, int hDp, float density, long maxPixels, boolean dark) {
         float[] s = size(wDp, hDp, density, maxPixels);
         int W = (int) s[0], H = (int) s[1];
         float d = s[2];

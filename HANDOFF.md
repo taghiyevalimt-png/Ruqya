@@ -59,7 +59,7 @@
 См. DATA_MAP.md (этап 1). Таблицы: `appts`, `readers`, `staff`, `breaks`, `expenses`, `product_sales`, `stat_edits`, `services` (не используется), `audit_log`, с 28.11 — `registrations` (phone, created_by, created_at; уникальны последние 9 цифр) (чат `chat_messages` удалён 29.11 — `sql/2026-11-drop-chat.sql`); с 28.11 (поздно) — `notify_prefs.quiet_new/quiet_rep` («Səssiz»), триггер `ruqya_zkick` на `appts` → `private.ruqya_notify_kick` (Android: `realtime.send` на публичный канал `ntf:<токен устройства>`, который слушает `LiveService` приложения; браузеры: немедленный вызов функции `notify` через pg_net); Supabase Auth `auth.users`, `auth.identities`. На устройстве (localStorage): сессия Supabase, `ruqya.cache.v1` (копия данных для быстрого старта), `ruqya.draft.v1` (несохранённая форма записи, 2 дня), `ruqya.seen` (автовыход через 12 ч), настройки вида.
 
 ## 3. Технологии и версии
-- Веб: один файл `index.html`, ES5 без сборки (проверяется тестом `11-es5`). `vendor/supabase-2.45.4.js` (MIT). Шрифты Golos Text, Onest (SIL OFL 1.1) в `vendor/fonts`.
+- Веб: один файл `index.html`, ES5 без сборки (проверяется тестом `11-es5`). `vendor/supabase-2.84.0.js` (MIT; ES2017 UMD, 2.86+ требуют ES2020 — обновлять только с тестом 99-1217-supabase-lib). Шрифты Golos Text, Onest (SIL OFL 1.1) в `vendor/fonts`.
 - CSP в `<meta>`: скрипты только свои (хеши SHA-256, `tools/csp.py`), подключения только к адресу базы.
 - База: Supabase (PostgreSQL 17.11, RLS на всех таблицах, Auth по e-mail и паролю, регистрация закрыта, Realtime). Проект `ldkhdeehrrajvgrtieal`, регион Европа.
 - Хостинг: GitHub Pages из ветки `main` репозитория `taghiyevalimt-png/Ruqya` (публичный).
@@ -274,7 +274,7 @@
 | `vendor/fonts/f10.woff2` | 207 | вшитый шрифт (Golos Text / Onest, часть алфавита) — без внешних запросов |
 | `vendor/fonts/f11.woff2` | 163 | вшитый шрифт (Golos Text / Onest, часть алфавита) — без внешних запросов |
 | `vendor/fonts/fonts.css` | 235 | описания вшитых шрифтов |
-| `vendor/supabase-2.45.4.js` | 1 | клиент Supabase (MIT), локальная копия |
+| `vendor/supabase-2.84.0.js` | 1 | клиент Supabase (MIT), локальная копия |
 | `version.txt` | 1 | номер опубликованной версии |
 
 

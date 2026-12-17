@@ -49,7 +49,7 @@ module.exports = async () => {
       check(/Qəbulu SİLDİ/.test(d) && /Yazan: Nurlana/.test(d) && /Bərpa et/.test(d), "a deleted booking: who wrote it, restore: " + d);
       check(L0.some((x) => /Kataloqda məhsulun yerini dəyişdi/.test(x) && /Siyahıda yeri: 13 → 14/.test(x)), "a catalog reorder is named");
       check(L0.some((x) => /Kim kimin seansını dəyişə bilər/.test(x) && /Tahirə indi dəyişə bilər: Nurlana/.test(x)), "edit_grants: who may now change whose sessions");
-      check(L0.some((x) => /Fasiləni dəyişdi/.test(x) && /Bitir: 14:00 → 13:00/.test(x) && /Baza paneli/.test(x)), "a break change with the database panel as author");
+      check(L0.some((x) => /Fasiləni dəyişdi/.test(x) && /Vaxt: 12:00–14:00 → 12:00–13:00/.test(x) && /Baza paneli/.test(x)), "a break change with the database panel as author (17.12 (3): start and end as one «Vaxt» line)");
       check(!L0.some((x) => /^\S+ (UPDATE|INSERT|DELETE)/.test(x)), "no raw table names");
       const days = await p.evaluate(() => document.querySelectorAll("#sheet h3.audday").length);
       check(days === 3, "grouped by day (today, yesterday, 10 days ago): " + days);

@@ -17,11 +17,12 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        api: [23, 33]
+        # 17.12 (3), F-02: 35 = Android 15 (edge-to-edge once targetSdk is 35; most new phones)
+        api: [23, 33, 35]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5

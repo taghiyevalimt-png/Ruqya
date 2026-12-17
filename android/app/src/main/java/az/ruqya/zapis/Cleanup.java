@@ -26,8 +26,9 @@ public class Cleanup extends BroadcastReceiver {
     static final String DONE = "ruqya.cleanup";
 
     @Override
-    public void onReceive(Context c, Intent i) {
-        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) run(c);
+    public void onReceive(final Context c, Intent i) {
+        // 17.12 (3): the disk work off the main thread (WidgetBg), the broadcast finished afterwards
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) WidgetBg.run(goAsync(), () -> run(c));
     }
 
     static void once(Context c) {

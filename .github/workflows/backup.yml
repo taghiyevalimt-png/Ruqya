@@ -4,8 +4,10 @@ name: Database backup
 # documents for moving a project, plus a standard pg_dump archive. The copy is then restored into a fresh local
 # Supabase stack on the runner (not connected to the live project) and checked: every table's row count and content
 # hash must equal the live database's, the structure must match, and the app must open on the restored copy and show
-# the admin every appointment. Only an encrypted archive, its checksum and the count/hash manifests are kept
-# (35 days). Restore steps: docs/BACKUP.md and scripts/restore.sh.
+# the admin every appointment. Only the encrypted archive, its checksum and status.txt (VERIFIED / UNVERIFIED and
+# which check did not pass, no counts) are kept: 35 days, the first verified copy of each week 90 days. The count/hash
+# manifests are only inside the encrypted archive (B-14: artifacts of a public repository can be downloaded by any
+# GitHub user). Restore steps: docs/BACKUP.md and scripts/restore.sh.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
 #   SUPABASE_DB_URL    session pooler connection string with the database password
@@ -29,6 +31,7 @@ on:
 
 permissions:
   contents: read
+  actions: read        # 17.12 (3): the list of earlier backup artifacts (which copy of the week is kept 90 days)
 
 concurrency:
   group: database-backup
@@ -114,8 +117,12 @@ jobs:
           q -f "$GITHUB_WORKSPACE/scripts/backup-post-schema-gen.sql" > post-schema.sql
           # sign-in columns of the source, added on an older restore stack (scripts/backup-auth-columns-gen.sql)
           q -f "$GITHUB_WORKSPACE/scripts/backup-auth-columns-gen.sql" > auth-columns.sql
-          supabase db dump --db-url "$SUPABASE_DB_URL" -f roles.sql --role-only
-          supabase db dump --db-url "$SUPABASE_DB_URL" -f schema.sql
+          # 17.12 (3), A6-R9: --remote=<url> (CLI v3 and v4) replaces --db-url (deprecated, removed in v4); the CLI runs
+          # the same pg_dump script (compared with --dry-run on 3.1.0). A new deprecation notice shows as a warning of the run.
+          sbdump() { supabase db dump --remote="$SUPABASE_DB_URL" "$@" 2> sbdump.err || { cat sbdump.err >&2; return 1; }
+                     if grep -qi deprecat sbdump.err; then echo "::warning::Supabase CLI: $(grep -i -m1 deprecat sbdump.err | cut -c1-200)"; fi; }
+          sbdump -f roles.sql --role-only
+          sbdump -f schema.sql
           # Storage is not used by the app (no buckets, no files). Its system tables belong to the storage service
           # and cannot be written on a fresh stack, so the data copy holds public and auth only. If files ever
           # appear in Storage, stop here instead of silently leaving them out (they would need their own copy).
@@ -125,7 +132,7 @@ jobs:
           # repeated if somebody changed data in between, so the manifest describes exactly what was dumped
           for i in 1 2 3; do
             q -F $'\t' -f manifest-query.sql > manifest-before.txt
-            supabase db dump --db-url "$SUPABASE_DB_URL" -f data.sql --use-copy --data-only --schema public,auth
+            sbdump -f data.sql --use-copy --data-only --schema public,auth
             q -F $'\t' -f manifest-query.sql > manifest-after.txt
             if cmp -s manifest-before.txt manifest-after.txt; then mv manifest-after.txt manifest-source.txt; rm manifest-before.txt; break; fi
             echo "::warning::data changed while dumping (attempt $i), dumping again"
@@ -157,7 +164,9 @@ jobs:
           supabase init < /dev/null
           grep -q '^major_version' supabase/config.toml
           sed -i "s/^major_version = .*/major_version = $PG_CLIENT_MAJOR/" supabase/config.toml
-          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
+          # 17.12 (3), A6-R8: a failed start (image download, Docker) is tried once more before the copy is left UNVERIFIED
+          start() { supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta; }
+          start || { echo "::warning::local stack did not start, trying once more"; supabase stop --no-backup || true; sleep 30; start; }
           supabase status -o env > "$RUNNER_TEMP/drill/status.env" 2>/dev/null
           val() { sed -n "s/^$1=//p" "$RUNNER_TEMP/drill/status.env" | head -1 | sed 's/^"\(.*\)"$/\1/'; }
           for k in ANON_KEY SERVICE_ROLE_KEY PUBLISHABLE_KEY SECRET_KEY JWT_SECRET; do v=$(val "$k"); [ -z "$v" ] || echo "::add-mask::$v"; done
@@ -247,6 +256,8 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
           TS: ${{ steps.ts.outputs.ts }}
           VERIFIED: ${{ steps.smoke.outcome == 'success' }}
+          CHECKS: "stack=${{ steps.stack.outcome }} restore=${{ steps.restore.outcome }} smoke=${{ steps.smoke.outcome }}"
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           umask 077
@@ -264,7 +275,19 @@ jobs:
           b=$(printf '%s' "$BACKUP_PASSPHRASE" | gpg --decrypt --batch --quiet --pinentry-mode loopback --passphrase-fd 0 "$O/$n.tar.gpg" | sha256sum | cut -d' ' -f1)
           [ "$a" = "$b" ] || { echo "::error::decryption check failed"; exit 1; }
           rm -f "$n.tar"
-          cp manifest-source.txt manifest-structure-source.txt $extra "$O/"
+          # 17.12 (3), B-14 / A6-R8: no manifests in clear (counts) — only the status of the checks, no data
+          if [ "$VERIFIED" = "true" ]; then echo "VERIFIED $TS: restored, equal to the source, app smoke test passed" > "$O/status.txt"
+          else echo "UNVERIFIED $TS: $CHECKS — do not rely on this copy alone; the next run (or backup-watch) makes a new one" > "$O/status.txt"; fi
+          # A6-R3: the first VERIFIED copy of each week is kept 90 days (the others 35), without new secrets; if the
+          # artifact list cannot be read, 35 days (never fewer copies than before)
+          keep=35
+          if [ "$VERIFIED" = "true" ]; then
+            since=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+            if long=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq "[.artifacts[] | select(.name | startswith(\"ruqya-backup-\")) | select(.created_at >= \"$since\") | select(((.expires_at | fromdateiso8601) - (.created_at | fromdateiso8601)) > 40*86400)] | length" 2>/dev/null); then
+              [ "$long" = 0 ] && keep=90
+            fi
+          fi
+          echo "keep=$keep" >> "$GITHUB_OUTPUT"; echo "kept for $keep days"
           cd "$O" && sha256sum "$n.tar.gpg" > "$n.tar.gpg.sha256"
           ls -la "$O"; cat "$n.tar.gpg.sha256"
 
@@ -272,7 +295,7 @@ jobs:
         with:
           name: ${{ steps.enc.outputs.name }}
           path: ${{ runner.temp }}/out/
-          retention-days: 35
+          retention-days: ${{ steps.enc.outputs.keep }}
           if-no-files-found: error
           compression-level: 0
 

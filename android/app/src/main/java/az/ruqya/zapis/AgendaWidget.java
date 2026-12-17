@@ -53,7 +53,13 @@ public abstract class AgendaWidget extends AppWidgetProvider {
     }
 
     @Override
-    public void onReceive(Context ctx, Intent intent) {
+    public void onReceive(final Context ctx, final Intent intent) {
+        // 17.12 (3): drawn on the widget thread, not the main one (WidgetBg); the broadcast is finished afterwards.
+        // A direct call (bindTest) gets no PendingResult and runs right here, as before.
+        WidgetBg.run(goAsync(), () -> handle(ctx, intent));
+    }
+
+    void handle(Context ctx, Intent intent) {
         String a = intent.getAction();
         if (prevAction().equals(a) || nextAction().equals(a)) {
             int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
@@ -86,6 +92,13 @@ public abstract class AgendaWidget extends AppWidgetProvider {
     }
 
     void drawOrThrow(Context ctx, AppWidgetManager mgr, int id) {
+        // 17.12 (3): the picture and the dates of the taps from the same «today» (AgendaDraw.testToday), one at a time
+        synchronized (WidgetBg.LOCK) {
+            drawLocked(ctx, mgr, id);
+        }
+    }
+
+    private void drawLocked(Context ctx, AppWidgetManager mgr, int id) {
         Bundle o = mgr.getAppWidgetOptions(id);
         int w = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
         int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);

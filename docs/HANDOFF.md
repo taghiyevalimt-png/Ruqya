@@ -31,7 +31,7 @@
 
 ## 3. Технологии
 - Веб-приложение: один файл `index.html`, ES5 без сборки и фреймворков (работает на старых Android/iOS).
-- `vendor/supabase-2.45.4.js` — локальная копия supabase-js (MIT). `vendor/fonts/` — шрифты Golos Text и Onest (SIL OFL 1.1).
+- `vendor/supabase-2.84.0.js` — локальная копия supabase-js (MIT). `vendor/fonts/` — шрифты Golos Text и Onest (SIL OFL 1.1).
 - Безопасность страницы: CSP в `<meta>`, inline-скрипты разрешены только по SHA-256 (`tools/csp.py`).
 - Бэкенд: Supabase (PostgreSQL 17, RLS, Auth e-mail+пароль, Realtime). Регистрация закрыта.
 - Хостинг: GitHub Pages, репозиторий `taghiyevalimt-png/Ruqya` (публичный), ветка `main`, корень.
@@ -42,7 +42,7 @@
 | Файл | Назначение |
 |---|---|
 | `index.html` | всё веб-приложение: стили, словарь RU, логика, экраны |
-| `vendor/supabase-2.45.4.js` | клиент Supabase |
+| `vendor/supabase-2.84.0.js` | клиент Supabase |
 | `vendor/fonts/*` | шрифты и `fonts.css` |
 | `manifest.webmanifest`, иконки `*.png`, `launch/*.png` | установка на экран, стартовые картинки iPhone |
 | `version.txt` | версия; открытые копии перезагружаются при её смене |

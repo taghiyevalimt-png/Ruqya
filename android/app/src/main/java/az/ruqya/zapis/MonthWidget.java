@@ -100,7 +100,12 @@ public class MonthWidget extends AppWidgetProvider {
     }
 
     @Override
-    public void onReceive(Context ctx, Intent intent) {
+    public void onReceive(final Context ctx, final Intent intent) {
+        // 17.12 (3): drawn on the widget thread, not the main one (WidgetBg); the broadcast is finished afterwards
+        WidgetBg.run(goAsync(), () -> handle(ctx, intent));
+    }
+
+    void handle(Context ctx, Intent intent) {
         String a = intent.getAction();
         if (ACTION_PREV.equals(a) || ACTION_NEXT.equals(a)) {
             int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
@@ -189,7 +194,12 @@ public class MonthWidget extends AppWidgetProvider {
     }
 
     /** Redraws every widget on the home screen; called when the app hands over new data. */
-    static void updateAll(Context ctx) {
+    static void updateAll(final Context ctx) {
+        // 17.12 (3): on the widget thread, so the app's page is not held up while the pictures are drawn
+        WidgetBg.post(() -> updateAllNow(ctx));
+    }
+
+    static void updateAllNow(Context ctx) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, MonthWidget.class));
         for (int id : ids) {
@@ -369,6 +379,13 @@ public class MonthWidget extends AppWidgetProvider {
     }
 
     static Bitmap render(Context ctx, JSONObject data, int off, int wDp, int hDp, float density, long maxPixels) {
+        // 17.12 (3): the colours (palette) are shared by all widgets — one picture at a time
+        synchronized (WidgetBg.LOCK) {
+            return renderLocked(ctx, data, off, wDp, hDp, density, maxPixels);
+        }
+    }
+
+    private static Bitmap renderLocked(Context ctx, JSONObject data, int off, int wDp, int hDp, float density, long maxPixels) {
         float d = density;
         wDp = Math.max(120, Math.min(wDp, 2000));
         hDp = Math.max(120, Math.min(hDp, 2000));
