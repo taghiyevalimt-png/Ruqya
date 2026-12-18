@@ -1,0 +1,8 @@
+F-02 widget colour (API 35)
+sand e594860be2ceb60a03bdf0d585756096 67046 bytes
+night 6eef9f298f0adc8b1844ce1589483366 68412 bytes
+olddark 6eef9f298f0adc8b1844ce1589483366 68412 bytes
+auto 6eef9f298f0adc8b1844ce1589483366 68412 bytes
+out-sand 8942c303bd9fb1fa3b85afa19c50b2be 28290 bytes
+out-night bc159f23a7e4986e05d7c4a82f8f072e 28680 bytes
+PASS: two looks — sand and night differ; no choice or an old one is night
