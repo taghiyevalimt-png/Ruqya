@@ -21,7 +21,7 @@ function fnSrc(src, name) {   // the whole «function name(…){…}» by its br
 module.exports = async () => {
   // ---- 1) the table
   const src = fs.readFileSync(process.env.INDEX || path.join(__dirname, "..", "..", "index.html"), "utf8");
-  const code = ["qCore", "phoneParts", "firstPhone", "phoneCore", "waLink", "digits"].map((f) => fnSrc(src, f)).join("\n");
+  const code = ["qCore", "phoneParts", "firstPhone", "onePhone", "phoneCore", "waLink", "digits"].map((f) => fnSrc(src, f)).join("\n");
   const F = new Function(code + "; return {phoneCore: phoneCore, waLink: waLink, firstPhone: firstPhone, digits: digits};")();
   const groups = {
     "501112233": ["994 50 111 22 33", "+994501112233", "00994501112233", "0501112233", "501112233", "(050) 111-22-33", "+994 (050) 111 22 33",
