@@ -8,7 +8,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
     await p.route("**/rest/v1/appts*", (r) => r.request().method() === "POST" ? r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "23514", message: "Qayda: qiymet", details: null, hint: null }) }) : r.fallback());
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-reader").waitFor();
-    await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Natiq"); await p.fill("#f-phone", "055 409 16 97"); await p.fill("#f-time", "14:30");
+    await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Natiq"); await p.fill("#f-phone", "055 999 01 04"); await p.fill("#f-time", "14:30");
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(1200);
     check(/düzgün deyil/.test(await p.textContent("body")), "the staff see «Yadda saxlanmadı: yazılan məlumat düzgün deyil»");
     check(await p.locator('[data-act="draft-open"], .draftbox').count() > 0, "what was typed is kept («Geri aç»)");

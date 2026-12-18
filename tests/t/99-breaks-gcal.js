@@ -12,7 +12,7 @@ module.exports = async () => {
     await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3000);
     const blocks = () => p.locator("#cal .brk").count();
     const go = async (d) => { await p.evaluate((d) => { const b = document.querySelector('[data-act="goto"][data-d="' + d + '"]'); if (b) b.click(); }, d);
-      while ((await p.evaluate(() => document.getElementById("cal").dataset.d)) !== d) { await p.click('[data-act="shift"][data-n="' + ((await p.evaluate(() => document.getElementById("cal").dataset.d)) < d ? 1 : -1) + '"]'); } await p.waitForTimeout(200); };
+      while ((await p.evaluate(() => document.getElementById("cal").dataset.d)) !== d) { await p.click('[data-act="shift"][data-n="' + ((await p.evaluate(() => document.getElementById("cal").dataset.d)) < d ? 1 : -1) + '"]'); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)))); } await p.waitForTimeout(200); };   // 18.12 (c10): ‹ › draws a new day in the frame after the tap
     // 1. from the new-booking window: Fasilə, the specialist and time come along, one day by default
     await p.click("#fab"); await p.locator("#f-name").waitFor();
     await p.selectOption("#f-reader", R2); await p.fill("#f-time", "15:00"); await p.fill("#f-name", "Yazılan ad");

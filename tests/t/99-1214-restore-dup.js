@@ -8,8 +8,8 @@ module.exports = async () => {
   const day = (n) => L.bakuToday(n), iso = (ms) => new Date(ms).toISOString();
   const db = L.seed(); db.appts = [];
   const mk = (o) => db.appts.push(Object.assign({ id: L.uuid(), duration: 90, price: 0, share: 0, note: "", settled: false, confirmed: false, place: "onlayn", follow: 0, service: "Ruqya", created_by: L.AGENT, created_at: iso(Date.now() - 864e5), updated_at: iso(Date.now() - 864e5) }, o));
-  mk({ reader_id: L.R1, date: day(1), time: "18:00", name: "Firazə", phone: "0504044197", status: "wait" });
-  mk({ reader_id: L.R2, date: day(2), time: "21:00", name: "Fərizə", phone: "0504044197", status: "cancel" });
+  mk({ reader_id: L.R1, date: day(1), time: "18:00", name: "Firazə", phone: "0509990106", status: "wait" });
+  mk({ reader_id: L.R2, date: day(2), time: "21:00", name: "Fərizə", phone: "0509990106", status: "cancel" });
   mk({ reader_id: L.R2, date: day(3), time: "12:00", name: "Başqa", phone: "0551112233", status: "cancel" });
   const s = await L.open(L.AGENT, { db, viewport: { width: 390, height: 844 } });
   try {

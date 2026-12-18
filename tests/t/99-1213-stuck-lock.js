@@ -17,7 +17,7 @@ module.exports = async () => {
     await p.waitForTimeout(300);
     await p.click("#fab"); await p.locator("#f-line").waitFor();
     const d = day(7);
-    await p.fill("#f-line", "Yusif 050 457 02 62 " + +d.slice(8, 10) + "." + d.slice(5, 7) + " 19:30 Əli"); await p.waitForTimeout(200);
+    await p.fill("#f-line", "Yusif 050 999 01 02 " + +d.slice(8, 10) + "." + d.slice(5, 7) + " 19:30 Əli"); await p.waitForTimeout(200);
     await p.click('#sheet [data-act="save-appt"]');
     // the server has it within 15 s (our lock gives up waiting after 10 s)
     let got = null; for (let i = 0; i < 30 && !got; i++) { await p.waitForTimeout(500); got = s.db.appts.find((a) => a.name === "Yusif"); }
@@ -26,7 +26,7 @@ module.exports = async () => {
     await p.waitForTimeout(500);
     await p.click("#fab"); await p.locator("#f-line").waitFor();
     const d2 = day(14);
-    await p.fill("#f-line", "Nailə 055 486 99 47 " + +d2.slice(8, 10) + "." + d2.slice(5, 7) + " 10:30 Əli"); await p.waitForTimeout(200);
+    await p.fill("#f-line", "Nailə 055 999 01 07 " + +d2.slice(8, 10) + "." + d2.slice(5, 7) + " 10:30 Əli"); await p.waitForTimeout(200);
     await p.click('#sheet [data-act="save-appt"]');
     let g2 = null; for (let i = 0; i < 30 && !g2; i++) { await p.waitForTimeout(500); g2 = s.db.appts.find((a) => a.name === "Nailə"); }
     check(g2 && g2.date === d2, "the second booking reaches the server too");

@@ -31,9 +31,9 @@ module.exports = async () => {
     r = await line("Aysel 050 111 22 33 12.12.2026 14:00"); check(r[0] === "050 111 22 33" && r[1] === "2026-12-12", "a past day with its year stays that day (not next year): " + JSON.stringify(r.slice(0, 4)));
     r = await line("Aysel 050 111 22 33 20.12 9 Əli"); check(r[0] === "050 111 22 33" && r[1] === "2026-12-20", "a lone digit after the number is not part of it: " + JSON.stringify(r.slice(0, 4)));
     r = await line("Aysel 050 111 22 33 12 yanvar 10:00"); check(r[0] === "050 111 22 33", "«12 yanvar» is not part of the number: " + JSON.stringify(r.slice(0, 4)));
-    for (const [t, ph] of [["Aysel +994 (50) 111-22-33 sabah 10:00", "+994 (50) 111-22-33"], ["Aysel 00994 50 111 22 33 sabah 10:00", "00994 50 111 22 33"], ["Aysel +7 916 123 45 67 sabah 10:00", "+7 916 123 45 67"], ["Aysel 0501112233 20.12 10:00", "0501112233"], ["+994 50 210 29 26 10.01 Aysel 10:00", "+994 50 210 29 26"]]) {
+    for (const [t, ph] of [["Aysel +994 (50) 111-22-33 sabah 10:00", "+994 (50) 111-22-33"], ["Aysel 00994 50 111 22 33 sabah 10:00", "00994 50 111 22 33"], ["Aysel +7 916 123 45 67 sabah 10:00", "+7 916 123 45 67"], ["Aysel 0501112233 20.12 10:00", "0501112233"], ["+994 50 999 01 08 10.01 Aysel 10:00", "+994 50 999 01 08"]]) {
       r = await line(t); check(r[0] === ph, "the whole number is kept: «" + t + "» → " + r[0]); }
-    r = await line("+994 50 210 29 26 10.01 Aysel 10:00"); check(r[1] === "2027-01-10", "dd.mm of a month already past is next year: " + r[1]);
+    r = await line("+994 50 999 01 08 10.01 Aysel 10:00"); check(r[1] === "2027-01-10", "dd.mm of a month already past is next year: " + r[1]);
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
   // 3) ru

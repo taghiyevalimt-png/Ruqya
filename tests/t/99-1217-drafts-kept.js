@@ -16,8 +16,8 @@ module.exports = async () => {
     const has = (n) => s.db.appts.some((a) => a.name === n);
     // A) two fail in a row
     s.ctl.offline = true;
-    await book("Yusif 050 457 02 62 " + dm + " 19:30 Əli");
-    await book("Nailə 055 486 99 47 " + dm + " 10:30 Əli");
+    await book("Yusif 050 999 01 02 " + dm + " 19:30 Əli");
+    await book("Nailə 055 999 01 07 " + dm + " 10:30 Əli");
     let b = await boxes();
     check(b.length === 2 && b.some((x) => /Yusif/.test(x)) && b.some((x) => /Nailə/.test(x)), "two failed bookings: both drafts are kept: " + JSON.stringify(b));
     // B) the line is back, a third booking is saved: the two drafts stay

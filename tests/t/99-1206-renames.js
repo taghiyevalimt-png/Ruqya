@@ -13,10 +13,10 @@ function mk() {
   const db = seed(), now = new Date().toISOString(), t1 = bakuToday(1);
   db.staff.push({ id: A2, name: "Tahirə", role: "agent", want: null, created_at: now, hide_stats: false });
   const ap = (id, name, phone, by, at) => ({ id, reader_id: R1, date: t1, time: "14:00", duration: 90, name, phone, price: 0, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: by, created_at: at, updated_at: now });
-  db.appts.push(ap(A1, "Günel", "055 797 34 55", AGENT, iso(3, 11)), ap(B1, "Mədinə", "", A2, iso(0, 9)), ap(C1, "Elşən", "", AGENT, iso(2, 10)));
+  db.appts.push(ap(A1, "Günel", "055 999 01 01", AGENT, iso(3, 11)), ap(B1, "Mədinə", "", A2, iso(0, 9)), ap(C1, "Elşən", "", AGENT, iso(2, 10)));
   const up = (id, at, uid, row, o, n) => ({ id, at, uid, tbl: "appts", op: "UPDATE", row_id: row, old: o, new: n, moved: o.date !== n.date, renamed: o.name !== n.name || (o.phone || "") !== (n.phone || "") });
   db.audit_log = [
-    up(2010, iso(0, 12), A2, A1, { name: "Güləndam", phone: "050 111 22 33", date: t1, time: "14:00", reader_id: R1 }, { name: "Günel", phone: "055 797 34 55", date: t1, time: "14:00", reader_id: R1 }),
+    up(2010, iso(0, 12), A2, A1, { name: "Güləndam", phone: "050 111 22 33", date: t1, time: "14:00", reader_id: R1 }, { name: "Günel", phone: "055 999 01 01", date: t1, time: "14:00", reader_id: R1 }),
     up(2009, iso(0, 11), A2, B1, { name: "M", date: t1, time: "14:00", reader_id: R1 }, { name: "Mədinə", date: t1, time: "14:00", reader_id: R1 }),
     up(2008, iso(0, 10), AGENT, C1, { name: "Elşən", date: bakuToday(0), time: "14:00", reader_id: R1 }, { name: "Elşən", date: t1, time: "14:00", reader_id: R1 }),
     up(2007, iso(0, 9), AGENT, C1, { name: "Elşən", date: t1, note: "" }, { name: "Elşən", date: t1, note: "zəng" }),
@@ -45,7 +45,7 @@ module.exports = async () => {
       check(L0.length === 3, "renames and the move, not the note: " + L0.length);
       const g = L0[0];
       check(/^Günel · Adı və telefonu dəyişdirilib/.test(g), "the card says what was changed: " + g);
-      check(/Ad: Güləndam → Günel/.test(g) && /Telefon: 050 111 22 33 → 055 797 34 55/.test(g), "name and phone before → after: " + g);
+      check(/Ad: Güləndam → Günel/.test(g) && /Telefon: 050 111 22 33 → 055 999 01 01/.test(g), "name and phone before → after: " + g);
       check(new RegExp("Seans günü: \\S+( \\S+)?, " + az(bakuToday(1))).test(g) && /Saat: 14:00/.test(g) && /Mütəxəssis: Əli/.test(g), "the session it is: " + g);
       check(new RegExp("Qəbul yazılıb: " + az(bakuToday(-3)) + " \\d{4}, 11:00 — Nurlana").test(g), "when and by whom first written: " + g);
       check(new RegExp("Adı dəyişib: " + az(bakuToday(0)) + " \\d{4}, 12:00 — Tahirə").test(g), "when and by whom renamed: " + g);
@@ -69,7 +69,7 @@ module.exports = async () => {
       await p.evaluate(() => { window.__cp = null; const o = document.execCommand.bind(document); document.execCommand = function (c) { if (c === "copy") { window.__cp = document.activeElement && document.activeElement.value; return true; } return o(c); }; });
       await p.click('#sheet [data-act="audit-copy"] >> nth=0'); await p.waitForTimeout(200);
       const cp = await p.evaluate(() => window.__cp) || "";
-      check(/^Günel — Adı və telefonu dəyişdirilib\nAd: Güləndam → Günel\nTelefon: 050 111 22 33 → 055 797 34 55\n/.test(cp) && /\nQəbul yazılıb: .*— Nurlana\n/.test(cp) && /\nAdı dəyişib: .*— Tahirə\n/.test(cp) && /Diqqət: qəbulu Nurlana yazıb, dəyişikliyi Tahirə edib/.test(cp), "copied proof: " + JSON.stringify(cp));
+      check(/^Günel — Adı və telefonu dəyişdirilib\nAd: Güləndam → Günel\nTelefon: 050 111 22 33 → 055 999 01 01\n/.test(cp) && /\nQəbul yazılıb: .*— Nurlana\n/.test(cp) && /\nAdı dəyişib: .*— Tahirə\n/.test(cp) && /Diqqət: qəbulu Nurlana yazıb, dəyişikliyi Tahirə edib/.test(cp), "copied proof: " + JSON.stringify(cp));
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }

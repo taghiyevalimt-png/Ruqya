@@ -45,7 +45,7 @@ module.exports = async () => {
     s.ctl.log.length = 0;
     await p.evaluate(() => { window.__hid = false; document.dispatchEvent(new Event("visibilitychange")); });
     await p.waitForTimeout(1500);
-    const heads = s.ctl.log.filter((l) => /^HEAD \/rest\/v1\/(readers|staff|breaks)/.test(l)).map((l) => l.split(/[ ?]/)[1].split("/").pop());
+    const heads = s.ctl.log.filter((l) => /^(HEAD|GET) \/rest\/v1\/(readers|staff|breaks)/.test(l))   /* 18.12 (c5): read whole now (smallDiff) or counted */.map((l) => l.split(/[ ?]/)[1].split("/").pop());
     check(["readers", "staff", "breaks"].every((x) => heads.includes(x)), "2) back in the app: specialists, staff and breaks are all counted: " + heads.join(",") + " | " + s.ctl.log.join(" | ").slice(0, 400));
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }

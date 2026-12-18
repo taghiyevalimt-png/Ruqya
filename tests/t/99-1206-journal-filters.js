@@ -13,7 +13,7 @@ function mk() {
   const A1 = uuid();
   // newest first, as the server answers «order=id.desc»
   db.audit_log = [
-    { id: 2010, at: iso(0, 16), uid: AGENT, tbl: "appts", op: "UPDATE", row_id: A1, old: { name: "Güləndam", date: t, time: "14:00", reader_id: R1, phone: null, place: "ofis" }, new: { name: "Günel", date: t, time: "14:00", reader_id: R1, phone: "0557973455", place: "onlayn" } },
+    { id: 2010, at: iso(0, 16), uid: AGENT, tbl: "appts", op: "UPDATE", row_id: A1, old: { name: "Güləndam", date: t, time: "14:00", reader_id: R1, phone: null, place: "ofis" }, new: { name: "Günel", date: t, time: "14:00", reader_id: R1, phone: "0559990101", place: "onlayn" } },
     { id: 2009, at: iso(0, 15), uid: A2, tbl: "appts", op: "UPDATE", row_id: uuid(), old: { name: "Vüsal", date: t, confirmed: false }, new: { name: "Vüsal", date: t, confirmed: true } },
     { id: 2008, at: iso(0, 14), uid: A2, tbl: "appts", op: "INSERT", row_id: uuid(), old: null, new: { name: "Firudin", date: t, time: "21:00", reader_id: R1, phone: "050 222 33 44", duration: 60, service: "Ruqya", place: "ofis", price: 0, status: "wait", note: "", follow: 0, confirmed: false, settled: false, share: 0 } },
     { id: 2007, at: iso(0, 11), uid: OWNER, tbl: "products", op: "UPDATE", row_id: uuid(), old: { sort: 13 }, new: { sort: 14 } },
@@ -40,7 +40,7 @@ module.exports = async () => {
       check(L0.length === 7, "all 7 lines: " + L0.length);
       const g = L0.find((x) => /Güləndam/.test(x)) || "";
       check(/Qəbulu dəyişdi/.test(g) && /Günel · .*14:00 · Əli/.test(g), "the booking line says patient, day, time, specialist: " + g);
-      check(/Ad: Güləndam → Günel/.test(g) && /Telefon: — → 0557973455/.test(g) && /Yer: Ofis → Onlayn/.test(g), "every changed field old → new: " + g);
+      check(/Ad: Güləndam → Günel/.test(g) && /Telefon: — → 0559990101/.test(g) && /Yer: Ofis → Onlayn/.test(g), "every changed field old → new: " + g);
       const v = L0.find((x) => /Vüsal/.test(x)) || "";
       check(/«Pasiyent təsdiqlədi» qeyd etdi/.test(v) && /Pasiyent təsdiqlədi: yox → bəli/.test(v), "the «confirmed» tick is said plainly (was a bare «dəyişdi»): " + v);
       const f = L0.find((x) => /Firudin/.test(x)) || "";
@@ -84,7 +84,7 @@ module.exports = async () => {
       L0 = await lines(p); check(L0.length === 1 && /Səbinə/.test(L0[0]), "a chosen day: " + JSON.stringify(L0));
       await p.selectOption("#au-per", ""); await settle(p);
       // search in the loaded lines (phone digits, a name)
-      await p.fill("#au-q", "0557"); await settle(p);
+      await p.fill("#au-q", "05599"); await settle(p);
       L0 = await lines(p); check(L0.length === 1 && /Günel/.test(L0[0]), "search by phone digits: " + L0.length);
       check(await p.evaluate(() => document.activeElement && document.activeElement.id) === "au-q", "the search keeps the focus while typing");
       await p.fill("#au-q", "firudin"); await settle(p);
@@ -119,7 +119,7 @@ module.exports = async () => {
     try {
       const p = s.page; await openJournal(p);
       const L0 = await lines(p), g = L0.find((x) => /Güləndam/.test(x)) || "";
-      check(/Изменил\(а\) приём/.test(g) && /Имя: Güləndam → Günel/.test(g) && /Телефон: — → 0557973455/.test(g), "Russian line: " + g);
+      check(/Изменил\(а\) приём/.test(g) && /Имя: Güləndam → Günel/.test(g) && /Телефон: — → 0559990101/.test(g), "Russian line: " + g);
       const body = await p.evaluate(() => document.getElementById("sheet").innerText);
       check(/Кто/i.test(body) && /Что/i.test(body) && /Удалённые/.test(body) && !/Yazılan|Silinən|Bütün vaxt/.test(body), "Russian filters: " + body.slice(0, 400));
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));

@@ -23,7 +23,7 @@ module.exports = async () => {
       };
       const err = () => p.evaluate(() => { const e = document.getElementById("f-err"); return e && !e.hidden ? e.textContent : ""; });
       // another patient over Tamella
-      await edit("Tamella", "Nadir", "055 712 72 42");
+      await edit("Tamella", "Nadir", "055 999 01 03");
       await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(600);
       const e1 = await err();
       check(/Tamella/.test(e1) && /Nadir/.test(e1) && s.db.appts.some((a) => a.name === "Tamella"), lang + ": the first tap warns and saves nothing: " + e1);

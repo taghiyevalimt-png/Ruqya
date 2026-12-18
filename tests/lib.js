@@ -218,7 +218,9 @@ async function attach(context, db, ctl) {
           if (r.reader_id && !o.rids.includes(r.reader_id)) o.rids.push(r.reader_id); if (r.created_by && !o.bys.includes(r.created_by)) o.bys.push(r.created_by);
           const f = +r.follow || 0; if (["cancel", "noshow"].includes(r.status) && f > 0 && !o.fols.includes(f)) o.fols.push(f); });
         return send(route, 200, rpcPage(Object.values(g).map((x) => ({ k: x.k, rids: x.rids.length ? x.rids : null, bys: x.bys.length ? x.bys : null, fols: x.fols.length ? x.fols : null })))); }
-      if (fn === "ruqya_hist_visits") return send(route, 200, old().filter((r) => pkey(r) === a.key).map(({ id, reader_id, date, name, phone, status, created_by }) => ({ id, reader_id, date, name, phone, status, created_by })));
+      if (fn === "ruqya_hist_visits") return send(route, 200, old().filter((r) => pkey(r) === a.key).map(({ id, reader_id, date, name, phone, status, created_by, follow }) => {
+        // as sql/2026-12-18-hist-visits-sold.sql: a «Satış edildi» (cancel + follow 3) comes as status wait + sold true
+        const sold = status === "cancel" && (+follow || 0) >= 3; return { id, reader_id, date, name, phone, status: sold ? "wait" : status, created_by, sold }; }));
       if (fn === "ruqya_anonymize") {
         if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin anonimlesdirir" });
         const hit = db.appts.filter((r) => pkey(r) === a.key);
@@ -257,13 +259,19 @@ async function attach(context, db, ctl) {
       // checks first: a refused write changes nothing (the upsert below takes the old row out)
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, b.map((r) => ({ ...def, ...r }))); if (refused) return refused; }
       const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(req.headers()["prefer"] || "");
-      if (oc) { const ks = oc.split(","), same = (x, r) => ks.every((k) => String(x[k]) === String(r[k])); if (ign) b = b.filter((r) => !db[t].some((x) => same(x, r))); else db[t] = db[t].filter((x) => !b.some((r) => same(x, r))); }
+      if (oc && !(ctl.hooks && oc === "id")) { const ks = oc.split(","), same = (x, r) => ks.every((k) => String(x[k]) === String(r[k])); if (ign) b = b.filter((r) => !db[t].some((x) => same(x, r))); else db[t] = db[t].filter((x) => !b.some((r) => same(x, r))); }
       const noId = t === "product_shares" || t === "service_shares";   // composite primary key, no id column (as live)
       // 29.11: as the live check app_settings_id_check (sql/2026-11-reg-hide.sql): only these rows exist
       if (t === "app_settings" && ctl.onlyPresets && b.some((r) => r.id !== "presets")) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
       // 28.11: one registration per number (the last 9 digits), as the unique index; messages are sent as oneself, unread
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); } if (b.some((r) => db[t].some((x) => k9(x) === k9(r)))) return send(route, 409, { code: "23505", message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); b = b.map((r) => ({ ...r, created_by: uid })); }
-      for (const r of b) db[t].push(noId ? { ...r } : { id: uuid(), created_at: now, updated_at: now, created_by: uid, ...def, ...r });
+      // 18.12 (c5): several phones on one db (opt.hooks shared by their pages): hooks.before may refuse a write as a
+      // database trigger would (e.g. the overlap check), hooks.after hears every change (to send it to all live lines)
+      const H = ctl.hooks;
+      if (H && H.before) { const olds = b.map((r) => db[t].find((x) => r.id && x.id === r.id) || null); const e = H.before(t, "POST", b.map((r, i) => ({ ...(olds[i] || { id: uuid(), created_at: now, created_by: uid, ...def }), ...r })), olds, db, uid); if (e) return send(route, e.status, e.body); }
+      const evs = [];
+      for (const r of b) { const ex = r.id && db[t].find((x) => x.id === r.id); if (ex && oc === "id") { Object.assign(ex, r, { updated_at: now }); evs.push(["UPDATE", ex]); continue; } const row = noId ? { ...r } : { id: uuid(), created_at: now, updated_at: now, created_by: uid, ...def, ...r }; db[t].push(row); evs.push(["INSERT", row]); }
+      if (H && H.after) evs.forEach(([ty, row]) => H.after(ty, t, { ...row }, ty === "UPDATE" ? { id: row.id } : null));
       return send(route, 201);
     }
     function rep() { return /return=representation/.test(req.headers()["prefer"] || ""); }
@@ -273,13 +281,14 @@ async function attach(context, db, ctl) {
       const b = JSON.parse(req.postData() || "{}");
       const hit = db[t].filter((r) => fl.every((f) => test(r, f)));
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, hit.map((r) => ({ ...r, ...b }))); if (refused) return refused; }
+      if (ctl.hooks && ctl.hooks.before) { const e = ctl.hooks.before(t, "PATCH", hit.map((r) => ({ ...r, ...b })), hit, db, uid); if (e) return send(route, e.status, e.body); }
       // 11.12 (sql/2026-12-hold.sql): booked_at is the server's — stamped when a reserve becomes a booking
-      hit.forEach((r) => { const bb = { ...b }; delete bb.booked_at; if (t === "appts" && r.status === "hold" && bb.status && bb.status !== "hold") bb.booked_at = new Date().toISOString(); Object.assign(r, bb, { updated_at: new Date().toISOString() }); });
+      hit.forEach((r) => { const bb = { ...b }; delete bb.booked_at; if (t === "appts" && r.status === "hold" && bb.status && bb.status !== "hold") bb.booked_at = new Date().toISOString(); Object.assign(r, bb, { updated_at: new Date().toISOString() }); if (ctl.hooks && ctl.hooks.after) ctl.hooks.after("UPDATE", t, { ...r }, { id: r.id }); });
       return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204);
     }
     // like PostgREST: .select() after update/delete (Prefer: return=representation) answers with the rows it touched —
     // none when the row is gone or row-level security hides it
-    if (m === "DELETE") { const hit = db[t].filter((r) => fl.every((f) => test(r, f))); db[t] = db[t].filter((r) => hit.indexOf(r) < 0); return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204); }
+    if (m === "DELETE") { const hit = db[t].filter((r) => fl.every((f) => test(r, f))); db[t] = db[t].filter((r) => hit.indexOf(r) < 0); if (ctl.hooks && ctl.hooks.after) hit.forEach((r) => ctl.hooks.after("DELETE", t, null, { id: r.id })); return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204); }
     return send(route, 405);
   });
 }
@@ -301,7 +310,7 @@ async function open(who = OWNER, opt = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ ...(opt.userAgent ? { userAgent: opt.userAgent } : {}), viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
-  const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null };
+  const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null, hooks: opt.hooks || null };
   await attach(context, db, ctl);
   const errors = [];
   if (who) {

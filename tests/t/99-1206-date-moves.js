@@ -13,7 +13,7 @@ const az = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " "
 function mk() {
   const db = seed(), now = new Date().toISOString(), d1 = bakuToday(4), d2 = bakuToday(6);
   db.staff.push({ id: A2, name: "Tahirə", role: "agent", want: null, created_at: now, hide_stats: false });
-  db.appts.push({ id: A1, reader_id: R1, date: d2, time: "14:00", duration: 90, name: "Günel", phone: "055 797 34 55", price: 0, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: iso(4, 13), updated_at: now });
+  db.appts.push({ id: A1, reader_id: R1, date: d2, time: "14:00", duration: 90, name: "Günel", phone: "055 999 01 01", price: 0, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: iso(4, 13), updated_at: now });
   const up = (id, at, uid, row, o, n) => ({ id, at, uid, tbl: "appts", op: "UPDATE", row_id: row, old: o, new: n, moved: o.date !== n.date, renamed: o.name !== n.name || (o.phone || "") !== (n.phone || "") });
   db.audit_log = [
     up(2010, iso(0, 16), A2, A1, { name: "Günel", date: d1, time: "14:00", reader_id: R1 }, { name: "Günel", date: d2, time: "14:00", reader_id: R1 }),

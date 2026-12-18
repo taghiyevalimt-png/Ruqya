@@ -8,7 +8,7 @@ module.exports = async () => {
   const pg = await start(54384); let c;
   try {
     c = await build(pg, "noprice");
-    const ins = (price, extra) => "insert into public.appts (id, reader_id, date, time, duration, name, phone, price, share, status, note, service, place) values (gen_random_uuid(), '" + R.ali + "', current_date + 30, '10:00', 90, 'Natiq', '055 409 16 97', " + price + ", 0, 'wait', '', " + (extra || "'Ruqya', 'ofis'") + ")";
+    const ins = (price, extra) => "insert into public.appts (id, reader_id, date, time, duration, name, phone, price, share, status, note, service, place) values (gen_random_uuid(), '" + R.ali + "', current_date + 30, '10:00', 90, 'Natiq', '055 999 01 04', " + price + ", 0, 'wait', '', " + (extra || "'Ruqya', 'ofis'") + ")";
     let r = await as(c, "agentA", ins(0)); check(r.ok, "an agent's new booking without a price is saved: " + (r.ok ? "" : r.error));
     r = await as(c, "spec", ins(0)); check(r.ok, "a specialist's too: " + (r.ok ? "" : r.error));
     r = await as(c, "agentA", ins(-5)); check(!r.ok, "a negative price is still refused");

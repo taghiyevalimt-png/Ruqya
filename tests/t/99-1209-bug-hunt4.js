@@ -1,5 +1,5 @@
 // 09.12 22:41 (owner: «ещё раз ищи ошибки… стабильность, плавность, скорость»), check after the return to 06.12:
-// - «Bir sətirlə yaz»: «Ramil +994 50 210 29 26 10.12 9:30» took the «10» of the date into the number (and the date
+// - «Bir sətirlə yaz»: «Ramil +994 50 999 01 08 10.12 9:30» took the «10» of the date into the number (and the date
 //   was lost); the date is read before the number now;
 // - what the line had put into a field and is no longer in it went on standing there (a wrong number typed, then
 //   corrected, or another specialist named and taken out); now it goes back — a field changed by hand is left alone;
@@ -16,9 +16,9 @@ module.exports = async () => {
     await p.click("#fab"); await p.locator("#f-line").waitFor();
     const v = () => p.evaluate(() => ["f-name", "f-phone", "f-date", "f-time", "f-reader"].map((id) => document.getElementById(id).value));
     const y = t.slice(0, 4), dd = t.slice(8, 10), mm = t.slice(5, 7);
-    await p.fill("#f-line", "Ramil +994 50 210 29 26 " + +dd + "." + mm + " 9:30"); await p.waitForTimeout(200);
+    await p.fill("#f-line", "Ramil +994 50 999 01 08 " + +dd + "." + mm + " 9:30"); await p.waitForTimeout(200);
     let r = await v();
-    check(r[1] === "+994 50 210 29 26" && r[2] === t && r[3] === "09:30", "the date before the number: " + JSON.stringify(r));
+    check(r[1] === "+994 50 999 01 08" && r[2] === t && r[3] === "09:30", "the date before the number: " + JSON.stringify(r));
     await p.fill("#f-line", "Aysel 050 111 22 33 sabah 14:00 Əli"); await p.waitForTimeout(200);
     r = await v(); check(r[2] === tom && r[4] === L.R1, "named: tomorrow, Əli: " + JSON.stringify(r));
     await p.fill("#f-line", "Aysel 14:00"); await p.waitForTimeout(200);

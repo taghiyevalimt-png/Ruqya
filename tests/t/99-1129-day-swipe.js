@@ -44,8 +44,9 @@ module.exports = async () => {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1000);
       const idle = async (n) => { for (let i = 0; i < (n || 6); i++) { await p.clock.runFor(1000); await p.waitForTimeout(150); } };
       await idle(8);   // the neighbour days are drawn ahead
-      // the tap and what the screen shows in the same moment (no waiting)
-      const tapShift = (n) => p.evaluate((n) => { document.querySelector('[data-act="shift"][data-n="' + n + '"]').click(); const c = document.getElementById("cal"); return { d: c && c.dataset.d, txt: c ? c.textContent : "" }; }, n);
+      // the tap and what the screen shows right after it (18.12 (c10): the tap first shows the pressed button — one frame —
+      // and the day comes in the frame after it; never an old picture)
+      const tapShift = (n) => p.evaluate((n) => new Promise((res) => { document.querySelector('[data-act="shift"][data-n="' + n + '"]').click(); requestAnimationFrame(() => setTimeout(() => { const c = document.getElementById("cal"); res({ d: c && c.dataset.d, txt: c ? c.textContent : "" }); }, 0)); }), n);
       let r = await tapShift(1);
       check(r.d === add(1) && /Sabah Köhnə Ad/.test(r.txt), "the next day is there at once: " + r.d);
       r = await tapShift(-1); check(r.d === t, "back to today at once");

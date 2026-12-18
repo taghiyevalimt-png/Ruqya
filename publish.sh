@@ -27,7 +27,8 @@ open('tests/out/publish_check.js','w',encoding='utf-8').write(s[i+8:j])"
 node --check tests/out/publish_check.js
 # 18.12 (5): every file the page loads from this site (scripts, styles, fonts, pictures) is in git — a renamed library
 # (vendor/supabase-*.js) that the page still names would publish an app that cannot start
-for f in $(grep -oE '(src|href|srcset)="[A-Za-z0-9_./-]+\.(js|css|png|webp|svg|woff2|webmanifest)"' index.html | sed 's/^[a-z]*="//;s/"$//' | sort -u); do
+# 18.12 (c2): also a file named with a query («favicon.png?v=2»): the query is not part of the file's name
+for f in $(grep -oE '(src|href|srcset)="[A-Za-z0-9_./-]+\.(js|css|png|webp|svg|woff2|webmanifest)(\?[^"#]*)?"' index.html | sed 's/^[a-z]*="//;s/"$//;s/?.*$//' | sort -u); do
   git ls-files --error-unmatch "$f" >/dev/null 2>&1 || { echo "publish.sh: index.html loads $f, which is not in git; nothing was pushed"; exit 1; }
 done
 git add -u
