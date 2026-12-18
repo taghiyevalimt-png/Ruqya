@@ -27,6 +27,7 @@ module.exports = async () => {
     // cancelled list in Pasiyentlər
     await p.click('#tabs [data-tab="patients"]');
     await p.click('[data-act="p-sec"][data-id="cancel"]');
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))));   // 18.12 (c10): a section tap redraws in the frame after the tap
     check(/Test Pasiyent/.test(await p.textContent("#plist")), "cancelled patient listed under Ləğv olunanlar");
     check(!/Yeni/.test(await p.textContent("#plist")), "active booking not in the cancelled list");
     // statistics: «Ləğv» column, not counted as written

@@ -160,6 +160,8 @@ async function attach(context, db, ctl) {
     ctl.log.push(m + " " + p + url.search);
     if (ctl.offline) return route.abort("internetdisconnected");
     // 07.12: a test may make one server function fail a few times (opt.failRpc = { name: times }): 503, as a busy server
+    // 18.12 (d): or one answer of one function (opt/ctl.failRpc = { name: { status, body } | "net" }), used once
+    if (ctl.failRpc && p.indexOf("/rest/v1/rpc/") === 0 && ctl.failRpc[p.slice(13)] && typeof ctl.failRpc[p.slice(13)] !== "number") { const f = ctl.failRpc[p.slice(13)]; delete ctl.failRpc[p.slice(13)]; return f === "net" ? route.abort("connectionreset") : send(route, f.status, f.body); }
     if (ctl.failRpc && p.indexOf("/rest/v1/rpc/") === 0 && ctl.failRpc[p.slice(13)] > 0) { ctl.failRpc[p.slice(13)]--; return send(route, 503, { code: "XX000", message: "busy" }); }
     // a bad mobile network (out/monkey.js CHAOS=1): random delays; some writes fail (server error or the line drops)
     if (ctl.chaos && !/\/auth\/v1\//.test(p)) { const c = ctl.chaos, rnd = c.rnd || Math.random; await new Promise((r) => setTimeout(r, Math.floor(rnd() * (c.delay || 0))));
