@@ -35,7 +35,8 @@ module.exports = async () => {
     check(by("Yeni pasiyent").n === "2" && by("Qayıdan").n === (prevOk ? "1" : "0") || !prevOk, "new 2, returning 1 (Köhnə came the week before): " + JSON.stringify(tl));
     // this week: compared with the same days of last week
     await p.click('[data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(1200);
-    check(/eyni sayda gün/.test(await p.textContent(".cmpnote")), "a running week is compared with the same number of days: " + await p.textContent(".cmpnote"));
+    // 19.12 (c5): on a Friday this week has all its 7 days — compared with the whole last week (not «eyni sayda gün»)
+    check(/eyni sayda gün/.test(await p.textContent(".cmpnote")) === (wd !== 5), "a running week is compared with the same number of days (the whole week on a Friday): " + await p.textContent(".cmpnote"));
     // PDF
     await goSec(p, "week"); await p.waitForTimeout(600);
     await p.click('[data-act="pdf"]'); await p.locator('#sheet a.primary[download$=".pdf"]').waitFor({ timeout: 20000 });

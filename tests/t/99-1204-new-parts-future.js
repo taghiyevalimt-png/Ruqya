@@ -16,11 +16,12 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.waitForTimeout(1500);
       const t = await p.textContent("#plist");
       // bookings up to 800 days back are counted (the oldest ones of the 60 go 708 days back)
-      check(/Cəmi 61 ləğv olunan qəbul/.test(t), clock + ": all cancelled: " + (t.match(/Cəmi \d+[^.]*/) || [""])[0]);
-      check(await p.locator("#plist .card.sold").count() >= 1 && await p.locator("#plist .cstat tbody tr").count() >= 2, clock + ": gold and the small table");
+      // 19.12 (owner 18:26): the 15 old «Satış edildi» (follow 3) and today's are not cancellations any more → 45
+      check(/Cəmi 45 ləğv olunan qəbul/.test(t) && !/Satış Bu Gün/.test(t), clock + ": all cancelled: " + (t.match(/Cəmi \d+[^.]*/) || [""])[0]);
+      check(await p.locator("#plist .card.sold").count() === 0 && await p.locator("#plist .cstat tbody tr").count() >= 2, clock + ": no gold (sold) cards, the small table");
       await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.click('#sheet [data-act="pf-tog"][data-g="l"][data-id="3"]'); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(500);
       const n3 = await p.locator("#plist .card").count();
-      check(n3 === 16, clock + ": level ✅✅✅ — 15 old + today's: " + n3);
+      check(n3 === 0 && /Filtrə uyğun heç nə yoxdur/.test(await p.textContent("#plist")), clock + ": level ✅✅✅ — every ✅✅✅ here is «Satış edildi», none left in the list: " + n3);
       await p.click('#main [data-act="pf-clear"]'); await p.waitForTimeout(300);
       for (const sec of ["all", "lost", "conf"]) { await p.click('[data-act="p-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(400); }
       await p.click('[data-act="p-sec"][data-id="all"]'); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips");

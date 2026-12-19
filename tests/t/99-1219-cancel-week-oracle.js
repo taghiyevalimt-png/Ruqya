@@ -59,13 +59,18 @@ function makeDb() {
 // ---------- the oracle ----------
 function expect(db, wk, f) {
   const staff = {}, role = {}; db.staff.forEach((s) => { staff[s.id] = s.name; role[s.id] = s.role; });
-  const rows = db.appts.filter((a) => (a.status === "cancel" || a.status === "noshow")
+  // 19.12 (owner 18:26): «Satış edildi» (status cancel + ✅✅✅) is not a cancellation — not in the list; specialist-own /
+  // hidden authors would go to the separate block (none here: authors are agents, an admin, an unknown author)
+  const rows = db.appts.filter((a) => (a.status === "cancel" && a.follow < 3 || a.status === "noshow")
     && (!wk || (a.date >= wk.s && a.date <= wk.e))
     && (!f.r.length || f.r.includes(a.reader_id)) && (!f.a.length || f.a.includes(a.created_by)) && (!f.l.length || f.l.includes(a.follow)));
   const list = rows.slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map((a) => a.name);
   const g = {}; rows.forEach((a) => { const o = g[a.created_by] = g[a.created_by] || [0, 0, 0, 0]; o[a.follow]++; });
-  const tab = Object.keys(g).map((k) => ({ k, adm: k === OWNER || role[k] === "admin", cells: [staff[k] || null, g[k][1], g[k][2], g[k][3], g[k][0]], tot: g[k][0] + g[k][1] + g[k][2] + g[k][3] }));
-  return { n: rows.length, list, tab, total: [rows.filter((a) => a.follow === 1).length, rows.filter((a) => a.follow === 2).length, rows.filter((a) => a.follow === 3).length, rows.filter((a) => a.follow === 0).length] };
+  // the ✅✅✅ column only when a shown «Gəlmədi» has ✅✅✅
+  const c3 = rows.some((a) => a.follow === 3), cut = (v) => c3 ? v : v.slice(0, 3).concat(v.slice(4));
+  const tab = Object.keys(g).map((k) => ({ k, adm: k === OWNER || role[k] === "admin", cells: cut([staff[k] || null, g[k][1], g[k][2], g[k][3], g[k][0]]), tot: g[k][0] + g[k][1] + g[k][2] + g[k][3] }));
+  const cnt = (n) => rows.filter((a) => a.follow === n).length;
+  return { n: rows.length, list, tab, c3, total: cut([null, cnt(1), cnt(2), cnt(3), cnt(0)]).slice(1) };
 }
 
 // ---------- the screen ----------
@@ -238,7 +243,7 @@ async function checkCopy(p, db, wk, f, lang, tag, opt) {
   const ex = expect(db, wk, f), ck = "\u2705";
   for (const x of ex.tab) {
     const c = x.cells, nm = c[0] === null ? TXT[lang].none : c[0];
-    const ln = nm + " - " + ck + " " + c[1] + ", " + ck + ck + " " + c[2] + ", " + ck + ck + ck + " " + c[3] + ", " + TXT[lang].etm + " " + c[4];
+    const ln = nm + " - " + ck + " " + c[1] + ", " + ck + ck + " " + c[2] + ", " + (ex.c3 ? ck + ck + ck + " " + c[3] + ", " + TXT[lang].etm + " " + c[4] : TXT[lang].etm + " " + c[3]);
     check(txt.split("\n").some((l) => l.trim() === ln), tag + ": Kopyala has «" + ln + "»; text: " + txt.slice(0, 400));
   }
   if (wk) {

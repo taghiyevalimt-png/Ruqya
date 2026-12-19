@@ -26,19 +26,20 @@ module.exports = async () => {
     // «Ləğv olunanlar»: all of them
     await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.waitForTimeout(1500);
     let t = await p.textContent("#plist");
-    check(/Köhnə Ləğv/.test(t) && /Yeni Ləğv/.test(t) && /Satış Bu Gün/.test(t), "older cancelled ones are there: " + t.slice(0, 300));
+    // 19.12 (owner 18:26): «Satış edildi» (✅✅✅) is no longer a cancellation — it is not in this list
+    check(/Köhnə Ləğv/.test(t) && /Yeni Ləğv/.test(t) && !/Satış Bu Gün/.test(t), "older cancelled ones are there, the sold one is not: " + t.slice(0, 300));
     check(!/Köhnə Gəlib/.test(t), "not the old visits that took place");
-    check(!/Son iki ayın/.test(t) && /Cəmi 308 ləğv olunan qəbul/.test(t), "the count of all: " + (t.match(/Cəmi \d+[^.]*/) || [""])[0]);
+    check(!/Son iki ayın/.test(t) && /Cəmi 307 ləğv olunan qəbul/.test(t), "the count of all: " + (t.match(/Cəmi \d+[^.]*/) || [""])[0]);
     check(s.ctl.log.some((x) => /^GET \/rest\/v1\/appts\?/.test(x) && /status=in\.%28cancel%2Cnoshow%29|status=in\.\(cancel,noshow\)/.test(x) && /date=lt\./.test(x)), "only cancelled older rows are read: " + s.ctl.log.filter((x) => /status=in/.test(x)).join(" | "));
     // 09.12 (smoothness on old Android): the first 60 at once, then by 120 — by «Daha çox göstər» or by scrolling to the end
     check((await p.locator("#plist .card").count()) === 60 && (await p.locator('[data-act="cx-more"]').count()) === 1, "60 at first");
     await p.click('[data-act="cx-more"]'); await p.waitForTimeout(500);
     check((await p.locator("#plist .card").count()) === 180, "the button: 120 more");
     for (let i = 0; i < 6; i++) { await p.evaluate(() => { const m = document.getElementById("main"); m.scrollTop = m.scrollHeight; }); await p.waitForTimeout(400); }
-    check((await p.locator("#plist .card").count()) === 308 && !(await p.locator('[data-act="cx-more"]').count()), "scrolled to the end: the rest, by itself");
-    // the stats count all of them (8 = 3 new-ish + Köhnə Ləğv … all by Nurlana: ✅ 1, ✅✅✅ 1, none 306)
+    check((await p.locator("#plist .card").count()) === 307 && !(await p.locator('[data-act="cx-more"]').count()), "scrolled to the end: the rest, by itself");
+    // the stats count all of them (all by Nurlana: ✅ 1, none 306; 19.12: no ✅✅✅ column — the sold one is not here)
     const row = await p.$$eval("#plist .cstat tbody tr", (tr) => tr.map((r) => [...r.children].map((c) => c.textContent.trim()).join(",")));
-    check(row.length === 1 && row[0] === "Nurlana,1,0,1,306", "table over all: " + JSON.stringify(row));
+    check(row.length === 1 && row[0] === "Nurlana,1,0,306", "table over all: " + JSON.stringify(row));
     // an older one opens and takes a mark
     await p.click("#plist >> text=Köhnə Ləğv"); await p.waitForSelector("#sheet .folbtns");
     await p.click('#sheet [data-act="follow"][data-n="2"]'); await p.waitForTimeout(700);

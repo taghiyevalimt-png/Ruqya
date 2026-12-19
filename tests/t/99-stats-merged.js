@@ -24,7 +24,7 @@ module.exports = async () => {
     const trow = await p.evaluate(() => [...document.querySelectorAll('[data-st="big-day"] tbody tr')].map((r) => r.textContent.replace(/\s+/g, " ").trim()));
     check(trow.some((r) => /^Nurlana/.test(r)), "today's rows: " + JSON.stringify(trow));
     await p.click('[data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(200);
-    check(await p.locator("details.rulesbox").count() === 1, "rules and terms folded inside");
+    check(await p.locator("div.rulesbox").count() === 1, "rules and terms inside (19.12, owner: always open, not folded)");
     for (const id of ["week", "cmonth", "month"]) { await goSec(p, id); await p.waitForTimeout(200); check(await p.locator('[data-st^="big-"]').count() === 1, id + ": the merged table"); }
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

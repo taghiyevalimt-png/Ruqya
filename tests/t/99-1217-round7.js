@@ -48,8 +48,11 @@ module.exports = async () => {
     await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
     check(/wa\.me\/994501234567(\?|$| )/.test(links) && /tel:0501234567( |$)/.test(links) && !/05576543/.test(links), "5) the first of two numbers: " + (links.match(/(wa\.me\/\d+|tel:[\d+]+)/g) || []).join(" "));
     // 3) sold: no Təsdiq
+    // 19.12 (owner 18:26): «Satış edildi» is no longer in «Ləğv olunanlar» — opened from the calendar
     await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.waitForTimeout(500);
-    await p.click('#plist .card:has-text("Satilmis") [data-act="view-appt"]'); await p.waitForTimeout(400);
+    check(!(await p.locator('#plist .card:has-text("Satilmis")').count()), "3) the sold booking is not in «Ləğv olunanlar»");
+    await p.click('#tabs [data-tab="day"]'); await L.goDay(p, tm); await p.waitForTimeout(300);
+    await p.click('#cal .ev:has-text("Satilmis")'); await p.waitForTimeout(400);
     const sh = await p.evaluate(() => document.getElementById("sheet").innerHTML);
     check(!/data-act="conf"/.test(sh) && !/text=[^"]*(%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B4|t%C9%99sdiq)/i.test(sh), "3) a «Satış edildi» booking offers no «Təsdiq»");
     // 2) cancel then undo: stays a sold (cancel) row

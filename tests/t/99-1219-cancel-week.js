@@ -25,7 +25,9 @@ module.exports = async () => {
       ap({ name: "Nur CüməBu", phone: P(), date: "2026-12-25", time: "18:00" }),                      // this week, its Friday (future)
       ap({ name: "Nur CüməKeçən", phone: P(), date: "2026-12-18", time: "23:30", follow: 2, created_at: "2026-12-19T05:00:00Z" }), // last week's Friday (written this week)
       ap({ name: "Ley ŞənbəKeçən", phone: P(), date: "2026-12-12", time: "08:00", status: "noshow", created_by: AG2 }), // last week's Saturday
-      ap({ name: "Ley CüməÖnki", phone: P(), date: "2026-12-11", time: "20:00", follow: 3, created_by: AG2 }), // the week before, Friday
+      ap({ name: "Ley CüməÖnki", phone: P(), date: "2026-12-11", time: "20:00", follow: 2, created_by: AG2 }), // the week before, Friday
+      // 19.12 (owner 18:26): «Satış edildi» (✅✅✅) is no longer a cancellation — never in the list, in no week
+      ap({ name: "Ley Satıldı", phone: P(), date: "2026-12-16", time: "16:00", follow: 3, created_by: AG2 }),
       ap({ name: "Nur ŞənbəÖnki", phone: P(), date: "2026-12-05", time: "09:00" }),                    // the week before, Saturday
       ap({ name: "Ley Noyabr", phone: P(), date: "2026-11-30", time: "11:00", created_by: AG2 }),      // 28.11–04.12
       ap({ name: "Nur Gələn", phone: P(), date: "2026-12-26", time: "11:00" }),                       // next week: only in «Hamısı»
@@ -46,14 +48,14 @@ module.exports = async () => {
       check(await pressedAll(p) === "false" && await dis(p, 1), "this week: «Hamısı» off, › disabled");
       let t = await p.textContent("#plist");
       check(await cemi(p) === 2 && /Nur ŞənbəBu/.test(t) && /Nur CüməBu/.test(t) && !/Nur CüməKeçən|Nur Gələn|Gəlib Bu/.test(t), "this week: Saturday 19 and Friday 25 only: " + t.slice(0, 300));
-      check(JSON.stringify(await rows(p)) === JSON.stringify(["Nurlana,1,0,0,1"]), "table this week: " + JSON.stringify(await rows(p)));
+      check(JSON.stringify(await rows(p)) === JSON.stringify(["Nurlana,1,0,1"]), "table this week (no ✅✅✅ column): " + JSON.stringify(await rows(p)));
       // ‹ = last week: Friday 18.12 23:30 belongs here, Saturday 12.12 too (session day decides, not created_at)
       await tap(p, '[data-act="pc-week"][data-n="-1"]');
       lb = await label(p); t = await p.textContent("#plist");
       check(/Keçən həftə/.test(lb) && /12–18 dekabr 2026/.test(lb), "last week label: " + lb);
-      check(await cemi(p) === 2 && /Nur CüməKeçən/.test(t) && /Ley ŞənbəKeçən/.test(t) && !/Ley CüməÖnki|Nur ŞənbəBu/.test(t), "last week: " + t.slice(0, 300));
+      check(await cemi(p) === 2 && /Nur CüməKeçən/.test(t) && /Ley ŞənbəKeçən/.test(t) && !/Ley CüməÖnki|Nur ŞənbəBu|Ley Satıldı/.test(t), "last week (the sold one is not here): " + t.slice(0, 300));
       let r = await rows(p);
-      check(r.indexOf("Nurlana,0,1,0,0") >= 0 && r.indexOf("Leyla,0,0,0,1") >= 0 && r.indexOf("Cəmi,0,1,0,1") >= 0, "table last week: " + JSON.stringify(r));
+      check(r.indexOf("Nurlana,0,1,0") >= 0 && r.indexOf("Leyla,0,0,1") >= 0 && r.indexOf("Cəmi,0,1,1") >= 0, "table last week: " + JSON.stringify(r));
       // copy text carries the week
       await p.click('#plist [data-st="cx"] [data-act="st-copy-t"]'); await p.waitForTimeout(300);
       const ct = await p.evaluate(() => navigator.clipboard.readText());
@@ -66,7 +68,7 @@ module.exports = async () => {
       // the agent filter together with the week
       await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.click('#sheet [data-act="pf-tog"][data-g="a"][data-id="' + AG2 + '"]'); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400);
       check(await p.evaluate(() => { const f = document.querySelector(".pfbar"), b = document.querySelector("#plist .pcweek"); return !!(f && b && /Leyla/.test(f.textContent) && (f.compareDocumentPosition(b) & 4)); }), "the bar is under the «Leyla · Təmizlə» line");
-      check(await cemi(p) === 1 && JSON.stringify(await rows(p)) === JSON.stringify(["Leyla,0,0,1,0"]) && (await label(p)) === "5–11 dekabr 2026", "Leyla in that week: " + JSON.stringify(await rows(p)));
+      check(await cemi(p) === 1 && JSON.stringify(await rows(p)) === JSON.stringify(["Leyla,0,1,0"]) && (await label(p)) === "5–11 dekabr 2026", "Leyla in that week: " + JSON.stringify(await rows(p)));
       await tap(p, '[data-act="pc-week"][data-n="1"]');
       check(await cemi(p) === 1 && /Ley ŞənbəKeçən/.test(await p.textContent("#plist")), "Leyla last week");
       await tap(p, '[data-act="pc-week"][data-n="1"]');
@@ -122,7 +124,7 @@ module.exports = async () => {
       release(); await p.waitForTimeout(1500);
       t = await p.textContent("#plist");
       check(/Nur Dekabr/.test(t) && /Nur Dekabr2/.test(t) && !/Загружаются/.test(t) && !/Nur Yanvar/.test(t), "loaded: the old week's bookings: " + t.slice(0, 300));
-      check(JSON.stringify(await rows(p)) === JSON.stringify(["Nurlana,1,0,0,1"]), "table of the old week: " + JSON.stringify(await rows(p)));
+      check(JSON.stringify(await rows(p)) === JSON.stringify(["Nurlana,1,0,1"]), "table of the old week: " + JSON.stringify(await rows(p)));
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { release(); await s.close(); }
   }

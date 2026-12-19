@@ -31,11 +31,11 @@ module.exports = async () => {
       if (!(await p.locator('[data-act="p-sec"][data-id="' + id + '"]').count())) continue;
       await sec(id); check(await p.locator('#main [data-act="pf-open"]').count() === 1, "filter button in block " + id);
     }
-    // «Satış edildi» stays in «Ləğv olunanlar», in gold
+    // 19.12 (owner 18:26): «Satış edildi» is no longer a cancellation — it is not in «Ləğv olunanlar» (03.12 kept it in gold)
     await sec("cancel");
     let t = await list();
-    check(/Satılan Pasiyent/.test(t) && /Bir Xatır/.test(t) && /İki Xatır/.test(t) && /Sıfır Ləğv/.test(t), "all four in Ləğv olunanlar: " + t);
-    check(await p.locator("#plist .card.sold").count() === 1 && /Satılan Pasiyent/.test(await p.textContent("#plist .card.sold")), "the sold one is gold");
+    check(!/Satılan Pasiyent/.test(t) && /Bir Xatır/.test(t) && /İki Xatır/.test(t) && /Sıfır Ləğv/.test(t), "three in Ləğv olunanlar, not the sold one: " + t);
+    check(await p.locator("#plist .card.sold").count() === 0, "no gold card");
     // the filter window has the three groups
     await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips");
     const sh = await p.textContent("#sheet");
@@ -46,7 +46,7 @@ module.exports = async () => {
     await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
     // level ✅✅✅
     await filt("l", "3"); t = await list();
-    check(/Satılan Pasiyent/.test(t) && !/Bir Xatır|İki Xatır|Sıfır Ləğv/.test(t), "level 3 only: " + t);
+    check(!/Satılan Pasiyent|Bir Xatır|İki Xatır|Sıfır Ləğv/.test(t) && /Filtrə uyğun heç nə yoxdur/.test(t), "level 3: nothing (the sold one left the list): " + t);
     check(/✅✅✅/.test(await p.textContent(".pfbar")), "the bar says what is chosen");
     // level ✅ and ✅✅ together
     await filt("l", "1"); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await tog("l", "2"); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400);
@@ -56,7 +56,7 @@ module.exports = async () => {
     check(/İki Xatır/.test(t) && /Sıfır Ləğv/.test(t) && !/Bir Xatır|Satılan/.test(t), "specialist İlkin: " + t);
     // agent Leyla
     await filt("a", AG2); t = await list();
-    check(/İki Xatır/.test(t) && /Satılan Pasiyent/.test(t) && !/Bir Xatır|Sıfır/.test(t), "agent Leyla: " + t);
+    check(/İki Xatır/.test(t) && !/Satılan Pasiyent|Bir Xatır|Sıfır/.test(t), "agent Leyla: " + t);
     // «Qayıtmayanlar»: the old visit is known only through ruqya_patient_links
     await sec("lost"); await p.waitForTimeout(800); t = await list();
     check(/Köhnə Pasiyent/.test(t), "lost + Leyla: the old patient (by the two-year links): " + t);

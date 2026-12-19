@@ -47,7 +47,7 @@ function prevOf(r, sec, today) {
   let p;
   if (sec === "month" || sec === "cmonth") { const b = block(+r.s.slice(0, 4), +r.s.slice(5, 7) - 2); p = { s: b.s, end: b.end }; }
   else p = { s: add(r.s, -7), end: add(r.s, -1) };
-  if (sec === "cweek" || sec === "cmonth") { const k = add(p.s, diff(r.s, today)); if (k < p.end) p.end = k; p.part = true; }
+  if (sec === "cweek" || sec === "cmonth") { const k = add(p.s, diff(r.s, today)); if (k < p.end) { p.end = k; p.part = true; } }   // 19.12 (c5): the whole period before (a Friday, a month's last days) is not «cut»
   return p;
 }
 

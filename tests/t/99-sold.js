@@ -2,6 +2,8 @@
 // calendar (not black), counted as «Uğurlu» in statistics; pressing it again makes it
 // cancelled again. The database keeps status cancel + follow 3 (access rules and the free slot unchanged).
 // Owner 03.12: it no longer leaves «Ləğv olunanlar» — it stays there, in gold (.card.sold).
+// Owner 19.12 18:26: «✅✅✅ satış edildi — ləğv olunanlar siyahısından sil, artıq ləğv sayılmır» — it LEAVES the list
+// again (and counts as «Uğurlu»); un-pressing it (from the calendar) brings it back as a cancellation.
 const { open, check, AGENT, seed, uuid, bakuToday, R1, goDay } = require("../lib");
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
@@ -26,14 +28,14 @@ module.exports = async () => {
     await p.click('[data-act="follow"][data-n="3"]'); await p.waitForTimeout(600);
     check(row().follow === 3 && row().status === "cancel", "database: follow 3, status still cancel: " + row().follow + " " + row().status);
     await p.click('[data-act="close"]').catch(() => {}); await p.waitForTimeout(300);
-    check((await inCancelled()) && (await goldIn()), "after: still in «Ləğv olunanlar», in gold");
+    check(!(await inCancelled()) && !(await goldIn()), "after: out of «Ləğv olunanlar» (19.12)");
     const b1 = await block();
     check(b1 && !/\bcancel\b/.test(b1.cls) && b1.bg !== "rgb(0, 0, 0)", "after: own colour on the calendar: " + JSON.stringify(b1));
     const st1 = await stats();
     check(st1 !== st0, "after: statistics changed (counted as successful, not cancelled)");
     // the app opened again (data read from the database): still successful
     await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
-    check((await inCancelled()) && (await goldIn()), "after reopening: still in «Ləğv olunanlar», in gold");
+    check(!(await inCancelled()), "after reopening: still out of «Ləğv olunanlar»");
     const b2 = await block();
     check(b2 && !/\bcancel\b/.test(b2.cls), "after reopening: still in its own colour: " + JSON.stringify(b2));
     // the card still has the buttons: pressing «Satış edildi» again makes it cancelled again
