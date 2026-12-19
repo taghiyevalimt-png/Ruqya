@@ -5,7 +5,9 @@
 const L = require("../lib");
 const { check } = L;
 module.exports = async () => {
-  const s = await L.open(L.OWNER, { clock: "2026-12-18T05:00:00Z", init: [() => {
+  // 19.12: the seed follows the real today — drop its bookings on the dates this test books, so they cannot clash
+  const db = L.seed(); db.appts = db.appts.filter((a) => a.date !== "2026-12-19" && a.date !== "2026-12-20");
+  const s = await L.open(L.OWNER, { db, clock: "2026-12-18T05:00:00Z", init: [() => {
     new MutationObserver(() => { document.querySelectorAll('input[type="time"],input[type="date"]').forEach((e) => { e.setAttribute("data-was", e.getAttribute("type")); e.setAttribute("type", "text"); }); })
       .observe(document, { childList: true, subtree: true });
     // such a browser keeps the attribute as written (type="time") while el.type is "text"

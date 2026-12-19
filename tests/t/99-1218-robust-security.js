@@ -15,7 +15,7 @@ module.exports = async () => {
   mk({ time: "20:00", name: "Boomlu", phone: "050 111 22 44", reader_id: L.R2 });
   mk({ time: "20:30", name: "Normal", phone: "javascript:window.__xss=4", service: X });
   db.app_errors = [{ id: 1, at: now, uid: L.AGENT, v: X, m: X, s: X, tab: "day", ua: X }];
-  const s = await L.open(L.OWNER, { db, rt: true, bypassCSP: true, clock: "2026-12-18T09:00:00Z" });
+  const s = await L.open(L.OWNER, { db, rt: true, bypassCSP: true, clock: t + "T09:00:00Z" });   // 19.12: the clock follows the seed's today (a fixed date failed on the next day)
   try {
     const p = s.page; p.setDefaultTimeout(5000);
     await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
