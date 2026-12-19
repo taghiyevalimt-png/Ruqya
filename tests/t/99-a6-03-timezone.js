@@ -6,14 +6,14 @@
 const { open, check, OWNER, seed } = require("../lib");
 const head = async (p) => { await p.click('#tabs [data-tab="stats"]'); await p.click('#top [data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(300); return (await p.textContent("#main")).replace(/\s+/g, " "); };
 module.exports = async () => {
-  // Friday 00:30 in Baku (+4): every phone, whatever its own zone, is on Friday 27.11 — the week 27.11–3.12
+  // Friday 00:30 in Baku (+4): every phone, whatever its own zone, is on Friday 27.11 — the week 21.11–27.11 (19.12: Saturday–Friday)
   for (const tz of ["Asia/Baku", "UTC", "Europe/Moscow", "America/New_York"]) {
     const s = await open(OWNER, { db: seed(), clock: "2026-11-26T20:30:00Z", timezoneId: tz });
     try {
       const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
       const day = await p.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
       check(/Cümə, 27 noyabr/i.test(day.replace(/CÜMƏ/g, "Cümə")), tz + ": today is Friday 27 November: " + day.slice(0, 60));
-      check((await head(p)).indexOf("27 noyabr – 3 dekabr 2026") >= 0, tz + ": «Bu həftə» 27.11–3.12");
+      check((await head(p)).indexOf("21 noyabr – 27 noyabr 2026") >= 0, tz + ": «Bu həftə» 21.11–27.11");
       check(!s.errors.length, tz + ": no page errors: " + s.errors.join("; "));
     } finally { await s.close(); }
   }

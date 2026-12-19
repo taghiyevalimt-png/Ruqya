@@ -75,13 +75,13 @@ module.exports = async () => {
     await frames(p);
     check(await p.evaluate((id) => document.querySelector('[data-act="st-sec"][aria-pressed="true"]').dataset.id === id, sp.id), "the period stays chosen after the drawing");
 
-    // 4b. every quick tap counts once: three ‹ on «Bu həftə» before any drawing = three weeks back (week Fri–Thu)
+    // 4b. every quick tap counts once: three ‹ on «Bu həftə» before any drawing = three weeks back (week Saturday–Friday since 19.12)
     await p.evaluate(() => document.querySelector('#top [data-act="st-sec"][data-id="cweek"]').click()); await frames(p);
     const wk = await p.evaluate(() => { const x = document.querySelector('#main .sthead [data-act="st-wnav"][data-n="-1"]'); x.click(); x.click(); x.click(); return document.querySelector("#main .sthead").textContent; });
-    check(/11 dekabr/i.test(wk), "three quick ‹ : nothing drawn inside the taps: " + wk.slice(0, 50));
+    check(/12 dekabr/i.test(wk), "three quick ‹ : nothing drawn inside the taps: " + wk.slice(0, 50));
     await frames(p); await p.waitForTimeout(300);
     const wh = await p.evaluate(() => document.querySelector("#main .sthead").textContent);
-    check(/20 noyabr/i.test(wh), "three quick ‹ on «Bu həftə»: three weeks back, 20–26 Nov (each tap counted once): " + wh.slice(0, 50));
+    check(/21 noyabr/i.test(wh), "three quick ‹ on «Bu həftə»: three weeks back, 21–27 Nov (each tap counted once): " + wh.slice(0, 50));
 
     // 5. Pasiyentlər → «Təsdiq»: the tick in the tap, the list after the frame; the database gets it
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(900);

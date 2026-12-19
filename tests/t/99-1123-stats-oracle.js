@@ -65,7 +65,7 @@ async function run(shiftDays, clocks, timezoneId) {
   const bakuDay = (iso) => new Date(new Date(iso).getTime() + 4 * 36e5).toISOString().slice(0, 10);
   const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
   const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
-  const fri = (d) => add(d, -((dow(d) - 5 + 7) % 7));
+  const fri = (d) => add(d, -((dow(d) - 6 + 7) % 7));   // 19.12: the week starts on SATURDAY (owner)
   const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
   const block = (y, m) => ({ s: firstFri(y, m), end: add(firstFri(m === 11 ? y + 1 : y, (m + 1) % 12), -1) });
   const periods = (today) => {

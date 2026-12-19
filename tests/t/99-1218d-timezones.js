@@ -10,8 +10,9 @@ const L = require("../lib");
 const { check } = L;
 const txt = (p) => p.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
 module.exports = async () => {
+  // 19.12: weeks are Saturday–Friday — 31.12 and 01.01 are in the week 26.12–01.01
   // 1) + year end: 23:30 on 31.12.2026 in Baku is 14:30 in New York, 19:30 UTC, 23:00 in Tehran
-  for (const [ck, day, week, month] of [["2026-12-31T19:30:00Z", "2026-12-31", "25 dekabr – 31 dekabr 2026", "4 dekabr – 31 dekabr 2026"], ["2026-12-31T20:30:00Z", "2027-01-01", "1 yanvar – 7 yanvar 2027", "1 yanvar – 4 fevral 2027"]]) {
+  for (const [ck, day, week, month] of [["2026-12-31T19:30:00Z", "2026-12-31", "26 dekabr – 1 yanvar 2027", "4 dekabr – 31 dekabr 2026"], ["2026-12-31T20:30:00Z", "2027-01-01", "26 dekabr – 1 yanvar 2027", "1 yanvar – 4 fevral 2027"]]) {
     for (const tz of ["America/New_York", "UTC", "Asia/Tehran"]) {
       const db = L.seed();
       db.app_errors.push({ id: 901, at: "2026-12-31T19:20:00.123456+00:00", uid: L.OWNER, v: "20261231", m: "boom-tz", s: "", tab: "day", ua: "x" });

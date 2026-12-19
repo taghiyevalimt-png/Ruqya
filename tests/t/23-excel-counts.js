@@ -14,7 +14,7 @@ function unzip(buf) {   // tiny reader for the app's own xlsx (stored or deflate
 function baku(off) { return new Date(Date.now() + 4 * 3600e3 + off * 864e5).toISOString().slice(0, 10); }
 module.exports = async () => {
   // a past Friday–Thursday week: booking written on its Saturday for its Monday (both inside the week), 130 ₼
-  const d = new Date(Date.now() + 4 * 3600e3); const back = ((d.getUTCDay() - 5 + 7) % 7) + 7;   // the Friday of last week
+  const d = new Date(Date.now() + 4 * 3600e3); const back = ((d.getUTCDay() - 6 + 7) % 7) + 7;   // the Saturday of last week (19.12: weeks are Saturday–Friday)
   const fri = -back, written = baku(fri + 1), day = baku(fri + 3);
   const db = seed(); db.appts = [{ id: uuid(), reader_id: R1, date: day, time: "10:00", duration: 60, name: "Bir dəfə", phone: "050 123 45 67", price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: written + "T08:00:00Z", updated_at: written + "T08:00:00Z" }];
   const s = await open(OWNER, { db });

@@ -16,12 +16,12 @@ module.exports = async () => {
       const nav = async (act, n) => { await p.click('#main .sthead [data-act="' + act + '"][data-n="' + n + '"]'); await p.waitForTimeout(350); return st(); };
       await p.click('#top [data-act="st-sec"][data-id="cweek"]'); await p.waitForTimeout(350);
       let a = await st();
-      check(/27 noyabr|27 ноября/.test(a.label) === false && a.back && !a.fwd && a.tbl === "big-cweek", lang + ": Bu həftə (4–10 Dec): ‹ on, › off: " + JSON.stringify(a));
+      check(/27 noyabr|27 ноября/.test(a.label) === false && a.back && !a.fwd && a.tbl === "big-cweek", lang + ": Bu həftə (5–11 Dec): ‹ on, › off: " + JSON.stringify(a));
       a = await nav("st-wnav", -1);
-      check(/27/.test(a.label) && /3/.test(a.label) && a.tbl === "big-week" && a.fwd && a.on && a.on.id === "cweek", lang + ": ‹ → the finished week 27 Nov – 3 Dec, «Bu həftə» lit: " + JSON.stringify(a));
+      check(/28/.test(a.label) && /4/.test(a.label) && a.tbl === "big-week" && a.fwd && a.on && a.on.id === "cweek", lang + ": ‹ → the finished week 28 Nov – 4 Dec (19.12: Saturday–Friday), «Bu həftə» lit: " + JSON.stringify(a));
       a = await nav("st-wnav", -1);
-      check(/20/.test(a.label) && /26/.test(a.label), lang + ": ‹ again → 20–26 Nov: " + JSON.stringify(a));
-      a = await nav("st-wnav", 1); check(/27/.test(a.label), lang + ": › → 27 Nov – 3 Dec: " + a.label);
+      check(/21/.test(a.label) && /27/.test(a.label), lang + ": ‹ again → 21–27 Nov: " + JSON.stringify(a));
+      a = await nav("st-wnav", 1); check(/28/.test(a.label), lang + ": › → 28 Nov – 4 Dec: " + a.label);
       a = await nav("st-wnav", 1); check(a.tbl === "big-cweek" && !a.fwd, lang + ": › → Bu həftə again: " + JSON.stringify(a));
       await p.click('#top [data-act="st-sec"][data-id="cmonth"]'); await p.waitForTimeout(350);
       a = await st(); check(a.tbl === "big-cmonth" && a.back && !a.fwd, lang + ": Bu ay: ‹ on, › off: " + JSON.stringify(a));
@@ -33,7 +33,7 @@ module.exports = async () => {
         const pers = await p.$$eval('[data-act="st-per"]', (b) => b.map((x) => x.dataset.id));
         check(pers.join() === "today,cweek,cmonth", lang + ": Qeydiyyat periods: " + pers);
         await p.click('[data-act="st-per"][data-id="cweek"]'); await p.waitForTimeout(300);
-        a = await nav("st-wnav", -1); check(/27/.test(a.label), lang + ": Qeydiyyat ‹ → the finished week: " + a.label);
+        a = await nav("st-wnav", -1); check(/28/.test(a.label) && /4 /.test(a.label), lang + ": Qeydiyyat ‹ → the finished week 28 Nov – 4 Dec: " + a.label);
         a = await nav("st-wnav", 1); check(!a.fwd, lang + ": › → this week");
       }
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));

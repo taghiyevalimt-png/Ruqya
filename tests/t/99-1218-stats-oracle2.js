@@ -28,7 +28,7 @@ const ymd = (d) => d.toISOString().slice(0, 10);
 const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
 const diff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
 const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
-const fri = (d) => add(d, -((dow(d) - 5 + 7) % 7));
+const fri = (d) => add(d, -((dow(d) - 6 + 7) % 7));   // 19.12: the week starts on SATURDAY (owner)
 const bakuDay = (iso) => ymd(new Date(Date.parse(iso) + 4 * 36e5));
 const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
 const block = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstFri(y, m), n = firstFri(m === 11 ? y + 1 : y, (m + 1) % 12); return { y, m, s, end: add(n, -1) }; };

@@ -424,6 +424,7 @@ module.exports = async () => {
       check(!s.errors.length, "D: no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }
   }
+  // 19.12 (owner): weeks are Saturday–Friday — this week starts on Saturday 12.12, the last one on 05.12
   // ---------- C. statistics (statData / ended / done / findEdit / refreshNow's «written earlier for an older day») ----------
   if (want("C")) {
     const db = L.seed();
@@ -433,8 +434,8 @@ module.exports = async () => {
     db.appts = [
       w({ date: "2026-12-17", time: "08:00", duration: 120, name: "Bitdi Indi", phone: "050 600 00 01" }),               // ends 10:00 = now: Uğurlu
       w({ date: "2026-12-17", time: "09:00", duration: 90, name: "Davam Edir", phone: "050 600 00 02" }),                // until 10:30: not yet
-      w({ date: "2026-12-11", time: "10:00", name: "Ilk Gun", phone: "050 600 00 03", created_at: "2026-12-11T05:00:00Z" }),   // written and held on the week's first day
-      w({ date: "2026-12-11", time: "12:00", name: "Ilk Gun Legv", phone: "050 600 00 04", status: "cancel", created_at: "2026-12-01T08:00:00Z" }),
+      w({ date: "2026-12-12", time: "10:00", name: "Ilk Gun", phone: "050 600 00 03", created_at: "2026-12-12T05:00:00Z" }),   // written and held on the week's first day
+      w({ date: "2026-12-12", time: "12:00", name: "Ilk Gun Legv", phone: "050 600 00 04", status: "cancel", created_at: "2026-12-01T08:00:00Z" }),
       w({ date: "2026-12-24", time: "12:00", name: "Son Gun Yazilan", phone: "050 600 00 05", created_at: "2026-12-17T05:00:00Z" }),   // written today (the week's last day) for next week
       w({ date: "2026-12-16", time: "12:00", name: "Kecmise Yazilan", phone: "050 600 00 06", created_at: "2026-12-17T05:30:00Z" }),   // written today for yesterday
       w({ date: "2026-12-16", time: "15:00", name: "Rezerv Saymir", phone: "050 600 00 07", status: "hold", hold_until: iso(NOW - D) }),
@@ -445,11 +446,11 @@ module.exports = async () => {
       w({ date: "2026-12-14", time: "15:00", name: "Silinmis Iki", phone: "050 600 00 12", created_by: GONE2 }),
     ];
     db.stat_edits = [
-      { id: 1, kind: "sales", per: "week", period_start: "2026-12-11", agent_id: L.AGENT, col: "r", value: 7, updated_by: L.OWNER },
-      { id: 2, kind: "sales", per: "week", period_start: "2026-12-11", agent_id: L.SPEC, col: "w", value: 3, updated_by: L.OWNER },
+      { id: 1, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.AGENT, col: "r", value: 7, updated_by: L.OWNER },
+      { id: 2, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.SPEC, col: "w", value: 3, updated_by: L.OWNER },
       { id: 3, kind: "sales", per: "month", period_start: "2026-12-04", agent_id: L.AGENT, col: "w", value: 9, updated_by: L.OWNER },
-      { id: 4, kind: "sales", per: "week", period_start: "2026-12-11", agent_id: L.OWNER, col: "w", value: 2, updated_by: L.OWNER },
-      { id: 5, kind: "sales", per: "week", period_start: "2026-12-04", agent_id: L.AGENT, col: "a", value: 50, updated_by: L.OWNER },   // a typed Yazdı for the whole last week
+      { id: 4, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.OWNER, col: "w", value: 2, updated_by: L.OWNER },
+      { id: 5, kind: "sales", per: "week", period_start: "2026-12-05", agent_id: L.AGENT, col: "a", value: 50, updated_by: L.OWNER },   // a typed Yazdı for the whole last week
     ];
     const s = await L.open(L.OWNER, { db, clock: Z });
     try {
@@ -498,7 +499,7 @@ module.exports = async () => {
     db.staff.push({ id: AG3, name: "Gizli Agent", role: "agent", want: null, created_at: iso(NOW - 30 * D), hide_stats: true });
     const v = (date, name, phone, o) => row(Object.assign({ date, time: "10:00", name, phone, created_at: iso(+new Date(date + "T00:00:00Z") - 2 * D) }, o));
     db.appts = [
-      v("2026-12-11", "Ilk Gelis", "050 700 00 01"),                                   // first visit on the week's first day: new
+      v("2026-12-12", "Ilk Gelis", "050 700 00 01"),                                   // first visit on the week's first day: new
       v("2026-12-14", "Iki Defe", "050 700 00 02"), v("2026-12-15", "Iki Defe", "050 700 00 02"),   // twice this week: one new patient
       v("2026-12-01", "Legvden Sonra", "050 700 00 03", { status: "cancel" }), v("2026-12-14", "Legvden Sonra", "050 700 00 03", { time: "12:00" }),   // a cancelled booking before is no visit: new
       v("2026-12-14", "Gizli Yazan", "050 700 00 04", { created_by: AG3, time: "14:00" }),   // written by an agent kept out of the statistics

@@ -8,7 +8,7 @@ const fakePush = () => { const fake = { endpoint: "https://push.example/rep", to
   window.__sub = null; if (window.PushManager) { PushManager.prototype.subscribe = function () { window.__sub = fake; return Promise.resolve(fake); }; PushManager.prototype.getSubscription = function () { return Promise.resolve(window.__sub); }; } };
 const addDays = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 module.exports = async () => {
-  const t = bakuToday(), wd = new Date(t + "T12:00:00Z").getUTCDay(), fri = addDays(t, -((wd - 5 + 7) % 7));   // this week's Friday
+  const t = bakuToday(), wd = new Date(t + "T12:00:00Z").getUTCDay(), fri = addDays(t, -((wd - 6 + 7) % 7));   // this week's Saturday (19.12: weeks are Saturday–Friday)
   const last = addDays(fri, -7), prev = addDays(fri, -14);
   const db = seed(); db.appts = [];
   const row = (date, name, phone, st) => ({ id: uuid(), reader_id: R1, date, time: "10:00", duration: 60, name, phone, price: 0, share: 0, status: st || "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: date + "T06:00:00Z", updated_at: date + "T06:00:00Z" });

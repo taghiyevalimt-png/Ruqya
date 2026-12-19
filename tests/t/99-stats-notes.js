@@ -18,7 +18,7 @@ function unzip(buf) {
 function baku(off) { return new Date(Date.now() + 4 * 3600e3 + off * 864e5).toISOString().slice(0, 10); }
 module.exports = async () => {
   // last finished Friday–Thursday week (the default of «Həftəlik»): its Monday
-  const d = new Date(Date.now() + 4 * 3600e3), back = ((d.getUTCDay() - 5 + 7) % 7) + 7, day = baku(-back + 3), wr = baku(-back + 1) + "T08:00:00Z";
+  const d = new Date(Date.now() + 4 * 3600e3), back = ((d.getUTCDay() - 6 + 7) % 7) + 7, day = baku(-back + 3), wr = baku(-back + 1) + "T08:00:00Z";
   const A2 = uuid(), now = new Date().toISOString();
   const db = seed(); db.appts = [];
   db.staff.push({ id: A2, name: "Asiya", role: "agent", want: null, created_at: now, hide_stats: false });
