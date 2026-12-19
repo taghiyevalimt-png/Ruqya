@@ -33,7 +33,7 @@ module.exports = async () => {
     C.name = "Ceyran Eyni"; C.updated_at = iso(X);
     await min(1); check(await until(/Ceyran Eyni/, true), "a row with the same timestamp as the newest one is not missed");
     // 4) quiet minutes: how many rows are sent again (each poll's look-back) and how many requests
-    const ROWS = (l) => { const m = /updated_at=gt\.([^&]+)/.exec(l); if (!m) return 0; const c = decodeURIComponent(m[1]); return db.appts.filter((r) => r.updated_at > c).length; };
+    const ROWS = (l) => { const m = /updated_at=gt\.([^&]+)/.exec(l); if (!m) return 0; const c = decodeURIComponent(m[1]); return db.appts.filter((r) => L.pgCmp(r.updated_at, c) > 0).length; };   // 19.12: as times (the check may ask «…262999Z»)
     s.ctl.log.length = 0;
     await min(30);
     const quiet = s.ctl.log.slice(), pollReq = quiet.filter((l) => /^(GET|HEAD) \/rest\/v1\/(appts|readers|staff|breaks)\?/.test(l) && !/date=gte[^&]*&order=/.test(l));

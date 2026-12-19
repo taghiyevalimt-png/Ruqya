@@ -29,6 +29,12 @@ module.exports = async () => {
     check(await svc() === "Masaj" && await p.inputValue("#f-dur") === "60", "Əli → Masaj, 1 hour: " + await svc() + " " + await p.inputValue("#f-dur"));
     await p.click('label:has(input[name="f-service"][value="Kombo"])'); await p.waitForTimeout(150);
     check(await svc() === "Kombo", "the service can still be changed by hand");
+    // 19.12 (review c1): a service picked by hand is kept when the specialist changes — a fresh window for İlkin
+    await p.selectOption("#f-reader", R2); await p.waitForTimeout(150);
+    check(await svc() === "Kombo", "the hand-picked service stays: " + await svc());
+    await p.click('[data-act="close"]'); await p.waitForTimeout(300);
+    if (await p.locator('[data-act="draft-drop"]').count()) await p.click('[data-act="draft-drop"]');
+    await p.click("#fab"); await p.locator("#f-reader").waitFor();
     // İlkin → Hicama, but his own length (2 h) wins over Hicama's
     await p.selectOption("#f-reader", R2); await p.waitForTimeout(150);
     check(await svc() === "Hicama" && await p.inputValue("#f-dur") === "120", "İlkin → Hicama, his own 2 h: " + await svc() + " " + await p.inputValue("#f-dur"));

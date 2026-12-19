@@ -29,7 +29,7 @@ module.exports = async () => {
     const hd = await p.textContent("#top"); check(/\d/.test(hd), "back on today: " + hd.slice(0, 60));
     // the hourly full reload
     froms.length = 0;
-    await p.clock.fastForward(61 * 60e3); await p.waitForTimeout(3000);
+    await p.clock.fastForward(121 * 60e3); await p.waitForTimeout(3000);   // 19.12: with no live line the whole copy comes every 2 h (17.12 rule), not 1 h
     check(froms.length >= 1 && froms.every((f) => f >= usual), "the hourly reload reads the usual window (from " + usual + " on), not the old months: " + JSON.stringify(froms));
     check(await visits() === 4, "the patient still has 4 visits after the reload (history follows the edge)");
     await p.clock.fastForward(45e3); await p.waitForTimeout(1500);   // the copy is written when the phone is idle (every 20 s)

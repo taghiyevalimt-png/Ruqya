@@ -7,7 +7,7 @@ const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, R1 } = require("
 module.exports = async () => {
   const db = seed(), now = new Date().toISOString();
   const LE = uuid(), LO = uuid();
-  db.readers.push({ ...db.readers[0], id: LE, name: "Leyla", sort: 5 }, { ...db.readers[0], id: LO, name: "Loğman", sort: 6 });
+  db.readers.push({ ...db.readers[0], id: LE, name: "Leyla", sort: 5, created_at: "2026-11-03T00:00:00Z" }, { ...db.readers[0], id: LO, name: "Loğman", sort: 6, created_at: "2026-11-04T00:00:00Z" });   // 19.12: the server orders the columns by created_at, id (the fake does too now)
   const add = (rid, by, st) => db.appts.push({ id: uuid(), reader_id: rid, date: bakuToday(2), time: "1" + db.appts.length % 9 + ":00", duration: 60, name: "P" + db.appts.length, phone: "050 000 00 " + (10 + db.appts.length), price: 0, share: 0, status: st || "wait", note: "", settled: false, service: "Ruqya", place: "ofis", created_by: by, created_at: now });
   add(LE, AGENT); add(LE, AGENT, "cancel"); add(LO, AGENT); add(R1, SPEC); add(LO, SPEC);
   for (const who of [OWNER, AGENT]) {

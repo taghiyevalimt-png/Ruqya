@@ -534,6 +534,7 @@ module.exports = async () => {
       const p = s.page; await ready(p);
       // the server's clock is 2 hours ahead of this phone's: the reserve (until phone-time + 1 h) is already over there
       await s.context.route("**/version.txt*", (r) => r.fulfill({ status: 200, headers: { date: new Date(NOW + 2 * 3600e3).toUTCString(), "content-type": "text/plain" }, body: "" }));
+      s.ctl.clockShift = 2 * 3600e3;   // 19.12 (c3): the fake server's own clock (its overlap trigger) is 2 hours ahead too
       await p.reload(); await ready(p);
       const e = await newBk(s, { reader: L.R1, date: "2026-12-22", time: "12:00", dur: 60, name: "Vaxti Bitib", phone: "050 800 00 02" });
       check(!e && s.db.appts.some((a) => a.name === "Vaxti Bitib"), "H1 a reserve over by the server's clock does not hold the time on a phone running behind: " + e);

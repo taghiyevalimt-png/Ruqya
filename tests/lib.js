@@ -75,21 +75,32 @@ function parseFilters(url) {
   }
   return out;
 }
-function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+// 19.12 (c3, mock fidelity): values are compared as the database does — numbers as numbers (audit_log ids 99 < 100),
+// timestamps as instants ("…57.262036+00:00" > "…57.262Z"), the rest as text
+const TSRE = /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d(:?\d\d)?)$/;
+function tsKey(s) { const m = /^(.*?:\d\d)(\.(\d+))?(Z|[+-]\d\d(:?\d\d)?)$/.exec(s.replace(" ", "T")); const z = m[4] === "Z" ? "Z" : m[4].length === 3 ? m[4] + ":00" : m[4]; return Date.parse(m[1] + z) * 1000 + Math.round(+("0." + (m[3] || "0")) * 1e6); }
+function cmp(a, b) {
+  if (/^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b)) return Math.sign(+a - +b);
+  if (TSRE.test(a) && TSRE.test(b)) { const x = tsKey(a), y = tsKey(b); return x < y ? -1 : x > y ? 1 : 0; }
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+// a timestamp as PostgREST writes one (timestamptz in UTC: microseconds, trailing zeros dropped, «+00:00»)
+function pgTs(ms) { const us = String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return new Date(ms == null ? Date.now() : ms).toISOString().replace(/\.(\d{3})Z$/, (q, f) => ("." + f + us).replace(/\.?0+$/, "") + "+00:00"); }
 function test(row, f) {
   if (f.group) return f.group === "or" ? f.items.some((g) => test(row, g)) : f.items.every((g) => test(row, g));
   if (f.bad) return false;
   const x = row[f.col] == null ? null : String(row[f.col]);
   let r;
+  if (x == null && f.op !== "is") return false;   // SQL: NULL = / <> / < anything is unknown — the row is not returned (also under not.)
   switch (f.op) {
-    case "eq": r = x === f.val; break;
-    case "neq": r = x !== f.val; break;
+    case "eq": r = TSRE.test(x) && TSRE.test(f.val) ? cmp(x, f.val) === 0 : x === f.val; break;
+    case "neq": r = !(TSRE.test(x) && TSRE.test(f.val) ? cmp(x, f.val) === 0 : x === f.val); break;
     case "gt": r = x != null && cmp(x, f.val) > 0; break;
     case "gte": r = x != null && cmp(x, f.val) >= 0; break;
     case "lt": r = x != null && cmp(x, f.val) < 0; break;
     case "lte": r = x != null && cmp(x, f.val) <= 0; break;
     case "in": r = f.val.replace(/^\(|\)$/g, "").split(",").map((s) => s.replace(/^"|"$/g, "")).includes(x); break;
-    case "is": r = f.val === "null" ? x == null : String(row[f.col]) === f.val; break;
+    case "is": r = f.val === "null" ? x == null : x != null && String(row[f.col]) === f.val; break;
   }
   return f.neg ? !r : r;
 }
@@ -127,6 +138,108 @@ const DBCHECK = {
   registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
 };
 const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
+// ---------- 19.12 (c3): the server side as the live database has it (checked against a real PostgREST 12.2 on the
+// copy of tests/dbcopy.js, tests/t/99-1219-mock-fidelity.js): row-level security, column rights, the appts triggers,
+// server-stamped columns, merge of an upsert. opt.noRules (ctl.noRules) turns the appts triggers and row-level
+// security off for a test that needs the old, permissive fake.
+const RLSERR = (t) => ({ status: 403, body: { code: "42501", details: null, hint: null, message: "new row violates row-level security policy for table \"" + t + "\"" } });
+const DENY = (t) => ({ status: 403, body: { code: "42501", details: null, hint: null, message: "permission denied for table " + t } });
+const RAISE = (status, code, message) => ({ status, body: { code, details: null, hint: null, message } });
+// columns the signed-in user may not read (2026-11-least-privilege.sql: readers.price/share — only the database owner)
+const NOSEL = { readers: ["price", "share"] };
+// the columns each table really has that the server fills in itself
+const STAMP = { appts: 1, expenses: 1, product_sales: 1, registrations: 1 };   // ruqya_stamp: created_by / created_at are the server's
+const HASUPD = { appts: 1, stat_edits: 1 };   // updated_at moves with a change (ruqya_stamp / ruqya_stat_stamp)
+const TDEF = (t, now, uid) => t === "appts" ? { phone: "", note: "", status: "wait", settled: false, service: "Ruqya", duration: 90, confirmed: false, place: "ofis", follow: 0, hold_until: null, booked_at: null, created_by: uid, created_at: now, updated_at: now }
+  : t === "breaks" ? { reader_id: null, days: null, date_from: null, date_to: null, skip: null, mday: null, created_at: now }
+  : t === "app_errors" ? { at: now, uid } : t === "readers" ? { price: 150, share: 50, archived: false, color: null, created_at: now }
+  : t === "staff" ? { id: uid, role: null, want: null, hide_stats: false, created_at: now } : t === "app_settings" ? { updated_at: now, updated_by: uid }
+  : t === "registrations" ? { created_by: uid, created_at: now } : t === "stat_edits" ? { updated_at: now, updated_by: uid } : {};
+function whoIs(db, uid) {
+  const OWN = "bad097d4-5edc-402b-ad59-f633252c35d9", s = (db.staff || []).find((x) => x.id === uid) || null, role = s ? s.role : null;
+  const admin = uid === OWN || role === "admin", all = admin || role === "agent", has = admin || role != null;
+  const low = (x) => String(x == null ? "" : x).trim().toLowerCase();
+  const mine = role === "specialist" ? (db.readers || []).filter((r) => low(r.name) === low(s.name)).map((r) => r.id) : [];
+  return { uid, own: uid === OWN, admin, all, has, mine, role };
+}
+// per table: may the user see a row (sel), write a new row (ins), change (upd) / delete (del) an existing one
+const POL = {
+  appts: { sel: (u, r) => u.all || u.mine.includes(r.reader_id) },
+  readers: { sel: () => true, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
+  staff: { sel: (u, r) => r.id === u.uid || u.has, ins: (u, r) => r.id === u.uid, upd: (u, r) => r.id === u.uid || u.admin, del: () => false },
+  breaks: { sel: (u, r) => u.has || (r.reader_id != null && u.mine.includes(r.reader_id)), ins: (u, r) => (r.reader_id != null && u.mine.includes(r.reader_id)) || u.all },
+  stat_edits: { sel: (u, r) => u.admin || (u.all && r.agent_id === u.uid) },
+  app_settings: { sel: (u) => u.has, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
+  registrations: { sel: (u) => u.has, ins: (u, r) => u.has && r.created_by === u.uid, upd: () => false, del: (u, r, now) => u.admin || (u.has && r.created_by === u.uid && Date.parse(r.created_at) > now - 864e5) },
+  app_errors: { sel: (u) => u.admin, ins: (u, r) => r.uid === u.uid, upd: () => false, del: (u) => u.admin },
+  audit_log: { sel: (u) => u.admin, ins: () => false, upd: () => false, del: () => false },
+};
+const pol = (t, k) => { const p = POL[t]; if (!p) return () => true; return p[k] || (k === "upd" || k === "del" ? p.ins || p.sel : p.sel); };
+const tmin = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
+// the BEFORE triggers of public.appts in their order (ruqya_appt_hold, ruqya_appt_owner, ruqya_appt_rules,
+// ruqya_no_overlap, ruqya_stamp, ruqya_z_noop); nw is changed in place (booked_at, stamps); returns a refusal or null
+function apptTriggers(op, nw, old, u, db, ctl, now) {
+  const nowMs = ctl.serverNow ? ctl.serverNow() : Date.now();
+  // ruqya_appt_hold
+  if (op === "INSERT") nw.booked_at = null; else nw.booked_at = old.booked_at == null ? null : old.booked_at;
+  if (op === "UPDATE" && old.status === "hold" && (nw.status === "wait" || nw.status === "paid")) nw.booked_at = now;
+  if (op === "UPDATE" && old.status === "hold" && (nw.status === "cancel" || nw.status === "noshow")) return RAISE(400, "23514", "Qayda: rezerv legv olunmur");
+  if (nw.status === "hold") {
+    if (op === "UPDATE" && old.status !== "hold") return RAISE(400, "23514", "Qayda: qebul rezerv ola bilmez");
+    const hu = nw.hold_until == null ? null : Date.parse(nw.hold_until), release = op === "UPDATE" && hu != null && hu <= nowMs && hu < Date.parse(old.hold_until) && nw.date === old.date && String(nw.time) === String(old.time);
+    if (!release && !ctl.fixedClock && (op === "INSERT" || nw.hold_until !== old.hold_until || nw.date !== old.date || String(nw.time) !== String(old.time))) {
+      const st = Date.parse(nw.date + "T" + nw.time + ":00+04:00");
+      if (hu == null || hu <= nowMs || hu > nowMs + 31 * 864e5 || hu > st - 23 * 3600e3) return RAISE(400, "23514", "Qayda: rezerv muddeti");
+    }
+  }
+  // ruqya_appt_owner
+  if (op === "UPDATE") {
+    if ((+nw.follow || 0) !== (+old.follow || 0) && !["cancel", "noshow"].includes(old.status) && !["cancel", "noshow"].includes(nw.status)) return RAISE(403, "42501", "Xatirlatma yalniz legv olunana");
+    if (!u.admin && old.created_by !== u.uid) {
+      const g = ((db.app_settings || []).find((x) => x.id === "edit_grants") || {}).value, gl = g && g.g && g.g[u.uid];
+      if (!(old.created_by && u.has && Array.isArray(gl) && gl.includes(old.created_by))) {
+        const free = { confirmed: 1, follow: 1, settled: 1, updated_at: 1, created_by: 1, created_at: 1, booked_at: 1 };
+        if (Object.keys(Object.assign({}, old, nw)).some((k) => !free[k] && JSON.stringify(nw[k] == null ? null : nw[k]) !== JSON.stringify(old[k] == null ? null : old[k]))) return RAISE(403, "42501", "Yalniz yazan ve admin deyisir");
+        if (!!nw.confirmed !== !!old.confirmed && (["cancel", "noshow"].includes(old.status) || old.date < new Date(nowMs + 4 * 3600e3 - 864e5).toISOString().slice(0, 10))) return RAISE(403, "42501", "Bu qebulu tesdiqlemek olmur");
+      }
+    }
+  }
+  // ruqya_appt_rules
+  const ch = (k) => op === "INSERT" || String(nw[k]) !== String(old[k]);
+  if (ch("name") && !String(nw.name || "").trim()) return RAISE(400, "23514", "Qayda: ad bos");
+  if (ch("phone") && !String(nw.phone || "").trim() && nw.name !== "Anonim") return RAISE(400, "23514", "Qayda: telefon");
+  if (ch("place") && !["ofis", "onlayn", "unvan"].includes(nw.place || "")) return RAISE(400, "23514", "Qayda: yer");
+  if (ch("service") && !["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"].includes(nw.service || "")) return RAISE(400, "23514", "Qayda: xidmet");
+  if (ch("price") && (nw.price == null || +nw.price < 0)) return RAISE(400, "23514", "Qayda: qiymet");
+  if (ch("time") || ch("duration")) { const d = nw.duration == null ? 90 : +nw.duration, s = tmin(nw.time);
+    if (d < 30 || d > 180) return RAISE(400, "23514", "Qayda: muddet");
+    if (s == null || s < 480 || s + d > 1440) return RAISE(400, "23514", "Qayda: saat"); }
+  // ruqya_no_overlap
+  const live = (a) => !["cancel", "noshow"].includes(a.status) && !(a.status === "hold" && a.hold_until && Date.parse(a.hold_until) <= nowMs);
+  if (live(nw) && !(op === "UPDATE" && !["cancel", "noshow", "hold"].includes(old.status) && nw.reader_id === old.reader_id && nw.date === old.date && String(nw.time) === String(old.time) && (+nw.duration || 90) === (+old.duration || 90))) {
+    const s = tmin(nw.time); if (s == null) return RAISE(400, "23514", "Saat duzgun deyil");
+    const e = s + (+nw.duration || 90);
+    if (nw.reader_id && nw.date && db.appts.some((a) => a.id !== nw.id && a.reader_id === nw.reader_id && a.date === nw.date && live(a) && tmin(a.time) < e && tmin(a.time) + (+a.duration || 90) > s)) return RAISE(409, "23505", "Bu saat artiq tutulub");
+  }
+  return null;
+}
+const sameRow = (a, b, skip) => Object.keys(Object.assign({}, a, b)).every((k) => skip.includes(k) || JSON.stringify(a[k] == null ? null : a[k]) === JSON.stringify(b[k] == null ? null : b[k]));
+// what the server stores for one written row: defaults, the server's own columns, the triggers; {row} or {err}
+function serverRow(t, op, sent, old, u, db, ctl, now) {
+  let nw = op === "INSERT" ? { ...TDEF(t, now, u.uid), ...sent } : { ...old, ...sent };
+  if (op === "UPDATE" && sent.id !== undefined && sent.id !== old.id && /^(appts|breaks|stat_edits)$/.test(t)) return { err: RAISE(403, "42501", "Qeydin nomresi deyismir") };
+  if (STAMP[t]) { if (op === "INSERT") { nw.created_by = u.uid; nw.created_at = now; } else { nw.created_by = old.created_by; nw.created_at = old.created_at; } }
+  if (t === "stat_edits") { nw.updated_by = u.uid; nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at", "updated_by"])) return { skip: true }; }   // ruqya_skip_noop: the row is not touched (and not returned)
+  if (t === "appts" && !ctl.noRules) { const e = apptTriggers(op, nw, old, u, db, ctl, now); if (e) return { err: e }; }
+  // ruqya_reader_name + the unique index readers_name_norm (archived columns count too)
+  if (t === "readers" && nw.name != null && (op === "INSERT" || nw.name !== old.name)) { nw.name = String(nw.name).normalize("NFC").replace(/[\s\u00a0\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]+/g, " ").trim();
+    if (!nw.name) return { err: RAISE(400, "23514", "Adi yazin") };
+    if (db.readers.some((x) => x.id !== nw.id && x.name.trim().toLowerCase() === nw.name.toLowerCase())) return { err: RAISE(409, "23505", "duplicate key value violates unique constraint \"readers_name_norm\"") }; }
+  if (t === "appts" && op === "INSERT") nw.booked_at = ctl.noRules ? (nw.booked_at || null) : null;
+  if (HASUPD[t] && t === "appts") { nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at"])) nw.updated_at = old.updated_at; }   // ruqya_z_noop
+  if (op === "INSERT" && t !== "product_shares" && t !== "service_shares" && nw.id == null) nw.id = t === "app_errors" ? (db.__errSeq = Math.max(db.__errSeq || 0, db[t].reduce((m, x) => Math.max(m, +x.id || 0), 0)) + 1) : uuid();   // 19.12: a serial — rows of one insert get different ids
+  return { row: nw };
+}
 function rtServe(ws, ctl) {
   const out = (m) => { try { ws.send(JSON.stringify(m)); } catch (e) {} };
   ctl.rtJoined = false; ctl.rtWs = ws; ctl.rtConn = (ctl.rtConn || 0) + 1;   // 18.12: a test may cut the live line (ctl.rtWs.close())
@@ -181,6 +294,7 @@ async function attach(context, db, ctl) {
     if (p === "/auth/v1/logout") return send(route, 204);
     if (p.startsWith("/rest/v1/rpc/")) {
       const fn = p.slice(13), a = JSON.parse(req.postData() || "{}");
+      if (ctl.expired) return send(route, 401, { code: "PGRST301", details: null, hint: null, message: "JWT expired" });   // 19.12 (c3): as for a table
       if (ctl.noRpc && /^ruqya_hist/.test(fn)) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
       ctl.rpc = (ctl.rpc || []).concat(fn);
       const old = () => db.appts.filter((r) => r.date >= a.since && r.date < a.before);
@@ -231,66 +345,107 @@ async function attach(context, db, ctl) {
       }
       // 08.12: notifications removed (sql/2026-12-drop-notify.sql) — the functions are gone, as on the live server
       if (/^ruqya_(notify|push)_/.test(fn)) return send(route, 404, { code: "PGRST202", message: "Could not find the function public." + fn });
-      return send(route, 200, null);
+      // 19.12 (c3): the colour of a column (admin only; a void function answers 204)
+      if (fn === "ruqya_set_color") { if (!whoIs(db, uid).admin) return send(route, 403, { code: "42501", details: null, hint: null, message: "Rengi admin deyisir" });
+        if (!/^#[0-9a-fA-F]{6}$/.test(String(a.c || ""))) return send(route, 400, { code: "23514", details: null, hint: null, message: "Reng duzgun deyil" });
+        const r = db.readers.find((x) => x.id === a.rid); if (r) r.color = a.c; return send(route, 204); }
+      if (fn === "ruqya_restore") return send(route, 200, null);
+      // a function the database does not have (as PostgREST: 404 PGRST202)
+      return send(route, 404, { code: "PGRST202", details: null, hint: null, message: "Could not find the function public." + fn + " in the schema cache" });
     }
     const t = p.replace("/rest/v1/", "");
-    if (!db[t]) return send(route, 404, { code: "42P01", message: "relation does not exist" });
-    if (ctl.expired) return send(route, 401, { code: "PGRST301", message: "JWT expired" });
+    if (!db[t]) return send(route, 404, { code: "42P01", details: null, hint: null, message: "relation \"public." + t + "\" does not exist" });
+    if (ctl.expired) return send(route, 401, { code: "PGRST301", details: null, hint: null, message: "JWT expired" });
     if (ctl.failWrite && m !== "GET" && m !== "HEAD") { const f = ctl.failWrite; ctl.failWrite = null; return f === "net" ? route.abort("connectionreset") : send(route, f.status, f.body); }
-    const fl = parseFilters(url);
+    const fl = parseFilters(url), prefer = req.headers()["prefer"] || "", sel = url.searchParams.get("select");
+    const rls = !ctl.noRules, u = whoIs(db, uid), nowMs = Date.now(), now = pgTs(nowMs);
+    const seen = (r) => !rls || pol(t, "sel")(u, r, nowMs);
+    // 19.12 (c3): a column the user may not read (readers.price/share) — asked for, or «*» — is refused, as the server does
+    const noSel = (cols) => rls && NOSEL[t] && (!cols || cols === "*" || cols.split(",").some((c) => NOSEL[t].includes(c.trim())));
+    const out = (rows) => rows.map((r) => pick(r, sel));
+    function rep() { return /return=representation/.test(prefer); }
     if (m === "GET" || m === "HEAD") {
-      let rows = db[t].filter((r) => fl.every((f) => test(r, f)));
-      const sel = url.searchParams.get("select");
-      rows = rows.map((r) => pick(r, sel));
-      if (rows.some((r) => r === null)) return send(route, 400, { code: "42703", message: "column does not exist" });
+      if (noSel(sel)) return send(route, 403, DENY(t).body);
+      let rows = db[t].filter((r) => seen(r) && fl.every((f) => test(r, f)));
+      // 19.12 (c3): «order=a.desc,b» as PostgREST (ascending puts nulls last, descending first) — the fake ignored it
+      const ord = (url.searchParams.get("order") || "").split(",").filter(Boolean).map((o) => { const q = o.split("."); return { c: q[0], d: q.includes("desc"), nf: q.includes("nullsfirst") ? true : q.includes("nullslast") ? false : q.includes("desc") }; });
+      if (ord.length) rows = rows.slice().sort((x, y) => { for (const o of ord) { const a = x[o.c], b = y[o.c]; if (a == null && b == null) continue; if (a == null) return o.nf ? -1 : 1; if (b == null) return o.nf ? 1 : -1;
+        const c = cmp(typeof a === "object" ? JSON.stringify(a) : String(a), typeof b === "object" ? JSON.stringify(b) : String(b)); if (c) return o.d ? -c : c; } return 0; });
+      rows = out(rows);
+      if (rows.some((r) => r === null)) return send(route, 400, { code: "42703", details: null, hint: null, message: "column does not exist" });
+      // like Supabase (db-max-rows 1000): no answer is longer than 1000 rows, whatever the limit asked
       const off = +url.searchParams.get("offset") || 0, lim = url.searchParams.get("limit"), total = rows.length;
-      rows = rows.slice(off, lim ? off + +lim : undefined);
+      rows = rows.slice(off, off + Math.min(lim ? +lim : 1000, 1000));
       // 29.11: count=exact (a head request asks only for the number) — the total in Content-Range, like PostgREST
-      if (/count=exact/.test(req.headers()["prefer"] || "")) return send(route, 200, m === "HEAD" ? undefined : rows, { "content-range": (rows.length ? off + "-" + (off + rows.length - 1) : "*") + "/" + total });
+      if (/count=exact/.test(prefer)) return send(route, 200, m === "HEAD" ? undefined : rows, { "content-range": (rows.length ? off + "-" + (off + rows.length - 1) : "*") + "/" + total });
       return send(route, 200, rows);
     }
+    if (rep() && sel && noSel(sel)) return send(route, 403, DENY(t).body);
     if (m === "POST") {
       let b = JSON.parse(req.postData() || "[]"); if (!Array.isArray(b)) b = [b];
-      const now = new Date().toISOString();
-      // column defaults of the real table (live schema 17.11), so a row saved with only the form's fields reads back
-      // like on the server (T-03)
-      const def = t === "appts" ? { phone: "", note: "", status: "wait", settled: false, service: "Ruqya", duration: 90, confirmed: false, place: "ofis", follow: 0 }
-        : t === "breaks" ? { reader_id: null, days: null, date_from: null, date_to: null } : t === "app_errors" ? { at: now, uid } : {};
-      // upsert (on_conflict=a,b): a row with the same key is replaced, like PostgREST with merge-duplicates
-      // ignoreDuplicates (Prefer: resolution=ignore-duplicates) keeps the stored row and skips the new one
-      // checks first: a refused write changes nothing (the upsert below takes the old row out)
-      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, b.map((r) => ({ ...def, ...r }))); if (refused) return refused; }
-      const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(req.headers()["prefer"] || "");
-      if (oc && !(ctl.hooks && oc === "id")) { const ks = oc.split(","), same = (x, r) => ks.every((k) => String(x[k]) === String(r[k])); if (ign) b = b.filter((r) => !db[t].some((x) => same(x, r))); else db[t] = db[t].filter((x) => !b.some((r) => same(x, r))); }
-      const noId = t === "product_shares" || t === "service_shares";   // composite primary key, no id column (as live)
+      // supabase-js sends «columns» for an array: a key one row lacks is NULL there, not the column's default
+      const cols = url.searchParams.get("columns"); if (cols) { const cl = cols.split(",").map((c) => c.replace(/"/g, "")); b = b.map((r) => { const o = {}; cl.forEach((k) => { o[k] = r[k] === undefined ? null : r[k]; }); return o; }); }
       // 29.11: as the live check app_settings_id_check (sql/2026-11-reg-hide.sql): only these rows exist
       if (t === "app_settings" && ctl.onlyPresets && b.some((r) => r.id !== "presets")) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
-      // 28.11: one registration per number (the last 9 digits), as the unique index; messages are sent as oneself, unread
-      if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); } if (b.some((r) => db[t].some((x) => k9(x) === k9(r)))) return send(route, 409, { code: "23505", message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); b = b.map((r) => ({ ...r, created_by: uid })); }
+      if (t === "registrations" && ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); }
+      // upsert (on_conflict=a,b, Prefer resolution=merge-duplicates): a row with the same key gets the columns sent and keeps
+      // the rest (created_at, created_by, a note not sent…) — 19.12 (c3): the fake replaced the whole row with a new one;
+      // resolution=ignore-duplicates keeps the stored row as it is
+      const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(prefer), merge = !!oc && !ign;
+      const ks = oc ? oc.split(",") : t === "product_shares" ? ["product_id", "staff_id"] : t === "service_shares" ? ["reader_id", "service"] : ["id"];
+      const same = (x, r) => ks.every((k) => r[k] != null && String(x[k]) === String(r[k]));
+      // ON CONFLICT DO UPDATE reads the proposed values: it needs the right to read every column sent (readers.price!)
+      if (merge && rls && NOSEL[t] && b.some((r) => Object.keys(r).some((k) => NOSEL[t].includes(k)))) return send(route, 403, DENY(t).body);
+      const plan = [];
+      for (const r of b) {
+        const ins = serverRow(t, "INSERT", r, null, u, db, ctl, now); if (ins.err) return send(route, ins.err.status, ins.err.body);
+        const ex = db[t].find((x) => same(x, ins.row)) || plan.map((q) => q.row).find((x) => same(x, ins.row));
+        if (rls && !pol(t, "ins")(u, ins.row, nowMs)) return send(route, 403, RLSERR(t).body);
+        if (ex && ign) continue;
+        if (ex && !merge) { if (t === "registrations") return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" });
+          return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"" + t + "_pkey\"" }); }
+        if (ex) {
+          if (rls && !pol(t, "upd")(u, ex, nowMs)) return send(route, 403, { code: "42501", details: null, hint: null, message: "new row violates row-level security policy (USING expression) for table \"" + t + "\"" });
+          const up = serverRow(t, "UPDATE", r, ex, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body);
+          if (up.skip) continue;
+          if (rls && !pol(t, "upd")(u, up.row, nowMs)) return send(route, 403, RLSERR(t).body);
+          plan.push({ ty: "UPDATE", ex, row: up.row });
+        } else plan.push({ ty: "INSERT", row: ins.row });
+      }
+      // 28.11: one registration per number (the last 9 digits), as the unique index
+      if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (plan.some((q) => q.ty === "INSERT" && db[t].some((x) => k9(x) === k9(q.row)))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); }
+      // checks after the triggers, as in the database; a refused write changes nothing
+      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
       // 18.12 (c5): several phones on one db (opt.hooks shared by their pages): hooks.before may refuse a write as a
       // database trigger would (e.g. the overlap check), hooks.after hears every change (to send it to all live lines)
       const H = ctl.hooks;
-      if (H && H.before) { const olds = b.map((r) => db[t].find((x) => r.id && x.id === r.id) || null); const e = H.before(t, "POST", b.map((r, i) => ({ ...(olds[i] || { id: uuid(), created_at: now, created_by: uid, ...def }), ...r })), olds, db, uid); if (e) return send(route, e.status, e.body); }
-      const evs = [];
-      for (const r of b) { const ex = r.id && db[t].find((x) => x.id === r.id); if (ex && oc === "id") { Object.assign(ex, r, { updated_at: now }); evs.push(["UPDATE", ex]); continue; } const row = noId ? { ...r } : { id: uuid(), created_at: now, updated_at: now, created_by: uid, ...def, ...r }; db[t].push(row); evs.push(["INSERT", row]); }
-      if (H && H.after) evs.forEach(([ty, row]) => H.after(ty, t, { ...row }, ty === "UPDATE" ? { id: row.id } : null));
-      return send(route, 201);
+      if (H && H.before) { const e = H.before(t, "POST", plan.map((q) => ({ ...q.row })), plan.map((q) => q.ex || null), db, uid); if (e) return send(route, e.status, e.body); }
+      for (const q of plan) { if (q.ex) { for (const k of Object.keys(q.ex)) delete q.ex[k]; Object.assign(q.ex, q.row); q.row = q.ex; } else db[t].push(q.row); }
+      if (H && H.after) plan.forEach((q) => H.after(q.ty, t, { ...q.row }, q.ty === "UPDATE" ? { id: q.row.id } : null));
+      const st = plan.length && plan.every((q) => q.ty === "UPDATE") ? 200 : 201;
+      return rep() ? send(route, st, out(plan.map((q) => q.row).filter(seen))) : send(route, st);
     }
-    function rep() { return /return=representation/.test(req.headers()["prefer"] || ""); }
     // like PostgREST: a column asked for with .select() that the table does not have is a 400 (42703)
-    if ((m === "PATCH" || m === "DELETE") && rep() && url.searchParams.get("select") && db[t].length && pick(db[t][0], url.searchParams.get("select")) === null) return send(route, 400, { code: "42703", message: "column does not exist" });
+    if ((m === "PATCH" || m === "DELETE") && rep() && sel && db[t].length && pick(db[t][0], sel) === null) return send(route, 400, { code: "42703", details: null, hint: null, message: "column does not exist" });
+    // the rows a change reaches: those the user may see and change (row-level security: others are simply not there)
+    const reach = (k) => db[t].filter((r) => fl.every((f) => test(r, f)) && seen(r) && (!rls || pol(t, k)(u, r, nowMs)));
     if (m === "PATCH") {
-      const b = JSON.parse(req.postData() || "{}");
-      const hit = db[t].filter((r) => fl.every((f) => test(r, f)));
-      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, hit.map((r) => ({ ...r, ...b }))); if (refused) return refused; }
-      if (ctl.hooks && ctl.hooks.before) { const e = ctl.hooks.before(t, "PATCH", hit.map((r) => ({ ...r, ...b })), hit, db, uid); if (e) return send(route, e.status, e.body); }
-      // 11.12 (sql/2026-12-hold.sql): booked_at is the server's — stamped when a reserve becomes a booking
-      hit.forEach((r) => { const bb = { ...b }; delete bb.booked_at; if (t === "appts" && r.status === "hold" && bb.status && bb.status !== "hold") bb.booked_at = new Date().toISOString(); Object.assign(r, bb, { updated_at: new Date().toISOString() }); if (ctl.hooks && ctl.hooks.after) ctl.hooks.after("UPDATE", t, { ...r }, { id: r.id }); });
-      return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204);
+      const b = JSON.parse(req.postData() || "{}"), hit = reach("upd"), plan = [];
+      for (const r of hit) { const up = serverRow(t, "UPDATE", b, r, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body); if (up.skip) continue;
+        if (rls && !pol(t, "upd")(u, up.row, nowMs)) return send(route, 403, RLSERR(t).body); plan.push({ ex: r, row: up.row }); }
+      { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
+      if (ctl.hooks && ctl.hooks.before) { const e = ctl.hooks.before(t, "PATCH", plan.map((q) => ({ ...q.row })), plan.map((q) => q.ex), db, uid); if (e) return send(route, e.status, e.body); }
+      plan.forEach((q) => { for (const k of Object.keys(q.ex)) delete q.ex[k]; Object.assign(q.ex, q.row); if (ctl.hooks && ctl.hooks.after) ctl.hooks.after("UPDATE", t, { ...q.ex }, { id: q.ex.id }); });
+      return rep() ? send(route, 200, out(plan.map((q) => q.ex).filter(seen))) : send(route, 204);
     }
     // like PostgREST: .select() after update/delete (Prefer: return=representation) answers with the rows it touched —
     // none when the row is gone or row-level security hides it
-    if (m === "DELETE") { const hit = db[t].filter((r) => fl.every((f) => test(r, f))); db[t] = db[t].filter((r) => hit.indexOf(r) < 0); if (ctl.hooks && ctl.hooks.after) hit.forEach((r) => ctl.hooks.after("DELETE", t, null, { id: r.id })); return rep() ? send(route, 200, hit.map((r) => pick(r, url.searchParams.get("select")))) : send(route, 204); }
+    if (m === "DELETE") {
+      const hit = reach("del");
+      if (t === "appts" && rls) for (const r of hit) if (!u.admin && r.created_by !== uid) return send(route, 403, { code: "42501", details: null, hint: null, message: "Yalniz yazan ve admin silir" });   // ruqya_appt_owner
+      db[t] = db[t].filter((r) => hit.indexOf(r) < 0); if (ctl.hooks && ctl.hooks.after) hit.forEach((r) => ctl.hooks.after("DELETE", t, null, { id: r.id }));
+      return rep() ? send(route, 200, out(hit)) : send(route, 204);
+    }
     return send(route, 405);
   });
 }
@@ -312,7 +467,10 @@ async function open(who = OWNER, opt = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ ...(opt.userAgent ? { userAgent: opt.userAgent } : {}), viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
-  const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null, hooks: opt.hooks || null };
+  const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null, hooks: opt.hooks || null, noRules: !!opt.noRules };
+  // 19.12 (c3): a test on a fixed page clock: the server's «now» (reserves) runs from that moment; the reserve's
+  // time limits (Qayda: rezerv muddeti) are not checked there — the page clock may be moved on without the server knowing
+  if (opt.clock) { const c0 = +new Date(opt.clock), t0 = Date.now(); ctl.fixedClock = true; ctl.serverNow = () => c0 + (Date.now() - t0) + (ctl.clockShift || 0); }
   await attach(context, db, ctl);
   const errors = [];
   if (who) {
@@ -355,4 +513,4 @@ async function goSec(p, id, act = "st-sec") {
   if (past) await p.click('#main .sthead [data-act="' + (id === "week" ? "st-wnav" : "st-mnav") + '"][data-n="-1"]');
 }
 const goPer = (p, id) => goSec(p, id, "st-per");
-module.exports = { goSec, goPer, goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session };
+module.exports = { goSec, goPer, goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session, attach, pgTs, pgCmp: cmp };

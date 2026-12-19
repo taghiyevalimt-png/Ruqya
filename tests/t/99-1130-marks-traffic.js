@@ -14,7 +14,9 @@ module.exports = async () => {
     for (let i = 0; i < 30; i++) { await p.clock.fastForward(60e3); await p.waitForTimeout(60); }
     await p.waitForTimeout(500);
     const cal = n() - n0;
-    check(cal >= 1 && cal <= 2, "30 minutes on the calendar: the marks read 1–2 times, not every minute: " + cal);
+    // 19.12 (8): with nothing changed they are not read again at all (marksSig; 3 hours as the safety net) — 17.12 meant it
+    // already («once an hour with no booking changed»), any redraw counted as a change
+    check(cal <= 2, "30 minutes on the calendar: the marks not read every minute: " + cal);
     // opening «Pasiyentlər» more than 2 minutes after the last read: fresh marks; at once again: none
     await p.clock.fastForward(3 * 60e3); await p.waitForTimeout(100);
     const n1 = n(); await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(500);
