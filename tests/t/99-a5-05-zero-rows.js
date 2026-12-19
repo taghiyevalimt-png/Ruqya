@@ -13,7 +13,7 @@ module.exports = async () => {
     await p.click('[data-act="p-sec"][data-id="conf"]'); await p.waitForTimeout(300);
     // deleted on another phone; this phone has not heard about it yet
     s.db.appts = s.db.appts.filter((a) => a.name !== "Silinən Sınaq");
-    await p.locator('#plist [data-act="conf"]').first().click(); await p.waitForTimeout(1500);
+    await p.locator('#plist .card', { hasText: "Silinən Sınaq" }).locator('[data-act="conf"]').click(); await p.waitForTimeout(1500);   // 19.12: the row deleted elsewhere (the list order of equal times is not fixed)
     const fl = await p.evaluate(() => document.body.innerText);
     check(/saxlanmadı/.test(fl), "the user is told the change was not applied: «" + fl.slice(0, 160) + "»");
     check(!/Silinən Sınaq/.test(await p.textContent("#main")), "the list was reloaded: the deleted booking is gone");
