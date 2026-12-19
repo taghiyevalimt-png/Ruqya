@@ -105,7 +105,7 @@ function test(row, f) {
   return f.neg ? !r : r;
 }
 // 11.12: columns every appts row has on the server (null unless set) — seeded rows need not carry them
-const NULLCOLS = { hold_until: 1, booked_at: 1 };
+const NULLCOLS = { hold_until: 1, booked_at: 1, cancelled_by: 1, cancelled_at: 1 };
 function pick(row, sel) {
   if (!sel || sel === "*") return { ...row };
   const o = {};
@@ -150,7 +150,7 @@ const NOSEL = { readers: ["price", "share"] };
 // the columns each table really has that the server fills in itself
 const STAMP = { appts: 1, expenses: 1, product_sales: 1, registrations: 1 };   // ruqya_stamp: created_by / created_at are the server's
 const HASUPD = { appts: 1, stat_edits: 1 };   // updated_at moves with a change (ruqya_stamp / ruqya_stat_stamp)
-const TDEF = (t, now, uid) => t === "appts" ? { phone: "", note: "", status: "wait", settled: false, service: "Ruqya", duration: 90, confirmed: false, place: "ofis", follow: 0, hold_until: null, booked_at: null, created_by: uid, created_at: now, updated_at: now }
+const TDEF = (t, now, uid) => t === "appts" ? { phone: "", note: "", status: "wait", settled: false, service: "Ruqya", duration: 90, confirmed: false, place: "ofis", follow: 0, hold_until: null, booked_at: null, cancelled_by: null, cancelled_at: null, created_by: uid, created_at: now, updated_at: now }
   : t === "breaks" ? { reader_id: null, days: null, date_from: null, date_to: null, skip: null, mday: null, created_at: now }
   : t === "app_errors" ? { at: now, uid } : t === "readers" ? { price: 150, share: 50, archived: false, color: null, created_at: now }
   : t === "staff" ? { id: uid, role: null, want: null, hide_stats: false, created_at: now } : t === "app_settings" ? { updated_at: now, updated_by: uid }
@@ -229,6 +229,12 @@ function serverRow(t, op, sent, old, u, db, ctl, now) {
   let nw = op === "INSERT" ? { ...TDEF(t, now, u.uid), ...sent } : { ...old, ...sent };
   if (op === "UPDATE" && sent.id !== undefined && sent.id !== old.id && /^(appts|breaks|stat_edits)$/.test(t)) return { err: RAISE(403, "42501", "Qeydin nomresi deyismir") };
   if (STAMP[t]) { if (op === "INSERT") { nw.created_by = u.uid; nw.created_at = now; } else { nw.created_by = old.created_by; nw.created_at = old.created_at; } }
+  if (t === "appts") {   // ruqya_cancel_mark (sql/2026-12-19-cancel-who.sql): who and when cancelled / marked «Gəlmədi»
+    const gone = (x) => x === "cancel" || x === "noshow";
+    if (gone(nw.status) && (op === "INSERT" || old.status !== nw.status)) { nw.cancelled_by = u.uid; nw.cancelled_at = now; }
+    else if (gone(nw.status)) { nw.cancelled_by = old.cancelled_by == null ? null : old.cancelled_by; nw.cancelled_at = old.cancelled_at == null ? null : old.cancelled_at; }
+    else { nw.cancelled_by = null; nw.cancelled_at = null; }
+  }
   if (t === "stat_edits") { nw.updated_by = u.uid; nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at", "updated_by"])) return { skip: true }; }   // ruqya_skip_noop: the row is not touched (and not returned)
   if (t === "appts" && !ctl.noRules) { const e = apptTriggers(op, nw, old, u, db, ctl, now); if (e) return { err: e }; }
   // ruqya_reader_name + the unique index readers_name_norm (archived columns count too)
