@@ -43,6 +43,9 @@ async function build(pg, name, opts = {}) {
   for (const f of BASE) await c.query(fs.readFileSync(path.join(ROOT, "sql", f), "utf8"));
   const sqlOf = (f) => { const t = fs.readFileSync(path.join(ROOT, "sql", f), "utf8"); return v17 ? t : t.replace(/'revoke maintain on public\.%I from authenticated'/gi, "'select 1 where %L is not null'"); };
   for (const f of (opts.after || AFTER)) await c.query(sqlOf(f));
+  // 21.12: least-privilege was run again on the live base after the products/shares tables (22.11) — they have no
+  // MAINTAIN for authenticated there, while the default privileges still give it to new tables. Same here (PostgreSQL 17).
+  if (!opts.after) await c.query(sqlOf("2026-11-least-privilege.sql"));
   await seed(c);
   return c;
 }
