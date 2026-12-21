@@ -13,7 +13,7 @@ const AFTER = ["2026-11-patients-order.sql", "2026-11-least-privilege.sql", "202
   "2026-11-breaks-gcal.sql", "2026-11-products.sql", "2026-11-product-shares.sql", "2026-11-service-shares.sql", "2026-11-share-amounts.sql", "2026-11-a5-patient-key.sql",
   "2026-11-a6-journal-index.sql", "2026-11-a6-private-helpers.sql", "2026-11-a6-one-policy.sql", "2026-11-a6-pkey-fast.sql",
   "2026-11-presets.sql", "2026-11-product-owner.sql", "2026-11-patient-of.sql", "2026-11-no-price.sql", "2026-11-notify.sql", "2026-11-wave2.sql", "2026-11-report.sql",
-  "2026-11-hist-lastok.sql", "2026-11-reg-chat.sql", "2026-11-instant-notify.sql", "2026-11-drop-chat.sql", "2026-11-reg-hide.sql", "2026-11-report-hidden.sql", "2026-11-errors-cap.sql", "2026-11-notify-role.sql", "2026-12-reader-name.sql", "2026-12-report-no-kassa.sql", "2026-12-drop-notify.sql", "2026-12-patient-links.sql", "2026-12-edit-grants.sql", "2026-12-audit-detail.sql", "2026-12-audit-moves.sql", "2026-12-audit-renames.sql", "2026-12-work.sql", "2026-12-hold.sql", "2026-12-hold-30.sql", "2026-12-17-hold-rules.sql", "2026-12-17-visits-perf.sql", "2026-12-18-db-audit.sql", "2026-12-18-hist-visits-sold.sql", "2026-12-18-escalation.sql", "2026-12-19-cancel-who.sql"];   // 28.11: lastok for «Qayıtmayanlar»   // 23.11: prices and lengths of a new booking   // migrations applied on top of the dump, in order (audit 4 fixes)
+  "2026-11-hist-lastok.sql", "2026-11-reg-chat.sql", "2026-11-instant-notify.sql", "2026-11-drop-chat.sql", "2026-11-reg-hide.sql", "2026-11-report-hidden.sql", "2026-11-errors-cap.sql", "2026-11-notify-role.sql", "2026-12-reader-name.sql", "2026-12-report-no-kassa.sql", "2026-12-drop-notify.sql", "2026-12-patient-links.sql", "2026-12-edit-grants.sql", "2026-12-audit-detail.sql", "2026-12-audit-moves.sql", "2026-12-audit-renames.sql", "2026-12-work.sql", "2026-12-hold.sql", "2026-12-hold-30.sql", "2026-12-17-hold-rules.sql", "2026-12-17-visits-perf.sql", "2026-12-18-db-audit.sql", "2026-12-18-hist-visits-sold.sql", "2026-12-18-escalation.sql", "2026-12-19-cancel-who.sql", "2026-12-21-default-no-maintain.sql"];   // 28.11: lastok for «Qayıtmayanlar»   // 23.11: prices and lengths of a new booking   // migrations applied on top of the dump, in order (audit 4 fixes)
 const U = {
   owner: "bad097d4-5edc-402b-ad59-f633252c35d9", admin2: "a0000000-0000-4000-8000-0000000000a2",
   agentA: "a0000000-0000-4000-8000-0000000000aa", agentB: "a0000000-0000-4000-8000-0000000000ab",
@@ -43,9 +43,6 @@ async function build(pg, name, opts = {}) {
   for (const f of BASE) await c.query(fs.readFileSync(path.join(ROOT, "sql", f), "utf8"));
   const sqlOf = (f) => { const t = fs.readFileSync(path.join(ROOT, "sql", f), "utf8"); return v17 ? t : t.replace(/'revoke maintain on public\.%I from authenticated'/gi, "'select 1 where %L is not null'"); };
   for (const f of (opts.after || AFTER)) await c.query(sqlOf(f));
-  // 21.12: least-privilege was run again on the live base after the products/shares tables (22.11) — they have no
-  // MAINTAIN for authenticated there, while the default privileges still give it to new tables. Same here (PostgreSQL 17).
-  if (!opts.after) await c.query(sqlOf("2026-11-least-privilege.sql"));
   await seed(c);
   return c;
 }

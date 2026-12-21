@@ -1,13 +1,19 @@
+# CHANGELOG — 21.12.2026 (вечер): база — у authenticated больше нет MAINTAIN (только база, приложение не менялось)
+
+- sql/2026-12-21-default-no-maintain.sql (откат: sql/rollback-2026-12-21-default-no-maintain.sql): права по умолчанию
+  postgres в public больше не дают authenticated MAINTAIN на новые таблицы; снято MAINTAIN с products, product_shares,
+  service_shares (созданы 22.11 после least-privilege). SELECT/INSERT/UPDATE/DELETE и RLS не менялись.
+  На живой базе — миграции 2026_12_21_default_no_maintain и 2026_12_21_no_maintain_tables; get_advisors без новых замечаний.
+- Проверка: tests/t/99-1221-default-no-maintain.js (на старом коде падает), 90-sql; миграция в списке AFTER tests/dbcopy.js.
+
 # CHANGELOG — 21.12.2026: тесты снова идут целиком на новой среде (только tests/, приложение не менялось)
 
 - playwright-core 1.49.1 → 1.66.1: в Chrome 158 старая версия не могла выполнить waitForFunction под CSP страницы
   («Evaluating a string as JavaScript violates … unsafe-eval») — падали 27-dialog-focus, 99-1125-pdf-as-excel,
   99-1218-stats-partial, 99-1218d-day-grid, 99-1218d-startup, 99-1219-review7, 99-1219-widget-data и др.
 - tests/package.json: добавлен acorn-walk (без него падали 99-1123-static и 99-1219-dead-code; раньше стоял глобально).
-- tests/dbcopy.js: после всех миграций копии ещё раз применяется 2026-11-least-privilege.sql — как на живой базе, где у
-  products / product_shares / service_shares нет MAINTAIN для authenticated. На PostgreSQL 17 90-sql без этого падал
-  (на PostgreSQL 16 MAINTAIN не проверялся). Замечание: права по умолчанию в public (owner postgres) по-прежнему дают
-  authenticated MAINTAIN на новые таблицы — новую таблицу нужно закрыть тем же скриптом.
+- 90-sql на PostgreSQL 17 падал по делу: у authenticated было MAINTAIN на products / product_shares / service_shares
+  (на PostgreSQL 16 MAINTAIN не проверялся). Исправлено миграцией 2026-12-21-default-no-maintain (запись выше), обхода в tests/dbcopy.js нет.
 - Прогон 21.12 (2 ядра, Chrome 158, PostgreSQL 17 через RUQYA_PG_PORT, сервер запущен не от root): все тесты проходят;
   99-1129-slide-whole и 99-1218d-startup (замеры времени) на этой машине иногда падают и проходят при повторе.
 
