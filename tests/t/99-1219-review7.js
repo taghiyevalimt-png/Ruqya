@@ -15,6 +15,7 @@ module.exports = async () => {
   const H = mk({ name: "Rezerv Adam", date: L.bakuToday(5), time: "12:00", phone: "050 400 00 03", status: "hold", hold_until: iso(t0 + 2 * D) });
   const phones = [];
   const hooks = { after(type, t, rec, oldr) { for (const ph of phones) if (ph.ctl.rt) { try { ph.ctl.rt(type, t, rec, oldr); } catch (e) {} } } };   // this phone's own changes come back by the live line
+  const real0 = Date.now(), pnow = () => +new Date(T0) + (Date.now() - real0);   // 22.12: the page's clock (T0, 10:00 Baku), not the real one: before 10:00 the test failed
   const A = await L.open(L.OWNER, { db, rt: true, hooks, clock: T0, lang: "az", init: [() => { try { delete window.PerformancePaintTiming; } catch (e) {} }, null] });
   phones.push(A);
   const p = A.page;
@@ -40,7 +41,7 @@ module.exports = async () => {
     check(!/cancel/.test(yb), "2) the block is back: " + yb);
     // 3) reserve given back → (another phone extends it, not yet seen here) → «Geri al»: the extension stays
     await view(H); await p.click('#sheet [data-act="hold-drop"]'); await p.waitForTimeout(900); await shut();
-    check(Date.parse(row(H).hold_until) <= Date.now() + 1000, "3) the reserve was given back on the server");
+    check(Date.parse(row(H).hold_until) <= pnow() + 1000, "3) the reserve was given back on the server");
     const ext = iso(t0 + 4 * D); Object.assign(row(H), { hold_until: ext, updated_at: iso(Date.now() + 1000) });
     await p.click('#undo [data-act="undo"]'); await p.waitForTimeout(1200);
     check(row(H).hold_until === ext, "3) «Geri al» cut back another phone's extension of the reserve: " + row(H).hold_until);
@@ -49,9 +50,9 @@ module.exports = async () => {
     Object.assign(row(H), { hold_until: iso(t0 + 2 * D) });   // put it back as at the start (and tell this phone)
     hooks.after("UPDATE", "appts", Object.assign({}, row(H)), { id: H.id }); await p.waitForTimeout(600);
     await view(H); await p.click('#sheet [data-act="hold-drop"]'); await p.waitForTimeout(900); await shut();
-    check(Date.parse(row(H).hold_until) <= Date.now() + 1000, "4) given back");
+    check(Date.parse(row(H).hold_until) <= pnow() + 1000, "4) given back");
     await p.click('#undo [data-act="undo"]'); await p.waitForTimeout(900);
-    check(Date.parse(row(H).hold_until) > Date.now() + 60000, "4) «Geri al» of a reserve works: " + row(H).hold_until);
+    check(Date.parse(row(H).hold_until) > pnow() + 60000, "4) «Geri al» of a reserve works: " + row(H).hold_until);
     check(!A.errors.length, "page errors: " + A.errors.join(" | "));
   } finally { await A.close(); }
 };

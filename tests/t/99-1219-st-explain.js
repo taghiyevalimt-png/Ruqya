@@ -95,7 +95,7 @@ module.exports = async () => {
     try {
       const p = s.page; await ready(p); await goSec(p, "week"); await p.waitForTimeout(400);
       const t = await txt(p, "#main .sttiles");
-      check(/Как считаются эти числа/.test(t) && /Все 5 отмен этого периода записаны ещё до него/.test(t) && /«Продажа сделана» \(✅✅✅\) — тоже «Успешно»/.test(t), "ru tiles: " + t);
+      check(/Как считаются эти числа/.test(t) && /Отмен этого периода — 5, и все записаны ещё до него/.test(t) && /«Продажа сделана» \(✅✅✅\) — тоже «Успешно»/.test(t), "ru tiles: " + t);
       const b = await txt(p, "#main .stbig");
       check(/Например, Nurlana: «Записал» 1, «Отмена» 5/.test(b) && /Это не ошибка/.test(b), "ru agents' table: " + b);
       const all = await p.evaluate(() => [...document.querySelectorAll("#main .stwhy, #main .rulesbox, #main .stsvcwhy")].map((e) => e.textContent).join(" "));

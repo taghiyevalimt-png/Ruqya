@@ -92,11 +92,13 @@ jobs:
         run: |
           mkdir -p /tmp/out && cp *.png crash-*.txt error-*.txt bind-*.txt idle-*.txt theme-*.txt contacts-*.txt agenda-*.txt cleanup-*.txt app-*.txt fatal-*.txt /tmp/out/ 2>/dev/null || true
           git config user.name "widget-check" && git config user.email "widget-check@users.noreply.github.com"
+          git checkout --orphan checks-${{ matrix.api }}
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p out-${{ matrix.api }} && cp /tmp/out/* out-${{ matrix.api }}/ 2>/dev/null || true
+          git add out-${{ matrix.api }} && git commit -qm "widget check ${{ matrix.api }}" || true
+          # 22.12: only the push is repeated (a second --orphan of the same name failed, so there was one try, not five)
           for i in 1 2 3 4 5; do
-            git checkout --orphan checks-${{ matrix.api }}
-            git rm -rq --cached . 2>/dev/null || true
-            mkdir -p out-${{ matrix.api }} && cp /tmp/out/* out-${{ matrix.api }}/ 2>/dev/null || true
-            git add out-${{ matrix.api }} && git commit -qm "widget check ${{ matrix.api }}" || true
-            git push -f origin checks-${{ matrix.api }} && break
+            git push -f origin checks-${{ matrix.api }} && exit 0
             sleep 5
           done
+          exit 1
