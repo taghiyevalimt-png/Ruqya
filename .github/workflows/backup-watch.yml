@@ -35,7 +35,7 @@ jobs:
           last=$(gh api "repos/${{ github.repository }}/actions/workflows/backup.yml/runs?status=completed&per_page=1" -q '.workflow_runs[0] | "\(.event) \(.conclusion) \(.id)"')
           echo "newest finished backup run: $last; running now: $busy"
           set -- $last
-          if [ "$busy" = 0 ] && [ "${1:-}" = schedule ] && [ "${2:-}" = failure ]; then
+          if [ "$busy" = 0 ] && [ "${1:-}" = schedule ] && case "${2:-}" in failure|timed_out|startup_failure) true;; *) false;; esac; then
             gh workflow run backup.yml --repo "${{ github.repository }}"
             echo "::warning::backup run $3 ended UNVERIFIED or failed: «Database backup» started again"
           fi

@@ -1,0 +1,5 @@
+// «в 3 часа 30 минут» is 15:30 (the usual length stays): since 22.12 the hour was read as a length of 3 h 30 min and the time was lost
+const L=require("../lib"),{check}=L;
+module.exports=async()=>{const s=await L.open(L.OWNER,{db:L.seed()});try{const p=s.page;p.setDefaultTimeout(6000);await p.locator("#tabs:not([hidden])").waitFor({timeout:15000});await p.waitForTimeout(1200);await p.click("#fab");await p.locator("#f-line").waitFor();const bad=[];
+for(const [t,h,d] of [["Лейла 0501112233 завтра в 3 часа 30 минут","15:30","90"],["Лейла 0501112233 завтра в 2 часа 45 мин","14:45","90"],["Лейла 0501112233 завтра в 15:00 1 час 30 минут","15:00","90"],["Leyla 0501112233 sabah saat 3 1 saat 30 dəq","15:00","90"]]){await p.fill("#f-line","");await p.fill("#f-time","");await p.fill("#f-line",t);await p.waitForTimeout(80);const v=await p.inputValue("#f-dur"),x=await p.inputValue("#f-time");if(v!==d||x!==h)bad.push(t+" → time «"+x+"», "+v+" min")}
+check(!bad.length,bad.join(" ;; "));}finally{await s.close()}};
