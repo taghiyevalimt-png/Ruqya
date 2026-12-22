@@ -6,7 +6,7 @@
 //    of the copy and an anonymous session, with the same query run under RLS. anon may not call them at all.
 //    Dry run twice, rollback, apply again.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U, R } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, upTo, as, U, R } = require("../dbcopy"), { check } = require("../lib");
 const SQL = (f) => fs.readFileSync(path.join(__dirname, "..", "..", "sql", f), "utf8");
 const MIG = "2026-12-17-visits-perf.sql", RB = "rollback-2026-12-17-visits-perf.sql";
 // run as a user, or as an anonymous (signed in without an account) session
@@ -25,7 +25,7 @@ const J = (r) => r.ok ? JSON.stringify(r.rows) : "ERROR " + r.error;
 module.exports = async () => {
   const pg = await start(54417); let c;
   try {
-    c = await build(pg, "visitsperf");
+    c = await build(pg, "visitsperf", { after: upTo("2026-12-22-anonymize-typed-over.sql") });   // its rollback is rehearsed below: not with the newer ruqya_patient_marks (22.12, + cx) on top
     const now = (await c.query("select (now() at time zone 'Asia/Baku')::date::text d, (extract(hour from now() at time zone 'Asia/Baku') * 60 + extract(minute from now() at time zone 'Asia/Baku'))::int t")).rows[0];
     const D = "'" + now.d + "'::date", sub = (s) => s.split("$D").join(D).split("$T").join(String(now.t));
     // patients (rows written past the triggers, like the seed): days from Baku today

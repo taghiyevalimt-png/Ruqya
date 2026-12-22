@@ -53,6 +53,7 @@ function seed() {
       { id: uuid(), reader_id: R1, date: t, time: "10:00", duration: 90, name: "Test Pasiyent", phone: "050 111 22 33", price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now },
     ],
     breaks: [], expenses: [], product_sales: [], products: [], product_shares: [], service_shares: [], stat_edits: [], services: [], audit_log: [{ id: 1 }], app_errors: [],
+    blocked_phones: [],   // 22.12: «Qara siyahı» (delete db.blocked_phones = an older database without it)
     registrations: [],   // 28.11 (sql/2026-11-reg-chat.sql); the chat was removed 29.11
   };
 }
@@ -171,6 +172,7 @@ const POL = {
   stat_edits: { sel: (u, r) => u.admin || (u.all && r.agent_id === u.uid) },
   app_settings: { sel: (u) => u.has, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
   registrations: { sel: (u) => u.has, ins: (u, r) => u.has && r.created_by === u.uid, upd: () => false, del: (u, r, now) => u.admin || (u.has && r.created_by === u.uid && Date.parse(r.created_at) > now - 864e5) },
+  blocked_phones: { sel: (u) => u.has, ins: (u) => u.admin, upd: () => false, del: (u) => u.admin },
   app_errors: { sel: (u) => u.admin, ins: (u, r) => r.uid === u.uid, upd: () => false, del: (u) => u.admin },
   audit_log: { sel: (u) => u.admin, ins: () => false, upd: () => false, del: () => false },
 };
@@ -204,6 +206,13 @@ function apptTriggers(op, nw, old, u, db, ctl, now) {
       }
     }
   }
+  // 22.12: the black list — nobody but an admin writes on a blocked number, brings such a booking back, converts or extends its reserve
+  if (!u.admin && (db.blocked_phones || []).length) {
+    const dg = (x) => String(x || "").replace(/\D/g, ""), hit = (p, b) => b.k.length >= 9 ? dg(p).includes(b.k) : dg(p).slice(-9) === b.k;
+    const now1 = db.blocked_phones.filter((b) => hit(nw.phone, b)), off = (s) => s === "cancel" || s === "noshow";
+    if (now1.length && (op === "INSERT" || now1.some((b) => !hit(old.phone, b)) || (off(old.status) && !off(nw.status)) || (old.status === "hold" && nw.status !== "hold") ||
+      (old.date < bakuToday() && nw.date >= bakuToday()) || (nw.status === "hold" && Date.parse(nw.hold_until) > Date.parse(old.hold_until)))) return RAISE(400, "P0001", "Pasiyent qara siyahidadir");
+  }
   // ruqya_appt_rules
   const ch = (k) => op === "INSERT" || String(nw[k]) !== String(old[k]);
   if (ch("name") && !String(nw.name || "").trim()) return RAISE(400, "23514", "Qayda: ad bos");
@@ -235,6 +244,8 @@ function serverRow(t, op, sent, old, u, db, ctl, now) {
     else if (gone(nw.status)) { nw.cancelled_by = old.cancelled_by == null ? null : old.cancelled_by; nw.cancelled_at = old.cancelled_at == null ? null : old.cancelled_at; }
     else { nw.cancelled_by = null; nw.cancelled_at = null; }
   }
+  if (t === "blocked_phones" && op === "INSERT") { nw = { id: nw.id, phone: String(nw.phone || ""), name: nw.name || "", note: nw.note || "", k: String(nw.phone || "").replace(/\D/g, "").slice(-9), blocked_by: u.uid, created_at: now };
+    if (nw.k.length < 7) return { err: RAISE(400, "23514", "new row for relation \"blocked_phones\" violates check constraint \"blocked_phones_phone_check\"") }; }
   if (t === "stat_edits") { nw.updated_by = u.uid; nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at", "updated_by"])) return { skip: true }; }   // ruqya_skip_noop: the row is not touched (and not returned)
   if (t === "appts" && !ctl.noRules) { const e = apptTriggers(op, nw, old, u, db, ctl, now); if (e) return { err: e }; }
   // ruqya_reader_name + the unique index readers_name_norm (archived columns count too)
@@ -303,7 +314,7 @@ async function attach(context, db, ctl) {
       if (ctl.expired) return send(route, 401, { code: "PGRST301", details: null, hint: null, message: "JWT expired" });   // 19.12 (c3): as for a table
       if (ctl.noRpc && /^ruqya_hist/.test(fn)) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
       ctl.rpc = (ctl.rpc || []).concat(fn);
-      const old = () => db.appts.filter((r) => r.date >= a.since && r.date < a.before);
+      const hu = whoIs(db, uid), old = () => db.appts.filter((r) => r.date >= a.since && r.date < a.before && (ctl.noRules || pol("appts", "sel")(hu, r, Date.now())));   // the read rule of appts, as on the server: a specialist gets his own column only
       // 30.11: like PostgREST on a set-returning function: «order» (col.asc,…), offset/limit, at most 1000 rows (db max-rows)
       const rpcPage = (rows) => { const ord = (url.searchParams.get("order") || "").split(",").filter(Boolean).map((o) => o.split(".")[0]);
         if (ord.length) rows = rows.slice().sort((x, y) => { for (const c of ord) { const u = String(x[c] == null ? "" : x[c]), v = String(y[c] == null ? "" : y[c]); if (u !== v) return u < v ? -1 : 1; } return 0; });
@@ -327,9 +338,10 @@ async function attach(context, db, ctl) {
       if (fn === "ruqya_my_contacts") { const g = {}; db.appts.filter((r) => r.created_by === uid && r.date >= a.since && String(r.phone || "").trim()).sort((x, y) => (x.date < y.date ? 1 : -1)).forEach((r) => { const k = String(r.phone).replace(/\D/g, "").slice(-9); /* one contact per number (audit 5: not per patient key) */ if (!g[k]) g[k] = { name: r.name, phone: r.phone }; }); return send(route, 200, rpcPage(Object.values(g).sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0)))); }
       // 24.11 wave 2 (sql/2026-11-wave2.sql): VIP (≥ min_vip visits not cancelled up to today) and «mine»; merging duplicates
       if (fn === "ruqya_patient_marks" && (ctl.noMarks || db.__noMarks)) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
-      if (fn === "ruqya_patient_marks") { const g = {}, t = bakuToday();
-        db.appts.filter((r) => r.date >= bakuToday(-800) && r.status !== "hold").forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, n: 0, mine: false }); if ((!["cancel", "noshow"].includes(r.status) || (r.status === "cancel" && (+r.follow || 0) >= 3)) && r.date <= t) o.n++; if (r.created_by === uid) o.mine = true; });
-        return send(route, 200, rpcPage(Object.values(g).filter((x) => x.n >= (a.min_vip || 5) || x.mine).map((x) => ({ k: x.k, vip: x.n >= (a.min_vip || 5), mine: x.mine })))); }
+      // 22.12: cx = cancelled bookings («Satış edildi» is none), rows with cx ≥ 2 come for everyone; ctl.noCx = a database without it
+      if (fn === "ruqya_patient_marks") { const g = {}, t = bakuToday(), mu = whoIs(db, uid);   // the read rule of appts, as private.ruqya_marks_rows: a specialist gets the counts of his own column only
+        db.appts.filter((r) => r.date >= bakuToday(-800) && r.status !== "hold" && (ctl.noRules || pol("appts", "sel")(mu, r, Date.now()))).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, n: 0, mine: false, cx: 0 }); if (r.status === "cancel" && (+r.follow || 0) < 3) o.cx++; if ((!["cancel", "noshow"].includes(r.status) || (r.status === "cancel" && (+r.follow || 0) >= 3)) && r.date <= t) o.n++; if (r.created_by === uid) o.mine = true; });
+        return send(route, 200, rpcPage(Object.values(g).filter((x) => x.n >= (a.min_vip || 5) || x.mine || (x.cx >= 2 && !ctl.noCx)).map((x) => ({ k: x.k, vip: x.n >= (a.min_vip || 5), mine: x.mine, ...(ctl.noCx ? {} : { cx: x.cx }) })))); }
       if (fn === "ruqya_merge_patients") { if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin birlesdirir" });
         const nm = String(a.p_name || "").trim().replace(/\s+/g, " "); let n = 0; const now = new Date().toISOString();
         db.appts.forEach((r) => { if (a.keys.includes(pkey(r)) && r.name !== nm) { r.name = nm; r.updated_at = now; n++; } }); ctl.merged = (ctl.merged || 0) + 1; return send(route, 200, n); }
@@ -420,6 +432,7 @@ async function attach(context, db, ctl) {
       }
       // 28.11: one registration per number (the last 9 digits), as the unique index
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (plan.some((q) => q.ty === "INSERT" && db[t].some((x) => k9(x) === k9(q.row)))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); }
+      if (t === "blocked_phones" && plan.some((q) => q.ty === "INSERT" && db[t].some((x) => x.k === q.row.k))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"blocked_phones_k_key\"" });
       // checks after the triggers, as in the database; a refused write changes nothing
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
       // 18.12 (c5): several phones on one db (opt.hooks shared by their pages): hooks.before may refuse a write as a

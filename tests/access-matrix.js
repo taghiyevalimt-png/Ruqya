@@ -73,6 +73,12 @@ const M = {
     UPDATE: ["update public.service_shares set pct=90 where reader_id='b0000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 1, 1]],
     DELETE: ["delete from public.service_shares where reader_id='b0000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 1, 1]],
   },
+  blocked_phones: {   // 22.12 «Qara siyahı»: staff read it, admins add and remove, nobody changes a row
+    SELECT: ["select id from public.blocked_phones where id='a4000000-0000-4000-8000-000000000001'", [0, 0, 1, 1, 1, 1]],
+    INSERT: ["insert into public.blocked_phones (phone, name) values ('070 111 22 33','Yeni')", [0, 0, 0, 0, 1, 1]],
+    UPDATE: ["update public.blocked_phones set note='x' where id='a4000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+    DELETE: ["delete from public.blocked_phones where id='a4000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 1, 1]],
+  },
   audit_log: {
     SELECT: ["select id from public.audit_log where op='DELETE'", [0, 0, 0, 0, 1, 1]],
     INSERT: ["insert into public.audit_log (tbl, op, row_id) values ('appts','DELETE','x')", [0, 0, 0, 0, 0, 0]],

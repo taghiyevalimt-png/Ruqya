@@ -5,7 +5,7 @@
 // someone booked meanwhile; a «Gəlmədi» frees its time (09.12 rule, now on the server too); reserves are no visits
 // (VIP / patients' history); the rollback turns standing reserves into cancelled rows and refuses 'hold' again.
 const fs = require("fs"), path = require("path");
-const { start } = require("../localpg"), { build, as, U } = require("../dbcopy"), { check } = require("../lib");
+const { start } = require("../localpg"), { build, upTo, as, U } = require("../dbcopy"), { check } = require("../lib");
 // as() of dbcopy rolls back; here the rows must stay
 async function asKeep(c, who, sql) {
   await c.query("begin");
@@ -16,7 +16,7 @@ const SQL = (f) => fs.readFileSync(path.join(__dirname, "..", "..", "sql", f), "
 module.exports = async () => {
   const pg = await start(54393); let c;
   try {
-    c = await build(pg, "hold");
+    c = await build(pg, "hold", { after: upTo("2026-12-22-anonymize-typed-over.sql") });   // its rollback is rehearsed below: not with the newer ruqya_patient_marks (22.12, + cx) on top
     const rid = (await c.query("select id from public.readers where name = 'Əli'")).rows[0].id;
     const day = (n) => (n >= 0 ? "current_date + " + n : "current_date - " + -n);
     const ins = (who, st, d, t, extra) => asKeep(c, who, "insert into public.appts (reader_id, date, time, name, phone, price, share, status, duration" + (extra ? ", hold_until" : "") + ") values ('" + rid + "', " + day(d) + ", '" + t + "', 'Rezerv Test', '050 111 22 33', 0, 0, '" + st + "', 60" + (extra ? ", " + extra : "") + ") returning id, booked_at");

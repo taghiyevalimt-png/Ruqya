@@ -46,7 +46,7 @@ function box(quota) {
   vm.createContext(ctx); vm.runInContext(cacheCode(), ctx); ctx.__data = data; return ctx;
 }
 function cState(n, from) {
-  const st = { regHide: {}, grants: {}, wants: {}, hasPriv: false, hasConf: false, statEdits: [], readers: [{ id: L.R1, name: "Əli", color: "", price: 0, share: 0, archived: false }, { id: L.R2, name: "İlkin", color: "", price: 0, share: 0, archived: false }],
+  const st = { blocks: [], hasBlocks: true, regHide: {}, grants: {}, wants: {}, hasPriv: false, hasConf: false, statEdits: [], readers: [{ id: L.R1, name: "Əli", color: "", price: 0, share: 0, archived: false }, { id: L.R2, name: "İlkin", color: "", price: 0, share: 0, archived: false }],
     appts: [], expenses: [{ id: "x1", date: TODAY }], staff: { [L.OWNER]: "Admin" }, breaks: [{ id: "b1", title: "N", start: "13:00", end: "14:00", rid: "", days: null, from: "", to: "", skip: null, mday: null }], products: [], catalog: [], shares: {}, svcPct: {}, roles: {}, roleSet: {}, presets: null, hasBrkReader: true };
   for (let i = 0; i < n; i++) st.appts.push({ sold: false, fol: 0, place: "ofis", id: "id-" + i, readerId: i % 2 ? L.R2 : L.R1, date: addD(from || FROM, i % 60), time: "10:00", name: "Pasiyent " + i, phone: "050 111 22 " + String(i).padStart(2, "0"), price: 0, share: 0, status: "wait", holdUntil: 0, note: "qeyd ".repeat(10), settled: false, service: "Ruqya", by: L.AGENT, conf: false, dur: 60, created: TODAY, upd: 1 });
   return st;

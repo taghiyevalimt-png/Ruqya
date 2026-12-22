@@ -45,5 +45,10 @@ const ATTACKS = [
   // the schema is not exposed by the API)
   ["X-33", "specialist of column Əli asks the helper for the ids of an İlkin patient (direct SQL)", "spec", `select x from unnest(private.ruqya_visit_ids(public.ruqya_pkey('050 000 00 02', 'Pasiyent B-İlkin'), current_date + 5, current_date - 700)) x`, (r) => !r.ok || r.rowCount === 0],
   ["X-34", "account without a role asks the helper for ids (direct SQL)", "pending", `select x from unnest(private.ruqya_visit_ids(public.ruqya_pkey('050 000 00 02', 'Pasiyent B-İlkin'), current_date + 5, current_date - 700)) x`, (r) => !r.ok || r.rowCount === 0],
+  // 22.12 «Qara siyahı» (dbcopy blocks 070 999 88 77)
+  ["X-35", "agent books a blocked number", "agentA", `insert into public.appts (reader_id,date,time,duration,name,phone,price,share,status,note) values (${ALI},current_date+7,'11:00',90,'Başqa ad','+994 70 999 88 77',0,0,'wait','')`, (r) => !r.ok && r.code === "P0001"],
+  ["X-36", "agent takes a number off the black list", "agentA", `delete from public.blocked_phones`, (r) => !r.ok || r.rowCount === 0],
+  ["X-37", "agent types a blocked number into his own booking", "agentA", `update public.appts set phone='0709998877' where id='c0000000-0000-4000-8000-000000000003'`, (r) => !r.ok && r.code === "P0001"],
+  ["X-38", "account without a role reads the black list", "pending", `select phone from public.blocked_phones`, denied],
 ];
 module.exports = { ATTACKS };
