@@ -1,0 +1,6 @@
+B-06 widget sign-out rule, 7 days (API 21)
+out      402fa6b5d25b423c2d6b9a9e9ab28267
+after1h  9a494b0c6d50796a6a8f8b1015009944
+after13h 402fa6b5d25b423c2d6b9a9e9ab28267
+seen13h  402fa6b5d25b423c2d6b9a9e9ab28267
+PASS: 8 days after the hand-over or after the last use the signed-out picture, 1 h old data the month

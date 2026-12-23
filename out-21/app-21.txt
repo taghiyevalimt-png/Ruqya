@@ -1,0 +1,13 @@
+the app's screen (API 21)
+WebView:    versionName=37 (4174711-x86_64)
+page after start:    "title": "",
+   "url": "https://taghiyevalimt-png.github.io/Ruqya/",
+start: NOT the app's page (offline page? certificate of the site not trusted by this Android?)
+start: on screen
+rotation: same process, still on screen
+back: closed
+back: process after closing: 3314
+reopened after Back: FAILED    "title": "",
+   "url": "https://taghiyevalimt-png.github.io/Ruqya/",
+stopped and started: on screen
+FAIL
