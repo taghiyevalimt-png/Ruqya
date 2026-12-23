@@ -1,0 +1,14 @@
+the app's screen (API 24)
+WebView:    versionName=52.0.2743.100
+page after start:    "title": "",
+   "url": "https://taghiyevalimt-png.github.io/Ruqya/",
+start: NOT the app's page (offline page? certificate of the site not trusted by this Android?)
+start: on screen
+rotation: same process, still on screen
+back: closed
+back: process after closing: 3423
+reopened after Back: FAILED    "title": "",
+   "url": "https://taghiyevalimt-png.github.io/Ruqya/",
+stopped and started: on screen
+contacts without permission: error java.lang.SecurityException: Permission Denial: opening provider com.android.providers.contacts.ContactsProvider2 from ProcessRecord{be33546 3724:az.ruqya.zapis/u0a62} (pid=3724, uid=10062) requires android.permission.READ_CONTACTS or android.permission.WRITE_CONTACTS
+FAIL
