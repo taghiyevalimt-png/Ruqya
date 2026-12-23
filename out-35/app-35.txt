@@ -1,0 +1,13 @@
+the app's screen (API 35)
+WebView:    versionName=124.0.6367.219
+page after start:    "title": "Mərkəz",
+   "url": "https://taghiyevalimt-png.github.io/Ruqya/",
+start: the app's page is shown
+start: on screen
+rotation: same process, still on screen
+back: closed
+back: process after closing: 2778
+reopened after Back: the app's page
+stopped and started: on screen
+contacts without permission: error java.lang.SecurityException: Permission Denial: opening provider com.android.providers.contacts.ContactsProvider2 from ProcessRecord{5b885bc 3077:az.ruqya.zapis/u0a148} (pid=3077, uid=10148) requires android.permission.READ_CONTACTS or android.permission.WRITE_CONTACTS
+PASS: started, the page shown, turned, closed by Back and reopened, stopped and started
