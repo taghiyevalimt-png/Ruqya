@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-6tVBxPHEeTohnSiW+KXojDTlMFMSz5lHMCCZCTbpsx8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-8+D+mxQm+GzYKRkwJs2DnFJI/12CylNE7Sdak///q2s='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -1628,6 +1628,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Xidmət seçsəniz, bütün rəqəmlər yalnız o xidmət(lər) üçün sayılır (bir neçəsini seçmək olar).":"Если выбрать услугу, все числа считаются только по ней (можно выбрать несколько).",
 "Pasiyentlər necə sayılır":"Как считаются пациенты","Bir pasiyent — bir nömrə və ad. Son qəbulu ən yeni olan yuxarıdadır.":"Один пациент — один номер и имя. Сверху — те, у кого самая свежая запись.","«dəfə gəlib» — seansı bitmiş, ləğv olunmamış qəbullar. «Satış edildi» (✅✅✅) də gəliş sayılır.":"«посещ.» — закончившиеся и не отменённые сеансы. «Продажа сделана» (✅✅✅) тоже считается посещением.","«ləğv edib» — «Ləğv», «gəlməyib» — «Gəlmədi» qəbullarının sayı. ⭐VIP — 5-ci gəlişdən.":"«отменил» — число отмен, «не пришёл» — число неявок. ⭐VIP — с 5-го посещения.","«Mənim» nədir":"Что такое «Мои»","Ən azı bir qəbulunu siz yazdığınız pasiyentlər (qəbulda «Yazdı» — siz).":"Пациенты, у которых хотя бы одну запись сделали вы (в записи «Записал» — вы).","Statistikadakı «Yazdı» isə qəbulların sayıdır (yazıldığı günə görə), pasiyentlərin yox.":"А «Записал» в статистике — это число записей (по дню, когда записано), а не пациентов.","Rezerv nədir":"Что такое резерв","Rezerv — müştəri hələ təsdiq etməyib, vaxt onun üçün seçilən günlərə qədər saxlanılır.":"Резерв — клиент ещё не подтвердил, время держится за ним на выбранные дни.","Rezerv statistikaya düşmür (nə «Yazdı», nə «Ləğv»). «Qəbula çevir» basanda adi qəbul olur və «Yazdı» həmin gün sayılır.":"Резерв не попадает в статистику (ни «Записал», ни «Отмена»). После «Сделать записью» это обычная запись, и «Записал» считается в тот день.","«Saxlanılır» — vaxt hələ tutulur. «Vaxtı bitib» — vaxt boşalıb, başqası yazıla bilər; hələ boşdursa, qəbula çevirmək olar.":"«Держится» — время ещё занято. «Срок истёк» — время освободилось, на него могут записать другого; если ещё свободно — можно сделать записью.","«Təsdiq» bölməsi":"Раздел «Подтвердить»","Bugünkü (hələ bitməmiş) və sabahkı qəbullar. Düymədəki rəqəm — hələ təsdiq almayanlar.":"Сегодняшние (ещё не закончившиеся) и завтрашние записи. Число на кнопке — ещё без подтверждения.","Təsdiq statistikanı dəyişmir: seans bitəndə «Uğurlu», ləğv olunsa «Ləğv» sayılır.":"Подтверждение на статистику не влияет: закончившийся сеанс — «Успешно», отменённый — «Отмена».","«Qayıtmayanlar» kimdir":"Кто такие «Не вернулись»","Son gəlişi 90 gündən çox əvvəl olan və sonra heç yerə yazılmayan (rezervi də olmayan) pasiyentlər.":"Пациенты, чьё последнее посещение было больше 90 дней назад и которые с тех пор никуда не записаны (и резерва нет).","Soldakı rəqəm — son gəlişdən neçə gün keçib. «Satış edildi» (✅✅✅) də gəliş sayılır; ləğv və «Gəlmədi» gəliş deyil.":"Число слева — сколько дней прошло после последнего посещения. «Продажа сделана» (✅✅✅) — тоже посещение; отмена и неявка — нет.","«Nömrəsiz» nədir":"Что такое «Без номера»","Mobil nömrəsində 7 rəqəmdən az olan qəbullar (yüklənən həftələrdən; ləğv olunanlar daxil deyil).":"Записи, где в номере меньше 7 цифр (из загруженных недель; отменённые не входят).","Agent yalnız özünün dəyişə bildiyi qəbulları görür. Nömrəni yazanda zəng və WhatsApp işləyir.":"Агент видит только записи, которые может менять сам. Когда номер вписан, работают звонок и WhatsApp.","Səviyyə nə deməkdir":"Что значит уровень","✅ Birinci xatırlatma, ✅✅ İkinci xatırlatma — ləğv olunan pasiyentə yazılıb və ya zəng edilib; qəbul «Ləğv olunanlar»da qalır.":"✅ Первое напоминание, ✅✅ Второе напоминание — отменившему пациенту написали или позвонили; запись остаётся в «Отменённых».","✅✅✅ Satış edildi — pasiyent yenidən razılaşıb: qəbul «Ləğv olunanlar»dan çıxır, Statistikada «Uğurlu» və pasiyentə gəliş sayılır.":"✅✅✅ Продажа сделана — пациент снова согласился: запись уходит из «Отменённых», в статистике считается «Успешно» и посещением пациента.","«Gəlmədi» qəbulunda ✅✅✅ yalnız işarədir — o, «Ləğv olunanlar»da qalır.":"У записи «Не пришёл» ✅✅✅ — только отметка: она остаётся в «Отменённых».","Bir qrupda heç nə seçilməyibsə, o qrup süzmür. Pasiyent, onun hər hansı qəbulu uyğun gəlirsə, göstərilir.":"Если в группе ничего не выбрано, она не фильтрует. Пациент показывается, если подходит любая его запись.","«Satış edildi» (✅✅✅): bu qəbul «Ləğv olunanlar»da deyil, Statistikada «Uğurlu» sayılır. Səhv basılıbsa, «Satış edildi» düyməsini bir də basın — qəbul yenidən «Ləğv olunanlar»a qayıdır.":"«Продажа сделана» (✅✅✅): этой записи нет в «Отменённых», в статистике она «Успешно». Если нажато по ошибке, нажмите «Продажа сделана» ещё раз — запись вернётся в «Отменённые».","«Gəlmədi»: ✅, ✅✅, ✅✅✅ yalnız işarədir — qəbul «Ləğv olunanlar»da qalır və Statistikada «Ləğv» sayılır.":"«Не пришёл»: ✅, ✅✅, ✅✅✅ — только отметки; запись остаётся в «Отменённых» и в статистике считается «Отмена».","✅ və ✅✅ — xatırlatmalar (qəbul «Ləğv olunanlar»da qalır). ✅✅✅ «Satış edildi» — qəbul «Ləğv olunanlar»dan çıxır və Statistikada «Uğurlu» sayılır.":"✅ и ✅✅ — напоминания (запись остаётся в «Отменённых»). ✅✅✅ «Продажа сделана» — запись уходит из «Отменённых» и в статистике считается «Успешно».","Satış edildi: qəbul «Ləğv olunanlar»dan çıxdı, Statistikada «Uğurlu» sayılır.":"Продажа сделана: запись ушла из «Отменённых», в статистике — «Успешно».","«Satış edildi» götürüldü: qəbul yenidən «Ləğv olunanlar»dadır.":"«Продажа сделана» снята: запись снова в «Отменённых».","Gəliş: {n} — seansı bitmiş, ləğv olunmamış qəbullar; «Satış edildi» (✅✅✅) də gəlişdir. «Ləğv» ({c}) və «Gəlmədi» ({x}) gəliş sayılmır.":"Посещений: {n} — закончившиеся неотменённые сеансы; «Продажа сделана» (✅✅✅) — тоже посещение. Отмены ({c}) и неявки ({x}) посещениями не считаются.","Keçmiş qəbulu (məs. ✅✅✅) dəyişmək üçün onu «Qəbullar»da həmin gündə açın.":"Чтобы изменить прошлую запись (например, ✅✅✅), откройте её в «Записях» в тот день.","İşarələr":"Значки","Diqqət! Bu pasiyent artıq 2 dəfə və ya daha çox ləğv edib!":"Внимание! Этот пациент уже отменял 2 раза или больше!","2 dəfə və ya daha çox ləğv edib":"отменял 2 раза или больше","🚫 — pasiyent artıq 2 dəfə və ya daha çox ləğv edib («Gəlmədi» və «Satış edildi» sayılmır).":"🚫 — пациент уже отменял 2 раза или больше («Не пришёл» и «Продажа сделана» не считаются).","✅✅ adın qabağında — seans bitib, «Uğurlu» sayılır; ✅ — pasiyent təsdiq edib; ✗ — gəlmədi.":"✅✅ перед именем — сеанс закончился, считается «Успешно»; ✅ — пациент подтвердил; ✗ — не пришёл.","⏳ — rezerv: müştəri hələ təsdiq etməyib, statistikaya düşmür.":"⏳ — резерв: клиент ещё не подтвердил, в статистику не входит.","Gümüşü — «Satış edildi»: vaxt tutmur, Statistikada «Uğurlu» sayılır. ⭐VIP — 5 və daha çox gəlişi olan pasiyent.":"Серебристые — «Продажа сделана»: время не занимают, в статистике «Успешно». ⭐VIP — у пациента 5 и больше посещений.","Ləğv olunanlar və «Gəlmədi» Siyahıda görünür, Təqvimdə yox; hamısı — Pasiyentlər → «Ləğv olunanlar».":"Отменённые и «Не пришёл» видны в «Списке», в «Сетке» — нет; все они — Пациенты → «Отменённые».","Düyməni basanda həmin mütəxəssisə göstərilən vaxta («+ 14:30») yeni qəbul açılır. Rezerv (⏳) vaxtı tutur; ləğv olunan və «Satış edildi» qəbulları vaxt tutmur. İş qrafikindən kənar — «İndi işləmir».":"Нажмите — откроется новая запись к этому специалисту на указанное время («+ 14:30»). Резерв (⏳) время занимает; отменённые и «Продажа сделана» — нет. Вне графика работы — «Сейчас не работает».","Vaxt seçilən günlərə qədər saxlanılır; statistikaya yalnız «Qəbula çevir»dən sonra düşür.":"Время держится выбранные дни; в статистику попадает только после «Сделать записью».","Mütəxəssisi seçəndə onun adi müddəti və xidməti (admin Ayarlar-da qoyubsa) özü qoyulur — dəyişmək olar. Statistikada «Yazdı» bugün sayılır, seans hansı günə olsa da.":"При выборе специалиста его обычная длительность и услуга (если админ задал их в Настройках) ставятся сами — их можно изменить. В статистике «Записал» считается сегодня, на какой бы день ни был сеанс.","«Bugün» — bugün yazılan bütün qeydiyyatlar, «Sizin bugün» — sizin yazdıqlarınız, «Bu həftə» — şənbədən bəri. Bir nömrə yalnız bir dəfə yazılır; səhv yazılanı yazan 1 gün ərzində silə bilər (admin — istənilən vaxt).":"«Сегодня» — все регистрации за сегодня, «Ваши сегодня» — ваши, «Эта неделя» — с субботы. Один номер записывается только раз; ошибочную запись автор может удалить в течение суток (админ — в любое время).","«Yeni qəbul: müddət və xidmət» — hər mütəxəssis üçün yeni qəbulda özü qoyulan müddət və xidmət (yalnız yeni qəbul; köhnələr dəyişmir).":"«Новая запись: длительность и услуга» — для каждого специалиста то, что само ставится в новой записи (только новые записи; старые не меняются).","Fasilə vaxtına qəbul yazılmır (artıq yazılmış qəbullar yerində qalır). 🌴 İstirahət günlərində təqvim zolaqlı olur.":"На время перерыва записать нельзя (уже сделанные записи остаются). 🌴 В выходные дни календарь заштрихован.","Rol statistikaya təsir edir: «Ləğv» və «Ümumi cədvəl»də satış agentlərinin və adminlərin yazdıqları sayılır; mütəxəssisin özünün yazdığı ləğvlər ayrıca göstərilir. «statistikada yoxdur» olan işçi statistikada sayılmır.":"Роль влияет на статистику: в «Отмене» и «Общей таблице» считаются записи агентов продаж и админов; отмены, записанные самим специалистом, показываются отдельно. Сотрудник с пометкой «нет в статистике» в статистике не считается.","Statistikaya düşməyən ləğvlər — {n}":"Отмены, которые не входят в статистику — {n}","Bunları mütəxəssis özü yazıb (və ya statistikada gizlədilən işçi). Statistikada «Ləğv» yalnız satış agentlərinin və adminlərin rəqəmidir, ona görə bunlar yuxarıdakı «Cəmi»yə daxil deyil. Onlarla da işləmək olar — zəng, WhatsApp, «Geri qaytar».":"Их записал сам специалист (или сотрудник, скрытый в статистике). «Отмена» в статистике — это цифры только агентов продаж и админов, поэтому они не входят в «Итого» выше. С ними тоже можно работать — звонок, WhatsApp, «Вернуть».","Bu siyahı necə sayılır":"Как считается этот список","«Cəmi» Statistikada bu həftənin «Ləğv» rəqəmi ilə eynidir (eyni agent seçilibsə — həmin agentin «Ləğv»i ilə).":"«Итого» равно числу «Отмена» в статистике за эту неделю (если выбран агент — его «Отмена»).","Həftə seçəndə «Cəmi» Statistikada həmin həftənin «Ləğv» rəqəmi ilə eyni olur (agent seçilibsə — həmin agentin «Ləğv»i ilə).":"Если выбрать неделю, «Итого» будет равно «Отмена» в статистике за эту неделю (если выбран агент — его «Отмена»).","Ləğv seansın gününə görə sayılır: qəbul çoxdan yazılıb, seansı bu həftəyə düşüb və ləğv olunubsa — bu həftənin ləğvidir.":"Отмена считается по дню сеанса: если запись сделана давно, а сеанс выпал на эту неделю и отменён — это отмена этой недели.","«Yazdı» (satış) isə qəbulun yazıldığı günə görə sayılır. Ona görə agentin həftədə 1 «Yazdı»sı və 5 «Ləğv»i ola bilər: o 5 qəbul əvvəlki həftələrdə yazılıb, seansı bu həftəyə düşüb və ləğv olunub; 1 qəbul isə məhz bu həftə yazılıb.":"А «Записал» (продажа) считается по дню, когда запись сделана. Поэтому у агента за неделю может быть 1 «Записал» и 5 «Отмена»: эти 5 записей сделаны в прошлые недели, их сеанс выпал на эту неделю и отменён; а 1 запись сделана именно на этой неделе.","«Satış edildi» (✅✅✅) ləğv sayılmır: düyməni basanda qəbul bu siyahıdan çıxır və Statistikada «Uğurlu» sayılır.":"«Продажа сделана» (✅✅✅) — не отмена: после нажатия запись уходит из этого списка и в статистике считается «Успешно».","Mütəxəssisin özünün yazdığı ləğvlər aşağıda ayrıca göstərilir və «Cəmi»yə daxil deyil.":"Отмены, записанные самим специалистом, показаны ниже отдельно и в «Итого» не входят.","Yalnız: {s}":"Только: {s}","Yalnız: {s} · əl ilə düzəlişlər nəzərə alınmır":"Только: {s} · ручные правки не учитываются","Xidmət üzrə filtr":"Фильтр по услуге","Həftə":"Неделя","Həftə seçin":"Выберите неделю","Seçilən həftənin ləğv olunanları yüklənir…":"Загружаются отменённые за выбранную неделю…","Seçilən həftədə ləğv olunan qəbul yoxdur.":"За выбранную неделю отменённых записей нет.","şənbə – cümə, həftə bitib":"суббота – пятница, неделя закончилась","şənbə – cümə, həftə hələ bitməyib":"суббота – пятница, неделя ещё не закончилась","<li><b>Həftə</b> şənbə günü başlayır, cümə günü bitir (7 gün).</li>":"<li><b>Неделя</b> начинается в субботу и заканчивается в пятницу (7 дней).</li>","Yeni qəbul: müddət və xidmət":"Новая запись: длительность и услуга","Mütəxəssis seçiləndə: xidmət":"Когда выбран специалист: услуга","Yeni qəbulda bu mütəxəssis seçiləndə xidmət özü seçilir; qəbulda dəyişmək olar. Boş — dəyişmir.":"В новой записи при выборе этого специалиста услуга выбирается сама; в записи её можно поменять. Пусто — не меняется.","Bu qəbulu yalnız onu yazan və admin silə bilər.":"Эту запись могут удалить только тот, кто её записал, и админ.","Bərpa olmur: bu vaxta artıq başqa qəbul yazılıb. Əvvəlcə o qəbulu köçürün və ya ləğv edin.":"Восстановить нельзя: на это время уже есть другая запись. Сначала перенесите или отмените её.","Bu rezerv başqa telefonda dəyişib. Siyahı yeniləndi — yenidən baxın.":"Этот резерв изменили на другом телефоне. Список обновлён — посмотрите ещё раз.","Bu qəbul artıq ləğv olunmuş deyil (başqa telefonda geri qaytarılıb). Siyahı yeniləndi.":"Эта запись уже не отменена (её вернули на другом телефоне). Список обновлён.","Seansın müddəti 30 dəqiqədən 3 saata qədər olmalıdır. Müddəti dəyişin.":"Сеанс должен длиться от 30 минут до 3 часов. Измените длительность.","Bu qəbulu indicə başqası dəyişdi: {v}. Yenə də öz dəyişikliyinizi yazmaq üçün bir də basın.":"Эту запись только что изменил кто-то другой: {v}. Чтобы всё равно записать своё изменение, нажмите ещё раз.","Bir az gözləyin: dəyişiklik serverə göndərilir.":"Подождите немного: изменение отправляется на сервер.","İnternet yoxdur. Dili dəyişmək üçün internet lazımdır.":"Нет интернета. Чтобы сменить язык, нужен интернет.","{n} siyahıdan çıxarılıb. Onu «Siyahıdan çıxarılanlar» bölməsində «Siyahıya qaytar» ilə geri qaytarın və ya başqa ad yazın.":"{n} убран(а) из списка. Верните его кнопкой «Вернуть в список» в разделе «Убранные из списка» или напишите другое имя.","Bu dövrün köhnə məlumatları hələ yüklənməyib — rəqəmlər natamamdır.":"Старые данные этого периода ещё не загружены — цифры неполные.",
 "iPhone-da: açılan pəncərədə «Fayllarda saxla» seçin.":"На iPhone: в открывшемся окне выберите «Сохранить в Файлы».",
+"Tarixi yoxlayın: {d} çoxdan keçib. Düzdürsə, bir də basın.":"Проверьте дату: {d} давно прошло. Если верно — нажмите ещё раз.","Tarixi yoxlayın: {d} — hələ çox var. Düzdürsə, bir də basın.":"Проверьте дату: до {d} ещё очень далеко. Если верно — нажмите ещё раз.",
 "Faylı saxlamaq olmadı. Yenidən cəhd edin.":"Не удалось сохранить файл. Попробуйте ещё раз.","Bu bölməyə icazə yoxdur. Adminə deyin.":"Нет доступа к этому разделу. Скажите администратору.","Köhnə pasiyentlərin nömrələrini yükləmək olmadı. Bir dəqiqədən sonra yenidən cəhd edin.":"Не удалось загрузить номера старых пациентов. Попробуйте ещё раз через минуту.","Fayl yazıldı.":"Файл сохранён.","Siyahıdan çıxarılanlar":"Убранные из списка","Siyahıya qaytar":"Вернуть в список","{n} yenidən siyahıdadır.":"{n} снова в списке.","Rezervin vaxtı keçib və ya seansa bir gündən az qalıb — bu rezerv olmur. Lazımdırsa, yeni rezerv və ya qəbul yazın.":"Срок резерва прошёл или до сеанса меньше суток — такой резерв невозможен. Если нужно, поставьте новый резерв или запись.","Bu qəbulda başqa pasiyent idi: {o} ({p}). Onu silib yerinə {n} yazırsınız — {o} heç yerdə qalmayacaq. {o} gəlmirsə, onun qəbulunu «Ləğv» edin və {n} üçün yeni qəbul yazın. Yenə də dəyişmək üçün bir də basın.":"В этой записи был другой пациент: {o} ({p}). Вы стираете его и пишете {n} — {o} нигде не останется. Если {o} не придёт, отмените его запись и запишите {n} отдельно. Чтобы всё равно заменить, нажмите ещё раз.","Bu nömrəyə artıq qəbul var: {d}, {t}, {r}. Yenə də geri qaytarmaq üçün bir də basın.":"На этот номер уже есть запись: {d}, {t}, {r}. Чтобы всё равно вернуть, нажмите ещё раз.","Təsdiq yadda saxlanmadı — yenidən basın.":"Подтверждение не сохранилось — нажмите ещё раз.","Pasiyentlərdə yoxdur, amma «Rezervlər»də var: {n}.":"Среди пациентов нет, но есть в «Резервах»: {n}.","Rezervlərə bax":"Открыть резервы","Rezervə bax":"Открыть резерв","Rezerv artıq ən uzun müddətdədir ({n} gün). Müştəri təsdiq etsə — «Qəbula çevir».":"Резерв уже на самый долгий срок ({n} дн.). Если клиент подтвердил — «Сделать записью».","Xidmətlər üzrə statistika":"Статистика по услугам","Dövrün xülasəsi":"Итоги периода","Bu dövr":"Этот период","Günün xülasəsi":"Итоги дня","Gün hələ bitməyib — rəqəmlər artır.":"День ещё не закончился — числа растут.","Faylda Statistikadakı hər şey var: Bugün (son 7 günlə), Bu həftə, Keçən həftə, Bu ay, Keçən ay, Qeydiyyat.":"В файле всё из статистики: Сегодня (и 7 дней назад), Эта неделя, Прошлая неделя, Этот месяц, Прошлый месяц, Регистрации.","Bu nömrəyə artıq rezerv var: {d}, {t}, {r}{w}. Müştəri təsdiq edibsə — o rezervdə «Qəbula çevir». Yenə də yazmaq üçün bir də basın.":"На этот номер уже есть резерв: {d}, {t}, {r}{w}. Если клиент подтвердил — в том резерве нажмите «Сделать записью». Чтобы всё равно записать, нажмите ещё раз.","Rezervi qəbula çevirdi":"Превратил(а) резерв в приём","Rezervi ləğv etdi":"Снял(а) резерв","Rezervin müddətini dəyişdi":"Изменил(а) срок резерва","Rezerv yazdı":"Поставил(а) резерв","Rezerv -dək":"Резерв до","Rezervin vaxtı bitib. Əvvəl «Qəbula çevir», sonra vaxtı dəyişin.":"Срок резерва истёк. Сначала «Сделать записью», потом меняйте время.","Rezerv ləğv olundu — vaxt boşaldı.":"Резерв отменён — время свободно.","Rezerv":"Резерв","Rezerv bitib":"Резерв истёк","Rezerv · {d}, {t}-dək":"Резерв · до {d}, {t}","Bu vaxt başqasına yazılmır. Müştəri təsdiq etsə — «Qəbula çevir».":"На это время никого другого не записать. Клиент подтвердил — «Сделать записью».","Vaxt boşalıb: başqası yazıla bilər. Hələ boşdursa, qəbula çevirmək olar.":"Время освободилось: на него могут записать другого. Если ещё свободно — можно сделать записью.","Qəbula çevir":"Сделать записью","Rezervi uzat":"Продлить резерв","Rezervi ləğv et":"Отменить резерв","Rezerv yoxdur. Yeni qəbulda «⏳ Rezerv» seçin: vaxt müştəri təsdiq edənə qədər saxlanılır.":"Резервов нет. В новой записи отметьте «⏳ Резерв»: время держится, пока клиент не подтвердит.","Saxlanılır":"Держится","Vaxtı bitib":"Срок истёк","Rezerv — müştəri hələ təsdiq etməyib":"Резерв — клиент ещё не подтвердил","Rezerv müddəti":"Срок резерва","{n} gün":"{n} дн.","Seansa 1 gündən az qalıb — rezerv olmur. Qəbul yazın.":"До сеанса меньше суток — резерв нельзя. Сделайте обычную запись.","Bu vaxt artıq tutulub: {n}, {t}. Rezervi başqa vaxta keçirin.":"Это время уже занято: {n}, {t}. Перенесите резерв на другое время.","Rezerv qəbula çevrildi.":"Резерв стал записью.","Rezervi daha uzatmaq olmur: seansa az qalıb.":"Дальше продлить нельзя: до сеанса осталось мало времени.","Rezerv uzadıldı: {t}.":"Резерв продлён: {t}.","Rezervlər":"Резервы","İş vaxtı: {w}":"Рабочее время: {w}","İndi işləmir":"Сейчас не работает","Bir sətirlə yaz":"Записать одной строкой","Aysel 050 111 22 33 sabah 14:00 Əli":"Айсель 050 111 22 33 завтра 14:00 Али","Anlaşılmadı":"Не понято","Bölmələr":"Разделы","istirahət günü":"выходной","İş qrafiki":"График работы","başlayır":"начало","bitir":"конец","iş qrafiki":"график работы","İşarələnən günlər iş günüdür. Qrafikdən kənar saatlar təqvimdə boz görünür; ora qəbul yalnız ikinci basışla yazılır.":"Отмеченные дни — рабочие. Часы вне графика в календаре серые; запись туда — только со второго нажатия.","Qrafiki sil (bütün gün açıq)":"Удалить график (весь день открыт)","Qrafik":"График","«Qrafik» — iş günləri və saatları: təqvimdə qrafikdən kənar vaxt boz görünür, boş vaxtlar «+» ilə göstərilir.":"«График» — рабочие дни и часы: время вне графика в календаре серое, свободное время — с «+».","İş qrafikini dəyişdi":"Изменил(а) график работы","istirahət":"выходной","qrafik silindi":"график удалён","{r} bu vaxt işləmir ({w}). Yenə də yazmaq üçün bir də basın.":"{r} в это время не работает ({w}). Чтобы всё равно записать, нажмите ещё раз.","{d}: bitmə saatı başlama saatından sonra olmalıdır.":"{d}: конец должен быть позже начала.","İş qrafiki yadda saxlanıldı.":"График сохранён.","Nömrəsiz":"Без номера","Bütün qəbullarda mobil nömrə yazılıb.":"Во всех записях указан мобильный номер.","{n} qəbulda mobil nömrə yoxdur (nömrə yerində nöqtə, hərf və ya söz). Qəbulu açıb nömrəni yazın.":"Записей без мобильного номера: {n} (вместо номера точка, буква или слово). Откройте запись и впишите номер.","{d} tarixindən bəri olan qəbullar.":"Записи с {d}.","Nömrə: ":"Номер: ","Yazan: ":"Записал(а): ","Axtarışa uyğun qəbul yoxdur.":"По запросу записей нет.","Hazırlanıb: {d}":"Подготовлено: {d}","PDF hesabat":"Отчёт PDF","Keçən dövr":"Прошлый период","↑↓ — keçən dövrlə müqayisə: {p}":"↑↓ — сравнение с прошлым периодом: {p}","eyni sayda gün":"столько же дней","Keçən dövr yüklənir…":"Загружается прошлый период…","Keçən dövr üçün məlumat yoxdur.":"За прошлый период данных нет.","Yeni pasiyent":"Новые пациенты","Qayıdan":"Вернувшиеся","Qayıdanların payı":"Доля вернувшихся","{n} seans":"сеансов: {n}","{n} ləğv":"отмен: {n}","son":"последний","əsasən":"чаще к","Pasiyentin kartı":"Карточка пациента","Eyni nömrə, fərqli ad":"Один номер, разные имена","Eyni adamdırsa (ad səhv yazılıb), saxlanacaq adı seçin — bütün qəbullar o adla olacaq. Ailə üzvləridirsə (bir nömrə ilə), toxunmayın.":"Если это один человек (имя записано с ошибкой), выберите имя, которое оставить, — все записи будут с этим именем. Если это члены семьи с одним номером — не трогайте.","Dublikat yoxdur.":"Дубликатов нет.","{n} qəbul":"записей: {n}","Bu adı saxla":"Оставить это имя","Hamısı «{n}» olacaq — bir də basın":"Все станут «{n}» — нажмите ещё раз","Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql).":"Для этого обновите базу (sql/2026-11-wave2.sql).","Birləşdirildi: {n} qəbul":"Объединено записей: {n}","Qəbul yoxdur":"Записей нет","Günün siyahısı":"Список на день","Hər mütəxəssisə öz siyahısını WhatsApp-da göndərin: söhbəti orada seçirsiniz.":"Отправьте каждому специалисту его список в WhatsApp: чат выбирается там.","Mənim":"Мои","Eyni nömrə, fərqli ad: {n}":"Один номер, разные имена: {n}","Sizin yazdığınız pasiyent hələ yoxdur.":"Пациентов, которых записали вы, пока нет.","Sizin yazdığınız pasiyentlər: {n}":"Пациенты, которых записали вы: {n}","Sabahın siyahısı (WhatsApp)":"Список на завтра (WhatsApp)","İstirahət günləri":"Выходные дни","Səbəb":"Причина","Səbəb, məsələn: Məzuniyyət":"Причина, например: Отпуск","İlk gün":"Первый день","Son gün":"Последний день","Bütün mərkəz":"Весь центр","Bu günlərdə təqvim zolaqlı görünür və qəbul yazmaq olmur. Artıq yazılmış qəbullar yerində qalır.":"В эти дни календарь заштрихован и записать нельзя. Уже сделанные записи остаются.","İstirahət günü":"Выходной","Kim boşdur":"Кто свободен","Təqvimdə hələ mütəxəssis yoxdur.":"В календаре пока нет специалистов.","İndi iş vaxtı deyil (08:00–00:00).":"Сейчас нерабочее время (08:00–00:00).","{t}-dək boşdur":"свободен до {t}","Bugün daha qəbul yoxdur":"Сегодня больше записей нет","{n}, bütün gün":"{n}, весь день","Fasilə: {n}, {t}-dək":"Перерыв: {n}, до {t}","{t}-dək məşğuldur":"занят до {t}","İndi boşdur":"Свободны сейчас","Məşğuldur":"Заняты","Fasilədədir":"На перерыве","Geri al":"Отменить","Qəbul ləğv olundu.":"Запись отменена.","Qəbul silindi.":"Запись удалена.","İstirahət günləri (məzuniyyət, bayram)":"Выходные дни (отпуск, праздник)","Bu nömrəyə artıq qəbul var: {d}, {t}, {r}{w}. Yenə də yazmaq üçün bir də basın.":"На этот номер уже есть запись: {d}, {t}, {r}{w}. Чтобы всё равно записать, нажмите ещё раз.","yazan":"записал(а)","gün bitib":"день закончился","12 saat istifadə olunmadığı üçün hesabdan çıxış edildi. Yenidən daxil olun.":"Приложением не пользовались 12 часов, поэтому выполнен выход. Войдите снова.","Əvvəlki dəyişiklik yadda saxlanmadı — bu pəncərəni bağlayıb yenidən edin.":"Предыдущее изменение не сохранено — закройте это окно и повторите.","Köhnə pasiyentləri yükləmək olmadı — siyahı natamamdır. Yenidən cəhd edilir…":"Не удалось загрузить старых пациентов — список неполный. Пробуем снова…","Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi.":"Изменение не сохранено: этой записи уже нет или у вас нет прав. Список обновлён.","Qeydiyyat":"Регистрации","Mobil nömrəni yazın.":"Введите мобильный номер.","Nömrədə yalnız rəqəmlər olmalıdır.":"В номере должны быть только цифры.","Bu mobil nömrə deyil. Məsələn: 050 123 45 67":"Это не мобильный номер. Например: 050 123 45 67","{c} kodu tanış mobil operator kodu deyil. Nömrə düzgündürsə, «Əlavə et» düyməsini bir də basın.":"Код {c} не похож на известный код мобильного оператора. Если номер верный, нажмите «Добавить» ещё раз.","Nömrə düzgün deyil. Məsələn: 050 123 45 67":"Неверный номер. Например: 050 123 45 67","Mobil nömrə":"Мобильный номер","Qeydiyyat bölməsi serverdə hələ qoşulmayıb.":"Раздел регистраций ещё не подключён на сервере.","Sizin bugün":"Ваши сегодня","Siz hələ qeydiyyat yazmamısınız.":"Вы ещё не записали ни одной регистрации.","Hələ qeydiyyat yoxdur. Uğurlu qeydiyyatdan sonra müştərinin mobil nömrəsini yuxarıda yazın.":"Регистраций пока нет. После успешной регистрации впишите мобильный номер клиента вверху.","göndərilir…":"отправляется…","Son {n} yazı göstərilir. Hamısı — Statistika və Excel-də.":"Показаны последние {n}. Все — в Статистике и Excel.","Bu nömrə artıq qeydiyyatdadır: {who}, {when}.":"Этот номер уже зарегистрирован: {who}, {when}.","Qeydiyyat yazıldı ✓":"Регистрация записана ✓","Bu nömrə artıq qeydiyyatdadır (başqa telefondan yazılıb).":"Этот номер уже зарегистрирован (записан с другого телефона).","Bu yazı artıq yoxdur.":"Этой записи уже нет.","Qeydiyyatı silmək?":"Удалить регистрацию?","Qeydiyyat Raqiherb":"Регистрации Raqiherb","Bu dövrdə qeydiyyat yoxdur.":"За этот период регистраций нет.","Heç kim tapılmadı.":"Никого не найдено.","Bağla":"Закрыть","Sizə kim neçə seans yazıb":"Кто сколько сеансов вам записал","Bu dövrdə sizə qəbul yazılmayıb.":"За этот период вам никто не записал сеансов.","Onlayn seanslar":"Онлайн-сеансы","Yalnız onlayn seanslar":"Только онлайн-сеансы","Bu tarixdə onlayn seans yoxdur.":"На эту дату онлайн-сеансов нет.",
 "Rəng":"Цвет",
 "Tətbiqin rəngi":"Цвет приложения",
@@ -1651,7 +1652,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Mütəxəssis seçiləndə":"Когда выбран специалист",
 "Yadda saxlanıldı":"Сохранено",
 "Müddət":"Длительность",
-"Yeni qəbulun qiymət və müddətini dəyişdi":"Изменил(а) цену и длительность новой записи",
+"Yeni qəbulun müddət və xidmətini dəyişdi":"Изменил(а) длительность и услугу новой записи",
 "Kim neçə seans yazıb":"Кто сколько сеансов записал",
 "Rəqəmlər {t} vəziyyətinə görədir; statistikada nə dəyişsə, fayl dərhal yenidən hazırlanır. Yüklənmiş fayl öz-özünə dəyişmir — yeni rəqəmlər üçün yenidən yükləyin.":"Цифры на {t}; если в статистике что-то меняется, файл сразу готовится заново. Уже скачанный файл сам не меняется — для новых цифр скачайте снова.",
 "Dövr hələ bitməyib — rəqəmlər artır.":"Период ещё не закончился — числа растут.",
@@ -2191,7 +2192,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261222121510";
+var APP_VERSION="20261223091820";
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
   if(location.protocol==="file:"||!window.fetch)return;
@@ -2418,7 +2419,8 @@ function blkBox(phone){var l=blkHits(phone);if(!l.length)return "";var many=blkN
 /* the numbers of a phone field («050 … / 055 …», «050 … 055 …»): each at least 7 digits; pieces of one number stay one */
 /* 22.12: words in brackets («050 … (yoldaşı 2)») are not the number: its digits would change the blocked one, and the database takes 40 letters */
 function blkNums(phone){phone=String(phone||"").replace(/\([^()]*[^\d\s()+.\-][^()]*\)/g," ");var s=tidyPhone(phone),n=function(x){return x.replace(/\D/g,"").length},out=[],seen={},acc="";
-  if(n(s)<=13)out=[s];
+  /* 23.12: a short tail («050 111 22 33/44», «… (2)», «…, 055») is not the number: its last 9 digits were nobody's */
+  if(n(s)<=13){var q0=tidyPhone(phoneParts(phone.replace(/\(\d{1,3}\)\s*$/,""))[0]);out=[n(q0)>=9?q0:s]}
   else phoneParts(String(phone||"")).forEach(function(p){p=tidyPhone(p);if(n(p)>15)p.split(/\s+(?=\+|0\d)/).forEach(function(q){acc+=(acc?" ":"")+q;if(n(acc)>=9){out.push(acc);acc=""}});
     else{acc+=(acc?" ":"")+p;if(n(acc)>=7){out.push(acc);acc=""}}});
   return out.map(function(x){return x.length>40?(x.charAt(0)==="+"?"+":"")+x.replace(/\D/g,"").slice(0,39):x}).filter(function(x){var k=digits(x);if(k.length<7||seen[k])return false;seen[k]=1;return true})}
@@ -2852,6 +2854,8 @@ function brkCheck(b,btn){
   if(!okDate(b.date))return fail("b-err",L("Tarixi seçin."));
   if(b.rep==="custom"&&!Object.keys(b.days).length)return fail("b-err",L("Həftənin günlərini seçin."));
   if(b.rep!=="none"&&b.until&&(!okDate(b.until)||b.until<b.date))return fail("b-err",L("Son tarix başlanğıcdan sonra olmalıdır."));
+  /* 23.12: a new break or days off that ended long ago (the year not changed): it closed nothing in January, without a word */
+  var be=b.rep==="none"?b.date:b.until;if(!sheet.edit&&be&&be<addDays(today,-30)&&sheet.okFar!==be){sheet.okFar=be;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",farDay(be))}
   var rids=state.hasBrkReader?Object.keys(b.rids).filter(function(r){return !!reader(r)}):[];
   if(!canBreaks()&&(!rids.length||!canBrk(rids)))return fail("b-err",L("Öz sütununuzu seçin."));
   var tmp=mapBreak(brkRowOf(b)),ex=sheet.edit?brkSiblings(brkById(sheet.edit)||{}).map(function(x){return x.id}):[];
@@ -2946,6 +2950,7 @@ function offPrep(b){b.all=true;if(!okDate(b.until||""))b.until=b.date;b.rep=b.un
 var restOk=null;
 function dupOf(phone,skip){var c=phoneCore(phone);if(c.length<7)return null;
   return state.appts.filter(function(x){return x.id!==skip&&takes(x)&&!x.sold&&!ended(x)&&phoneCore(x.phone)===c}).sort(function(p,q){return (p.date+p.time)<(q.date+q.time)?-1:1})[0]||null}
+function farDay(d){return d<addDays(today,-30)?tf(L("Tarixi yoxlayın: {d} çoxdan keçib. Düzdürsə, bir də basın."),{d:fmtDay(d,"y")}):d>addDays(today,335)?tf(L("Tarixi yoxlayın: {d} — hələ çox var. Düzdürsə, bir də basın."),{d:fmtDay(d,"y")}):""}
 function sureBtn(){var sb2=document.querySelector('#sheet [data-act="save-appt"]');if(sb2){sb2.innerHTML=esc(L("Yenə də yadda saxla"))+'<span class="svt num"></span>';sb2.dataset.sure="1";sb2.dataset.sureT=Date.now();svtShow()}}   /* 19.12 (round 8): with the time it writes (it was lost after a warning) */   /* 18.12 (4): a double tap on «Yaz» no longer passes the warning it has just shown (the second tap of the same touch is ignored for 0.6 s) */
 /* (8) «Kim boşdur»: who is free now, who is busy until when, who has a break */
 function freeRows(){
@@ -3052,7 +3057,8 @@ function marksLoad(){
     if(!auth.user||auth.user.id!==me){marksT=0;marksS=null;return}
     var m={};(rows||[]).forEach(function(x){if(x&&x.k)m[x.k]={vip:!!x.vip,mine:!!x.mine,cx:+x.cx||0}});
     /* 22.12: the cancelled bookings known here at this moment — see cxCount */
-    var c0=JSON.stringify([marksF,marksC]);marksF=state.loadedFrom||"";marksC=state.appts.filter(function(a){return a.status==="cancel"}).map(function(a){return [pkey(a),a.date]});
+    var c0=JSON.stringify([marksF,marksC]);marksF=state.loadedFrom||"";marksC=state.appts.concat(Object.keys(pdel).map(function(k){return pdel[k].t==="appts"&&!appt(k)?pdel[k].row:null})   /* 23.12: a deleted one waiting for «Geri al» is still counted by the server */
+      ).filter(function(a){return a&&a.status==="cancel"}).map(function(a){return [pkey(a),a.date]});
     if(pending||writes!==mW){marksT=Date.now()-840000;marksS=null;marksG=-1}   /* a change made while they were read: read again in a minute */
     if(JSON.stringify(m)!==JSON.stringify(marks)||c0!==JSON.stringify([marksF,marksC])){marks=m;vcache=null;render();redrawCard()}},
     function(e){marksBusy=false;if(e&&(e.code==="PGRST202"||/Could not find the function/i.test(String(e.message||""))))state.noMarks=true;
@@ -3124,7 +3130,7 @@ function dupMerge(i,k,btn){
     if(r.error){btn.disabled=false;var miss=r.error.code==="PGRST202"||r.status===404;if(!miss)refuseLog("rpc ruqya_merge_patients",r);fail("dup-err",miss?L("Bunun üçün bazanı son vəziyyətə gətirin (sql/2026-11-wave2.sql)."):dbMsg(r.error));return}
     var keys=g.map(function(p){return p.key});
     state.appts.concat(state.hist||[]).forEach(function(a){if(keys.indexOf(pkey(a))>=0)a.name=keep.name});
-    histDrop();state.histLoaded=false;state.histP=[];state.hist=[];pcache=null;vcache=null;apIdx=null;dataGen++;marksT=0;
+    histDrop();state.histLoaded=false;state.histP=[];state.hist=[];oxRows=null;oxAt=0;pcache=null;vcache=null;apIdx=null;dataGen++;marksT=0;
     toast(tf(L("Birləşdirildi: {n} qəbul"),{n:+r.data||0}));refresh();render();if(sheet&&sheet.type==="dups")byId("sheet").innerHTML=dupSheet();
   },function(){btn.disabled=false;fail("dup-err",L("Alınmadı. İnterneti yoxlayıb yenidən cəhd edin."))});
 }
@@ -3682,7 +3688,8 @@ function keepDraft(sh,v,w){var me=auth.user&&auth.user.id,u=sh.u||me,k=draftKey(
    person went to WhatsApp) lost it without a word. It is kept as a draft marked with this start of the app (RUN) until the
    server answers: not shown meanwhile, dropped when saved; found at the next start it is offered («Geri aç») unless the
    row did reach the server just as it was typed (draftSettle) */
-var RUN=uuid();
+var RUN=uuid(),tabRuns={};
+function onWay(d){return d.w===RUN||!!(d.w&&tabRuns[d.w]&&Date.now()-d.t<60000)}
 function saveDone(k){return function(){if(draftAll().some(function(d){return d.k===k&&d.w}))dropDraft(k)}}
 function draftSettle(){draftList().forEach(function(d){var a=d.w!==RUN?appt(d.id||d.nid):null,v=d.v;   /* 22.12: also one put aside because the answer was lost (w 0): the row is on the server just as typed, «Yadda saxlanmayan qəbul» was untrue */
   if(a&&tidyName(a.name)===tidyName(v.name)&&tidyPhone(a.phone)===tidyPhone(v.phone)&&a.date===v.date&&a.time===String(v.time).slice(0,5)&&a.readerId===v.readerId&&
@@ -3696,6 +3703,11 @@ function avTyped(v){return !!(v&&(v.name.trim()||v.phone.trim()||v.note.trim()))
 function keepTyping(){try{if(sheet&&sheet.type==="brk"&&auth.user&&avTyped(sheet.av))keepDraft(sheet,sheet.av);if(sheet&&sheet.type==="appt"&&!sheet.saved&&auth.user&&formTouched())keepDraft(sheet,formVals())}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.hidden){keepTyping();pdelFlush()}});
 window.addEventListener("pagehide",function(){keepTyping();pdelFlush()});
+/* 23.12: another tab saved the booking it had on its way: «Yadda saxlanmayan qəbul» goes from this one too */
+/* 23.12: the event comes only from a tab open now — a booking on its way there (w) is not «unsaved»: onWay leaves it out for a minute */
+window.addEventListener("storage",function(e){if(e.key!==DK)return;
+  try{(JSON.parse(e.newValue||"[]")||[]).forEach(function(d){if(d&&d.w&&d.w!==RUN)tabRuns[d.w]=1})}catch(x){}
+  if(auth.user&&auth.loaded)render()});
 pdelLoad();
 /* Closing a booking form (× or the phone's "back") with something typed in it keeps the typing. */
 function formTouched(){
@@ -3710,7 +3722,7 @@ function formTouched(){
 function fmtDayShort(s){var d=parse(s);return d.getDate()+" "+MON[d.getMonth()]}
 function draftBox(){
   if(sheet&&sheet.type==="appt")return "";
-  return draftList().filter(function(d){return d.w!==RUN}).map(function(d){var k=typeof d.k==="string"?d.k:"";
+  return draftList().filter(function(d){return !onWay(d)}).map(function(d){var k=typeof d.k==="string"?d.k:"";
     var v=d.v,t=[v.name,v.date&&okDate(v.date)?fmtDayShort(v.date):"",v.time].filter(Boolean).join(", ");
     return '<div class="note warnbox draftbox" role="status"><p>'+L("Yadda saxlanmayan qəbul: ")+esc(t||"—")+'</p><div class="btns"><button class="primary" data-act="draft-open" data-id="'+esc(k)+'">'+L("Geri aç")+'</button><button class="ghost" data-act="draft-drop" data-id="'+esc(k)+'">'+L("Sil")+'</button></div></div>'}).join("");
 }
@@ -3758,7 +3770,7 @@ function onChange(pl){if(!rtRe&&rfRun&&pl&&/^(appts|breaks|readers|stat_edits)$/
   if(del)delMark1(row.id,true);else if(pl.eventType==="INSERT")delMark1(row.id,false);
   else if(pl.eventType==="UPDATE"&&delRecent(row.id)&&!rtHas(t,row.id))return;
   if(t==="appts"){var od0=(appt(row.id)||{}).date||"",nd0=del?"":String(row.date||"");
-    if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id);removeBy(oxRows||[],row.id)}else{var nr0=mapAppt(row),cu0=rtRe?appt(row.id):null;if(!(cu0&&cu0.upd>nr0.upd))upsertBy(state.appts,nr0)}
+    if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id);removeBy(oxRows||[],row.id)}else{var nr0=mapAppt(row),cu0=rtRe?appt(row.id):null;if(!(cu0&&cu0.upd>nr0.upd))upsertBy(state.appts,nr0);if(oxRows&&oxRows.some(function(x){return x.id===row.id}))upsertBy(oxRows,nr0)}
     /* 30.11: a booking older than the history's edge changed: the history (and its copy on the phone) is read again */
     if(state.histTo&&((od0&&od0<state.histTo)||(nd0&&nd0<state.histTo))){histDrop();state.histLoaded=false;marksT=0}}   /* 22.12: and the marks (cx): such a booking is outside the loaded weeks */
   else if(t==="readers"&&!del&&row.name!=null){upsertBy(state.readers,mapReader(row))}
@@ -4008,7 +4020,8 @@ function phoneLinks(phone,a,cls,waText){
 function telNum(p){var s=onePhone(p).replace(/[^\d+]/g,""),d=s.replace(/\D/g,"").replace(/^00/,""),c=phoneCore(onePhone(p));
   if(c.length===9&&c.charAt(0)!=="0"&&((d.length===12&&s.charAt(0)!=="+")||d.length===13||d.length===11))return "+994"+c;
   if(d.length===9&&s.charAt(0)!=="+"&&c.charAt(0)!=="0")return "0"+c;
-  return c.length===11&&c.charAt(0)==="7"&&s.charAt(0)!=="+"?"+"+c:s}
+  if(c.length===11&&c.charAt(0)==="7"&&s.charAt(0)!=="+")return "+"+c;
+  return /^[1-9]\d{10,14}$/.test(s)?"+"+s:s}   /* 23.12: another country's number without its «+» (905321234567) */
 function phoneParts(p){return String(p||"").split(/\s*[\/,;|]\s*|\s{2,}|\s+(?:v[əe]|и|или)\s+/)}
 /* 17.12 (3): the first part only when it is a number itself — «050  111 22 33» (two spaces) gave «050»: no call, no WhatsApp */
 function firstPhone(p){var s=String(p||""),a=phoneParts(s)[0];return a.replace(/\D/g,"").length>=7?a:s}   /* 17.12: «050 123 45 67 / 055 …» — two numbers in the field were glued into one */
@@ -4096,7 +4109,9 @@ var errT=0;
 /* A6-02: a request cut by the network (Safari «A network error occurred.», Chrome «Failed to fetch», «Load failed»,
    Firefox «NetworkError…») is expected on a phone: kept only in this phone's own list, not shown as a program error
    and not sent to the admin's journal, where real errors would drown */
-var NETERR=/^\s*(A network error occurred\.?|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|Network request failed|The network connection was lost\.?)\s*$/i;
+/* 23.12 (journal 19.12 and 22.12): supabase-js puts the kind before the words («TypeError: Failed to fetch»), and a request the app
+   itself stopped after 25 s is «AbortError: signal is aborted…» — a slow line, not a fault for the admin's journal */
+var NETERR=/^\s*((TypeError|AbortError|Error|DOMException):\s*)?(A network error occurred\.?|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|Network request failed|The network connection was lost\.?|signal is aborted without reason|The user aborted a request\.?|The operation was aborted\.?|Fetch is aborted\.?)\s*$/i;
 /* 18.12 (c9, privacy): an error text can carry a patient's data — the server's «Failing row contains (…name, phone,
    note…)», «Key (pkey)=(p050…|name)», a JSON piece quoted in a parse error. Before it is kept or sent to app_errors:
    the row and key values go, a number of 7+ digits becomes «#», a quoted text with spaces, digits or non-Latin
@@ -5158,20 +5173,23 @@ function pdfFromSheets(sheets){
     for(ri=0;ri<N;ri++){var r=sh.rows[ri];if(!r||!r.length||!r.some(function(c){return c&&c.v!=null&&c.v!==""||c&&c.s>0}))continue;
       if(r[0]&&r[0].title){items.push({k:r[0].s,t:txt(r[0])});continue}
       var last=items[items.length-1];if(last&&last.k==="tb"&&last.e===ri-1){last.e=ri}else items.push({k:"tb",s:ri,e:ri})}
-    var first=true;
+    var first=true,top7=false;
     items.forEach(function(it,ii){
       if(it.k===7){right=it.t.indexOf(" — ")>0?it.t.slice(it.t.indexOf(" — ")+3):sh.name;
-        if(first){newPage();first=false}else if(room()<420)newPage();else y+=30;
+        /* 23.12: the title goes with its first table (only 420 px were asked for: the title stayed alone at the bottom of a page) */
+        if(first){newPage();first=false}else{var jj=ii+1;while(items[jj]&&items[jj].k!=="tb"&&items[jj].k!==7)jj++;
+          if(room()<Math.max(420,items[jj]&&items[jj].k==="tb"?Math.min(BOT-160,220+(pdfTiles(sh,MG,items,ii)?176:0)+pdfTableH(sh,MG,items[jj])):0))newPage();else y+=30}
+        top7=y===160;
         var fs=44;g.font="700 "+fs+"px "+HEAD;while(fs>28&&g.measureText(it.t).width>W0-2*M){fs-=2;g.font="700 "+fs+"px "+HEAD}
-        g.fillStyle=INK;g.textBaseline="alphabetic";g.fillText(it.t,M,y+20);y+=60;
+        g.fillStyle=INK;g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln,li){if(li)y+=Math.round(fs*1.3);g.fillText(ln,M,y+20)});y+=60;   /* 23.12: a title too long at the smallest size (Russian months of «Регистрации») goes on in a second line — it ran off the page */
         /* tiles: Yazdı, Uğurlu, Ləğv of the first table that has them, from its «Cəmi» row */
         var tl=pdfTiles(sh,MG,items,ii);
         if(tl){var tw=(W0-2*M-(tl.length-1)*16)/tl.length;deco(function(){tl.forEach(function(t,i){var x=M+i*(tw+16);g.fillStyle="#faf4e6";g.fillRect(x,y,tw,150);g.fillStyle="#b8862b";g.fillRect(x,y,tw,5);
           g.fillStyle=INK;g.font="700 54px "+HEAD;g.fillText(String(t[1]),x+20,y+76);g.font="400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(fit(t[0],tw-30),x+20,y+110)})});y+=176}
         return}
       if(first){newPage();first=false}
-      if(it.k===11){g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln){if(room()<34)newPage();g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(ln,M,y);y+=30});y+=4;return}   /* 17.12: a long legend ran off the page */
-      if(it.k===12){var nx=items[ii+1],th=nx&&nx.k==="tb"?pdfTableH(sh,MG,nx):0;if(room()<90+Math.min(th,BOT-160-90)||(th&&th<=BOT-160-90&&room()<90+th))newPage();
+      if(it.k===11){if(items[ii-1]&&items[ii-1].k==="tb")y+=12;g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln){if(room()<34)newPage();g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(ln,M,y);y+=30});y+=4;return}   /* 17.12: a long legend ran off the page */
+      if(it.k===12){var nx=items[ii+1],th=nx&&nx.k==="tb"?pdfTableH(sh,MG,nx):0,pv7=items[items[ii-1]&&items[ii-1].k===11?ii-2:ii-1];if(!(top7&&pv7&&pv7.k===7)&&(room()<90+Math.min(th,BOT-160-90)||(th&&th<=BOT-160-90&&room()<90+th)))newPage();
         y+=20;g.font="700 30px "+HEAD;g.fillStyle=INK;g.textBaseline="alphabetic";g.fillText(it.t,M,y+30);y+=56;return}
       if(it.k==="tb")pdfTable(sh,MG,it)});
   });
@@ -5183,13 +5201,17 @@ function pdfFromSheets(sheets){
     return {rows:rows,nc:nc};
   }
   function layout(sh,MG,it){   /* column widths at a font size that lets the table fit the page width */
-    var G=grid(sh,MG,it),tw=W0-2*M,fs=23,ws;
-    for(;fs>=14;fs--){var hf=Math.round(fs*.85);ws=[];for(var c=0;c<G.nc;c++)ws[c]=c?Math.round(fs*1.6):Math.round(fs*4);
+    var G=grid(sh,MG,it),tw=W0-2*M,fs,ws,cut7=false;
+    for(;;){
+    for(fs=23;fs>=14;fs--){var hf=Math.round(fs*.85);ws=[];for(var c=0;c<G.nc;c++)ws[c]=c?Math.round(fs*1.6):Math.round(fs*4);
       G.rows.forEach(function(row){g.font="700 "+(row.head?hf:fs)+"px "+FONT;row.cells.forEach(function(k){if(k.cs!==1)return;var w=row.head?Math.max.apply(null,k.t.split(" ").map(function(p){return g.measureText(p).width})):g.measureText(k.t).width;
         ws[k.c]=Math.max(ws[k.c],Math.ceil(w)+(k.c?16:20))})});
       var sum=ws.reduce(function(a,b){return a+b},0);if(sum<=tw||fs===14)break}
+      /* 23.12: the heads «Записал Р» are too wide for 18 columns in Russian and were all cut («Зап… Р»): the word already said by the group above is left out */
+      if(sum<=tw||cut7||!G.rows[1]||!G.rows[1].head)break;cut7=true;
+      G.rows[0].cells.forEach(function(q){if(q.cs>1)G.rows[1].cells.forEach(function(k){if(k.c>=q.c&&k.c<q.c+q.cs&&k.t.indexOf(q.t+" ")===0)k.t=k.t.slice(q.t.length+1)})})}
     var sum2=ws.reduce(function(a,b){return a+b},0);
-    if(sum2<tw)ws[0]+=tw-sum2;else if(sum2>tw){var w0=Math.min(ws[0],Math.round(tw*.22)),k0=(tw-w0)/(sum2-ws[0]);ws=ws.map(function(w,i){return i?w*k0:w0})}   /* 11.12: a wide table narrows the number columns first — the names stay readable («Nurla…» in «Xidmətlər üzrə») */   /* the first column takes the room left, as before */
+    if(sum2<tw)ws[0]+=tw-sum2;else if(sum2>tw){var w0=Math.min(ws[0],Math.round(Math.max(tw*.14,Math.min(tw*.22,tw-(sum2-ws[0]))))),k0=(tw-w0)/(sum2-ws[0]);ws=ws.map(function(w,i){return i?w*k0:w0})}   /* 11.12: a wide table narrows the number columns first — the names stay readable («Nurla…» in «Xidmətlər üzrə») */   /* the first column takes the room left, as before */
     var xs=[M];ws.forEach(function(w,i){xs[i+1]=xs[i]+w});
     var rh=Math.round(fs*2);hf=Math.round(fs*.85);   /* table heads a little smaller than the numbers, as in a printed report */
     G.rows.forEach(function(row){row.h=rh;if(!row.head)return;g.font="700 "+hf+"px "+FONT;row.cells.forEach(function(k){if(k.rs>1)return;var w=xs[k.c+k.cs]-xs[k.c]-16,n=wrap(k.t,w).length;row.h=Math.max(row.h,Math.round(n*hf*1.25+16))})});
@@ -5724,10 +5746,11 @@ function payText(box){
 }
 /* one line per person of that text: the title, then the person's line («Nurlana - …»); people without a line are left out */
 function payOnes(box){
-  var t=payText(box);if(!t)return [];var ls=t.split("\n"),head=ls[0],tb=box.querySelector("table"),seen={},out=[];
+  var t=payText(box);if(!t)return [];var ls=t.split("\n"),head=ls[0],tb=box.querySelector("table"),used={},out=[];
   [].forEach.call(tb&&tb.tBodies[0]?tb.tBodies[0].rows:[],function(tr){if(tr.cells.length<2)return;
-    var nm=String(tr.cells[0].textContent||"").replace(/[\u00a0\u202f]/g," ").replace(/\s+/g," ").trim();if(!nm||seen[nm])return;seen[nm]=1;
-    for(var i=1;i<ls.length;i++){var l=ls[i];if(l===nm||l.indexOf(nm+" - ")===0||l.indexOf(nm+" (")===0){out.push({name:nm,text:head+"\n\n"+l});return}}});
+    var nm=String(tr.cells[0].textContent||"").replace(/[\u00a0\u202f]/g," ").replace(/\s+/g," ").trim();if(!nm)return;
+    /* 23.12: first the line of exactly this name («Nurlana» got the line of «Nurlana (2)» above hers); a line is given once (two people with one name: each their own) */
+    for(var pass=0;pass<2;pass++)for(var i=1;i<ls.length;i++){var l=ls[i];if(!used[i]&&(pass?l.indexOf(nm+" (")===0:l===nm||l.indexOf(nm+" - ")===0)){used[i]=1;out.push({name:nm,text:head+"\n\n"+l});return}}});
   return out;
 }
 function stOneSheet(){var it=sheet.items||[];
@@ -5952,9 +5975,14 @@ function inWork(rid,date,time,dur){var w=workOf(rid,date);if(w===null)return tru
 function workTxt(rid,date){var w=workOf(rid,date);return w===null?"":w===false?L("istirahət günü"):hhmm(w[0])+"–"+(w[1]>=24*60?"00:00":hhmm(w[1]))}
 /* 22.12: one row holds everybody's hours (and everybody's rights): the whole map was written from this phone's copy, so
    a change another admin had just made for someone else was undone. The server's row is read first, then written */
-function setFresh(id,ok,back){pending++;writes++;
+/* 23.12: and one after another: a second save (the next employee's rights) read the row before the first was written, and wrote it
+   back without it. A write that never ends holds the next one for a minute at most */
+var setQ={};
+function setFresh(id,ok,back){pending++;writes++;var me=auth.user.id,was=setQ[id];
   var no=function(r){pending--;back();if(r&&r.error&&authGone(r))return authLost();if(r&&r.error&&r.status){flash(dbMsg(r.error),true);return refresh()}unsaved()};
-  sb.from("app_settings").select("id,value").eq("id",id).then(function(r){if(r.error)return no(r);pending--;ok(r.data&&r.data[0]&&r.data[0].value)},function(){no()})}
+  var go=function(){if(!auth.user||auth.user.id!==me){pending--;return}
+    return sb.from("app_settings").select("id,value").eq("id",id).then(function(r){if(r.error)return no(r);pending--;return ok(r.data&&r.data[0]&&r.data[0].value)},function(){return no()})};
+  var p=setQ[id]=was?new Promise(function(z){was.then(z,z);setTimeout(z,60000)}).then(go):go(),end=function(){if(setQ[id]===p)delete setQ[id]};p.then(end,end)}
 function workSave(rid,days){if(!isAdmin()||!sb)return;var prev=state.work,r={};
   Object.keys(state.work||{}).forEach(function(k){var o={};Object.keys(state.work[k]).forEach(function(d){o[d]=state.work[k][d].slice()});r[k]=o});
   if(days)r[rid]=days;else delete r[rid];
@@ -5962,7 +5990,7 @@ function workSave(rid,days){if(!isAdmin()||!sb)return;var prev=state.work,r={};
   var back=function(){state.work=prev;dataGen++;render()};
   setFresh("work",function(v){r={};if(v&&v.r)Object.keys(v.r).forEach(function(k){r[k]=v.r[k]});if(days)r[rid]=days;else delete r[rid];
     setWork({r:r});dataGen++;cacheSoon();render();
-    db(sb.from("app_settings").upsert({id:"work",value:{r:r}},{onConflict:"id"}).select("id"),back)},back)}
+    return db(sb.from("app_settings").upsert({id:"work",value:{r:r}},{onConflict:"id"}).select("id"),back)},back)}
 /* the free windows of a specialist on a day inside his working hours (from now on today), at least 30 minutes */
 function freeGaps(rid,date,wk){var s0=wk[0],e0=Math.min(wk[1],DAY1);if(date===today){var nm=Math.ceil((bk().m+1)/30)*30;if(nm>s0)s0=nm}
   if(date<today||e0-s0<30)return [];
@@ -6097,12 +6125,14 @@ function loadMyContacts(){
 }
 function myContact(p0){if(!agentMe())return true;if((p0.list||[]).some(function(a){return a.by===auth.user.id}))return true;
   var c=phoneCore(p0.phone);return !!(myC&&c&&myC.some(function(x){return phoneCore(x.phone)===c}))}
+/* 23.12: the number for a contact: as it is written when it can be dialled so, else as «Zəng» dials it (telNum) — «994501112233», «+994 (0)50 …», «50 …», «050 … (yoldaşı)» made contacts that could not be called */
+function ctNum(p){var ph=onePhone(p).trim(),t=telNum(p);return t.replace(/\D/g,"").length<5||(/^[\d\s+()\-.]+$/.test(ph)&&ph.replace(/[^\d+]/g,"")===t)?ph:t}
 function contactRows(keys,cnt){
   var m=patients(),seen={},out=[];
   /* audit 5 (patient = phone + name): one contact per NUMBER with its latest name — relatives sharing a phone come in
      the list as separate patients, the most recent one names the contact */
-  (keys||(cnt?Object.keys(m):Object.keys(m).sort(function(x,y){var a1=m[x].last||"",b1=m[y].last||"";return a1<b1?1:a1>b1?-1:0}))).forEach(function(k){var p0=m[k];if(!p0||!p0.phone||!myContact(p0))return;var ph=onePhone(p0.phone),c=phoneCore(ph);if(c.length<5||seen[c])return;seen[c]=1;out.push([String(p0.name||"").trim()||p0.phone,ph.trim()])});   /* 18.12 (5): «050 … / 055 …» was saved as one number; 18.12 (c2): «050 … 055 …» (one space) too, as «Zəng» — one contact per number */
-  if(!keys&&agentMe()&&myC)myC.forEach(function(x){var ph=onePhone(x.phone),c=phoneCore(ph);if(c.length<5||seen[c])return;seen[c]=1;out.push([String(x.name||"").trim()||x.phone,ph.trim()])});
+  (keys||(cnt?Object.keys(m):Object.keys(m).sort(function(x,y){var a1=m[x].last||"",b1=m[y].last||"";return a1<b1?1:a1>b1?-1:0}))).forEach(function(k){var p0=m[k];if(!p0||!p0.phone||!myContact(p0))return;var ph=onePhone(p0.phone),c=phoneCore(ph);if(c.length<5||seen[c])return;seen[c]=1;out.push([String(p0.name||"").trim()||p0.phone,cnt?ph:ctNum(p0.phone)])});   /* 18.12 (5): «050 … / 055 …» was saved as one number; 18.12 (c2): «050 … 055 …» (one space) too, as «Zəng» — one contact per number */
+  if(!keys&&agentMe()&&myC)myC.forEach(function(x){var ph=onePhone(x.phone),c=phoneCore(ph);if(c.length<5||seen[c])return;seen[c]=1;out.push([String(x.name||"").trim()||x.phone,cnt?ph:ctNum(x.phone)])});
   return out;
 }
 function vcfOf(rows){
@@ -6325,7 +6355,11 @@ function regHidden(k){return stHidden(k)||!!(k&&state.regHide&&state.regHide[k])
 function regHideSave(m){var prev=state.regHide,ids=Object.keys(m).filter(function(k){return m[k]}).sort();
   if(ids.join()===Object.keys(prev||{}).sort().join())return;
   state.regHide={};ids.forEach(function(k){state.regHide[k]=1});cacheSoon();
-  db(sb.from("app_settings").upsert({id:"reg_hide",value:{ids:ids}},{onConflict:"id"}).select("id"),function(){state.regHide=prev;render()})}
+  /* 23.12: only who was changed here is changed in the server's list (as setFresh for the hours and rights): another admin's choice stays */
+  var back=function(){state.regHide=prev;render()};
+  setFresh("reg_hide",function(v){var n={};if(v&&Array.isArray(v.ids))v.ids.forEach(function(k){n[k]=1});
+    ids.forEach(function(k){if(!(prev||{})[k])n[k]=1});Object.keys(prev||{}).forEach(function(k){if(!m[k])delete n[k]});var l=Object.keys(n).sort();
+    setRegHide({ids:l});cacheSoon();render();return db(sb.from("app_settings").upsert({id:"reg_hide",value:{ids:l}},{onConflict:"id"}).select("id"),back)},back)}
 /* the people the window lists: everyone with a role and anyone who wrote a registration */
 function regPeople(){var ks={};Object.keys(state.staff).forEach(function(k){if(state.roleSet[k])ks[k]=1});state.regs.forEach(function(x){if(x.by&&state.staff[x.by]!=null)ks[x.by]=1});
   return Object.keys(ks).sort(function(a,b){var ra=isAgent(a)?0:1,rb=isAgent(b)?0:1;return ra-rb||String(state.staff[a]||"").localeCompare(String(state.staff[b]||""))})}
@@ -6336,7 +6370,7 @@ function grantsSave(m,who){var prev=state.grants,g={};Object.keys(m).forEach(fun
   setGrants({g:g});cacheSoon();
   var back=function(){state.grants=prev;render()};
   setFresh("edit_grants",function(v){var n={};if(v&&v.g)Object.keys(v.g).forEach(function(k){n[k]=v.g[k]});if(g[who])n[who]=g[who];else delete n[who];
-    setGrants({g:n});cacheSoon();render();db(sb.from("app_settings").upsert({id:"edit_grants",value:{g:n}},{onConflict:"id"}).select("id"),back)},back)}
+    setGrants({g:n});cacheSoon();render();return db(sb.from("app_settings").upsert({id:"edit_grants",value:{g:n}},{onConflict:"id"}).select("id"),back)},back)}
 function grantsSheet(){var ks=grantPeople(),e=sheet.ed;
   if(!e||!(e in state.staff))return '<h2>'+L("Kim kimin seansını dəyişə bilər")+CLOSE+'</h2><p class="hint">'+L("İşçini seçin və kimlərin yazdığı seansları dəyişə biləcəyini işarələyin. Adminlər hamısını dəyişir; silmək yalnız yazana və adminə qalır.")+'</p>'+
     '<div class="rhlist">'+(ks.length?ks.map(function(k){var n=grantCount(k);
@@ -6657,7 +6691,10 @@ function audInfo(x){
       Object.keys(ws).forEach(function(rk){if(JSON.stringify(ow[rk]||null)===JSON.stringify(nw[rk]||null))return;var rr0=reader(rk),nm0=rr0?rr0.name:L("silinmiş mütəxəssis");
         var txt=nw[rk]?[1,2,3,4,5,6,7].filter(function(q){return nw[rk][q]}).map(function(q){return L(WDN[q-1])+" "+nw[rk][q][0]+"–"+(nw[rk][q][1]==="24:00"?"00:00":nw[rk][q][1])}).join(", ")||L("istirahət"):L("qrafik silindi");
         d.push([nm0,txt])});
-    }else{t=L("Yeni qəbulun qiymət və müddətini dəyişdi")}
+    }else{t=L("Yeni qəbulun müddət və xidmətini dəyişdi");   /* 23.12: for whom, what it was and what it became (only the title was shown, with a price that is gone) */
+      ["svc","reader","rsvc"].forEach(function(g){var a=(o.value&&o.value[g])||{},b=(n.value&&n.value[g])||{},ks={};for(k in a)if(a.hasOwnProperty(k))ks[k]=1;for(k in b)if(b.hasOwnProperty(k))ks[k]=1;
+        var tx=function(z){return g==="rsvc"?(z?L(z):"—"):z&&z[0]?durName(+z[0]):"—"};
+        Object.keys(ks).forEach(function(q){var x1=tx(a[q]),x2=tx(b[q]);if(x1===x2)return;d.push([g==="svc"?L(q):audVal("reader_id",q)+(g==="rsvc"?" · "+L("Xidmət"):""),x1,x2])})})}
     return {t:t,c:"",d:d,del:op==="DELETE"};
   }
   if(T==="blocked_phones"){if(v.note)d.push([L("Səbəb"),audVal("note",v.note)]);
@@ -7182,9 +7219,14 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"").replace(/
   re=/(^|\s)(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?=\s)/g;
   while(!out.date&&(m=re.exec(t))){var cand=ymdOk(+m[2],+m[3],m[4]?(m[4].length===2?2000+(+m[4]):+m[4]):0);if(cand){out.date=cand;t=t.replace(m[0]," ")}}
   /* 18.12 (texts): «25 dekabr», «3 yanvar», «25 декабря» */
-  if(!out.date&&(m=/(^|\s)(\d{1,2})\s*-?\s*(yanvar|fevral|mart|aprel|may|iyun|iyul|avqust|sentyabr|oktyabr|noyabr|dekabr|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)[^\s\d]*(?=\s)/i.exec(t))){
-    var mi=" yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr ".indexOf(" "+m[3].toLowerCase()+" "),mo2=mi>=0?" yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr ".slice(0,mi).split(" ").length:
-      ["январ","феврал","март","апрел","ма","июн","июл","август","сентябр","октябр","ноябр","декабр"].indexOf(m[3].toLowerCase().replace(/^ма[йя]$/,"ма"))+1,cd=ymdOk(+m[2],mo2,0);
+  if(!out.date&&(m=/(^|\s)(\d{1,2})\s*-?\s*(yanvar|fevral|mart|aprel|may|[i\u0130]yun|[i\u0130]yul|avqust|sentyabr|oktyabr|noyabr|dekabr|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)[^\s\d]*(?=\s)/i.exec(t))){
+    m[3]=m[3].toLowerCase().replace(/\u0307/g,"");
+    /* 23.12: «3 yanvar 2027», «3 yanvar 2027-ci il», «3 января 2027 года» — the year stayed in the line and became the beginning
+       of the number («2027 050 111 …»), or the day of another year was taken; last year … the year after the next */
+    var yr=0,y0=+today.slice(0,4),ym=/^\s+(20\d\d)(?:-?(?:c[iıuü]|г|год[ау]?))?(?:\s+(?:il|ild[əe]|ilin|г|год[ау]?))?(?=\s)/i.exec(t.slice(m.index+m[0].length));
+    if(ym&&+ym[1]>=y0-1&&+ym[1]<=y0+2){yr=+ym[1];m[0]+=ym[0]}
+    var mi=" yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr ".indexOf(" "+m[3]+" "),mo2=mi>=0?" yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr ".slice(0,mi).split(" ").length:
+      ["январ","феврал","март","апрел","ма","июн","июл","август","сентябр","октябр","ноябр","декабр"].indexOf(m[3].replace(/^ма[йя]$/,"ма"))+1,cd=ymdOk(+m[2],mo2,yr);
     if(cd){out.date=cd;t=t.replace(m[0]," ")}}
   /* the number is as long as a number can be; a group of digits after it is left to the rest of the line */
   var ph=/(\+?\(?\d[\d\s()\-]{7,}\d)/.exec(t);   /* 18.12: «(050) 123 45 67» — the «(» stayed in the name */
@@ -7203,6 +7245,14 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+String(txt||"").replace(/
     if(!out.date&&/^(bugun|сегодня)$/.test(w)){out.date=today;used[i]=1;continue}
     if(!out.date&&/^(sabah|sabaha|завтра)$/.test(w)){out.date=addDays(today,1);used[i]=1;continue}
     if(!out.date&&/^(birigun|послезавтра)$/.test(w)){out.date=addDays(today,2);used[i]=1;continue}
+    /* 23.12: «gələn cümə», «bu cümə», «в следующую пятницу» — the word before the weekday went into the patient's name;
+       «gələn həftə cümə» was the coming Friday: it is the Friday of the next week (Monday – Sunday) */
+    if(!out.date&&/^(gelen|novbeti|bu|следующ(ую|ий|ее|ей)|эт(у|от|о|ой)|ближайш(ую|ий|ее|ей))$/.test(w)){var fw=function(j){return j<words.length?fold(words[j]).replace(/[.,;!?]+$/,""):""},hw=/^(hefte|недел)/.test(fw(i+1)),j1=i+(hw?2:1);
+      if(hw&&/^(в|во)$/.test(fw(j1)))j1++;
+      var d2=dwOf(fw(j1)+" "+fw(j1+1)),d1=d2||(fw(j1).length>2?dwOf(fw(j1)):0);
+      if(d1){var nx=addDays(today,1-wdOf(today)+(w.charAt(0)==="b"||/^эт/.test(w)?0:7)+d1-1);
+        out.date=hw&&nx>=today?nx:dwNext(d1);for(var q1=i;q1<=j1+(d2?1:0);q1++)used[q1]=1;if(/^gunu$/.test(fw(j1+(d2?2:1))))used[j1+(d2?2:1)]=1;continue}
+      if(hw){out.bad.push(words[i]+" "+words[i+1]);used[i]=used[i+1]=1;continue}}
     var wd=w2&&/ /.test(w2)?dwOf(w2):0;if(wd&&!out.date){out.date=dwNext(wd);used[i]=used[i+1]=1;if(/^gunu$/.test(fold(words[i+2]||"")))used[i+2]=1;continue}
     wd=w.length>2?dwOf(w):0;if(wd&&!out.date){out.date=dwNext(wd);used[i]=1;if(/^gunu$/.test(fold(words[i+1]||"")))used[i+1]=1;continue}   /* 18.12: «şənbə günü» — «günü» is not a name */
     /* 09.12 (check): a specialist typed in Russian letters («Али», «Логман») is found too; «ə» may be typed as «a» */
@@ -7320,6 +7370,10 @@ function saveAppt(){
     if(ch2(o.name,a.name,name))nw.push(a.name);if(ch2(o.phone||"",a.phone||"",phone))nw.push(a.phone);if(ch2(o.note||"",a.note||"",note))nw.push("«"+a.note+"»");
     var nwk=nw.join("|")+"|"+[rid,date,time,dur,name,phone,note].join("|");
     if(nw.length&&sheet.okNew!==nwk){sheet.okNew=nwk;sureBtn();return fail("f-err",tf(L("Bu qəbulu indicə başqası dəyişdi: {v}. Yenə də öz dəyişikliyinizi yazmaq üçün bir də basın."),{v:nw.join(", ")}))}}
+  /* 23.12: in late December the year of the date field stays 2026 when only the day and month are typed (a computer): «03.01» was
+     saved for January of the year that is ending, without a word, and the time in January stayed free. A day more than a
+     month back or 11 months ahead is asked about once (the same limits as the one-line entry) */
+  var fd=farDay(date);if(fd&&(!a||o.date!==date)&&sheet.okFar!==date){sheet.okFar=date;sureBtn();return fail("f-err",fd)}
   var me0=sheet.id||sheet.nid;
   var dup=a?null:dupOf(phone,me0),dk="p"+phoneCore(phone);
   if(dup&&sheet.okDup!==dk){sheet.okDup=dk;sureBtn();var dr=reader(dup.readerId),dw=dup.by===(auth.user&&auth.user.id)?L("siz"):(state.staff[dup.by]||"");
@@ -7478,7 +7532,7 @@ document.addEventListener("click",function(e){
     grantsSave(gm,ge);delete sheet.ed;delete sheet.m;byId("sheet").innerHTML=grantsSheet();flash(L("Yadda saxlanıldı."));render();return}
   if(act==="reg-vis-save"){if(!isAdmin()||!sheet||sheet.type!=="reghide")return;var rm={};
     Object.keys(state.regHide||{}).forEach(function(k){rm[k]=1});
-    [].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.disabled)return;if(c.checked)delete rm[c.dataset.k];else rm[c.dataset.k]=1});
+    [].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){if(c.disabled||c.checked===c.defaultChecked)return;if(c.checked)delete rm[c.dataset.k];else rm[c.dataset.k]=1});
     closeSheet();regHideSave(rm);render();return}
   if(act==="reg-del"){openSheet({type:"regdel",id:id});return}
   if(act==="reg-del-go"){regDel(id);return}
@@ -7581,8 +7635,13 @@ document.addEventListener("click",function(e){
     nv.rsvc={};[].forEach.call(document.querySelectorAll('#sheet [data-rsvc]'),function(e){var v=e.value;if(v&&SERVICES.indexOf(v)>=0)nv.rsvc[e.getAttribute("data-rsvc")]=v});
     if(oldP&&oldP.rsvc)Object.keys(oldP.rsvc).forEach(function(k){if(!reader(k)||reader(k).archived)nv.rsvc[k]=oldP.rsvc[k]});
     nv.limit={};   /* 08.12: the daily limit is removed (it was empty for everybody); the key stays in its usual shape */
-    var prevP=state.presets;state.presets=nv;cacheSoon();
-    db(sb.from("app_settings").upsert({id:"presets",value:nv},{onConflict:"id"}).select("id"),function(){state.presets=prevP;render()});
+    /* 23.12: only the fields changed in this window go into the server's row — another admin's change of someone else was undone */
+    var pch=[];[].forEach.call(document.querySelectorAll('#sheet [data-ps],#sheet [data-rsvc]'),function(e){var o=[].filter.call(e.options,function(x){return x.defaultSelected})[0],v=e.value;
+      if(v!==(o?o.value:""))pch.push(e.hasAttribute("data-ps")?[e.getAttribute("data-ps"),e.getAttribute("data-k"),v?[+v,null]:null]:["rsvc",e.getAttribute("data-rsvc"),v||null])});
+    var prevP=state.presets,pback=function(){state.presets=prevP;render()};state.presets=nv;cacheSoon();
+    setFresh("presets",function(v){var w=nv;if(v&&typeof v==="object"){w={price:null,svc:{},reader:{},rsvc:{},limit:{}};["svc","reader","rsvc"].forEach(function(g){Object.keys(v[g]||{}).forEach(function(k){var z=g==="rsvc"?v[g][k]:okPs(v[g][k]);if(z)w[g][k]=g==="rsvc"?z:[z[0],null]})});
+        pch.forEach(function(c){if(c[2])w[c[0]][c[1]]=c[2];else delete w[c[0]][c[1]]})}
+      state.presets=w;cacheSoon();render();return db(sb.from("app_settings").upsert({id:"presets",value:w},{onConflict:"id"}).select("id"),pback)},pback);
     closeSheet();toast(L("Yadda saxlanıldı"));render();return;
   }
   else if(act==="xls"){startXls();return}
@@ -7918,7 +7977,7 @@ document.addEventListener("click",function(e){
     b.disabled=true;
     sb.rpc("ruqya_anonymize",{key:id}).then(function(r){
       if(r.error){b.disabled=false;if(!(r.error.code==="PGRST202"||r.status===404))refuseLog("rpc ruqya_anonymize",r);flash(r.error.code==="PGRST202"||r.status===404?L("Bunun üçün bazada 2026-11-patients.sql və 2026-11-anonymize.sql fayllarını bir dəfə işə salın."):dbMsg(r.error),true);return}
-      closeSheet();histDrop();state.histLoaded=false;state.histP=[];state.hist=[];
+      closeSheet();histDrop();state.histLoaded=false;state.histP=[];state.hist=[];oxRows=null;oxAt=0;   /* 23.12: the older cancelled bookings are read again too — the wiped patient stood in «Ləğv olunanlar» with name and number */
       toast(tf(L("Pasiyentin məlumatı silindi: {n} qəbul."),{n:+r.data||0}));refresh();
     },function(){b.disabled=false;unsaved()});
     return;

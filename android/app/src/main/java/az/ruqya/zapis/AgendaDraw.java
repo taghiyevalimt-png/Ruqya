@@ -115,7 +115,10 @@ final class AgendaDraw {
         p.setTextAlign(Paint.Align.LEFT);
         p.setTypeface(bold);
         p.setColor(MonthWidget.INK);
-        p.setTextSize(Math.min(headH * (sub == null ? 0.38f : 0.34f), 21 * d));
+        float ts = Math.min(headH * (sub == null ? 0.38f : 0.34f), 21 * d), room = Math.max(1f, hx[1] - 18 * d);
+        p.setTextSize(ts);
+        // 23.12: a long title («28 dekabr – 3 yanvar») gets smaller letters (down to half) before it is cut
+        if (p.measureText(title) > room) p.setTextSize(Math.max(ts * 0.5f, ts * 0.98f * room / p.measureText(title)));
         cv.drawText(MonthWidget.fit(p, title, hx[1] - 18 * d), 16 * d, headH * (sub == null ? 0.62f : 0.5f), p);
         p.setTypeface(Typeface.DEFAULT);
         if (sub != null) {
@@ -204,8 +207,9 @@ final class AgendaDraw {
         int nowMin = nowCal.get(Calendar.HOUR_OF_DAY) * 60 + nowCal.get(Calendar.MINUTE);
         String title = off == 0 ? (ru ? "Сегодня" : "Bugün") : off == 1 ? (ru ? "Завтра" : "Sabah") : off == -1 ? (ru ? "Вчера" : "Dünən")
                 : (ru ? WDF_RU : WDF)[wd(dc)];
-        String sub = dm(day, ru) + (off >= -1 && off <= 1 ? ", " + (ru ? WDF_RU : WDF)[wd(dc)] : "")
-                + (dc.get(Calendar.YEAR) != nowCal.get(Calendar.YEAR) ? " " + dc.get(Calendar.YEAR) : "");
+        // 23.12: the year belongs to the date («1 yanvar 2027, Cümə»), it stood after the weekday
+        String sub = dm(day, ru) + (dc.get(Calendar.YEAR) != nowCal.get(Calendar.YEAR) ? " " + dc.get(Calendar.YEAR) : "")
+                + (off >= -1 && off <= 1 ? ", " + (ru ? WDF_RU : WDF)[wd(dc)] : "");
         float headH = H * DHEAD / DTOTAL;
         header(cv, p, W, headH, d, title, sub);
 
@@ -328,7 +332,8 @@ final class AgendaDraw {
         String title = a.get(Calendar.MONTH) == b.get(Calendar.MONTH)
                 ? a.get(Calendar.DAY_OF_MONTH) + "–" + b.get(Calendar.DAY_OF_MONTH) + " " + mg[b.get(Calendar.MONTH)]
                 : a.get(Calendar.DAY_OF_MONTH) + " " + mg[a.get(Calendar.MONTH)] + " – " + b.get(Calendar.DAY_OF_MONTH) + " " + mg[b.get(Calendar.MONTH)];
-        if (b.get(Calendar.YEAR) != nowCal.get(Calendar.YEAR)) title += " " + b.get(Calendar.YEAR);
+        // 23.12: a week over the new year that touches the current year needs no year (the title had no room for it)
+        if (a.get(Calendar.YEAR) != nowCal.get(Calendar.YEAR) && b.get(Calendar.YEAR) != nowCal.get(Calendar.YEAR)) title += " " + b.get(Calendar.YEAR);
         String sub = off == 0 ? (ru ? "Эта неделя" : "Bu həftə") : off == 1 ? (ru ? "Следующая неделя" : "Gələn həftə") : off == -1 ? (ru ? "Прошлая неделя" : "Keçən həftə") : null;
         // the hand-over time, short (the title column is narrow): «Bu həftə · 08:13»
         String st = out(data) ? null : stamp(data, ru);
