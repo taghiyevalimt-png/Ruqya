@@ -18,12 +18,12 @@ module.exports = async () => {
     await p.click("#fab"); await p.waitForSelector("#f-reader");
     await p.selectOption("#f-reader", R1);
     check((await p.inputValue("#f-dur")) === "90", "1 h 30 min by default");
-    await p.fill("#f-time", "10:00"); await p.fill("#f-name", "Yeni"); await p.fill("#f-phone", "yalnız WhatsApp +7 912 345");
+    await p.fill("#f-time", "10:00"); await p.fill("#f-name", "Yeni"); await p.fill("#f-phone", "yalnız WhatsApp +7 912 345 67 89");
     check(await p.isChecked('input[name="f-place"][value="ofis"]'), "Ofis chosen by default");
     await p.click('label.segb:has(input[value="onlayn"])');
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(900);
     const nw = s.db.appts.find((a) => a.name === "Yeni");
-    check(nw && nw.time === "10:00" && nw.place === "onlayn" && nw.phone === "yalnız WhatsApp +7 912 345", "same slot booked, place and free-text phone saved: " + JSON.stringify(nw));
+    check(nw && nw.time === "10:00" && nw.place === "onlayn" && nw.phone === "yalnız WhatsApp +7 912 345 67 89", "same slot booked, place and free-text phone saved: " + JSON.stringify(nw));
     // cancelled list in Pasiyentlər
     await p.click('#tabs [data-tab="patients"]');
     await p.click('[data-act="p-sec"][data-id="cancel"]');

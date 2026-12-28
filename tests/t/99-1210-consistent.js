@@ -29,7 +29,7 @@ module.exports = async () => {
     await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300);
     // a booking at the «Gəlmədi»'s time: no clash
     await p.click("#fab"); await p.locator("#f-line").waitFor();
-    await p.fill("#f-line", "Yeni Dörd 050 123 45 67 14:00 Əli"); await p.waitForTimeout(200);
+    await p.fill("#f-line", "Yeni Dörd 050 223 45 67 14:00 Əli"); await p.waitForTimeout(200);
     await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(800);
     const err = await p.evaluate(() => { const e = document.getElementById("f-err"); return e && !e.hidden ? e.textContent : ""; });
     check(!/üst-üstə/.test(err) && s.db.appts.some((a) => a.name === "Yeni Dörd" && a.time === "14:00"), "a «Gəlmədi» frees its time — saved at 14:00 at once: " + err);

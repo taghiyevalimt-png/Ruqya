@@ -56,7 +56,7 @@ async function realClient() {
 realClient.secret = ["mock", "fidelity", "local", "only", "0123456789abcdef"].join("-");   // a throw-away key of the local PostgREST in this test — not a real one
 
 const MERGE = "resolution=merge-duplicates", REP = "return=representation";
-const book = (id, extra) => ({ id, reader_id: RI, date: day(5), time: "15:00", name: "X", phone: "050 1", price: 0, share: 0, status: "wait", ...extra });
+const book = (id, extra) => ({ id, reader_id: RI, date: day(5), time: "15:00", name: "X", phone: "050 234 56 78", price: 0, share: 0, status: "wait", ...extra });
 // [name, who, method, path, body, prefer, expect(answer, memo, client)]
 const err = (status, code, msg) => (a) => a.status === status && a.body && a.body.code === code && (msg instanceof RegExp ? msg.test(a.body.message) : a.body.message === msg);
 const CASES = [
@@ -87,6 +87,7 @@ const CASES = [
   ["a session of 200 minutes", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "09:00", duration: 200 }), null, err(400, "23514", "Qayda: muddet")],
   ["an unknown service", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "09:00", service: "Bad" }), null, err(400, "23514", "Qayda: xidmet")],
   ["no name", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "09:00", name: " " }), null, err(400, "23514", "Qayda: ad bos")],
+  ["a number that does not look real", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "09:00", phone: "0000" }), null, err(400, "23514", "Qayda: telefon nomre")],   // 28.12
   ["no phone", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "09:00", phone: "" }), null, err(400, "23514", "Qayda: telefon")],
   ["a time written 9:00 (check constraint)", "agentA", "POST", "/appts", book(N(4), { date: day(6), time: "9:00", duration: 60 }), null, err(400, "23514", /ruqya_appts_time/)],
   ["a specialist writing into another column", "spec", "POST", "/appts", book(N(4), { date: day(6), time: "11:00" }), null, err(403, "42501", /row-level security policy for table "appts"/)],

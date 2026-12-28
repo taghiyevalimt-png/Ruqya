@@ -217,6 +217,8 @@ function apptTriggers(op, nw, old, u, db, ctl, now) {
   const ch = (k) => op === "INSERT" || String(nw[k]) !== String(old[k]);
   if (ch("name") && !String(nw.name || "").trim()) return RAISE(400, "23514", "Qayda: ad bos");
   if (ch("phone") && !String(nw.phone || "").trim() && nw.name !== "Anonim") return RAISE(400, "23514", "Qayda: telefon");
+  // 28.12: private.ruqya_phone_real (sql/2026-12-28-phone-real.sql); opts are the same rows as there
+  if (!["hold", "cancel", "noshow"].includes(nw.status) && (ch("phone") || old.status === "hold") && !(op === "UPDATE" && nw.name === "Anonim") && !phoneRealSql(nw.phone)) return RAISE(400, "23514", "Qayda: telefon nomre");
   if (ch("place") && !["ofis", "onlayn", "unvan"].includes(nw.place || "")) return RAISE(400, "23514", "Qayda: yer");
   if (ch("service") && !["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"].includes(nw.service || "")) return RAISE(400, "23514", "Qayda: xidmet");
   if (ch("price") && (nw.price == null || +nw.price < 0)) return RAISE(400, "23514", "Qayda: qiymet");
@@ -472,6 +474,12 @@ async function attach(context, db, ctl) {
 // A5-K3: phone + name, names folded like ruqya_pnorm() (sql/2026-11-a5-patient-key.sql)
 const FOLD = { "ə": "e", "ç": "c", "ş": "s", "ğ": "g", "ö": "o", "ü": "u", "ı": "i", "ё": "е" };
 function pnorm(x) { return String(x || "").normalize("NFC").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "").toLowerCase().replace(/\u0307/g, "").replace(/[əçşğöüıё]/g, (c) => FOLD[c]).replace(/[\t\n\r \u00a0]+/g, " ").trim(); }
+function phoneRealSql(p) { const AZ = /^(10|5[015]|60|7[07]|99|12|18|2[0-6]|36)[1-9][0-9]{6}/; p = String(p || "").replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g, (c) => (c.charCodeAt(0) & 15) % 10 || 0);
+  return p.split(/[^-0-9 ()+.]+/).concat(p).some((s) => { const d = s.replace(/\([0-9]{1,3}\)\s*$/, "").replace(/[^0-9]/g, "").replace(/^00/, "");
+    if (d.length < 9 || /^(\d)\1*$/.test(d)) return false;
+    if (d.length === 9) return AZ.test(d);
+    if (/^(994|0)/.test(d)) return AZ.test(d.replace(/^(994)?0?/, "")) || d.length > 15 || (d.length > 11 && !/^994/.test(d));
+    return d.length >= 10; }); }
 function pkey(r) { const d = String(r.phone || "").replace(/\D/g, ""); return d.length >= 7 ? "p" + d.slice(-9) + "|" + pnorm(r.name) : "n" + pnorm(r.name); }
 function user(id) { return { id, aud: "authenticated", role: "authenticated", email: id.slice(0, 4) + "@ruqya.az", app_metadata: {}, user_metadata: {}, created_at: "2026-11-01T00:00:00Z" }; }
 function session(id, expiresIn = 3600) {
@@ -532,4 +540,4 @@ async function goSec(p, id, act = "st-sec") {
   if (past) await p.click('#main .sthead [data-act="' + (id === "week" ? "st-wnav" : "st-mnav") + '"][data-n="-1"]');
 }
 const goPer = (p, id) => goSec(p, id, "st-per");
-module.exports = { goSec, goPer, goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session, attach, pgTs, pgCmp: cmp };
+module.exports = { phoneRealSql, goSec, goPer, goDay, weekOf, open, seed, check, bakuToday, uuid, OWNER, AGENT, SPEC, R1, R2, tokenKey, session, attach, pgTs, pgCmp: cmp };

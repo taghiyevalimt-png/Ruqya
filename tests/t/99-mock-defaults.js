@@ -11,7 +11,7 @@ module.exports = async () => {
     p.on("response", (r) => { if (r.status() >= 400 && /\/rest\/v1\/appts/.test(r.url())) bad.push(r.request().method() + " " + r.status()); });
     await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-reader").first().waitFor({ timeout: 5000 });
-    await p.selectOption("#f-reader", R2); await p.fill("#f-time", "09:00"); await p.fill("#f-name", "Defolt Yoxla"); await p.fill("#f-phone", "050 000 00 77");
+    await p.selectOption("#f-reader", R2); await p.fill("#f-time", "09:00"); await p.fill("#f-name", "Defolt Yoxla"); await p.fill("#f-phone", "050 234 00 77");
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(800);
     const row = s.db.appts.find((a) => a.name === "Defolt Yoxla");
     check(row, "the booking was saved");

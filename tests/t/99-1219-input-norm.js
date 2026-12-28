@@ -1,7 +1,7 @@
 // 19.12 (c6, round 8): input typed or pasted in unusual forms is tidied before it is saved or searched, and the form
 // checks the length rule the server checks.
 // 1) a name with Cyrillic «Ә» (looks like «Ə»), a no-break space and a zero-width space; a number copied from WhatsApp
-//    (direction marks U+202A/U+202C) with a non-breaking hyphen and an en dash — saved as «Əli Məmmədov» / «+994-50-123-45 67»;
+//    (direction marks U+202A/U+202C) with a non-breaking hyphen and an en dash — saved as «Əli Məmmədov» / «+994-50-223-45 67»;
 // 2) a number in Arabic-Indic digits is that same number: the «already booked» warning comes (it was a booking with no number);
 // 3) the search finds «Əlizadə» by «Әlizadə» (Cyrillic ә) and a number typed in Arabic-Indic digits;
 // 4) «Qeydiyyat» takes a number copied from WhatsApp (it said «only digits»);
@@ -28,16 +28,16 @@ module.exports = async () => {
       await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(900);
     };
     // 1)
-    await newBooking("\u04D8li\u00a0\u200bMəmmədov  ", "\u202a+994\u201150\u2013123-45\u00a067\u202c", "10:00");
+    await newBooking("\u04D8li\u00a0\u200bMəmmədov  ", "\u202a+994\u201150\u2013223-45\u00a067\u202c", "10:00");
     const r1 = s.db.appts.find((a) => /mm.d/.test(a.name));
-    check(r1 && r1.name === "Əli Məmmədov" && r1.phone === "+994-50-123-45 67", "1) name and number saved tidy: " + JSON.stringify(r1 && [r1.name, r1.phone]));
+    check(r1 && r1.name === "Əli Məmmədov" && r1.phone === "+994-50-223-45 67", "1) name and number saved tidy: " + JSON.stringify(r1 && [r1.name, r1.phone]));
     // 2)
-    await newBooking("Başqa Ad", "\u0660\u0665\u0660 \u0661\u0662\u0663 \u0664\u0665 \u0666\u0667", "12:00");
+    await newBooking("Başqa Ad", "\u0660\u0665\u0660 \u0662\u0662\u0663 \u0664\u0665 \u0666\u0667", "12:00");
     const e2 = await err();
     check(/Bu nömrəyə artıq qəbul var/.test(e2) && !s.db.appts.some((a) => a.name === "Başqa Ad"), "2) Arabic-Indic digits: the same number, the warning comes: " + e2);
     await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(900);
     const r2 = s.db.appts.find((a) => a.name === "Başqa Ad");
-    check(r2 && r2.phone === "050 123 45 67", "2) saved in plain digits after the second tap: " + JSON.stringify(r2 && r2.phone));
+    check(r2 && r2.phone === "050 223 45 67", "2) saved in plain digits after the second tap: " + JSON.stringify(r2 && r2.phone));
     // 3)
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(500);
     const q = p.locator("#q");

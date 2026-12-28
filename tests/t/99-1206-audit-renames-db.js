@@ -22,7 +22,7 @@ module.exports = async () => {
     await run("update public.appts set name = 'Günel' where id = $1", [ID]); let j = await last();
     check(j.renamed === true && j.moved === false, "a new name → renamed");
     check("phone" in j.new, "the line keeps the phone now: " + JSON.stringify(j.new));
-    await run("update public.appts set phone = '055 000 00 01' where id = $1", [ID]); j = await last();
+    await run("update public.appts set phone = '055 234 00 01' where id = $1", [ID]); j = await last();
     check(j.renamed === true, "a new phone → renamed");
     await run("update public.appts set date = date + 1 where id = $1", [ID]); j = await last();
     check(j.renamed === false && j.moved === true, "a move only → moved, not renamed");

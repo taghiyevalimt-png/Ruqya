@@ -112,12 +112,12 @@ module.exports = async () => {
   if (want("A")) {
     const d = "2026-12-21", wd = 1;   // Monday
     const db = L.seed();
-    const X = row({ name: "Bir Xeste", phone: "050 111 11 11", time: "12:00" });
+    const X = row({ name: "Bir Xeste", phone: "050 111 11 19", time: "12:00" });
     const S = row({ name: "Satis Xeste", phone: "050 111 11 12", time: "15:00", status: "cancel", follow: 3 });   // «Satış edildi»: frees its time
     const Y = row({ reader_id: L.R2, name: "Iki Xeste", phone: "050 111 11 13", time: "09:00" });
     const Z2 = row({ reader_id: L.R2, name: "Uc Xeste", phone: "050 111 11 14", time: "10:00" });
     const R2b = row({ reader_id: L.R2, name: "Dord Xeste", phone: "050 111 11 15", time: "17:00" });
-    const XX = row({ date: "2026-12-22", time: "10:00", name: "Bir Xeste", phone: "050 111 11 11" });   // the same patient again next day
+    const XX = row({ date: "2026-12-22", time: "10:00", name: "Bir Xeste", phone: "050 111 11 19" });   // the same patient again next day
     const PAST = row({ date: "2026-12-15", time: "10:00", name: "Kecmis Xeste", phone: "050 111 11 16" });   // over already
     const CAN = row({ date: "2026-12-28", time: "10:00", name: "Legv Xeste", phone: "050 111 11 17", status: "cancel" });
     const SHORT = row({ date: "2026-12-28", time: "12:00", name: "Qisa Nomre", phone: "412 34 56" });   // a 7-digit city number
@@ -177,20 +177,20 @@ module.exports = async () => {
       e = await save(p);
       check(!e && has(s, (a) => a.name === "Is Xarici" && a.time === "21:00"), "A17 …and the next tap with that time saves: " + e);
       // DU / S12: a number with a booking ahead warns; the second tap with ANOTHER number warns again for that one
-      e = await newBk(s, { ...base, reader: L.R2, time: "18:30", name: "Tekrar Nomre", phone: "+994 50 111 11 11" });
+      e = await newBk(s, { ...base, reader: L.R2, time: "18:30", name: "Tekrar Nomre", phone: "+994 50 111 11 19" });
       check(/artıq qəbul var/.test(e), "A18 a number with a booking ahead (another form of it) warns: " + e);
       await fill(p, { phone: "050 111 11 13" }); e = await save(p);
       check(/artıq qəbul var/.test(e) && !has(s, (a) => a.name === "Tekrar Nomre"), "A19 another number with a booking ahead warns again: " + e);
       // a number whose only booking is already over / a «Satış edildi» / cancelled: no warning
       e = await newBk(s, { ...base, reader: L.R2, time: "19:30", dur: 30, name: "Satis Nomre", phone: "050 111 11 12" });
       check(!e && has(s, (a) => a.name === "Satis Nomre"), "A20 a number whose only row is «Satış edildi» does not warn: " + e);
-      // DU: a number whose booking is over or cancelled does not warn; a 7-digit city number with a booking ahead does
+      // DU: a number whose booking is over or cancelled does not warn; since 28.12 a 7-digit number is no number
       e = await newBk(s, { ...base, reader: L.R2, time: "20:00", dur: 30, name: "Kecmis Nomre", phone: "050 111 11 16" });
       check(!e && has(s, (a) => a.name === "Kecmis Nomre"), "A26 a number whose only booking is over does not warn: " + e);
       e = await newBk(s, { ...base, reader: L.R2, time: "20:30", dur: 30, name: "Legv Nomre", phone: "050 111 11 17" });
       check(!e && has(s, (a) => a.name === "Legv Nomre"), "A27 a number whose only booking is cancelled does not warn: " + e);
       e = await newBk(s, { ...base, reader: L.R2, time: "21:00", dur: 30, name: "Qisa Tekrar", phone: "412-34-56" });
-      check(/artıq qəbul var/.test(e) && !has(s, (a) => a.name === "Qisa Tekrar"), "A28 a 7-digit number with a booking ahead warns: " + e);
+      check(/əsl nömrəyə oxşamır/.test(e) && !has(s, (a) => a.name === "Qisa Tekrar"), "A28 a 7-digit number is refused: " + e);
             for (let i = 0; i < FORMS.length; i++) {
         e = await newBk(s, { ...base, reader: L.R2, time: "21:30", dur: 30, name: "Forma Yeni " + i, phone: FORMS[i][1] });
         check(/artıq qəbul var/.test(e), "A29 «" + FORMS[i][1] + "» is the number «" + FORMS[i][0] + "» (a booking ahead): " + e);

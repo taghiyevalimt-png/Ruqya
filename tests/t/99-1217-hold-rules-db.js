@@ -38,7 +38,7 @@ module.exports = async () => {
     check(rs.ok, "the owner restores it: " + (rs.error || ""));
     const after = (await c.query("select booked_at from public.appts where id = $1", [id])).rows[0];
     check(after && after.booked_at && +after.booked_at === +bk, "2) the restored booking keeps its booked_at: " + JSON.stringify(after));
-    const f = await asKeep(c, "agentA", "insert into public.appts (reader_id, date, time, name, phone, price, share, status, duration, booked_at) values ('" + rid + "', current_date + 20, '15:00', 'Forge', '050 1', 0, 0, 'wait', 60, now() - interval '9 days') returning booked_at");
+    const f = await asKeep(c, "agentA", "insert into public.appts (reader_id, date, time, name, phone, price, share, status, duration, booked_at) values ('" + rid + "', current_date + 20, '15:00', 'Forge', '050 234 56 78', 0, 0, 'wait', 60, now() - interval '9 days') returning booked_at");
     check(f.ok && f.rows[0].booked_at === null, "a staff insert still cannot set booked_at");
     // 3) reserve → cancel refused
     const r3 = await mk("agentA", "Cancel Test", "050 777 66 33", "hold", 12, "16:00", "3 days");

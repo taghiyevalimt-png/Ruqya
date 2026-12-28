@@ -6,7 +6,7 @@ module.exports = async () => {
   const pg = await start(54355); let c;
   try {
     c = await build(pg, "service");
-    const ins = (svc) => "insert into public.appts (id, reader_id, date, time, duration, name, phone, price, share, status, note, created_by, service) values (gen_random_uuid(), 'b0000000-0000-4000-8000-000000000001', current_date + 3, '15:00', 60, 'Xidmət test', '050 1', 130, 0, 'wait', '', 'a0000000-0000-4000-8000-0000000000aa', " + svc + ")";
+    const ins = (svc) => "insert into public.appts (id, reader_id, date, time, duration, name, phone, price, share, status, note, created_by, service) values (gen_random_uuid(), 'b0000000-0000-4000-8000-000000000001', current_date + 3, '15:00', 60, 'Xidmət test', '050 234 56 78', 130, 0, 'wait', '', 'a0000000-0000-4000-8000-0000000000aa', " + svc + ")";
     for (const v of ["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"]) {
       const r = await as(c, "agentA", ins("'" + v + "'")); check(r.ok, "service «" + v + "» is accepted: " + (r.ok ? "ok" : r.error));
     }

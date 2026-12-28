@@ -10,7 +10,7 @@ module.exports = async () => {
   mk({ name: "Satis Adam", phone: "050 700 00 01", date: L.bakuToday(-130), status: "cancel", follow: 1, created_at: past, updated_at: past });   // old, cancelled
   mk({ name: "Satis Adam", phone: "050 700 00 01", date: L.bakuToday(-160), created_at: past, updated_at: past });                               // old, visit
   mk({ name: "Satis Adam", phone: "050 700 00 01", date: L.bakuToday(-5) });                                 // recent
-  const s = await L.open(L.OWNER, { db, clock: "2026-12-18T09:00:00Z" });
+  const s = await L.open(L.OWNER, { db, clock: L.bakuToday() + "T09:00:00Z" });
   try {
     const p = s.page; p.setDefaultTimeout(6000); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1500);
     await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(1500);

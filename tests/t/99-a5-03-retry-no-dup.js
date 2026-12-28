@@ -16,7 +16,7 @@ module.exports = async () => {
       return r.fallback();
     });
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-name").waitFor();
-    await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Təkrar Yoxdur"); await p.fill("#f-phone", "050 123 45 67"); await p.fill("#f-time", "20:00");
+    await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Təkrar Yoxdur"); await p.fill("#f-phone", "050 223 45 67"); await p.fill("#f-time", "20:00");
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(1500);
     await p.locator('[data-act="draft-open"]').waitFor({ timeout: 15000 }); await p.click('[data-act="draft-open"]'); await p.locator("#f-name").waitFor();
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(800);
