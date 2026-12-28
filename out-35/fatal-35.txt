@@ -1,0 +1,3 @@
+crashes of az.ruqya.zapis during the whole check (API 35)
+java crashes: 0; native crashes: 0; not responding (reported only): 0
+PASS: no crash of the app in any step
