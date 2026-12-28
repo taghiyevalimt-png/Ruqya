@@ -18,8 +18,10 @@ module.exports = async () => {
     let seed = 11; const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n, xs = []; for (let i = 0; i < 4000; i++) { let x = ["", "0", "994", "+994", "00", "7", "050", "0099450"][rnd(8)]; const n = rnd(18); for (let j = 0; j < n; j++) x += rnd(4) ? rnd(10) : [" ", "/", "a", "0"][rnd(4)]; xs.push(x); }
     const rs = (await c.query("select x, private.ruqya_phone_real(x) v from unnest($1::text[]) x", [xs])).rows, df = rs.filter((r) => r.v !== L.phoneRealSql(r.x));
     check(rs.length === 4000 && !df.length, "SQL and the test copy differ: " + JSON.stringify(df.slice(0, 5)));
-    // a reserve waits for its number
-    const h = "ca000000-0000-4000-8000-000000000001"; ok(await ins("agentA", "K", "hold", true, h), "a reserve with «K»");
+    // a reserve needs a real number too (17:51); one written before keeps its «K» until it becomes a booking
+    bad(await ins("agentA", "K", "hold"), "a new reserve with «K»"); ok(await ins("agentA", "055 345 67 89", "hold"), "a reserve with a real number");
+    const h = "ca000000-0000-4000-8000-000000000001"; ok(await ins("agentA", "055 345 67 80", "hold", true, h), "a reserve"); await c.query("alter table public.appts disable trigger user"); await c.query("update public.appts set phone='K' where id=$1", [h]); await c.query("alter table public.appts enable trigger user");
+    ok(await run("agentA", "update public.appts set note='y' where id=$1", [h]), "an old reserve with «K» is changed"); bad(await run("agentA", "update public.appts set phone='L' where id=$1", [h]), "… not with another fake number");
     bad(await run("agentA", "update public.appts set status='wait' where id=$1", [h]), "a reserve with «K» → booking");
     ok(await run("agentA", "update public.appts set phone='055 345 67 89' where id=$1", [h], true), "the reserve gets a number");
     ok(await run("agentA", "update public.appts set status='wait' where id=$1", [h]), "then it becomes a booking");
@@ -31,7 +33,8 @@ module.exports = async () => {
     ok(await run("agentA", "update public.appts set phone='050 234 56 78' where id=$1", [a]), "… a real number");
     const key = (await c.query("select public.ruqya_pkey(phone, name) k from public.appts where id=$1", [a])).rows[0].k, an = await run("owner", "select public.ruqya_anonymize($1)", [key]); check(an.ok, "deleting a patient's data: " + an.e);
     const def = async () => (await c.query("select prosrc from pg_proc where proname='ruqya_appt_rules'")).rows[0].prosrc;
-    const now = await def(); await c.query(read("2026-12-28-phone-real.sql")); check(now === await def(), "safe to run again");
+    const now = await def(); await c.query(read("2026-12-28-phone-real-hold.sql")); check(now === await def(), "safe to run again");
+    await c.query(read("rollback-2026-12-28-phone-real-hold.sql")); ok(await ins("agentA", "K", "hold"), "after the first rollback a reserve may wait again"); bad(await ins("agentA", "K"), "… a booking may not");
     await c.query(read("rollback-2026-12-28-phone-real.sql")); ok(await ins("agentA", "N"), "after the rollback «N» is taken again");
   } finally { if (c) await c.end(); await pg.stop(); }
 };

@@ -1,6 +1,6 @@
 // 28.12 (owner): a booking is not taken without a number that looks real («N», «678», «.», «0000» were written to hold a time).
-//  1) the rule itself, on made-up numbers; 2) the form (az, ru): refused with words, taken with a real number, a reserve may wait
-//  for its number and becomes a booking only with one, an old booking with «N» can still be moved but gets no other fake number;
+//  1) the rule itself, on made-up numbers; 2) the form (az, ru): refused with words, taken with a real number, a reserve is
+//  refused too, an old one with «K» becomes a booking only with a real number, an old booking with «N» can still be moved but gets no other fake number;
 //  3) whatever the app takes, the server's looser rule takes too (random numbers).
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const L = require("../lib"), { check } = L;
@@ -52,9 +52,11 @@ module.exports = async () => {
       await save(); check(!s.db.appts.some((a) => a.name === "Yeni Pasiyent"), tag + "a second tap does not save it either");
       await p.fill("#f-phone", "050 234 56 78"); await save();
       check(s.db.appts.some((a) => a.name === "Yeni Pasiyent" && a.phone === "050 234 56 78"), tag + "a real number is saved: " + await err());
-      // a reserve may wait for its number
+      // 17:51 (owner): a reserve needs a real number too
       await form("Rezerv Yeni", "N", day(7)); await p.check("#f-hold"); await save();
-      check(s.db.appts.some((a) => a.name === "Rezerv Yeni" && a.status === "hold"), tag + "a reserve without a number is taken: " + await err());
+      check(says.test(await err()) && !/Rezerv|Резерв/.test(await err()) && !s.db.appts.some((a) => a.name === "Rezerv Yeni"), tag + "a reserve with «N» is refused: " + await err());
+      await p.fill("#f-phone", "055 234 56 79"); await save();
+      check(s.db.appts.some((a) => a.name === "Rezerv Yeni" && a.status === "hold"), tag + "a reserve with a real number is taken: " + await err());
       const card = async (d, name) => { await p.evaluate(() => { const c = document.querySelector('#sheet [data-act="close"]'); if (c) c.click(); }); await p.click('#tabs [data-tab="patients"]').catch(() => {}); await p.waitForTimeout(300); };
       await card(); await p.click('[data-act="p-sec"][data-id="hold"]'); await p.waitForTimeout(400);
       await p.click('[data-act="hold-ok"][data-id="' + hold.id + '"]'); await p.waitForTimeout(500);

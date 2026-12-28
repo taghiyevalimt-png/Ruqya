@@ -218,7 +218,7 @@ function apptTriggers(op, nw, old, u, db, ctl, now) {
   if (ch("name") && !String(nw.name || "").trim()) return RAISE(400, "23514", "Qayda: ad bos");
   if (ch("phone") && !String(nw.phone || "").trim() && nw.name !== "Anonim") return RAISE(400, "23514", "Qayda: telefon");
   // 28.12: private.ruqya_phone_real (sql/2026-12-28-phone-real.sql); opts are the same rows as there
-  if (!["hold", "cancel", "noshow"].includes(nw.status) && (ch("phone") || old.status === "hold") && !(op === "UPDATE" && nw.name === "Anonim") && !phoneRealSql(nw.phone)) return RAISE(400, "23514", "Qayda: telefon nomre");
+  if (!["cancel", "noshow"].includes(nw.status) && (ch("phone") || (old.status === "hold" && nw.status !== "hold")) && !(op === "UPDATE" && nw.name === "Anonim") && !phoneRealSql(nw.phone)) return RAISE(400, "23514", "Qayda: telefon nomre");
   if (ch("place") && !["ofis", "onlayn", "unvan"].includes(nw.place || "")) return RAISE(400, "23514", "Qayda: yer");
   if (ch("service") && !["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"].includes(nw.service || "")) return RAISE(400, "23514", "Qayda: xidmet");
   if (ch("price") && (nw.price == null || +nw.price < 0)) return RAISE(400, "23514", "Qayda: qiymet");
