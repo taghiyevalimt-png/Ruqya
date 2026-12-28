@@ -1,0 +1,4 @@
+notifications removed (API 33)
+cleaning: channels_before=3 channels_after=0 prefs_left=0 alarm_left=false done=true
+settings files: WebViewChromiumPrefs.xml ruqya.cleanup.xml ruqya.look.xml widget.xml ; old check jobs: 0; notification permissions asked: 0
+PASS: the old settings (token, names), the alarm and the channels are gone; no notification permission is asked
