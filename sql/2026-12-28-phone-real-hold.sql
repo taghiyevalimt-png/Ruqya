@@ -1,6 +1,6 @@
 -- 28.12.2026, 17:51 (owner: «Rezervdə də nömrə olmalıdır»): a new reserve needs a real number too, like a booking
 -- (sql/2026-12-28-phone-real.sql let it wait). A reserve that stands without one can still be moved, made longer or dropped.
--- Changes no rows. Safe to run again. Rollback: sql/rollback-2026-12-28-phone-real-hold.sql. Check: 99-1228b-phone-real-db.js
+-- Needs sql/2026-12-28-phone-real.sql (private.ruqya_phone_real) first. Changes no rows. Safe to run again. Rollback: sql/rollback-2026-12-28-phone-real-hold.sql. Check: 99-1228b-phone-real-db.js
 create or replace function public.ruqya_appt_rules() returns trigger
 language plpgsql set search_path = 'public' as $function$
 declare s int; d int;

@@ -47,8 +47,13 @@ module.exports = async () => {
     let b = 0; try { const r = await q.response(); b = r ? (await r.body()).length : 0; } catch (e) {} rec.push({ m: q.method(), u, k: kind(q.method(), u), b, at: curMin }); });
   const rtSent = []; let curMin = 0;
   // the network answers within the minute (the page clock is moved on only when no request is on its way)
-  let busy = 0; s.page.on("request", () => busy++); s.page.on("requestfinished", () => busy--); s.page.on("requestfailed", () => busy--);
-  const settle = async () => { for (let i = 0; i < 60 && busy > 0; i++) await s.page.waitForTimeout(50); };
+  // 28.12: the requests themselves, not a number: those already on their way when the counting began took it below zero, and then one slow
+  // answer was not waited for at all
+  const way = new Set(); s.page.on("request", (q) => way.add(q)); s.page.on("requestfinished", (q) => way.delete(q)); s.page.on("requestfailed", (q) => way.delete(q));
+  // 28.12: it waited 3 s at most: on a busy machine an answer took longer, the clock went on 60 s meanwhile, the app's own 25 s limit
+  // cut the load off and it was asked again (whole copies at 181, 182, 185 — in the version before too). An answer is waited for to its
+  // end, and a load read page by page to its last page.
+  const settle = async () => { let quiet = way.size > 0 ? 0 : 3; for (let i = 0; i < 600 && quiet < 3; i++) { await s.page.waitForTimeout(50); quiet = way.size > 0 ? 0 : quiet + 1; } };
   const rtc = (type, row) => { if (!s.ctl.rtJoined) return; rtSent.push(JSON.stringify(row).length + 400); s.ctl.rt(type, "appts", row, { id: row.id }); };
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);

@@ -19,6 +19,7 @@ module.exports = async () => {
   day("İki Ləğv", "08:00"); day("Bir Ləğv", "10:00"); day("Gəlməyən", "12:00"); day("Satılan", "14:00"); day("Vip İki", "16:00"); day("Qısa İki", "18:00", { duration: 30 }); day("Anonim", "19:00");
   day("Rezerv İki", "08:00", { reader_id: R2, status: "hold", hold_until: new Date(Date.now() + 2 * 864e5).toISOString() });
   day("İki Ləğv", "12:00", { reader_id: R2, status: "cancel", follow: 3 });   // his «Satış edildi»: silver, still 🚫 (two others are cancelled)
+  day("İki Ləğv", "10:00", { date: bakuToday(1) });   // 28.12: late in the evening today's sessions are over and «Təsdiq» was rightly empty: this one is always ahead
   const want = { "İki Ləğv": 1, "Bir Ləğv": 0, "Gəlməyən": 0, "Satılan": 0, "Vip İki": 1, "Rezerv İki": 1, "Qısa İki": 1, "Anonim": 0, "Köhnə Gələn": 1 };
   for (const lang of ["az", "ru"]) {
     const s = await open(OWNER, { db: JSON.parse(JSON.stringify(db)), lang }), bad = [];

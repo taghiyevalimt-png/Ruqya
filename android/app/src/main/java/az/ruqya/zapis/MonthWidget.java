@@ -428,7 +428,10 @@ public class MonthWidget extends AppWidgetProvider {
         if (ms.get(Calendar.YEAR) != today().get(Calendar.YEAR)) title += " " + ms.get(Calendar.YEAR);
         p.setTypeface(bold);
         p.setColor(INK);
-        p.setTextSize(Math.min(headH * 0.36f, 22 * d));
+        float ts = Math.min(headH * 0.36f, 22 * d), titleW = Math.max(1f, hx[1] - 18 * d);
+        p.setTextSize(ts);
+        // 28.12: «Yanvar 2027» on a tall narrow widget was cut in the year («Yanvar 202»): smaller letters first, as in AgendaDraw.header
+        if (p.measureText(title) > titleW) p.setTextSize(Math.max(ts * 0.5f, ts * 0.98f * titleW / p.measureText(title)));
         cv.drawText(fit(p, title, hx[1] - 18 * d), 16 * d, headH * 0.62f, p);
         p.setTypeface(Typeface.DEFAULT);
         p.setTextAlign(Paint.Align.CENTER);

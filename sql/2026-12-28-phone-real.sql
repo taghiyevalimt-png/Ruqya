@@ -2,7 +2,8 @@
 -- ruqya_appt_rules: + «Qayda: telefon nomre» for a new booking, a changed number and a reserve turned into a booking.
 -- A reserve (hold) may still be written without a real number; old bookings keep theirs until the number is changed.
 -- private.ruqya_phone_real is looser than the app's phoneReal(): it never refuses a number that the app takes.
--- Changes no rows. Safe to run again. Rollback: sql/rollback-2026-12-28-phone-real.sql. Check: tests/t/99-1228b-phone-real-db.js
+-- Changes no rows. Run sql/2026-12-28-phone-real-hold.sql after it, also when this file is run again (in a list of names that file
+-- stands first): this one alone lets a reserve be written without a real number. Rollback: sql/rollback-2026-12-28-phone-real.sql. Check: tests/t/99-1228b-phone-real-db.js
 create or replace function private.ruqya_phone_real(p_phone text) returns boolean
 language sql immutable set search_path = '' as $$
   -- the whole field, or any piece of it between letters, commas and slashes («yoldaşı 050 …», «050 … / 055 …»)

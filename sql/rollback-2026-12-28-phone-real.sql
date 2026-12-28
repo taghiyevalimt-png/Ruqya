@@ -1,4 +1,6 @@
 -- Rollback of sql/2026-12-28-phone-real.sql: any text is a number again for the server (the app still asks for a real one).
+-- Takes back sql/2026-12-28-phone-real-hold.sql too; never run rollback-2026-12-28-phone-real-hold.sql after this file: no booking
+-- could be written then (it uses private.ruqya_phone_real, dropped here).
 create or replace function public.ruqya_appt_rules() returns trigger
 language plpgsql set search_path = 'public' as $function$
 declare s int; d int;

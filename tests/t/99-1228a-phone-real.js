@@ -7,7 +7,7 @@ const L = require("../lib"), { check } = L;
 const src = fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8");
 function rule() {
   const box = {}; vm.createContext(box); let code = "";
-  for (const n of ["digAscii", "tidy", "digits", "tidyPhone", "phoneParts", "firstPhone", "onePhone", "qCore", "phoneCore", "blkNums", "same7", "numReal", "phoneReal"]) {
+  for (const n of ["digAscii", "tidy", "digits", "tidyPhone", "phoneParts", "phPcs", "firstPhone", "onePhone", "qCore", "phoneCore", "blkNums", "same7", "numReal", "noTail", "numMin", "phoneReal"]) {
     const i = src.search(new RegExp("^function " + n + "\\(", "m")); if (i < 0) { check(false, "no function " + n); return null; }
     let j = src.indexOf("{", i), d = 0, k = j, q = "", re = false;   // to the closing brace, strings and regexes skipped
     for (; k < src.length; k++) { const ch = src[k];
