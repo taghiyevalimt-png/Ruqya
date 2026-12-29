@@ -12,7 +12,7 @@ module.exports = async () => {
     await p.click('#tabs [data-tab="stats"]');
     // the agent's row of a table: the cells under the given column titles
     const cells = (sel, cols) => p.evaluate(([q, cs]) => {
-      const tb = [...document.querySelectorAll(q + " table")].find((x) => cs.every((c) => [...x.querySelectorAll("thead th")].some((h) => h.textContent.trim() === c)));
+      const tb = [...document.querySelectorAll(q + " table")].find((x) => !x.closest('[data-st^="read-"]') && cs.every((c) => [...x.querySelectorAll("thead th")].some((h) => h.textContent.trim() === c)));
       if (!tb) return null;
       const hr = [...tb.querySelectorAll("thead tr")], last = hr[hr.length - 1], lead = hr.length > 1 ? 1 : 0;
       const idx = cs.map((c) => [...last.querySelectorAll("th")].findIndex((h) => h.textContent.trim() === c) + lead);
