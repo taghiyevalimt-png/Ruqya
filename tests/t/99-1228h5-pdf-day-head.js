@@ -15,7 +15,7 @@ module.exports = async () => {
       check(heads.length > 10 && !heads.includes(today), lang + ": a page of an earlier day is headed «" + today + "»: " + heads.join(" | "));
       // every page of the days: its head = the last day title drawn before the page ended (a page starts with the head)
       let cur = "", pages = 0; const bad = [];
-      for (const x of tx) { if (x[1] === 88 && x[2] === "right") { if (days.test(x[0])) { pages++; cur = x[0]; } else cur = ""; } else if (cur && /^700 (2[89]|3\d|4\d)px/.test(x[3]) && days.test(x[0]) && x[1] < 250 && x[0] !== cur) bad.push(x[0] + " under " + cur); }
+      for (const x of tx) { if (x[1] === 88 && x[2] === "right") { if (days.test(x[0])) { pages++; cur = x[0]; } else cur = ""; } else if (cur && /^(?:700|bold) (2[89]|3\d|4\d)px/.test(x[3]) && days.test(x[0]) && x[1] < 250 && x[0] !== cur) bad.push(x[0] + " under " + cur); }
       check(pages >= 8 && !bad.length, lang + ": " + pages + " day pages, wrong heads: " + bad.join(", "));
       check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
     } finally { await s.close(); }

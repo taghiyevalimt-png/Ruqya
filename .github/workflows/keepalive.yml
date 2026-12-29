@@ -34,7 +34,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # B-03: the nightly backup is switched off by the same 60-day rule, so it is switched on here too
-          for wf in keepalive.yml backup.yml; do
+          # 29.12.2026: and the watch over the backup (made 17.12, missing here): with it off nobody hears that the backups stopped
+          for wf in keepalive.yml backup.yml backup-watch.yml; do
             code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT \
               -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/enable")

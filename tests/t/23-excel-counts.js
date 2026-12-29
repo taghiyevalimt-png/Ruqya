@@ -31,6 +31,7 @@ module.exports = async () => {
     const sales = cells(sheet("Keçən həftə"));   // owner 22.11: the sheets are the screen's sections («Pul» removed 23.11)
     const nums = (arr) => arr.filter((v) => /^\d+(\.\d+)?$/.test(v)).map(Number);
     check(!names.includes("Pul"), "no «Pul» sheet: " + names.join(" | "));
+    check(nums(sales).some((n) => n === 1), "(29.12.2026: the booking is in the sheet of last week at all: " + sales.join(" | ") + ")");
     check(!nums(sales).some((n) => n === 2), "weekly sales sheet: written once, successful once (no 2): " + sales.join(" | "));
     check(!s.errors.length, "no page errors: " + s.errors.join("; "));
   } finally { await s.close(); }

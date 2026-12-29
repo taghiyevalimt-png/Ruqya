@@ -3,7 +3,8 @@
 // yazılan qəbullar» and «Agentlər üzrə xidmətlər». Specialists do not get it (their bookings are not in sales anyway).
 const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, R1, goSec } = require("../lib");
 module.exports = async () => {
-  const d = new Date(Date.now() + 4 * 3600e3), back = ((d.getUTCDay() - 5 + 7) % 7) + 7;
+  // 29.12.2026: weeks are Saturday–Friday since 19.12 — «back» counted to a Friday, so on a Friday the bookings fell in this week, not the last one
+  const d = new Date(Date.now() + 4 * 3600e3), back = ((d.getUTCDay() - 6 + 7) % 7) + 7;
   const day = new Date(Date.now() + 4 * 3600e3 + (-back + 3) * 864e5).toISOString().slice(0, 10), wr = day + "T08:00:00Z";
   const db = seed(); db.appts = [];
   const mk = (by, time) => db.appts.push({ id: uuid(), reader_id: R1, date: day, time, duration: 30, name: "P " + time, phone: "050 " + time, price: 100, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: by, created_at: wr, updated_at: wr });
@@ -14,9 +15,10 @@ module.exports = async () => {
     const rows = async () => { await p.click('#tabs [data-tab="stats"]'); await goSec(p, "week"); await p.waitForTimeout(400);
       // owner 22.11: sales and «who wrote which service» are one table now (big-week); the day-by-day table has the people as columns
       return p.evaluate(() => { const t = document.querySelector('[data-st="big-week"]'), d = document.querySelector('[data-st="days-week"]');
-        return [t ? [...t.querySelectorAll("tbody tr")].map((tr) => tr.children[0].textContent.trim()) : [], d ? [...d.querySelectorAll("thead th.v span")].map((x) => x.textContent.trim()) : []]; }); };
+        return [t ? [...t.querySelectorAll("tbody tr")].map((tr) => tr.children[0].textContent.trim()) : [], d ? [...d.querySelectorAll("thead th.v span")].map((x) => x.textContent.trim()) : [], t ? [...t.querySelectorAll("tbody tr")].filter((tr) => tr.children[0].textContent.trim() === "Admin").map((tr) => [...tr.children].map((c) => c.textContent.trim()).join("|")).join() : ""]; }); };
     const before = await rows();
     check(before[0].includes("Admin"), "before: the admin's bookings are in the statistics: " + JSON.stringify(before));
+    check(/\|2(\||$)/.test(before[2]), "(29.12.2026: his 2 bookings are counted in the week looked at, not a row of zeros: " + before[2] + ")");
     await p.click('#tabs [data-tab="readers"]'); await p.click('#top [data-act="set-sec"][data-id="staff"]'); await p.waitForTimeout(300);
     await p.click('[data-act="edit-staff"][data-id="' + OWNER + '"]');
     check(await p.locator("#s-hide").count() === 1, "the admin's own row has «Statistikada göstərmə»");

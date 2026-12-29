@@ -411,7 +411,7 @@ async function attach(context, db, ctl) {
       // upsert (on_conflict=a,b, Prefer resolution=merge-duplicates): a row with the same key gets the columns sent and keeps
       // the rest (created_at, created_by, a note not sent…) — 19.12 (c3): the fake replaced the whole row with a new one;
       // resolution=ignore-duplicates keeps the stored row as it is
-      const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(prefer), merge = !!oc && !ign;
+      const oc = url.searchParams.get("on_conflict"), ign = /ignore-duplicates/.test(prefer), merge = (!!oc && !ign) || /merge-duplicates/.test(prefer);   /* 29.12.2026: with no on_conflict PostgREST merges on the primary key (the app's «Ad» of an account, staff); the fake answered 409 and never saved it */
       const ks = oc ? oc.split(",") : t === "product_shares" ? ["product_id", "staff_id"] : t === "service_shares" ? ["reader_id", "service"] : ["id"];
       const same = (x, r) => ks.every((k) => r[k] != null && String(x[k]) === String(r[k]));
       // ON CONFLICT DO UPDATE reads the proposed values: it needs the right to read every column sent (readers.price!)

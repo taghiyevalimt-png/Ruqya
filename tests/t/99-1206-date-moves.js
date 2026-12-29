@@ -9,7 +9,7 @@ const { open, check, OWNER, AGENT, R1, seed, uuid, bakuToday } = require("../lib
 const A2 = uuid(), A1 = uuid(), GONE = uuid();
 const iso = (daysAgo, h) => new Date(Date.parse(bakuToday(-daysAgo) + "T" + String(h).padStart(2, "0") + ":00:00Z") - 4 * 3600e3).toISOString();
 const MON = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
-const az = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + MON[m - 1]; };
+const az = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + MON[m - 1] + (String(y) !== bakuToday(0).slice(0, 4) ? " " + y : ""); };
 function mk() {
   const db = seed(), now = new Date().toISOString(), d1 = bakuToday(4), d2 = bakuToday(6);
   db.staff.push({ id: A2, name: "Tahirə", role: "agent", want: null, created_at: now, hide_stats: false });
