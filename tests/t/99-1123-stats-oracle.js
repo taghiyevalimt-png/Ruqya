@@ -2,7 +2,7 @@
 // The app's statistics against an independent calculation of the owner's rules, on 700 random bookings and 120 product
 // sales (fixed seed), at five moments around the week and month boundaries, for every section and every table:
 //   periods: a week is Friday–Thursday; «Bu həftə» = the week of today, «Keçən həftə» = the last finished week; a month
-//            runs from its first Friday to the day before the next month's first Friday; «Bu ay» = the one of today,
+//            is the calendar month (31.12.2026; it ran from its first Friday); «Bu ay» = the one of today,
 //            «Keçən ay» = the last finished one; «Bu gün» = today (Baku time);
 //   «Kim neçə seans yazıb»: every booking written in the period (Baku date of writing), cancelled ones too;
 //   «Ümumi cədvəl»: Yazdı = written in the period by an agent/admin (cancelled too); Uğurlu = not cancelled, its day in
@@ -66,8 +66,8 @@ async function run(shiftDays, clocks, timezoneId) {
   const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
   const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
   const fri = (d) => add(d, -((dow(d) - 6 + 7) % 7));   // 19.12: the week starts on SATURDAY (owner)
-  const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
-  const block = (y, m) => ({ s: firstFri(y, m), end: add(firstFri(m === 11 ? y + 1 : y, (m + 1) % 12), -1) });
+  const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+  const block = (y, m) => ({ s: firstDay(y, m), end: add(firstDay(m === 11 ? y + 1 : y, (m + 1) % 12), -1) });
   const periods = (today) => {
     const y = +today.slice(0, 4), m = +today.slice(5, 7) - 1;
     let cm = block(y, m); if (cm.s > today) cm = block(m === 0 ? y - 1 : y, (m + 11) % 12);

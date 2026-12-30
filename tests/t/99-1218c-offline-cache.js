@@ -147,7 +147,7 @@ module.exports = async () => {
     await L.goSec(p, "cweek"); await p.waitForTimeout(400);
     const stw = await p.evaluate(() => document.getElementById("main").innerText);
     check(/Uğurlu/.test(stw) && !s.errors.length, "statistics are drawn from the copy: " + stw.replace(/\s+/g, " ").slice(0, 200));
-    // the copy covers last month (from the first Friday of the month before): its numbers are whole, no «incomplete» note
+    // the copy covers last month: its numbers are whole, no «incomplete» note
     await L.goSec(p, "month"); await p.waitForTimeout(400);
     const stm = await p.evaluate(() => ({ part: !!document.querySelector("#main .stpart"), t: document.getElementById("main").innerText }));
     check(!stm.part && /Uğurlu/.test(stm.t), "«Keçən ay» from the copy, no false «incomplete» note: " + stm.t.replace(/\s+/g, " ").slice(0, 200));

@@ -45,7 +45,8 @@ module.exports = async () => {
   });
   check(!bad.length, "CSS env()/min()/max()/clamp() without a plain value first (dropped by old WebViews): " + bad.join(" | "));
 
-  const s = await L.open(L.OWNER, { db: L.seed(), init: [STRIP], clock: Date.now() });
+  const DAY = "2027-03-10", db = L.seed(); db.appts.forEach((a) => { a.date = DAY; });   // 31.12: a fixed day — two months back must exist (the first statistics month is November 2026)
+  const s = await L.open(L.OWNER, { db, init: [STRIP], clock: DAY + "T06:00:00Z" });
   try {
     const p = s.page;
     check(await p.evaluate(() => window.__stripped), "the newer features were taken away before the app started");
@@ -81,7 +82,7 @@ module.exports = async () => {
     await p.route("**/rest/v1/**", (r) => { if (r.request().method() === "GET") return; /* never answered */ return r.fallback(); });
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
     await p.click('#top [data-act="st-sec"][data-id="cmonth"]'); await p.waitForTimeout(300);
-    for (let i = 0; i < 2; i++) { await p.click('#main [data-act="st-mnav"][data-n="-1"]'); await p.waitForTimeout(300); }
+    for (let i = 0; i < 2; i++) { const bk = p.locator('#main [data-act="st-mnav"][data-n="-1"]'); if (await bk.isDisabled()) break; /* 31.12: November 2026 is the first month */ await bk.click(); await p.waitForTimeout(300); }
     for (let i = 0; i < 6; i++) { await p.clock.fastForward(5000); await p.waitForTimeout(200); }
     const t = await p.evaluate(() => document.querySelector("#main").innerText);
     check(/K\u00f6hn\u0259 m\u0259lumatlar\u0131 y\u00fckl\u0259m\u0259k olmad\u0131/.test(t), "older data that never came is told as not loaded within 30 s (not shown as zeros): " + t.slice(0, 200));

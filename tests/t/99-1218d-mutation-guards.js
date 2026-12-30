@@ -448,7 +448,7 @@ module.exports = async () => {
     db.stat_edits = [
       { id: 1, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.AGENT, col: "r", value: 7, updated_by: L.OWNER },
       { id: 2, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.SPEC, col: "w", value: 3, updated_by: L.OWNER },
-      { id: 3, kind: "sales", per: "month", period_start: "2026-12-04", agent_id: L.AGENT, col: "w", value: 9, updated_by: L.OWNER },
+      { id: 3, kind: "sales", per: "month", period_start: "2026-12-01", agent_id: L.AGENT, col: "w", value: 9, updated_by: L.OWNER },
       { id: 4, kind: "sales", per: "week", period_start: "2026-12-12", agent_id: L.OWNER, col: "w", value: 2, updated_by: L.OWNER },
       { id: 5, kind: "sales", per: "week", period_start: "2026-12-05", agent_id: L.AGENT, col: "a", value: 50, updated_by: L.OWNER },   // a typed Yazdı for the whole last week
     ];

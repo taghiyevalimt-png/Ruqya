@@ -15,8 +15,8 @@ const day = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.get
 const dow = (d) => new Date(d + "T12:00:00Z").getUTCDay();   // 0 Sunday … 5 Friday
 // periods from the rules: a week is Friday–Thursday; «Keçən həftə» = the last finished one (and earlier ones with ‹)
 const friOnOrBefore = (d) => day(d, -((dow(d) - 5 + 7) % 7));
-const firstFri = (y, m) => { const d = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); return day(d, (5 - dow(d) + 7) % 7); };
-const mBlock = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstFri(y, m), n = m === 11 ? firstFri(y + 1, 0) : firstFri(y, m + 1); return { y, m, s, e: day(n, -1) }; };
+const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+const mBlock = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstDay(y, m), n = m === 11 ? firstDay(y + 1, 0) : firstDay(y, m + 1); return { y, m, s, e: day(n, -1) }; };
 function period(kind, today, off) {
   if (kind === "today") return { s: today, e: today };
   if (kind === "cweek") { const s = friOnOrBefore(today); return { s, e: day(s, 6) }; }

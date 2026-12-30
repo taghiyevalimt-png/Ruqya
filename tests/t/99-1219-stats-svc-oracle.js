@@ -35,16 +35,16 @@ function unzip(buf) { const files = {}; let i = 0;
   return files; }
 const unx = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 
-// ---------- calendar (owner): week Saturday–Friday, month from its first Friday ----------
-const ST_START = "2026-11-06", FIRSTM = 2026 * 12 + 9;
+// ---------- calendar (owner): week Saturday–Friday, month = the calendar month (31.12) ----------
+const ST_START = "2026-11-01", FIRSTM = 2026 * 12 + 10;
 const ymd = (d) => d.toISOString().slice(0, 10);
 const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
 const diff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
 const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
 const sat = (d) => add(d, -((dow(d) - 6 + 7) % 7));
 const bakuDay = (iso) => ymd(new Date(Date.parse(iso) + 4 * 36e5));
-const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
-const block = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstFri(y, m), n = firstFri(m === 11 ? y + 1 : y, (m + 1) % 12); return { y, m, s, end: add(n, -1) }; };
+const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+const block = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstDay(y, m), n = firstDay(m === 11 ? y + 1 : y, (m + 1) % 12); return { y, m, s, end: add(n, -1) }; };
 const blockOf = (d) => { const y = +d.slice(0, 4), m = +d.slice(5, 7) - 1; let b = block(y, m); if (b.s > d) b = block(y, m - 1); return b; };
 function periods(today) {
   const cm = blockOf(today), cw = sat(today);

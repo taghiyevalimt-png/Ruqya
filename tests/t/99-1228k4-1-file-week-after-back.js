@@ -19,8 +19,8 @@ module.exports = async () => {
     await chip("cweek"); await back("st-wnav", 3);
     const old = await title(3); check(/12 dekabr – 18 dekabr/.test(old), "an older week on the screen is the one in the file (as before): " + old);
     await chip("cmonth"); const w = await title(3); check(/26 dekabr – 1 yanvar 2027/.test(w), "«Bu ay» on the screen: «Keçən həftə» of the file is the last finished week: " + w);
-    await back("st-mnav", 2); const m0 = await title(5); check(/6 noyabr – 3 dekabr/.test(m0), "an older month on the screen is in the file: " + m0);
-    await chip("cweek"); const m = await title(5); check(/4 dekabr – 31 dekabr/.test(m), "«Bu həftə» on the screen: «Keçən ay» is the last finished month: " + m);
+    await back("st-mnav", 2); const m0 = await title(5); check(/1 noyabr – 30 noyabr/.test(m0), "an older month on the screen is in the file: " + m0);
+    await chip("cweek"); const m = await title(5); check(/1 dekabr – 31 dekabr/.test(m), "«Bu həftə» on the screen: «Keçən ay» is the last finished month: " + m);
     check(!s.errors.length, "no page errors: " + s.errors.join(" | "));
   } finally { await s.close(); }
 };

@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-l2t8kRjD5QthSxycTf8Yzp4Cp14pq3UpYRNxw6sKssY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-jt6Npu7HA6m/QLfxO3GyGua37u5h9Mctwd6q7Yatb80='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -1741,7 +1741,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Uğurlu seans":"Успешные сеансы",
 "Günlər üzrə":"По дням",
 "«Bu həftə» — indiki həftə, hələ bitməyib. «Keçən həftə» — son bitmiş həftə: indi {a}. ‹ ilə daha əvvəlki həftələrə baxmaq olar.":"«Эта неделя» — текущая, ещё не закончилась. «Прошлая неделя» — последняя законченная: сейчас {a}. Кнопкой ‹ можно смотреть более ранние недели.",
-"Ay ayın ilk cüməsindən başlayır və növbəti ayın ilk cüməsindən bir gün əvvəl bitir (4 və ya 5 həftə). «Keçən ay» — son bitmiş ay: indi {m}.":"Месяц начинается с первой пятницы месяца и заканчивается за день до первой пятницы следующего (4 или 5 недель). «Прошлый месяц» — последний законченный: сейчас {m}.",
+"<b>Ay</b> — təqvim ayı: ayın 1-dən son gününə qədər. «Bu ay» — indiki ay, hələ bitməyib. «Keçən ay» — son bitmiş ay: indi {m}.":"<b>Месяц</b> — календарный: с 1-го по последнее число. «Этот месяц» — текущий, ещё не закончился. «Прошлый месяц» — последний закончившийся: сейчас {m}.",
 "<li><b>Müraciət WP / SŞ</b> — WhatsApp-dan və sosial şəbəkələrdən gələn müraciətlər; işçilər rəqəmə toxunub özləri yazır. <b>ümumi</b> = WP + SŞ.</li>":"<li><b>Обращения WP / СС</b> — обращения из WhatsApp и соцсетей; сотрудники вписывают число сами, нажав на него. <b>всего</b> = WP + СС.</li>",
 "<li>Seansın vaxtı bitəndə ləğv olunmayan hər qəbul uğurlu sayılır. Səhvən yazılmış qəbul «Tamamilə sil» ilə silinir və heç yerdə sayılmır.</li>":"<li>Когда время сеанса прошло, каждая неотменённая запись считается успешной. Запись, сделанная по ошибке, удаляется кнопкой «Удалить совсем» и нигде не считается.</li>",
 "<li>Satış rəqəmlərinə yalnız satış agentlərinin və adminlərin yazdığı qəbullar düşür; mütəxəssisin özünün yazdığı qəbul «·» ilə göstərilir, amma Xidmətlər və Yer cədvəllərində sayılır.</li>":"<li>В цифры продаж попадают только записи агентов и админов; запись, сделанная самим специалистом, показана «·», но считается в услугах и месте.</li>",
@@ -1808,7 +1808,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Seans":"Сеанс",
 "Cəmi":"Итого",
 "Bu həftə":"Эта неделя",
-"{w} həftə ({d} gün), ay hələ bitməyib":"{w} нед. ({d} дн.), месяц ещё не закончился",
+"{d} gün, ay hələ bitməyib":"{d} дн., месяц ещё не закончился",
 "Dövr":"Период",
 "Xərclər":"Расходы",
 "Tarix":"Дата",
@@ -2086,7 +2086,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Müddəti seçmək vacibdir. Müddət olmadan qəbul yadda saxlanmır.":"Длительность выбрать обязательно. Без длительности запись не сохраняется.",
 "Pasiyentin adını yazmaq vacibdir. Ad olmadan qəbul yadda saxlanmır.":"Имя пациента обязательно. Без имени запись не сохраняется.",
 "Pasiyentin mobil nömrəsini yazmaq vacibdir. Nömrə olmadan qəbul yadda saxlanmır.":"Мобильный номер пациента обязателен. Без номера запись не сохраняется.",
-"{w} həftə ({d} gün), cümə – cümə axşamı":"{w} нед. ({d} дн.), пятница – четверг",
+"{d} gün, ay bitib":"{d} дн., месяц закончился",
 "Qaydalar və terminlər":"Правила и термины",
 "Qəbul":"Записей",
 "Hələ heç nə yoxdur.":"Пока ничего нет.",
@@ -2227,7 +2227,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261230181251";
+var APP_VERSION="20261230213812";
 var updT=0;
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
@@ -4978,13 +4978,11 @@ function isSpec(uid){return state.roles[uid]==="specialist"}
    1) bookings made today (live), 2) weekly and 3) monthly sales, money and product tables.
    A week is Saturday–Friday (owner 19.12; it was Friday–Thursday until then). The page shows the last FINISHED week:
    it changes on Friday at 23:59, so from Saturday 19 December to Friday 25 December it shows 12–18 December.
-   A month runs from its first Friday to the Thursday before the next month's first Friday, so no day is ever
-   left out: 4 weeks, or 5 when the month has five Fridays. October = 2 Oct – 5 Nov, November = 6 Nov – 3 Dec,
-   December = 4 Dec – 31 Dec 2026, January = 1 Jan – 4 Feb 2027. The last finished month is shown, so October
-   stays on screen until 3 December 23:59. */
-var ST_START="2026-11-06";       /* first statistics day of the app */
+   A month is the calendar month (owner 31.12: «bu ay 1-31 dekabr, keçən ay 1-30 noyabr»; until then it ran from its
+   first Friday to the day before the next month's first Friday). The last finished month is shown as «Keçən ay». */
+var ST_START="2026-11-01";       /* first statistics day of the app (31.12: the 1st, with the calendar months; it was the 6th) */
 var ST_WEEK0="2026-10-31";       /* 19.12: the Saturday–Friday week that holds ST_START — the first week that can be shown */
-var ST_FIRSTM=[2026,9];          /* first month that can be shown: October 2026 */
+var ST_FIRSTM=[2026,10];         /* first month that can be shown: November 2026 (no session before it) */
 function dDiff(a,b){return Math.round((parse(b)-parse(a))/864e5)}
 function friOf(d){return addDays(d,-((parse(d).getDay()-5+7)%7))}
 function satOf(d){return addDays(d,-((parse(d).getDay()-6+7)%7))}   /* 19.12: the Saturday that starts d's week */
@@ -5001,11 +4999,10 @@ function dayAllRange(o){
   return{s:d,end:d,off:off,canBack:d>ST_START,canFwd:off>0,label:fmtDay(d,"w")+" "+parse(d).getFullYear()};
 }
 function tf(t,o){return t.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
-function firstFri(y,m){var d=ymd(y,m,1);return addDays(d,(5-parse(d).getDay()+7)%7)}
 function monthBlock(y,m){
   if(m<0){y--;m+=12}if(m>11){y++;m-=12}
-  var nf=firstFri(m===11?y+1:y,(m+1)%12),st=firstFri(y,m);
-  return{y:y,m:m,s:st,e:addDays(nf,-1),end:addDays(nf,-1),full:true,weeks:dDiff(st,nf)/7,name:cap(MONN[m])+" "+y};
+  var st=ymd(y,m,1),e=addDays(ymd(m===11?y+1:y,(m+1)%12,1),-1);
+  return{y:y,m:m,s:st,e:e,end:e,full:true,days:dDiff(st,e)+1,name:cap(MONN[m])+" "+y};
 }
 function monthRange(o){
   var yd=addDays(today,-1),t=parse(today),b=monthBlock(t.getFullYear(),t.getMonth());
@@ -5022,8 +5019,8 @@ function monthRange(o){
    sessions already booked for its coming days count in the services and places tables; «Yazdı» and «Uğurlu» can only
    be what has happened); the finished ones stay in «Həftəlik» / «Aylıq» */
 function curWeekRange(){var s0=satOf(today);if(s0<ST_WEEK0)s0=ST_WEEK0;return{s:s0,e:addDays(s0,6),end:addDays(s0,6),full:false,canBack:false,canFwd:false}}
-function curMonthRange(){var t=parse(today),b=monthBlock(t.getFullYear(),t.getMonth());if(b.s>today)b=monthBlock(t.getFullYear(),t.getMonth()-1);
-  return{y:b.y,m:b.m,s:b.s,e:b.e,end:b.e,full:false,canBack:false,canFwd:false,weeks:b.weeks,name:b.name}}
+function curMonthRange(){var t=parse(today),b=monthBlock(t.getFullYear(),t.getMonth());
+  return{y:b.y,m:b.m,s:b.s,e:b.e,end:b.e,full:false,canBack:false,canFwd:false,days:b.days,name:b.name}}
 function weekRangeOf(st){var w=weekRange();return w.s===st?w:{s:st,e:addDays(st,6),end:addDays(st,6),full:true}}
 function monthRangeOf(st){var m=monthRange();if(m.s===st)return m;var d=parse(st);return monthBlock(d.getFullYear(),d.getMonth())}
 function isAgent(k){return state.roles[k]==="agent"}
@@ -5136,8 +5133,8 @@ function perRange(per){return per==="today"?tdRange():per==="week"?weekRange():p
 function perHead(per,r){
   if(per==="today")return tdHead(r);
   if(per==="week")return statNav("st-wnav",fwdOn(r),L("Keçən həftə"),r.full?L("şənbə – cümə, həftə bitib"):L("həftə hələ bitməyib"));
-  if(per==="month")return statNav("st-mnav",fwdOn(r),L("Keçən ay")+" — "+r.name,tf(L("{w} həftə ({d} gün), cümə – cümə axşamı"),{w:r.weeks,d:r.weeks*7}));
-  if(per==="cmonth")return statNav("st-mnav",backTo(r,monthRange(0)),L("Bu ay")+" — "+r.name,tf(L("{w} həftə ({d} gün), ay hələ bitməyib"),{w:r.weeks,d:r.weeks*7}));
+  if(per==="month")return statNav("st-mnav",fwdOn(r),L("Keçən ay")+" — "+r.name,tf(L("{d} gün, ay bitib"),{d:r.days}));
+  if(per==="cmonth")return statNav("st-mnav",backTo(r,monthRange(0)),L("Bu ay")+" — "+r.name,tf(L("{d} gün, ay hələ bitməyib"),{d:r.days}));
   return statNav("st-wnav",backTo(r,weekRange(0)),L("Bu həftə"),L("şənbə – cümə, həftə hələ bitməyib"));
 }
 /* a finished week / month can always come forward (to the next one, at last to the current); the current one goes back
@@ -5282,7 +5279,7 @@ function rulesBox(){
   return '<div class="pay explain rulesbox" role="note"><div class="head"><b>'+L("Qaydalar və terminlər")+'</b></div><ol class="rules">'+
     L("<li><b>Həftə</b> şənbə günü başlayır, cümə günü bitir (7 gün).</li>")+
     '<li>'+tf(L("«Bu həftə» — indiki həftə, hələ bitməyib. «Keçən həftə» — son bitmiş həftə: indi {a}. ‹ ilə daha əvvəlki həftələrə baxmaq olar."),{a:rg(wl.s,wl.e)})+'</li>'+
-    '<li>'+tf(L("Ay ayın ilk cüməsindən başlayır və növbəti ayın ilk cüməsindən bir gün əvvəl bitir (4 və ya 5 həftə). «Keçən ay» — son bitmiş ay: indi {m}."),{m:ml.name+" ("+rg(ml.s,ml.e)+")"})+'</li>'+
+    '<li>'+tf(L("<b>Ay</b> — təqvim ayı: ayın 1-dən son gününə qədər. «Bu ay» — indiki ay, hələ bitməyib. «Keçən ay» — son bitmiş ay: indi {m}."),{m:ml.name+" ("+rg(ml.s,ml.e)+")"})+'</li>'+
     L("<li><b>Müraciət WP / SŞ</b> — WhatsApp-dan və sosial şəbəkələrdən gələn müraciətlər; işçilər rəqəmə toxunub özləri yazır. <b>ümumi</b> = WP + SŞ.</li>")+
     L("<li><b>Yazdı</b> — agentin həmin dövrdə yazdığı bütün qəbullar, sonra ləğv olunanlar da daxil (<b>yazıldığı günə</b> görə; seans istənilən günə ola bilər). <b>Uğurlu</b> — günü dövrdə olan, vaxtı bitmiş və ləğv olunmamış seanslar. <b>Ləğv</b> — günü dövrdə olan və «Ləğv et» və ya «Gəlmədi» basılan seanslar (<b>seansın gününə</b> görə).</li>")+
     L("<li>Ona görə agentin həftədə 1 «Yazdı»sı və 5 «Ləğv»i ola bilər: o 5 qəbul əvvəlki həftələrdə yazılıb, seansı bu həftəyə düşüb və ləğv olunub; 1 qəbul isə məhz bu həftə yazılıb. Bu səhv deyil — iki rəqəm fərqli günlərə görə sayılır.</li>")+

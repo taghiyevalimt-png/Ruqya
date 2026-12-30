@@ -19,8 +19,8 @@
 const L = require("../lib");
 const { check, OWNER, AGENT, SPEC, R1, R2 } = L;
 
-// ---------- calendar (owner): week Saturday–Friday, month from its first Friday to the day before the next one ----------
-const ST_START = "2026-11-06", FIRSTM = 2026 * 12 + 9;
+// ---------- calendar (owner): week Saturday–Friday, month = the calendar month (31.12) ----------
+const ST_START = "2026-11-01", FIRSTM = 2026 * 12 + 10;
 const ymd = (d) => d.toISOString().slice(0, 10);
 const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
 const diff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
@@ -28,8 +28,8 @@ const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
 const sat = (d) => { let x = d; while (dow(x) !== 6) x = add(x, -1); return x; };
 const baku = (ms) => new Date(ms + 4 * 36e5);
 const bakuDay = (iso) => ymd(baku(Date.parse(iso)));
-const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
-const block = (y, m) => { const t = new Date(Date.UTC(y, m, 1)); y = t.getUTCFullYear(); m = t.getUTCMonth(); const n = new Date(Date.UTC(y, m + 1, 1)); return { y, m, s: firstFri(y, m), end: add(firstFri(n.getUTCFullYear(), n.getUTCMonth()), -1) }; };
+const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+const block = (y, m) => { const t = new Date(Date.UTC(y, m, 1)); y = t.getUTCFullYear(); m = t.getUTCMonth(); const n = new Date(Date.UTC(y, m + 1, 1)); return { y, m, s: firstDay(y, m), end: add(firstDay(n.getUTCFullYear(), n.getUTCMonth()), -1) }; };
 const blockOf = (d) => { const y = +d.slice(0, 4), m = +d.slice(5, 7) - 1; const b = block(y, m); return b.s > d ? block(y, m - 1) : b; };
 function periods(today) {
   const cw = sat(today), cm = blockOf(today);

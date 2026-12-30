@@ -25,8 +25,8 @@ const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toI
 const wd = (d) => new Date(d + "T00:00:00Z").getUTCDay();
 const satOf = (d) => addDays(d, -((wd(d) + 1) % 7));
 const fmt = (d, y) => { const t = new Date(d + "T00:00:00Z"); return t.getUTCDate() + " " + MON[t.getUTCMonth()] + (y ? " " + t.getUTCFullYear() : ""); };
-const firstFri = (y, m) => { for (let d = 1; ; d++) { const s = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); if (wd(s) === 5) return s; } };
-const monthOf = (y, m) => { const ny = m === 11 ? y + 1 : y, nm = (m + 1) % 12; return { s: firstFri(y, m), e: addDays(firstFri(ny, nm), -1) }; };
+const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+const monthOf = (y, m) => { const ny = m === 11 ? y + 1 : y, nm = (m + 1) % 12; return { s: firstDay(y, m), e: addDays(firstDay(ny, nm), -1) }; };
 const norm = (s) => String(s || "").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/\s+/g, " ").trim();
 
 const NAME = { [OWNER]: "Admin", [AGENT]: "Nurlana", [AG2]: "Nərmin", [ADM2]: "Rəşad", [SPEC]: "Əli", [SPEC2]: "İlkin", [HID]: "Gizli" };

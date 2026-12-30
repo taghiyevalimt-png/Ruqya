@@ -59,7 +59,7 @@ module.exports = async () => {
     const back = await text();
     check(/Keçən ay — Iyul 2027/i.test(back) && !/natamamdır/.test(back), "three months back: July 2027 drawn with its data read: " + back.slice(0, 80));
     // the numbers of July: «Yazdı» = written in the month (independent count)
-    const yzj = s.db.appts.filter((a) => { const c = new Date(Date.parse(a.created_at) + 4 * 3600e3).toISOString().slice(0, 10); return c >= "2027-07-02" && c <= "2027-08-05" && a.created_by === L.AGENT || c >= "2027-07-02" && c <= "2027-08-05" && a.created_by === L.OWNER; }).length;
+    const yzj = s.db.appts.filter((a) => { const c = new Date(Date.parse(a.created_at) + 4 * 3600e3).toISOString().slice(0, 10); return c >= "2027-07-01" && c <= "2027-07-31" && a.created_by === L.AGENT || c >= "2027-07-01" && c <= "2027-07-31" && a.created_by === L.OWNER; }).length;
     check(yz(back) === yzj, "July «Yazdı» = the bookings written in it: " + yz(back) + " / " + yzj);
     await p.clock.fastForward(30000); await p.waitForTimeout(3500);
     const first1 = await save();

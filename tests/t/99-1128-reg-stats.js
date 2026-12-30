@@ -10,8 +10,8 @@ const { open, check, OWNER, AGENT, SPEC, seed, uuid, bakuToday, goPer } = requir
 module.exports = async () => {
   // the periods as the app counts them (Friday–Thursday weeks; months from the first Friday) — as in 99-1123-stats-oracle
   const ymd = (d) => d.toISOString().slice(0, 10), addD = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5)), dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
-  const fri = (d) => addD(d, -((dow(d) - 6 + 7) % 7)) /* 19.12: weeks start on Saturday */, firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = addD(d, 1); return d; };
-  const block = (y, m) => ({ s: firstFri(y, m), end: addD(firstFri(m === 11 ? y + 1 : y, (m + 1) % 12), -1) });
+  const fri = (d) => addD(d, -((dow(d) - 6 + 7) % 7)) /* 19.12: weeks start on Saturday */, firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+  const block = (y, m) => ({ s: firstDay(y, m), end: addD(firstDay(m === 11 ? y + 1 : y, (m + 1) % 12), -1) });
   const T0 = bakuToday(), y0 = +T0.slice(0, 4), m0 = +T0.slice(5, 7) - 1; let cm = block(y0, m0); if (cm.s > T0) cm = block(m0 === 0 ? y0 - 1 : y0, (m0 + 11) % 12);
   const cmy = +cm.s.slice(0, 4), cmm = +cm.s.slice(5, 7) - 1, cw = fri(T0);
   const R = { cweek: { s: cw < "2026-11-06" ? "2026-11-06" : cw, end: addD(cw, 6) }, week: { s: addD(cw, -7), end: addD(cw, -1) }, cmonth: cm, month: block(cmm === 0 ? cmy - 1 : cmy, (cmm + 11) % 12) };

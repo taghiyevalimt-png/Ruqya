@@ -31,8 +31,8 @@ module.exports = async () => {
       let x = await main("today"); check(/1 yanvar/.test(x), t + "statistics «Bugün»: " + x.slice(0, 80));
       await p.click('#main [data-act="st-tday"][data-n="-1"]'); await run(600); x = (await p.textContent("#main")).replace(/\s+/g, " "); check(/Dünən/.test(x) && /31 dekabr/.test(x), t + "«Dünən»: " + x.slice(0, 80));
       x = await main("cweek"); check(/26 dekabr – 1 yanvar 2027/.test(x), t + "this week: " + x.slice(0, 120));
-      x = await main("cmonth"); check(/Yanvar 2027/.test(x) && /1 yanvar – 4 fevral 2027/.test(x), t + "this month: " + x.slice(0, 120));
-      await p.click('#main .sthead [data-act="st-mnav"][data-n="-1"]'); await run(600); x = (await p.textContent("#main")).replace(/\s+/g, " "); check(/Dekabr 2026/.test(x) && /4 dekabr – 31 dekabr 2026/.test(x), t + "last month: " + x.slice(0, 120));
+      x = await main("cmonth"); check(/Yanvar 2027/.test(x) && /1 yanvar – 31 yanvar 2027/.test(x), t + "this month: " + x.slice(0, 120));
+      await p.click('#main .sthead [data-act="st-mnav"][data-n="-1"]'); await run(600); x = (await p.textContent("#main")).replace(/\s+/g, " "); check(/Dekabr 2026/.test(x) && /1 dekabr – 31 dekabr 2026/.test(x), t + "last month: " + x.slice(0, 120));
       check(!s.errors.length, t + "page errors: " + s.errors.join(" ; "));
     } finally { await s.close(); }
   }

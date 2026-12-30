@@ -22,16 +22,16 @@ function unzip(buf) { const files = {}; let i = 0;
   return files; }
 const unx = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 
-// ---------- calendar of the rules (owner): week Friday–Thursday, month from its first Friday ----------
-const ST_START = "2026-11-06", FIRSTM = 2026 * 12 + 9;
+// ---------- calendar of the rules (owner): week Friday–Thursday, month = the calendar month (31.12) ----------
+const ST_START = "2026-11-01", FIRSTM = 2026 * 12 + 10;
 const ymd = (d) => d.toISOString().slice(0, 10);
 const add = (d, n) => ymd(new Date(Date.parse(d + "T00:00:00Z") + n * 864e5));
 const diff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
 const dow = (d) => new Date(d + "T00:00:00Z").getUTCDay();
 const fri = (d) => add(d, -((dow(d) - 6 + 7) % 7));   // 19.12: the week starts on SATURDAY (owner)
 const bakuDay = (iso) => ymd(new Date(Date.parse(iso) + 4 * 36e5));
-const firstFri = (y, m) => { let d = ymd(new Date(Date.UTC(y, m, 1))); while (dow(d) !== 5) d = add(d, 1); return d; };
-const block = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstFri(y, m), n = firstFri(m === 11 ? y + 1 : y, (m + 1) % 12); return { y, m, s, end: add(n, -1) }; };
+const firstDay = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); // 31.12.2026 (owner): a statistics month is the calendar month (until then from its first Friday)
+const block = (y, m) => { if (m < 0) { y--; m += 12; } if (m > 11) { y++; m -= 12; } const s = firstDay(y, m), n = firstDay(m === 11 ? y + 1 : y, (m + 1) % 12); return { y, m, s, end: add(n, -1) }; };
 const blockOf = (d) => { const y = +d.slice(0, 4), m = +d.slice(5, 7) - 1; let b = block(y, m); if (b.s > d) b = block(y, m - 1); return b; };
 function periods(today) {
   const cm = blockOf(today), cw = fri(today);
@@ -79,7 +79,7 @@ function gen(clock, seed0) {
     let cr = Date.parse(date + "T00:00:00Z") - back * 864e5 + Math.floor(rnd() * 1440) * 6e4;
     cr = Math.max(Date.parse(add(today, -135) + "T00:00:00Z"), Math.min(cr, nowMs - 6e4));
     let booked = null;
-    if (st === "wait" && rnd() < 0.1) booked = new Date(Math.min(nowMs - 6e4, cr + rnd() * 6 * 864e5)).toISOString();   // a reserve that became a booking
+    if (st === "wait" && rnd() < 0.1) booked = new Date(Math.max(cr, Math.min(nowMs - 6e4, cr + rnd() * 6 * 864e5, Date.parse(date + "T08:00:00Z")))).toISOString();   // a reserve that became a booking (31.12: not after its own day — it never happens, and such a one is not loaded for a month before)
     const pt = pick(pats), alt = rnd() < 0.3;
     appts.push({ id: L.uuid(), reader_id: pick([RA, RA, RB, RC, RD]), date, time: String(h).padStart(2, "0") + ":" + (m ? "30" : "00"), duration: dur || null,
       name: alt ? pt.name.toUpperCase() + " " : pt.name, phone: alt ? "+994 " + pt.phone.slice(1) : pt.phone, price: 0, share: 0, status: st, note: "", settled: false,

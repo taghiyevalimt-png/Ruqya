@@ -28,7 +28,7 @@ module.exports = async () => {
       ap({ date: "2026-12-24", created_by: GONE, created_at: at("2026-12-10", 9), reader_id: R2 }),   // removed author, future session of this week
     ];
     const ed = (per, s, k, col, value) => ({ id: L.uuid(), kind: "sales", per, period_start: s, agent_id: k, col, value, updated_by: OWNER, updated_at: CLOCK });
-    db.stat_edits = [ed("week", "2026-12-04", AGENT, "a", 500), ed("month", "2026-12-04", AGENT, "w", 7)];
+    db.stat_edits = [ed("week", "2026-12-04", AGENT, "a", 500), ed("month", "2026-12-01", AGENT, "w", 7)];
     return db;
   };
   const cell = (p, per, id, col) => p.locator('[data-st="big-' + per + '"] [data-act="st-edit"][data-id="' + id + '"][data-col="' + col + '"]');

@@ -8,10 +8,10 @@ const { check } = L;
 module.exports = async () => {
   const db = L.seed(); db.appts = [];
   const mk = (date, created, st) => db.appts.push({ id: L.uuid(), reader_id: L.R1, date, time: "10:00", duration: 60, name: "P" + db.appts.length, phone: "050 300 00 " + (10 + db.appts.length), price: 0, share: 0, status: st || "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: L.AGENT, created_at: created, updated_at: created });
-  // October 2026 statistics month: 02.10 – 05.11; five sessions written and held in October, one held on 03.11 written then
-  ["2026-10-05", "2026-10-08", "2026-10-14", "2026-10-20", "2026-10-27"].forEach((d) => mk(d, d + "T06:00:00Z"));
-  mk("2026-11-03", "2026-11-03T06:00:00Z");
-  const s = await L.open(L.OWNER, { db, clock: "2026-12-18T08:00:00Z", viewport: { width: 390, height: 844 } });
+  // 31.12: months are calendar months from November 2026 on, so the month two back is December 2026; six sessions written and held in it
+  ["2026-12-05", "2026-12-08", "2026-12-14", "2026-12-20", "2026-12-23"].forEach((d) => mk(d, d + "T06:00:00Z"));
+  mk("2026-12-01", "2026-12-01T06:00:00Z");
+  const s = await L.open(L.OWNER, { db, clock: "2027-02-18T08:00:00Z", viewport: { width: 390, height: 844 } });
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 30000 }); await p.waitForTimeout(1500);
     await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(300);
@@ -22,7 +22,7 @@ module.exports = async () => {
     const read = () => p.evaluate(() => ({ head: (document.querySelector("#main .sthead .label") || {}).textContent || "", tiles: [...document.querySelectorAll("#main .pertot > div > b")].map((b) => b.textContent),
       part: !!document.querySelector("#main .stpart"), text: document.getElementById("main").innerText }));
     const a = await read();
-    check(/2 okt/i.test(a.head) || /okt/i.test(a.head), "(the October month is shown: " + a.head + ")");
+    check(/1 dek/i.test(a.head), "(the December month is shown: " + a.head + ")");
     check(a.tiles[0] !== "6", "(the test needs the older weeks not loaded: " + a.tiles + ")");
     check(a.part && /natamam/.test(a.text), "a period whose data is not loaded says its numbers are incomplete: tiles " + a.tiles + " / " + a.text.slice(0, 300));
     s.ctl.offline = false;   // the app tries again by itself

@@ -69,7 +69,7 @@ module.exports = async () => {
       // the rules: not folded any more, and complete
       check(await p.locator("#main details.rulesbox").count() === 0 && await p.locator("#main div.rulesbox").count() === 1, "rules box always open");
       const ru = await txt(p, "#main .rulesbox");
-      check(/şənbə günü başlayır, cümə günü bitir/.test(ru) && /ilk cüməsindən/.test(ru) && /«Satış edildi» \(✅✅✅\)/.test(ru) && /«Gəlmədi» qəbulunda ✅✅✅ olsa da, o «Ləğv» qalır/.test(ru) && /Rezerv/.test(ru) && /nöqtə/.test(ru) && /↑↓/.test(ru), "rules complete: " + ru);
+      check(/şənbə günü başlayır, cümə günü bitir/.test(ru) && /ayın 1-dən son gününə qədər/.test(ru) && /«Satış edildi» \(✅✅✅\)/.test(ru) && /«Gəlmədi» qəbulunda ✅✅✅ olsa da, o «Ləğv» qalır/.test(ru) && /Rezerv/.test(ru) && /nöqtə/.test(ru) && /↑↓/.test(ru), "rules complete: " + ru);
       // places on the page: tiles note right under the tiles; the agents' note right under «Ümumi cədvəl»
       const order = await p.evaluate(() => { const q = (s) => document.querySelector(s), after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4));
         return [after(q("#main .pertot"), q("#main .sttiles")), after(q("#main .sttiles"), q('#main [data-st^="sess-"]')), q('#main [data-st^="big-"]').nextElementSibling === q("#main .stbig"), q('#main [data-st^="sess-"]').nextElementSibling === q("#main .stsess")]; });
