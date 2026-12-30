@@ -18,7 +18,7 @@ module.exports = async () => {
     const err = () => p.evaluate(() => { const e = document.getElementById("f-err"); return e && !e.hidden ? e.textContent : ""; });
     const row = (n) => db.appts.find((a) => a.name === n);
 
-    await form("Yanvar", "0501112233", "14:00");
+    await form("Yanvar", "0501112266", "14:00");
     await p.focus("#f-date"); await p.keyboard.type("0101");   // as at a computer: day and month over «29.12.2026»
     const typed = await p.inputValue("#f-date");
     check(typed === "2026-01-01", "the browser keeps the year: " + typed);

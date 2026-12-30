@@ -135,7 +135,7 @@ const DBCHECK = {
   products: (r) => (String(r.name || "").trim().length >= 1 && String(r.name || "").trim().length <= 60 ? "" : "products_name_check") || (inR(r.price, 0, 1000000) ? "" : "products_price_check") || (inR(r.sort, -100000, 100000) ? "" : "products_sort_check"),
   product_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "product_shares_rule"),
   service_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "service_shares_rule") || (len(r.service) >= 1 && len(r.service) <= 100 ? "" : "service_shares_service_check"),
-  app_settings: (r) => (["presets", "reg_hide", "edit_grants", "work", "svc_ban"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 16000 ? "" : "app_settings_value_check"),
+  app_settings: (r) => (["presets", "reg_hide", "edit_grants", "work", "svc_ban", "brk_grants"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 16000 ? "" : "app_settings_value_check"),
   registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
 };
 const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
@@ -161,14 +161,18 @@ function whoIs(db, uid) {
   const admin = uid === OWN || role === "admin", all = admin || role === "agent", has = admin || role != null;
   const low = (x) => String(x == null ? "" : x).trim().toLowerCase();
   const mine = role === "specialist" ? (db.readers || []).filter((r) => low(r.name) === low(s.name)).map((r) => r.id) : [];
-  return { uid, own: uid === OWN, admin, all, has, mine, role };
+  // 30.12: private.ruqya_brk_readers / ruqya_brk_all (sql/2026-12-30-brk-grants.sql)
+  const bg = (((db.app_settings || []).find((x) => x.id === "brk_grants") || {}).value || {}).r || {};
+  const brk1 = (id) => admin || mine.includes(id) || (Array.isArray(bg[id]) ? has && bg[id].includes(uid) : all);
+  const brk = (id) => (id != null ? brk1(id) : admin || (all && (db.readers || []).every((r) => r.archived || brk1(r.id))));
+  return { uid, own: uid === OWN, admin, all, has, mine, role, brk };
 }
 // per table: may the user see a row (sel), write a new row (ins), change (upd) / delete (del) an existing one
 const POL = {
   appts: { sel: (u, r) => u.all || u.mine.includes(r.reader_id) },
   readers: { sel: () => true, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
   staff: { sel: (u, r) => r.id === u.uid || u.has, ins: (u, r) => r.id === u.uid, upd: (u, r) => r.id === u.uid || u.admin, del: () => false },
-  breaks: { sel: (u, r) => u.has || (r.reader_id != null && u.mine.includes(r.reader_id)), ins: (u, r) => (r.reader_id != null && u.mine.includes(r.reader_id)) || u.all },
+  breaks: { sel: (u, r) => u.has || (r.reader_id != null && u.mine.includes(r.reader_id)), ins: (u, r) => u.brk(r.reader_id) },
   stat_edits: { sel: (u, r) => u.admin || (u.all && r.agent_id === u.uid) },
   app_settings: { sel: (u) => u.has, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
   registrations: { sel: (u) => u.has, ins: (u, r) => u.has && r.created_by === u.uid, upd: () => false, del: (u, r, now) => u.admin || (u.has && r.created_by === u.uid && Date.parse(r.created_at) > now - 864e5) },

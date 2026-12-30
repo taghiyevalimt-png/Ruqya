@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-flyuhT9rF2JCKde6nW7mc+UzPYJ+A4x/yECZHD23htU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-00cktZKx9ozPrPiI53FEQSTVjApk/rHLZDU06ULm3QE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -1722,6 +1722,13 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Təkrarlanan fasiləni dəyiş":"Изменить повторяющийся перерыв",
 "İmtina":"Отмена",
 "Vaxt":"Время",
+"Bu fasiləni yalnız admin, öz mütəxəssisi və adminin icazə verdiyi şəxslər dəyişə bilər.":"Этот перерыв могут изменить только админ, сам специалист и те, кому разрешил админ.",
+"Fasiləsini dəyişməyə icazəniz yoxdur: {n}":"Нет права менять перерывы: {n}",
+"Fasilələri kim dəyişə bilər":"Кто может менять перерывы",
+"Mütəxəssisi seçin və onun fasilələrini kimlərin dəyişə biləcəyini işarələyin. Admin həmişə, mütəxəssis isə özününkünü dəyişə bilir.":"Выберите специалиста и отметьте, кто может менять его перерывы. Админ может всегда, специалист — свои.",
+"Bu mütəxəssisin fasilə və istirahət günlərini kimlər əlavə edə, dəyişə və silə bilsin:":"Кто может добавлять, менять и удалять перерывы и выходные этого специалиста:",
+"bütün satış agentləri":"все агенты продаж","yalnız özü və admin":"только он сам и админ","yalnız admin":"только админ","özü, həmişə":"сам, всегда","{n} nəfər":"{n} чел.","Bütün işarələri götür":"Снять все отметки",
+"«Fasilələri kim dəyişə bilər» ayarını dəyişdi":"Изменил(а) настройку «Кто может менять перерывы»",
 "Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər.":"Этот перерыв может изменить только админ, агент продаж или сам специалист.",
 "Yenə də yadda saxla":"Всё равно сохранить",
 "Keçən həftə":"Прошлая неделя",
@@ -2218,7 +2225,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261229113556";
+var APP_VERSION="20261230151627";
 var updT=0;
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
@@ -2253,8 +2260,14 @@ var ADMIN="bad097d4-5edc-402b-ad59-f633252c35d9";
 /* The owner is always an admin; the owner can also give the admin role to other accounts. */
 function isOwner(){return !!(auth.user&&auth.user.id===ADMIN)}
 function isAdmin(){return !!(auth.user&&(auth.user.id===ADMIN||state.roles[auth.user.id]==="admin"))}
-/* Breaks (prayer, meal) are managed by admins and by sales agents. */
-function canBreaks(){return isAdmin()||!!(auth.user&&state.roleSet[auth.user.id]&&state.roles[auth.user.id]==="agent")}
+/* Breaks (prayer, meal) are managed by admins and by sales agents. 30.12 (owner): an admin may choose who changes the breaks of a
+   specialist (app_settings «brk_grants», the same rule in the database: private.ruqya_brk_readers); not chosen — every agent, as before */
+function brkMay(rid){if(isAdmin())return true;var me=auth.user&&auth.user.id;if(!me||!state.roleSet[me])return false;
+  if(!rid)return state.roles[me]==="agent"&&allReaders().every(function(r){return brkMay(r.id)});
+  if(specMe()&&activeReaders().some(function(r){return r.id===rid}))return true;
+  var g=(state.brkGrants||{})[rid];return g?!!g[me]:state.roles[me]==="agent"}
+/* a break for everybody: only who may change every specialist's */
+function canBreaks(){return brkMay("")}
 function roleLabel(k){return k===ADMIN?L("Admin"):state.roles[k]==="admin"?L("Admin"):!state.roleSet[k]?(state.hasPriv?L("təsdiq gözləyir")+(state.wants[k]?" ("+(state.wants[k]==="specialist"?L("Mütəxəssis"):L("Satış agenti"))+")":""):L("seçilməyib")):isSpec(k)?L("Mütəxəssis"):L("Satış agenti")}
 var CLOSE=L('<button class="icon-btn" data-act="close" aria-label="Bağla">×</button>');
 
@@ -2693,7 +2706,7 @@ var sbStore={getItem:function(k){if(sbMemOnly[k])return sbMem[k];try{return loca
   setItem:function(k,v){sbMem[k]=v;try{localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e){try{localStorage.removeItem(CK);localStorage.removeItem(HK);lastCacheJs="";localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e2){sbMemOnly[k]=1}}},
   removeItem:function(k){delete sbMem[k];delete sbMemOnly[k];try{localStorage.removeItem(k)}catch(e){}}};
 var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch},auth:{lock:sbLock,storage:sbStore}}):null;
-function blank(){return{svcBan:{},regHide:{},grants:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:"",blocks:[],hasBlocks:false}}   /* 28.11: Qeydiyyat */
+function blank(){return{svcBan:{},regHide:{},grants:{},brkGrants:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:"",blocks:[],hasBlocks:false}}   /* 28.11: Qeydiyyat */
 var state=blank();
 var auth={user:null,ready:false,loaded:false,msg:""};
 var offline=navigator.onLine===false,seq=0,rt=null,rtTimer=null,msgTimer=null;
@@ -2825,8 +2838,8 @@ function brkInit(o){
   var d=okDate(o.date||"")?o.date:ui.date,t=/^\d{2}:\d{2}$/.test(o.time||"")?o.time:hhmm(Math.max(8,Math.min(22,Math.floor(bk().m/60)))*60);
   var rids={},days={};days[wdOf(d)]=1;
   if(o.reader&&reader(o.reader)&&canBrk([o.reader]))rids[o.reader]=1;
-  else if(!canBreaks())activeReaders().forEach(function(r){rids[r.id]=1});
-  else ui.sel.forEach(function(r){if(reader(r))rids[r]=1});
+  else if(specMe())activeReaders().forEach(function(r){rids[r.id]=1});
+  else ui.sel.forEach(function(r){if(reader(r)&&canBrk([r]))rids[r]=1});
   return {title:"",date:d,all:false,start:t,end:hhmm(Math.min(mins(t)+60,23*60+55)),rep:"none",days:days,until:"",rids:rids};
 }
 function brkFromRow(b,occ){
@@ -2856,7 +2869,7 @@ function breakForm(){
   var x=sheet,b=x.b||(x.b=brkInit({})),ed=x.edit?brkById(x.edit):null,cb=canBreaks();
   if(ed&&!x.b0)x.b0=JSON.parse(JSON.stringify(b));
   if(x.edit&&!ed)return '<h2>'+L("Fasilə")+CLOSE+'</h2><p class="hint">'+L("Bu fasilə artıq silinib.")+'</p>';
-  var rs=cb?activeReaders():activeReaders().filter(function(r){return canBrk([r.id])}),all=!Object.keys(b.rids).length;
+  var rs=brkReaders(),all=!Object.keys(b.rids).length;
   var h=x.kinds?'<h2 class="kindh"><span class="vh">'+L("Yeni fasilə")+'</span>'+kindSw("brk")+CLOSE+'</h2>':'<h2>'+(ed?L("Fasiləni dəyiş"):L("Yeni fasilə"))+CLOSE+'</h2>';
   h+='<div class="field"><input id="b-title" class="gtitle" type="text" maxlength="40" autocomplete="off" aria-label="'+esc(L("Adı"))+'" placeholder="'+esc(L("Fasilənin adı, məsələn: Namaz"))+'" value="'+esc(b.title)+'"></div>';
   h+='<div class="two"><div class="field"><label for="b-date">'+L("Tarix")+'</label><input id="b-date" type="date" value="'+esc(b.date)+'"></div>'+
@@ -2873,7 +2886,7 @@ function breakForm(){
   }
   if(state.hasBrkReader&&rs.length)h+='<div class="field"><span class="lbl">'+L("Kim üçün?")+'</span><div class="chips" style="flex-wrap:wrap">'+
     (cb?'<button type="button" class="chip" data-act="b-who" data-id="" aria-pressed="'+all+'">'+L("Hamısı")+'</button>':'')+
-    rs.map(function(r){return '<button type="button" class="chip" data-act="b-who" data-id="'+esc(r.id)+'" aria-pressed="'+!!b.rids[r.id]+'">'+esc(r.name)+'</button>'}).join("")+'</div></div>';
+    rs.map(function(r){return '<button type="button" class="chip" data-act="b-who" data-id="'+esc(r.id)+'" aria-pressed="'+!!b.rids[r.id]+'">'+esc(r.name)+'</button>'}).join("")+'</div>'+brkNo()+'</div>';
   h+='<p class="hint">'+L("Fasilə vaxtı təqvimdə zolaqlı görünür və o vaxta qəbul yazmaq olmur.")+'</p>';
   h+='<p class="err" role="alert" id="b-err" hidden></p>';
   if(x.ask)h+=brkAsk();
@@ -2898,7 +2911,7 @@ function brkOneSheet(){
     '<div class="row2"><span>'+L("Təkrar")+'</span><b>'+esc(brkWhen(b))+'</b></div>'+
     (state.hasBrkReader?'<div class="row2"><span>'+L("Kim üçün?")+'</span><b>'+esc(brkWho(sib))+'</b></div>':'')+
     (can?(sheet.ask?brkAsk():'<div class="btns"><button class="primary" data-act="brk-edit">'+L("Dəyiş")+'</button><button class="danger" data-act="brk-del">'+L("Sil")+'</button></div>')
-      :'<p class="hint">'+L("Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər.")+'</p>')+'</div>';
+      :'<p class="hint">'+(sib.some(function(y){return (state.brkGrants||{})[y.rid]})?L("Bu fasiləni yalnız admin, öz mütəxəssisi və adminin icazə verdiyi şəxslər dəyişə bilər."):L("Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər."))+'</p>')+'</div>';
 }
 /* the database row of the form (without id and specialist) */
 function brkRowOf(b){
@@ -2920,7 +2933,7 @@ function brkCheck(b,btn){
   /* 29.12: the same year slip in the first day: a break moved to «02.01» went to last January; «02.01.2026 – 05.01.2027» closed the whole year */
   var bd=b.date;if(bd<addDays(today,-30)&&(sheet.edit?sheet.b0&&bd!==sheet.b0.date:!!be)&&sheet.okFar!==be&&sheet.okFar!==bd){sheet.okFar=bd;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",farDay(bd))}
   var rids=state.hasBrkReader?Object.keys(b.rids).filter(function(r){return !!reader(r)}):[];
-  if(!canBreaks()&&(!rids.length||!canBrk(rids)))return fail("b-err",L("Öz sütununuzu seçin."));
+  if(rids.length?!canBrk(rids):!canBreaks())return fail("b-err",specMe()&&brkReaders().length<2?L("Öz sütununuzu seçin."):L("Mütəxəssisi seçin."));
   var tmp=mapBreak(brkRowOf(b)),ex=sheet.edit?brkSiblings(brkById(sheet.edit)||{}).map(function(x){return x.id}):[];
   var hit=state.appts.filter(function(a){if(a.date<today||(a.status!=="wait"&&!holdLive(a))||a.sold||ended(a)||!brkOn(tmp,a.date))return false;   /* 11.12: a standing reserve is under the break too; a «Satış edildi» takes no time */if(rids.length&&rids.indexOf(a.readerId)<0)return false;var s1=mins(a.time),e1=s1+(a.dur||90);return s1<mins(tmp.end)&&mins(tmp.start)<e1}).length;
   var sk=JSON.stringify([brkRowOf(b),rids]);if(hit&&sheet.sureS!==sk){sheet.sureS=sk;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",L("Bu vaxta artıq ")+hit+L(" qəbul yazılıb. Onlar yerində qalacaq, sadəcə yeni qəbul yazmaq olmayacaq."))}
@@ -2992,8 +3005,12 @@ function brkDelete(scope,btn){
   closeSheet();
 }
 /* who may add or change these breaks: admins and agents all of them; a specialist only his own column (owner 18.11) */
-function canBrk(rids){if(canBreaks())return true;if(!specMe()||!state.hasBrkDays||!rids||!rids.length)return false;var mine=activeReaders().map(function(r){return r.id});return rids.every(function(r){return r&&mine.indexOf(r)>=0})}
-function canAddBrk(){return canBreaks()||(specMe()&&!!state.hasBrkDays&&activeReaders().length>0)}
+function canBrk(rids){if(isAdmin())return true;if(!rids||!rids.length||(specMe()&&!state.hasBrkDays))return false;return rids.every(brkMay)}
+function canAddBrk(){return canBreaks()||brkReaders().length>0}
+/* 30.12: the specialists whose breaks this person may change (a specialist: his own column first, then the ones an admin allowed) */
+function brkReaders(){var own=specMe()?activeReaders():[];return own.concat(allReaders().filter(function(r){return own.indexOf(r)<0})).filter(function(r){return canBrk([r.id])})}
+function brkNo(){if(specMe()||isAdmin())return "";var no=allReaders().filter(function(r){return !canBrk([r.id])}).map(function(r){return r.name});
+  return no.length?'<p class="hint small brkno">'+esc(tf(L("Fasiləsini dəyişməyə icazəniz yoxdur: {n}"),{n:no.join(", ")}))+'</p>':""}
 /* A break with no specialist is for everyone; otherwise only for that specialist. */
 function brkFor(b,rid){return !b.rid||b.rid===rid}
 /* ===== 24.11 wave 1 (owner): days off, daily limit, «Kim boşdur», undo ===== */
@@ -3002,14 +3019,14 @@ function brkFor(b,rid){return !b.rid||b.rid===rid}
    can be written then */
 function offInit(){var b=brkInit({date:today});b.all=true;b.rep="none";b.until=today;b.title="";if(canBreaks())b.rids={};return b}
 function offForm(){
-  var x=sheet,b=x.b,cb=canBreaks(),rs=cb?activeReaders():activeReaders().filter(function(r){return canBrk([r.id])}),all=!Object.keys(b.rids).length;
+  var x=sheet,b=x.b,cb=canBreaks(),rs=brkReaders(),all=!Object.keys(b.rids).length;
   var h='<h2>'+L("İstirahət günləri")+CLOSE+'</h2>';
   h+='<div class="field"><input id="b-title" class="gtitle" type="text" maxlength="40" autocomplete="off" aria-label="'+esc(L("Səbəb"))+'" placeholder="'+esc(L("Səbəb, məsələn: Məzuniyyət"))+'" value="'+esc(b.title)+'"></div>';
   h+='<div class="two"><div class="field"><label for="b-date">'+L("İlk gün")+'</label><input id="b-date" type="date" value="'+esc(b.date)+'"></div>'+
     '<div class="field"><label for="b-until">'+L("Son gün")+'</label><input id="b-until" type="date" value="'+esc(b.until||b.date)+'"></div></div>';
   if(state.hasBrkReader&&rs.length)h+='<div class="field"><span class="lbl">'+L("Kim üçün?")+'</span><div class="chips" style="flex-wrap:wrap">'+
     (cb?'<button type="button" class="chip" data-act="b-who" data-id="" aria-pressed="'+all+'">'+L("Bütün mərkəz")+'</button>':'')+
-    rs.map(function(r){return '<button type="button" class="chip" data-act="b-who" data-id="'+esc(r.id)+'" aria-pressed="'+!!b.rids[r.id]+'">'+esc(r.name)+'</button>'}).join("")+'</div></div>';
+    rs.map(function(r){return '<button type="button" class="chip" data-act="b-who" data-id="'+esc(r.id)+'" aria-pressed="'+!!b.rids[r.id]+'">'+esc(r.name)+'</button>'}).join("")+'</div>'+brkNo()+'</div>';
   h+='<p class="hint">'+L("Bu günlərdə təqvim zolaqlı görünür və qəbul yazmaq olmur. Artıq yazılmış qəbullar yerində qalır.")+'</p>';
   return h+'<p class="err" role="alert" id="b-err" hidden></p><div class="btns sticky-save"><button class="primary" data-act="save-break">'+L("Əlavə et")+'</button></div>';
 }
@@ -3892,6 +3909,7 @@ function onChange(pl){if(!rtRe&&rfRun&&pl&&/^(appts|breaks|readers|stat_edits)$/
   else if(t==="app_settings"&&row.id==="work"){setWork(del?null:row.value);dataGen++;render()}
   else if(t==="app_settings"&&row.id==="svc_ban"){setSvcBan(del?null:row.value);dataGen++;if(sheet&&sheet.type==="appt")banApply(val("f-reader"))}
   else if(t==="app_settings"&&row.id==="edit_grants"){setGrants(del?null:row.value);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(grantsSheet)}
+  else if(t==="app_settings"&&row.id==="brk_grants"){setBrkGrants(del?null:row.value);dataGen++;if(sheet&&sheet.type==="brkgr"&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(brkGrSheet)}
   else if(t==="app_settings"&&row.id==="presets"){if(del)state.presets=null;else if(row.value&&typeof row.value==="object")state.presets=row.value;else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}}
   else{clearTimeout(rtTimer);rtTimer=setTimeout(refresh,500);return}
   clearTimeout(rtRender);rtRender=setTimeout(function(){render();redrawCard()},120);
@@ -3910,7 +3928,7 @@ function startSync(){
 /* Instant start: the last data seen is kept on this phone and drawn at once on the next opening,
    while the fresh copy loads from the internet a moment later and replaces it. */
 var CK="ruqya.cache.v1",cacheT=null,dirty=false;
-var CFIELDS=["blocks","svcBan","hasBlocks","regHide","grants","work","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
+var CFIELDS=["blocks","svcBan","hasBlocks","regHide","grants","brkGrants","work","presets","hasPresets","svcPct","hasSvcPct","shares","hasShares","catalog","hasCatalog","hide","hasHide","hasBrkDays","hasBrkSkip","hasFollow","hasPlace","readers","appts","expenses","staff","roles","roleSet","breaks","products","hasRole","hasDur","hasProducts","hasBreaks","hasUpd","hasAudit","hasColor","hasBrkReader","statEdits","hasStatEdits","v2","hasPriv","wants","hasConf"];
 function saveCache(){
   cacheT=null;if(!auth.user||!auth.loaded||auth.provisional||dirty||pending||!lastFull)return;   /* only a copy the server confirmed */
   /* 18.12 (c3, round 6): the owner field carries the format of the copy («c2:» = compact rows, «~N» ids). The version
@@ -5828,14 +5846,15 @@ function startXls(){
 /* 22.12: a setting changed on another phone while this load was on its way is newer than its answer */
 function setGot(rows,since){if(rows)Object.keys(setEv).forEach(function(k){if(setEv[k].t<since)return;rows=rows.filter(function(x){return x.id!==k});if(setEv[k].v)rows.push({id:k,value:setEv[k].v})});
   setPresets(rows)}
-function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work,state.svcBan]);
+function setPresets(rows){var was=JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work,state.svcBan,state.brkGrants]);
   if(rows)setRegHide((rows.filter(function(x){return x&&x.id==="reg_hide"})[0]||{}).value);
   if(rows)setGrants((rows.filter(function(x){return x&&x.id==="edit_grants"})[0]||{}).value);
+  if(rows)setBrkGrants((rows.filter(function(x){return x&&x.id==="brk_grants"})[0]||{}).value);
   if(rows)setWork((rows.filter(function(x){return x&&x.id==="work"})[0]||{}).value);
   if(rows)setSvcBan((rows.filter(function(x){return x&&x.id==="svc_ban"})[0]||{}).value);
   state.hasPresets=rows!==null;var r=(rows||[]).filter(function(x){return x&&x.id==="presets"})[0];
   state.presets=r&&r.value&&typeof r.value==="object"?r.value:null;
-  if(JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work,state.svcBan])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy&&!setTouched())byId("sheet").innerHTML=sheetSafe(regHideSheet);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(grantsSheet);if(sheet&&sheet.type==="presets"&&!sheet.busy&&!setTouched())byId("sheet").innerHTML=sheetSafe(presetsSheet);render()}}
+  if(JSON.stringify([state.hasPresets,state.presets,state.regHide,state.grants,state.work,state.svcBan,state.brkGrants])!==was){dataGen++;cacheSoon();if(sheet&&sheet.type==="reghide"&&!sheet.busy&&!setTouched())byId("sheet").innerHTML=sheetSafe(regHideSheet);if(sheet&&sheet.type==="grants"&&!sheet.busy&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(grantsSheet);if(sheet&&sheet.type==="brkgr"&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(brkGrSheet);if(sheet&&sheet.type==="presets"&&!sheet.busy&&!setTouched())byId("sheet").innerHTML=sheetSafe(presetsSheet);render()}}
 /* 28.12: something chosen in an open settings window and not saved yet: another admin's change does not draw it again (the choices were lost) */
 function setTouched(){return [].some.call(document.querySelectorAll("#sheet select,#sheet input"),function(e){return e.tagName==="SELECT"?[].some.call(e.options,function(o,i){return o.selected&&!o.defaultSelected&&!(i===0&&![].some.call(e.options,function(z){return z.defaultSelected}))}):e.checked!==e.defaultChecked})}
 function durName(d){return d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):""))}
@@ -6572,6 +6591,30 @@ function grantsSheet(){var ks=grantPeople(),e=sheet.ed;
   return '<h2>'+esc(state.staff[e]||L("Adsız"))+CLOSE+'</h2><p class="hint">'+L("Kimlərin yazdığı seansları dəyişə və ləğv edə bilsin:")+'</p>'+
     '<div class="rhlist">'+(others.length?others.map(function(k,i){return '<label class="chkrow"><input type="checkbox" id="gr-'+i+'" data-k="'+esc(k)+'"'+(m[k]?' checked':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span></label>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>'+
     '<button class="primary" data-act="grant-save">'+L("Yadda saxla")+'</button><button class="ghost" data-act="grant-back">'+L("Geri")+'</button>'}
+/* 30.12 (owner): «Admin hansısa mütəxəssisinin fasilələrini dəyişmək üçün icazəni müəyyən şəxslərə versin». Ayarlar → Fasilələr →
+   «Fasilələri kim dəyişə bilər»: {r:{specialist:[people]}}. No key — every sales agent; the ticks set back to exactly that remove the key */
+function setBrkGrants(v){var m={},g=v&&v.r;if(g&&typeof g==="object")Object.keys(g).forEach(function(r){if(!r||!Array.isArray(g[r]))return;m[r]={};g[r].forEach(function(k){if(typeof k==="string"&&k)m[r][k]=1})});state.brkGrants=m}
+function brkGrOwn(rid){var r=reader(rid),nm=r&&low(String(r.name||"").trim());return sellers().filter(function(k){return isSpec(k)&&low(String(state.staff[k]||"").trim())===nm})}
+function brkGrBase(l){return l||sellers().filter(isAgent)}
+/* chg — true for the ticks changed in this window: the others stay as the server has them now (two admins) */
+function brkGrSave(rid,on,chg){var prev=state.brkGrants,ag=sellers().filter(isAgent).sort().join();
+  var put=function(v){var n={};if(v&&v.r)Object.keys(v.r).forEach(function(k){n[k]=v.r[k]});var was=brkGrBase(Array.isArray(n[rid])?n[rid]:null),
+      l=Object.keys(on).filter(function(k){return chg[k]?on[k]:was.indexOf(k)>=0}).sort();
+    if(l.join()===ag)delete n[rid];else n[rid]=l;setBrkGrants({r:n});dataGen++;cacheSoon();render();return n};
+  var cur={r:{}},back=function(){state.brkGrants=prev;dataGen++;render()};Object.keys(prev||{}).forEach(function(k){cur.r[k]=Object.keys(prev[k])});put(cur);
+  setFresh("brk_grants",function(v){var n=put(v);return db(sb.from("app_settings").upsert({id:"brk_grants",value:{r:n}},{onConflict:"id"}).select("id"),back)},back)}
+function brkGrWho(rid){var g=(state.brkGrants||{})[rid];if(!g)return L("bütün satış agentləri");
+  var own=brkGrOwn(rid),l=Object.keys(g).filter(function(k){return state.roleSet[k]&&k in state.staff&&own.indexOf(k)<0}).map(function(k){return state.staff[k]||L("Adsız")}).sort(function(a,b){return a.localeCompare(b)});
+  return l.length>3?tf(L("{n} nəfər"),{n:l.length}):l.length?l.join(", "):own.length?L("yalnız özü və admin"):L("yalnız admin")}
+function brkGrSheet(){var e=sheet.ed,r=e&&reader(e);
+  if(!r)return '<h2>'+L("Fasilələri kim dəyişə bilər")+CLOSE+'</h2><p class="hint">'+L("Mütəxəssisi seçin və onun fasilələrini kimlərin dəyişə biləcəyini işarələyin. Admin həmişə, mütəxəssis isə özününkünü dəyişə bilir.")+'</p>'+
+    '<div class="rhlist">'+allReaders().map(function(x){var g=(state.brkGrants||{})[x.id];
+      return '<button type="button" class="visit grantrow" data-act="brkgr-ed" data-id="'+esc(x.id)+'"><span>'+esc(x.name)+'</span><span class="'+(g?'':'hint')+'">'+esc(brkGrWho(x.id))+' ›</span></button>'}).join("")+'</div>';
+  var g=(state.brkGrants||{})[e],own=brkGrOwn(e),ks=sellers().filter(function(k){return own.indexOf(k)<0}).sort(function(a,b){return (isAgent(a)?0:1)-(isAgent(b)?0:1)});
+  return '<h2>'+esc(r.name)+CLOSE+'</h2><p class="hint">'+L("Bu mütəxəssisin fasilə və istirahət günlərini kimlər əlavə edə, dəyişə və silə bilsin:")+'</p>'+
+    '<div class="rhlist">'+own.map(function(k){return '<label class="chkrow"><input type="checkbox" checked disabled> <span>'+esc(state.staff[k])+' <small class="hint">'+L("özü, həmişə")+'</small></span></label>'}).join("")+
+    ks.map(function(k,i){return '<label class="chkrow"><input type="checkbox" id="bg-'+i+'" data-k="'+esc(k)+'"'+((g?g[k]:isAgent(k))?' checked':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span></label>'}).join("")+'</div>'+
+    '<button type="button" class="ghost" data-act="brkgr-none">'+L("Bütün işarələri götür")+'</button><button class="primary" data-act="brkgr-save">'+L("Yadda saxla")+'</button><button class="ghost" data-act="brkgr-back">'+L("Geri")+'</button>'}
 function regHideSheet(){var ks=regPeople(),m=sheet.m||state.regHide||{};
   return '<h2>'+L("Kimlər görünsün")+CLOSE+'</h2><p class="hint">'+L("Qeydiyyat statistikasında yalnız işarələnənlər görünür (Excel və PDF-də də). İşarəsi götürülənin qeydiyyatları «Cəmi»yə də düşmür.")+'</p>'+
     '<div class="rhlist">'+(ks.length?ks.map(function(k,i){var all=stHidden(k);
@@ -6641,6 +6684,8 @@ function readersMain(){
     else h+=breakGroups(cb);
     if(canAddBrk())h+=L('<button class="ghost" data-act="new-break">Fasilə əlavə et</button>');
     if(canAddBrk()&&state.hasBrkDays)h+='<button class="ghost" data-act="new-off">🌴 '+L("İstirahət günləri (məzuniyyət, bayram)")+'</button>';
+    if(isAdmin()&&state.hasPresets&&state.hasRole&&state.hasBrkReader){var nbg=allReaders().filter(function(r){return (state.brkGrants||{})[r.id]}).length;
+      h+='<button class="ghost" data-act="brkgr">'+L("Fasilələri kim dəyişə bilər")+(nbg?' · '+nbg:'')+'</button>'}
     h+='<p class="hint small sethelp">'+L("Fasilə vaxtına qəbul yazılmır (artıq yazılmış qəbullar yerində qalır). 🌴 İstirahət günlərində təqvim zolaqlı olur.")+'</p>';
   }
   if(sec==="staff"&&isOwner()){
@@ -6700,11 +6745,11 @@ function breakGroups(cb){
   state.breaks.forEach(function(b){if(b.to&&b.to<today)return;(byR[b.rid||""]||(byR[b.rid||""]=[])).push(b)});   /* owner 22.11: finished ones are not listed */
   var shared=byR[""]||[];
   if(shared.length)groups.push({names:[L("Hamısı üçün")],rids:[""],list:shared});
-  var rows=(specMe()?activeReaders():state.readers).slice().sort(function(x,y){return (x.archived?1:0)-(y.archived?1:0)});
+  var rows=(specMe()?activeReaders().concat(brkReaders().filter(function(r){return activeReaders().indexOf(r)<0})):state.readers).slice().sort(function(x,y){return (x.archived?1:0)-(y.archived?1:0)});
   if(!state.hasBrkReader)rows=[];   /* old database: every break is for everyone */
   var known={"":1};
   rows.forEach(function(r){known[r.id]=1;var l=byR[r.id]||[];if(r.archived&&!l.length)return;
-    var k=(r.archived?"A":"")+brkSig(l);
+    var k=(r.archived?"A":"")+(canBrk([r.id])?"":"N")+brkSig(l);   /* 30.12: whose breaks this person may not change — on a card of their own */
     if(gi[k]==null){gi[k]=groups.length;groups.push({names:[],rids:[],list:[],sig:k,arch:r.archived})}
     var g=groups[gi[k]];g.names.push(r.name+(r.archived?L(" (siyahıdan çıxarılıb)"):""));g.rids.push(r.id);g.list=g.list.concat(l)});
   if(state.hasBrkReader&&!specMe())Object.keys(byR).forEach(function(k){if(!known[k])groups.push({names:[L("silinmiş mütəxəssis")],rids:[k],list:byR[k]})});
@@ -6880,6 +6925,10 @@ function audInfo(x){
         if(add.length)d.push([tf(L("{n} indi dəyişə bilər"),{n:audWho(e)}),add.join(", ")]);
         if(rem.length)d.push([tf(L("{n} artıq dəyişə bilməz"),{n:audWho(e)}),rem.join(", ")]);
       });
+    }else if(sid==="brk_grants"){t=L("«Fasilələri kim dəyişə bilər» ayarını dəyişdi");
+      var obr=(o.value&&o.value.r)||{},nbr=(n.value&&n.value.r)||{},bks={};for(k in obr)if(obr.hasOwnProperty(k))bks[k]=1;for(k in nbr)if(nbr.hasOwnProperty(k))bks[k]=1;
+      var btx=function(z){return !Array.isArray(z)?L("bütün satış agentləri"):z.length?z.map(audWho).join(", "):L("yalnız özü və admin")};
+      Object.keys(bks).forEach(function(q){var y1=btx(obr[q]),y2=btx(nbr[q]);if(JSON.stringify(obr[q])!==JSON.stringify(nbr[q]))d.push([audVal("reader_id",q),y1,y2])});
     }else if(sid==="reg_hide"){t=L("Qeydiyyat statistikasında kimlərin görünəcəyini dəyişdi");
       var ids=function(m){return (m&&m.value&&Array.isArray(m.value.ids))?m.value.ids:[]},oi=ids(o),ni=ids(n);
       var hid=ni.filter(function(z){return oi.indexOf(z)<0}).map(audWho),shw=oi.filter(function(z){return ni.indexOf(z)<0}).map(audWho);
@@ -7169,7 +7218,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {blk:blkSheet,work:workSheet,reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet}}
+function sheetFns(){return {blk:blkSheet,work:workSheet,reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet,brkgr:brkGrSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -7754,11 +7803,17 @@ document.addEventListener("click",function(e){
   if(act==="reg-add"){regAdd();return}
   if(act==="reg-who"){ui.regMine=id==="mine";render();return}
   /* 28.12: without internet these windows closed with «yadda saxlanıldı» and lost what was chosen */
-  if(offline&&navigator.onLine===false&&/^((work|grant|reg-vis)-save|work-clear)$/.test(act)){flash(L("İnternet yoxdur. Dəyişiklik etmək üçün internetə qoşulun."));return}
+  if(offline&&navigator.onLine===false&&/^((work|grant|reg-vis|brkgr)-save|work-clear)$/.test(act)){flash(L("İnternet yoxdur. Dəyişiklik etmək üçün internetə qoşulun."));return}
   if(act==="reg-vis"){if(isAdmin())openSheet({type:"reghide"});return}
   if(act==="grants"){if(isAdmin())openSheet({type:"grants"});return}
   if(act==="grant-ed"){if(!sheet||sheet.type!=="grants")return;sheet.ed=id;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
   if(act==="grant-back"){if(!sheet||sheet.type!=="grants")return;delete sheet.ed;delete sheet.m;byId("sheet").innerHTML=grantsSheet();return}
+  if(act==="brkgr"){if(isAdmin())openSheet({type:"brkgr"});return}
+  if(act==="brkgr-ed"||act==="brkgr-back"){if(!sheet||sheet.type!=="brkgr")return;sheet.ed=act==="brkgr-ed"?id:"";byId("sheet").innerHTML=brkGrSheet();byId("sheet").scrollTop=0;return}
+  if(act==="brkgr-none"){[].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){c.checked=false});return}
+  if(act==="brkgr-save"){if(!isAdmin()||!sheet||sheet.type!=="brkgr"||!reader(sheet.ed))return;var bgo={},bgc={},bgn=0;
+    [].forEach.call(byId("sheet").querySelectorAll('input[data-k]'),function(c){bgo[c.dataset.k]=c.checked;if(c.checked!==c.defaultChecked){bgc[c.dataset.k]=1;bgn++}});
+    if(bgn)brkGrSave(sheet.ed,bgo,bgc);sheet.ed="";byId("sheet").innerHTML=brkGrSheet();if(bgn)flash(L("Yadda saxlanıldı."));return}
   if(act==="work"){if(!isAdmin())return;var wsrc=(state.work||{})[id],wcp={};if(wsrc)Object.keys(wsrc).forEach(function(q){wcp[q]=wsrc[q].slice()});
     openSheet({type:"work",rid:id,had:!!wsrc,w:wsrc?wcp:{1:["10:00","20:00"],2:["10:00","20:00"],3:["10:00","20:00"],4:["10:00","20:00"],5:["10:00","20:00"],6:["10:00","20:00"]}});return}
   if(act==="work-save"){if(!isAdmin()||!sheet||sheet.type!=="work")return;var wd={},wbad="";
