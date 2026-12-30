@@ -37,7 +37,17 @@ function bakuToday(off = 0) {
 function uuid() { return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => ((Math.random() * 16) | 0).toString(16)); }
 
 // ---------- in-memory database ----------
-function seed() {
+// 30.12.2026: the seed's booking stands on the real day. In a test with a page clock of its own that day wandered through the days of
+// the test as the calendar went on: one day a year the slot, the number or the counts of «Test Pasiyent» met the test's own and it
+// failed with no fault in the app. open() puts an untouched one 60 days after the test's clock, whatever the real day is.
+const SEEDED = new WeakMap();
+function seedAway(db, clock) {
+  const c = +new Date(clock), day = (t) => new Date(t + 4 * 3600e3).toISOString().slice(0, 10);
+  if (day(c) === bakuToday()) return;   // the clock stands on the real day: the test means that booking
+  (db.appts || []).forEach((a) => { if (SEEDED.get(a) !== JSON.stringify(a)) return; const f = c + 60 * 864e5; a.date = day(f); a.created_at = new Date(f).toISOString(); });
+}
+function seed() { const db = seed0(); db.appts.forEach((a) => SEEDED.set(a, JSON.stringify(a))); return db; }
+function seed0() {
   const t = bakuToday(), now = new Date().toISOString();
   return {
     readers: [
@@ -500,6 +510,7 @@ async function open(who = OWNER, opt = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: !process.env.HEADED, args: ["--overscroll-history-navigation=0", "--disable-features=OverscrollHistoryNavigation"] })   /* a test swipe is never the desktop browser's «back» */;
   const context = await browser.newContext({ ...(opt.userAgent ? { userAgent: opt.userAgent } : {}), viewport: opt.viewport || { width: 390, height: 844 }, locale: "az-AZ", timezoneId: opt.timezoneId || "Asia/Baku", hasTouch: !!opt.touch, isMobile: !!opt.touch, bypassCSP: !!opt.bypassCSP, colorScheme: opt.colorScheme || "light" });
   const db = opt.db || seed();
+  if (opt.clock) seedAway(db, opt.clock);
   const ctl = { uid: who, rtOn: !!opt.rt, failRpc: opt.failRpc || null, hooks: opt.hooks || null, noRules: !!opt.noRules };
   // 19.12 (c3): a test on a fixed page clock: the server's «now» (reserves) runs from that moment; the reserve's
   // time limits (Qayda: rezerv muddeti) are not checked there — the page clock may be moved on without the server knowing

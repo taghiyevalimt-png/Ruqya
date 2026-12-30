@@ -11,10 +11,12 @@ module.exports = async () => {
     const t = (await p.evaluate(() => document.querySelector("#main .daynav .label").firstChild.textContent)).toLowerCase();
     const m = [...t.matchAll(/(\d{1,2}) ([a-zəıöüçşğ]+)(?: (\d{4}))?/g)], yr = +(t.match(/\d{4}/) || [new Date().getFullYear()])[0];
     const iso = (x) => yr + "-" + String(AZ.indexOf(x[2]) + 1).padStart(2, "0") + "-" + x[1].padStart(2, "0");
-    return { s: iso(m[0]), end: iso(m[m.length - 1]) }; };
+    const end = iso(m[m.length - 1]); let st = iso(m[0]); if (st > end) st = (yr - 1) + st.slice(4);   // 30.12: «26 dekabr – 1 yanvar 2027» — the first day is of the year before
+    return { s: st, end }; };
   try { await s0.page.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await s0.page.waitForTimeout(3300); await s0.page.click('#tabs [data-tab="stats"]');
     R = { w: await range("week"), m: await range("month"), today: bakuToday(0) }; } finally { await s0.close(); }
-  const dates = [R.w.end]; if (!(R.w.end >= R.m.s && R.w.end <= R.m.end)) dates.push(R.m.end);
+  // 30.12: the month's last day (a Thursday) inside the last week (Saturday – Friday), as on 2–8 January: that one day is in both (two days counted twice in the week)
+  const dates = R.m.end >= R.w.s && R.m.end <= R.w.end ? [R.m.end] : [R.w.end]; if (dates[0] === R.w.end && !(R.w.end >= R.m.s && R.w.end <= R.m.end)) dates.push(R.m.end);
   const back = Math.round((new Date(R.today + "T12:00:00Z") - new Date(R.w.end + "T12:00:00Z")) / 864e5);
   const db = seed(), now = new Date().toISOString(), A2 = uuid();
   db.appts = [];

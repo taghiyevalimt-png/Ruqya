@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-00cktZKx9ozPrPiI53FEQSTVjApk/rHLZDU06ULm3QE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-l2t8kRjD5QthSxycTf8Yzp4Cp14pq3UpYRNxw6sKssY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -530,7 +530,7 @@ h3.sec{font-family:var(--font-body);font-size:11.5px;font-weight:700;letter-spac
 .bchip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12.5px;line-height:1.2;text-align:left;width:auto;min-height:0}
 .bchip b{font-size:15px;font-weight:700}
 .bchip span{color:var(--muted)}
-.bchip:disabled{opacity:1}
+.bchip:disabled{opacity:1;background:transparent;border-style:dashed}
 #pr-names{min-height:96px;resize:vertical}
 
 .stt th.grp{text-align:center;border-bottom:1px solid var(--line);padding-bottom:3px}
@@ -1175,7 +1175,7 @@ button.tapd{transform:scale(.95);transition-duration:.08s}
 .daynav.withsw .dlab .label{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .daynav.withsw .dsub{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:2px}
 .regvis{display:block;width:100%;margin-top:10px;font-size:14px}   /* 29.11: «Kimlər görünsün» under the Qeydiyyat table */
-.rhlist{margin:4px 0 14px}.grantrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:12px 0;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:44px}.grantrow>span:last-child{white-space:nowrap}.rhlist .chkrow{padding:9px 0;border-bottom:1px solid var(--line-soft)}.rhlist .chkrow small{display:block;margin-top:1px}.rhlist input:disabled+span{opacity:.6}
+.rhlist{margin:4px 0 14px}.grantrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:12px 0;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:44px}.grantrow>span:last-child{white-space:nowrap}.grantrow[data-act="brkgr-ed"]>span:last-child{white-space:normal;max-width:62%;text-align:right;overflow-wrap:break-word}.rhlist .chkrow{padding:9px 0;border-bottom:1px solid var(--line-soft)}.rhlist .chkrow small{display:block;margin-top:1px}.rhlist input:disabled+span{opacity:.6}
 .daynav.withsw .dsub{flex-wrap:wrap;row-gap:2px}.daynav.withsw .dsub small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}.daynav.withsw .dsub small:empty{display:none}
 .daynav.withsw .tdy{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:18px}.daynav.withsw .tdy{max-width:100%;white-space:nowrap;overflow:hidden;min-width:0}@media (max-width:340px){.daynav.withsw .tdy{padding:2px 7px}}
 .vsw2{flex:none;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:16px;background:var(--surface2);border:1px solid var(--line-soft)}
@@ -1542,8 +1542,9 @@ html.nogap .pbtn>*+*{margin-top:2px}
 /* 28.12: on a computer the last sections of the patients were out of sight: no scroll bar, and a mouse cannot swipe */
 @media (min-width:700px){#main .psrow{flex-wrap:wrap}.nogap #main .psrow>*{margin-bottom:8px}}
 @media (max-width:359px){.seg.auop button{padding-left:1px;padding-right:1px;font-size:12px;letter-spacing:-.02em}.swatches{grid-gap:6px;gap:6px}.swatches button{min-height:0}#sheet .btns button{padding-left:10px;padding-right:10px}
-/* 22.12: four buttons in the patient's card: «Новая запись» was cut */
-#sheet .btns>.primary:first-child:nth-last-child(n+4){flex:1 0 100%}}
+}
+/* 22.12: four buttons in the patient's card: «Новая запись» was cut (30.12: up to 412 px too) */
+@media (max-width:429px){#sheet .btns>.primary:first-child:nth-last-child(n+4){flex:1 0 100%}}
 @media (max-height:430px) and (min-width:480px){#top .sthead{display:flex;flex-direction:row;align-items:center;justify-content:space-between}#top .sthead h1{margin:0;font-size:24px}#top .stsec{display:flex;flex-wrap:nowrap}#top .stsec .chip{flex:1 1 0}}
 </style>
 </head>
@@ -1728,6 +1729,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Mütəxəssisi seçin və onun fasilələrini kimlərin dəyişə biləcəyini işarələyin. Admin həmişə, mütəxəssis isə özününkünü dəyişə bilir.":"Выберите специалиста и отметьте, кто может менять его перерывы. Админ может всегда, специалист — свои.",
 "Bu mütəxəssisin fasilə və istirahət günlərini kimlər əlavə edə, dəyişə və silə bilsin:":"Кто может добавлять, менять и удалять перерывы и выходные этого специалиста:",
 "bütün satış agentləri":"все агенты продаж","yalnız özü və admin":"только он сам и админ","yalnız admin":"только админ","özü, həmişə":"сам, всегда","{n} nəfər":"{n} чел.","Bütün işarələri götür":"Снять все отметки",
+"Mütəxəssislərə hansı xidmətlərin yazılmadığını dəyişdi":"Изменил(а), какие услуги не записывают специалистам",
 "«Fasilələri kim dəyişə bilər» ayarını dəyişdi":"Изменил(а) настройку «Кто может менять перерывы»",
 "Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər.":"Этот перерыв может изменить только админ, агент продаж или сам специалист.",
 "Yenə də yadda saxla":"Всё равно сохранить",
@@ -1874,7 +1876,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Admin mütəxəssis və fasilə əlavə edə, işçilərin adını və rolunu düzəldə, dəyişikliklər jurnalını görə bilər. Admin rolunu yalnız adminlər verir və geri alır.":"Админ может добавлять специалистов и перерывы, исправлять имена и роли сотрудников, смотреть журнал изменений. Роль админа дают и забирают только админы.",
 "Mütəxəssislərin yazdığı qəbullar satış statistikasına düşmür.":"Записи, сделанные специалистами, не попадают в статистику продаж.",
 "<p class=\"err\" role=\"alert\" id=\"s-err\" hidden></p><div class=\"btns\"><button class=\"primary\" data-act=\"save-staff\">Yadda saxla</button></div>":"<p class=\"err\" role=\"alert\" id=\"s-err\" hidden></p><div class=\"btns\"><button class=\"primary\" data-act=\"save-staff\">Сохранить</button></div>",
-"dəyişdi":"изменено",
+"dəyişdi":"изменил(а)",
 " dəq":" мин",
 "mütəxəssis":"специалист",
 "satış agenti":"агент продаж",
@@ -2225,7 +2227,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20261230151627";
+var APP_VERSION="20261230181251";
 var updT=0;
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
@@ -2355,6 +2357,11 @@ function rsvcApply(rid){if(!sheet||sheet.type!=="appt"||sheet.id||sheet.svcHand)
   if(rsv){if(au&&au.v===rsv&&cur===rsv)return false;if(!au||cur!==au.v)sheet.rsA=au={from:cur||"Ruqya",dur:val("f-dur")};au.v=rsv;putSvc(rsv);putPreset(svcPreset(rsv));return true}
   if(au&&cur===au.v){putSvc(au.from);putPreset(svcPreset(au.from)||(+au.dur?[+au.dur]:null));sheet.rsA=null;return true}
   return false}
+/* 30.12: the length a specialist's own setting put in goes back when he is changed to one without a setting (as his service does):
+   İlkin (2 h) tapped by mistake, then Əli — the booking for Əli was written for 2 h. A length changed by hand since stays. */
+function rdurApply(rid){var ps=readerPreset(rid),d=sheet.rdA,cur=val("f-dur"),sv=svcVal();
+  if(ps){if(!d||cur!==d.v)d=sheet.rdA={from:cur,svc:sv};d.v=String(ps[0]);putPreset(ps)}
+  else if(d){sheet.rdA=null;if(cur===d.v)putPreset((sv===d.svc?null:svcPreset(sv))||[+d.from])}}
 function putPreset(ps){if(!ps)return;var de=byId("f-dur");
   if(de&&ps[0]){if(!de.querySelector('option[value="'+ps[0]+'"]')){var o=document.createElement("option");o.value=String(ps[0]);o.textContent=durName(ps[0]);de.appendChild(o)}de.value=String(ps[0])}}
 function uuid(){
@@ -2635,7 +2642,7 @@ function overlap(rid,date,start,dur,skip){
 }
 function inBreak(start,dur,rid,date){
   var s1=mins(start),e1=s1+dur;date=date||ui.date;
-  return state.breaks.filter(function(b){var s2=mins(b.start),e2=mins(b.end);return brkFor(b,rid)&&brkOn(b,date)&&s1<e2&&s2<e1})[0];
+  return state.breaks.filter(function(b){return brkFor(b,rid)&&brkOn(b,date)&&s1<mins(b.end)&&mins(b.start)<e1})[0];   /* 30.12: whose and which day first: «Ən yaxın boş vaxtlar» read the times of every break ever made for each half hour of 21 days (seconds when many are on holiday) */
 }
 var sheet=null;
 /* A request that hangs on a bad mobile connection is cut off after 25 s, so the app never waits on it forever. */
@@ -2786,13 +2793,13 @@ var WDN=["B.e","Ç.a","Ç","C.a","C","Ş","B"];
 /* how a break repeats, in words: «22 noyabr», «Hər gün», «Hər həftə: cümə · 4 dekabr tarixinədək» */
 function brkWhen(b){
   var rp=brkRep(b),t;
-  if(rp==="none")return fmtDay(b.from,"w");
+  if(rp==="none")return fmtOld(b.from,"w");
   if(rp==="month")t=tf(L("Hər ay, {n} tarixində"),{n:b.mday});
   else if(rp==="week")t=tf(L("Hər həftə: {d}"),{d:WDM[b.days[0]-1]});
   else if(rp==="custom")t=tf(L("Hər həftə: {d}"),{d:b.days.map(function(n){return L(WDN[n-1])}).join(", ")});
   else t=brkRepText(rp,b.from||today);
-  if(b.from&&b.from>today)t+=" · "+tf(L("{d} tarixindən"),{d:fmtDay(b.from)});
-  if(b.to)t+=" · "+tf(L("{d} tarixinədək"),{d:fmtDay(b.to)});
+  if(b.from&&b.from>today)t+=" · "+tf(L("{d} tarixindən"),{d:fmtOld(b.from)});
+  if(b.to)t+=" · "+tf(L("{d} tarixinədək"),{d:fmtOld(b.to)});
   if(b.skip)t+=" · "+tf(L("{n} gün çıxarılıb"),{n:b.skip.length});
   return t;
 }
@@ -2839,7 +2846,7 @@ function brkInit(o){
   var rids={},days={};days[wdOf(d)]=1;
   if(o.reader&&reader(o.reader)&&canBrk([o.reader]))rids[o.reader]=1;
   else if(specMe())activeReaders().forEach(function(r){rids[r.id]=1});
-  else ui.sel.forEach(function(r){if(reader(r)&&canBrk([r]))rids[r]=1});
+  else if(!o.reader)ui.sel.forEach(function(r){if(reader(r)&&canBrk([r]))rids[r]=1});   /* 30.12: a window opened for one whose breaks are closed to this person: nobody is chosen (the others on screen were, and got his break) */
   return {title:"",date:d,all:false,start:t,end:hhmm(Math.min(mins(t)+60,23*60+55)),rep:"none",days:days,until:"",rids:rids};
 }
 function brkFromRow(b,occ){
@@ -2907,11 +2914,11 @@ function brkOneSheet(){
   var b=brkById(sheet.id);if(!b)return '<h2>'+L("Fasilə")+CLOSE+'</h2><p class="hint">'+L("Bu fasilə artıq silinib.")+'</p>';
   var sib=brkSiblings(b),can=canBrk(sib.map(function(x){return x.rid}));
   return '<div class="detail" style="display:flex;flex-direction:column;gap:12px"><h2>'+esc(b.title||L("Fasilə"))+CLOSE+'</h2>'+
-    '<div class="row2"><span>'+L("Vaxt")+'</span><b class="num">'+esc(fmtDay(sheet.occ,"w"))+', '+esc(brkTime(b))+'</b></div>'+
+    '<div class="row2"><span>'+L("Vaxt")+'</span><b class="num">'+esc(fmtOld(sheet.occ,"w"))+', '+esc(brkTime(b))+'</b></div>'+
     '<div class="row2"><span>'+L("Təkrar")+'</span><b>'+esc(brkWhen(b))+'</b></div>'+
     (state.hasBrkReader?'<div class="row2"><span>'+L("Kim üçün?")+'</span><b>'+esc(brkWho(sib))+'</b></div>':'')+
     (can?(sheet.ask?brkAsk():'<div class="btns"><button class="primary" data-act="brk-edit">'+L("Dəyiş")+'</button><button class="danger" data-act="brk-del">'+L("Sil")+'</button></div>')
-      :'<p class="hint">'+(sib.some(function(y){return (state.brkGrants||{})[y.rid]})?L("Bu fasiləni yalnız admin, öz mütəxəssisi və adminin icazə verdiyi şəxslər dəyişə bilər."):L("Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər."))+'</p>')+'</div>';
+      :'<p class="hint">'+((sib.some(function(y){return !y.rid})?allReaders().map(function(y){return y.id}):sib.map(function(y){return y.rid})).some(function(y){return (state.brkGrants||{})[y]})?L("Bu fasiləni yalnız admin, öz mütəxəssisi və adminin icazə verdiyi şəxslər dəyişə bilər."):L("Bu fasiləni yalnız admin, satış agenti və öz mütəxəssisi dəyişə bilər."))+'</p>')+'</div>';
 }
 /* the database row of the form (without id and specialist) */
 function brkRowOf(b){
@@ -2933,7 +2940,10 @@ function brkCheck(b,btn){
   /* 29.12: the same year slip in the first day: a break moved to «02.01» went to last January; «02.01.2026 – 05.01.2027» closed the whole year */
   var bd=b.date;if(bd<addDays(today,-30)&&(sheet.edit?sheet.b0&&bd!==sheet.b0.date:!!be)&&sheet.okFar!==be&&sheet.okFar!==bd){sheet.okFar=bd;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",farDay(bd))}
   var rids=state.hasBrkReader?Object.keys(b.rids).filter(function(r){return !!reader(r)}):[];
-  if(rids.length?!canBrk(rids):!canBreaks())return fail("b-err",specMe()&&brkReaders().length<2?L("Öz sütununuzu seçin."):L("Mütəxəssisi seçin."));
+  /* 30.12: a permission taken away while the form is open: his button is no longer drawn but he stayed chosen — it could not be saved at all */
+  var no=rids.filter(function(r){return !canBrk([r])});
+  if(no.length){no.forEach(function(r){delete b.rids[r]});brkRedraw();return fail("b-err",tf(L("Fasiləsini dəyişməyə icazəniz yoxdur: {n}"),{n:no.map(function(r){return reader(r).name}).join(", ")}))}
+  if(!rids.length&&!canBreaks())return fail("b-err",specMe()&&brkReaders().length<2?L("Öz sütununuzu seçin."):L("Mütəxəssisi seçin."));
   var tmp=mapBreak(brkRowOf(b)),ex=sheet.edit?brkSiblings(brkById(sheet.edit)||{}).map(function(x){return x.id}):[];
   var hit=state.appts.filter(function(a){if(a.date<today||(a.status!=="wait"&&!holdLive(a))||a.sold||ended(a)||!brkOn(tmp,a.date))return false;   /* 11.12: a standing reserve is under the break too; a «Satış edildi» takes no time */if(rids.length&&rids.indexOf(a.readerId)<0)return false;var s1=mins(a.time),e1=s1+(a.dur||90);return s1<mins(tmp.end)&&mins(tmp.start)<e1}).length;
   var sk=JSON.stringify([brkRowOf(b),rids]);if(hit&&sheet.sureS!==sk){sheet.sureS=sk;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",L("Bu vaxta artıq ")+hit+L(" qəbul yazılıb. Onlar yerində qalacaq, sadəcə yeni qəbul yazmaq olmayacaq."))}
@@ -2953,7 +2963,9 @@ function brkCut(ids,up){var o=brkById(ids[0]);if(!o)return;var t={};Object.keys(
 function brkDrop(ids){if(!ids.length)return;state.breaks=state.breaks.filter(function(x){return ids.indexOf(x.id)<0});db(sb.from("breaks").delete().in("id",ids).select("id"))}
 function brkNewRows(R,rids){return (rids.length?rids:[""]).map(function(r){var o={id:uuid()};Object.keys(R).forEach(function(k){o[k]=R[k]});if(r)o.reader_id=r;return o})}
 function brkSave(scope,btn){
-  var x=sheet,b=x.b;brkKeep();if(x.off)offPrep(b);
+  var x=sheet,b=x.b,e0=x.edit?brkById(x.edit):null;brkKeep();if(x.off)offPrep(b);
+  if(!canAddBrk()||(e0&&!canBrk([e0.rid])))return fail("b-err",L("Bunu etməyə icazəniz yoxdur."));   /* 30.12: taken away while the form is open: the button did nothing; a break of «Hamısı» was written a second time */
+  if(scope)x.ask="save";   /* 30.12: a warning after «only this day / all»: the second tap did nothing */
   /* 28.12: the time, name, last day or specialists changed on another phone while this window was open stay, unless changed here too */
   var bl=x.edit&&x.b0?brkById(x.edit):null;
   if(bl){bl=brkFromRow(bl,x.occ);[["title"],["all","start","end"],["rep","days"],["until"],["rids"]].forEach(function(g){var js=function(o){return JSON.stringify(g.map(function(k){return k==="rids"||k==="days"?Object.keys(o[k]).sort():o[k]}))};
@@ -2995,7 +3007,7 @@ function brkSave(scope,btn){
 }
 function brkDelete(scope,btn){
   var x=sheet,o=brkById(x.edit||x.id);if(!o){closeSheet();return}
-  var sib=brkSiblings(o),ids=sib.map(function(y){return y.id});if(!canBrk(sib.map(function(y){return y.rid})))return;
+  var sib=brkSiblings(o),ids=sib.map(function(y){return y.id});if(!canBrk(sib.map(function(y){return y.rid}))){flash(L("Bunu etməyə icazəniz yoxdur."));return}
   var rec=brkRep(o)!=="none"&&!x.whole;
   if(rec&&!scope){x.ask="del";brkRedraw();return}
   if(!rec&&!x.sure){x.sure=1;if(btn)btn.textContent=L("Bir də basın");return}
@@ -3370,9 +3382,11 @@ function refreshNow(){
     cleanSel();
     rtRe=true;try{rtLog.forEach(function(x){if(x.t>=rt0)onChange(x.pl)})}catch(e){}rtRe=false;clearTimeout(rtRender);rtLog=[];   /* 17.12: see onChange; 18.12 (5): this is the newest load (my===seq): the next one starts later, so nothing logged so far is ever needed again */
     auth.loaded=true;draftSettle();render();redrawCard();
-    setP.then(function(rows){if(my!==seq||rows===undefined)return;
+    /* 30.12: one of these two small answers lost on a weak line while the rest came: on a first sign-in the working hours, the rights and
+       the black list stayed unknown for up to 3 hours without a word (poll asked only for what was known) — asked again in 5 s */
+    setP.then(function(rows){if(my!==seq||!auth.user)return;state.setMiss=rows===undefined;if(state.setMiss)return pollAgain();
       setGot(rows,rt0)});
-    blkP.then(function(rows){if(my===seq&&auth.user)blkSet(rows,rt0)});
+    blkP.then(function(rows){if(my!==seq||!auth.user)return;state.blkMiss=rows===undefined;if(state.blkMiss)return pollAgain();blkSet(rows,rt0)});
     clearTimeout(errSendT);errSendT=setTimeout(sendErrs,4000);   /* S-06: errors kept while offline go now (no request when none is waiting) */
     if(isAdmin()&&!secDone){secDone=true;checkSecurity()}
     if(isOwner()&&state.hasRole&&state.staff[ADMIN]&&state.roles[ADMIN]!=="admin"&&!auth.fixed){
@@ -3407,7 +3421,7 @@ function redrawCard(){
   if((sheet.type==="xls"||sheet.type==="pdf")&&sheet.busy){sheet.again=1;return}   /* 18.12 (c6): a change while the file is being made (on an old phone the PDF takes 10–20 s) was dropped — the file stayed older than the screen; it is made again when done */
   if(sheet.type==="xls"&&(sheet.url||sheet.err)&&!sheet.busy){clearTimeout(xlsT);xlsT=setTimeout(function(){if(sheet&&sheet.type==="xls")startXls()},800);return}
   if(sheet.type==="pdf"&&(sheet.url||sheet.err)&&!sheet.busy){clearTimeout(pdfT);pdfT=setTimeout(function(){if(sheet&&sheet.type==="pdf")startPdf()},800);return}   /* 25.11: the PDF too */
-  var f={view:viewSheet,patient:patientSheet,daylist:dayListSheet}[sheet.type];   /* 29.12: the day list too — its WhatsApp button sent a booking cancelled meanwhile on another phone */
+  var f={view:viewSheet,patient:patientSheet,daylist:dayListSheet,free:freeSheet}[sheet.type];   /* 29.12: the day list too — its WhatsApp button sent a booking cancelled meanwhile on another phone */
   if(f){var el=byId("sheet"),y=el.scrollTop,sk=sureKeep(el);el.innerHTML=sheetSafe(f);sureBack(el,sk);el.scrollTop=y}
 }
 function uniq(rows){var seen={};return rows.filter(function(x){if(seen[x.id])return false;seen[x.id]=1;return true})}
@@ -3450,15 +3464,18 @@ function poll(all){
        off the list, a break moved, a role changed: made while this phone slept or its live line was down, they came only
        with the next whole copy (1–3 hours); an agent could book into a break moved meanwhile */
     all?sb.from("readers").select("id,name,archived,created_at"+(state.hasColor?",color":"")):k===0?cnt("readers"):null,all?sb.from("staff").select("*"):k===1?cnt("staff"):null,state.hasBreaks?(all?pollAll(function(){return sb.from("breaks").select("*").order("id")}):k===2?cnt("breaks"):null):null,null,null,   /* 07.12: Kassa removed */
-    all&&state.hasBlocks?blkRead().then(null,function(){return undefined}):undefined,   /* 22.12: the black list whole (a few rows), as the small lists above */
-    all&&state.hasPresets?sb.from("app_settings").select("id,value"):null,   /* 28.12: hours, rights, new booking — changed while this phone slept they came only with the next whole copy (hours later) */
+    all&&(state.hasBlocks||state.blkMiss)?blkRead().then(null,function(){return 0}):undefined,   /* 22.12: the black list whole (a few rows), as the small lists above */
+    all&&(state.hasPresets||state.setMiss)?sb.from("app_settings").select("id,value"):null,   /* 28.12: hours, rights, new booking — changed while this phone slept they came only with the next whole copy (hours later) */
     all&&state.hasStatEdits?pollAll(function(){return sb.from("stat_edits").select("*").order("id")}):null   /* 29.12: the typed statistics numbers too: typed on another phone while this one slept they came up to 2–3 hours later */
   ]).then(function(res){
     if(!auth.user||auth.user.id!==me)return;
     pollMiss(cur);   /* taken back below, once the answer is on the screen */
     if(my!==seq)return;
     if(g!==writes||pending){if(all){clearTimeout(pollW);pollW=setTimeout(function(){poll(true)},300)}return}
-    blkSet(res[7],t0);if(res[8]&&!res[8].error&&Array.isArray(res[8].data))setGot(res[8].data,t0);
+    if(res[7]!==0){if(res[7]!==undefined)state.blkMiss=false;blkSet(res[7],t0)}if(res[8]&&!res[8].error&&Array.isArray(res[8].data)){state.setMiss=false;setGot(res[8].data,t0)}
+    /* 30.12: one of the small lists got no answer (a phone just woken up): it was not asked for again, and a break moved or the hours
+       changed while the phone slept stayed old here until the next return to the app or the next whole copy (3 hours) */
+    var lost=all&&(res[7]===0||[2,3,4,8,9].some(function(i){var e=res[i]&&res[i].error;return !!e&&!noTable(e)&&String(e.code||"")!=="42501"}));
     var se=res[9]&&!res[9].error&&res[9].data?res[9].data.map(mapEdit):null,seC=false;
     if(se&&JSON.stringify(se)!==JSON.stringify(state.statEdits.slice().sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0}))){if(seAt>=t0)pollAgain();else{state.statEdits=se;edIdx=null;dataGen++;seC=true}}
     /* 18.12: a token the server no longer takes (401, the phone's clock behind) failed every check without a word until the
@@ -3474,7 +3491,7 @@ function poll(all){
     if(rows.length>=500){refresh();return}
     rows.forEach(function(x){var o=appt(x.id),u=x.updated_at?+new Date(x.updated_at):0;if(pdelMine(x.id)){pdelNew(mapAppt(x));return}if(!o||!(o.upd>=u)){upsertBy(state.appts,mapAppt(x));ch=true;
       if(state.histTo&&(String(x.date)<state.histTo||(o&&o.date<state.histTo))){histDrop();state.histLoaded=false;marksT=0}}   /* 29.12: as in onChange: an old booking changed while this phone slept (names merged, a patient's data deleted) */   /* 17.12: an older copy (the row was changed twice within the 90 s the check looks back) does not replace the newer one; a row waiting for «Geri al» is not put back */});
-    if(pollLo>=cur)pollLo=0;pollTry=0;
+    if(pollLo>=cur)pollLo=0;if(lost)pollAgain();else pollTry=0;
     var local=state.appts.filter(function(a){return a.date>=from}).length;
     if(typeof res[1].count==="number"&&res[1].count!==local){refresh();return}
     if(ch){render();redrawCard()}
@@ -3762,6 +3779,13 @@ function db(q,onFail){dataGen++;apIdx=null;delMark(q,true);
     /* A5-05: a change asks for the touched row back; none = the row is gone (deleted on another phone) or this user
        may not change it — not «saved»: say so and reload */
     if(Array.isArray(r.data)&&!r.data.length){bad();flash(L("Dəyişiklik saxlanmadı: bu yazı artıq yoxdur və ya sizin icazəniz yoxdur. Siyahı yeniləndi."),true);return refresh()}
+    /* 30.12: one change of the breaks of several specialists, and the right for one of them was taken away meanwhile: the server
+       leaves that row as it was and answers without it — it looked deleted here, and the time free. Load it back and say whose */
+    var pi=Array.isArray(r.data)&&/\/breaks$/.test(q.url&&q.url.pathname||"")&&/^in\.\((.*)\)$/.exec(q.url.searchParams.get("id")||"");
+    if(pi){var left=pi[1].replace(/"/g,"").split(",").filter(function(i){return !r.data.some(function(z){return z.id===i})});
+      if(left.length){left.forEach(function(i){delMark1(i,false)});return refresh().then(function(){
+        var nm=left.map(function(i){var z=brkById(i),d=z&&reader(z.rid);return d?d.name:""}).filter(function(n){return n});
+        if(nm.length)flash(tf(L("Fasiləsini dəyişməyə icazəniz yoxdur: {n}"),{n:nm.join(", ")}),true)})}}
   },function(){clearTimeout(wd.t);if(over)return;pending--;bad();unsaved();return refresh()});
   if(rk){var rw=rowW[rk]=out.then(function(){},function(){}).then(function(){if(rowW[rk]===rw)delete rowW[rk]})}
   if(isAp&&q.method==="DELETE"){var dw=out.then(function(){},function(){});delWait=delWait?Promise.all([delWait,dw]):dw}
@@ -3846,10 +3870,13 @@ function formTouched(){
   return o.name!==v.name.trim()||(o.phone||"")!==v.phone.trim()||(o.note||"")!==v.note.trim()||o.date!==v.date||o.time!==v.time.slice(0,5)||o.readerId!==v.readerId||(v.dur!==""&&+v.dur!==(o.dur||90));
 }
 function fmtDayShort(s){var d=parse(s);return d.getDate()+" "+MON[d.getMonth()]}
+/* 30.12: a new booking put aside without an hour stood on the day of that evening: opened the next morning and given an hour, it was
+   written for yesterday. It goes to the new day, as an open form does (rollDay); with its hour chosen it keeps its day */
+function draftVals(d){var v=d.v,o={};if(d.id||v.time||!(v.date<today)||v.date!==bk(d.t).d)return v;Object.keys(v).forEach(function(k){o[k]=v[k]});o.date=today;return o}
 function draftBox(){
   if(sheet&&sheet.type==="appt")return "";
   return draftList().filter(function(d){return !onWay(d)}).map(function(d){var k=typeof d.k==="string"?d.k:"";
-    var v=d.v,t=[v.name,v.date&&okDate(v.date)?fmtDayShort(v.date):"",v.time].filter(Boolean).join(", ");
+    var v=draftVals(d),t=[v.name,v.date&&okDate(v.date)?fmtDayShort(v.date):"",v.time].filter(Boolean).join(", ");
     return '<div class="note warnbox draftbox" role="status"><p>'+L("Yadda saxlanmayan qəbul: ")+esc(t||"—")+'</p><div class="btns"><button class="primary" data-act="draft-open" data-id="'+esc(k)+'">'+L("Geri aç")+'</button><button class="ghost" data-act="draft-drop" data-id="'+esc(k)+'">'+L("Sil")+'</button></div></div>'}).join("");
 }
 var odBusy=false,odGone="";
@@ -3864,7 +3891,7 @@ function openDraft(k){
       if(r.data&&r.data.length){var o=mapAppt(r.data[0]);if(!appt(o.id))upsertBy(state.appts,o);ui.tab="day";ui.date=o.date;render()}else odGone=d.id;
       openDraft(k)},no);
     return}
-  openSheet({type:"appt",id:a?d.id:null,orig:a?d.orig:null,nid:a?null:(typeof d.nid==="string"&&/^[0-9a-f-]{36}$/.test(d.nid)?d.nid:null),vals:d.v,dk:typeof d.k==="string"?d.k:"",dk0:typeof d.k!=="string"});
+  openSheet({type:"appt",id:a?d.id:null,orig:a?d.orig:null,nid:a?null:(typeof d.nid==="string"&&/^[0-9a-f-]{36}$/.test(d.nid)?d.nid:null),vals:draftVals(d),dk:typeof d.k==="string"?d.k:"",dk0:typeof d.k!=="string"});
 }
 var retryT=null;
 function UNSAVED_MSG(){return L("Serverlə əlaqə yoxdur, son dəyişiklik yadda saxlanmadı. İnternet bərpa olanda yenidən edin.")}
@@ -6068,7 +6095,7 @@ function pfSheet(){
 /* 29.12: a search that finds nobody in «Təsdiq» / «Ləğv olunanlar» / «Qayıtmayanlar» said that the section itself is empty */
 function qNone(){return '<div class="empty">'+L("Heç kim tapılmadı. Adı və ya nömrəni yoxlayın.")+'</div>'}
 /* 29.12: a day about a year ago or older — with its year («5 yanvar» may be any of three years) */
-function fmtOld(d){return fmtDay(d,dDiff(d,today)>330?"y":"")}
+function fmtOld(d,m){return fmtDay(d,m)+(Math.abs(dDiff(d,today))>330?" "+d.slice(0,4):"")}   /* 30.12: also about a year ahead or more: a break until «5 yanvar» of the year after the next looked like one until this January */
 function pfNone(){return '<div class="empty">'+L("Filtrə uyğun heç nə yoxdur.")+'</div>'}
 /* «Ləğv olunanlar»: bookings the patient did not come to (cancelled from the calendar), newest first */
 /* 11.12 (owner): «Rezervlər» — the standing reserves, the nearest to run out first (whom to call before the time is
@@ -6161,11 +6188,12 @@ function lostList(){
   if(!arr.length&&cut)return pfNone();
   if(!arr.length&&miss)return qNone();
   if(!arr.length)return '<div class="empty">'+L("90 gündən çox gəlməyən və sonra yazılmayan pasiyent yoxdur.")+'</div>';
-  return '<p class="hint small">'+tf(L("{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb."),{n:arr.length})+'</p>'+arr.slice(0,300).map(function(x){var p=x.p,tel=telNum(p.phone),wa=waLink(p.phone,backText(p));
+  return '<p class="hint small">'+tf(L("{n} pasiyent 90 gündən çoxdur gəlmir və heç yerə yazılmayıb."),{n:arr.length})+'</p>'+arr.slice(0,240+cxLim).map(function(x){var p=x.p,tel=telNum(p.phone),wa=waLink(p.phone,backText(p));
     return '<div class="card compact"><div class="row"><div class="time num">'+dDiff(x.last,today)+'<small>'+L("gün")+'</small></div>'+
       '<button class="who" data-act="patient" data-id="'+esc(p.key)+'"><b>'+cxSign(p.key)+blkMark(p)+esc(p.name)+'</b><span class="num">'+esc([p.phone,L("Son gəliş: ")+fmtOld(x.last),tf(L("{n} dəfə gəlib"),{n:p.paid})].filter(function(z){return z}).join(" · "))+'</span></button></div>'+
       '<div class="links">'+(tel.replace(/\D/g,"").length>=5?'<a class="link" href="tel:'+esc(tel)+'">'+L("Zəng")+'</a>':'')+(wa?'<a class="link" href="'+esc(wa)+'" target="_blank" rel="noopener">'+L("Wp: dəvət")+'</a>':'')+
-      '<span class="spacer"></span><button class="link" data-act="repeat" data-id="'+esc(p.key)+'">'+L("Yeni qəbul yaz")+'</button></div></div>'}).join("");
+      '<span class="spacer"></span><button class="link" data-act="repeat" data-id="'+esc(p.key)+'">'+L("Yeni qəbul yaz")+'</button></div></div>'}).join("")+
+    (arr.length>240+cxLim?'<button class="ghost cimp" data-act="cx-more">'+L("Daha çox göstər")+' ('+(arr.length-240-cxLim)+')</button>':'');   /* 30.12: past 300 the rest was cut without a word */
 }
 /* ===== 08.12 (owner, queue 2): «İş qrafiki» — the working days and hours of each specialist, set once by an admin
    (Ayarlar → Mütəxəssislər → «Qrafik»; app_settings «work»: {r:{readerId:{"1":["10:00","20:00"],…}}}, 1 = Monday …
@@ -6462,11 +6490,12 @@ function regFmt(p){var d=regDigits(p);if(d.length===12&&d.indexOf("994")===0)d="
 function regNorm(v){var t=tidyPhone(v),d=regDigits(t);
   if(!t)return {err:L("Mobil nömrəni yazın.")};
   if(/[^\d\s()+.\-]/.test(t)||!d)return {err:L("Nömrədə yalnız rəqəmlər olmalıdır.")};
+  if(d.length===13&&d.indexOf("9940")===0)d=d.slice(3);   /* +994 (0)50 … */
   if(d.length===12&&d.indexOf("994")===0)d="0"+d.slice(3);else if(d.length===9)d="0"+d;
   /* 30.11 (future errors): operators add codes (010 in 2021, 099 in 2020) — a code not known here is asked about once
      (regAdd: a second tap saves it); the city codes (012 Baku, 018 Sumqayıt, 02x regions, 036 Naxçıvan) stay refused */
   if(d.length===10&&d.charAt(0)==="0"){if(REG_CITY.test(d))return {err:L("Bu mobil nömrə deyil. Məsələn: 050 123 45 67")};return REG_CODES.test(d)?{phone:regFmt(d)}:{phone:regFmt(d),warn:d.slice(0,3)}}
-  if(t.charAt(0)==="+"&&d.length>=11&&d.length<=15)return {phone:"+"+d};
+  if(t.charAt(0)==="+"&&d.length>=11&&d.length<=15&&d.indexOf("994")!==0)return {phone:"+"+d};
   return {err:L("Nömrə düzgün deyil. Məsələn: 050 123 45 67")}}
 function mapReg(x){var t=+new Date(x.created_at),b=bk(t);return {id:x.id,phone:x.phone||"",k:regKey(x.phone),by:x.created_by||"",at:t,d:b.d,m:b.m}}
 function regSort(){state.regs.sort(function(a,b){return b.at-a.at||(a.id<b.id?1:-1)})}
@@ -6587,7 +6616,7 @@ function grantsSheet(){var ks=grantPeople(),e=sheet.ed;
   if(!e||!(e in state.staff))return '<h2>'+L("Kim kimin seansını dəyişə bilər")+CLOSE+'</h2><p class="hint">'+L("İşçini seçin və kimlərin yazdığı seansları dəyişə biləcəyini işarələyin. Adminlər hamısını dəyişir; silmək yalnız yazana və adminə qalır.")+'</p>'+
     '<div class="rhlist">'+(ks.length?ks.map(function(k){var n=grantCount(k);
       return '<button type="button" class="visit grantrow" data-act="grant-ed" data-id="'+esc(k)+'"><span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span><span class="'+(n?'num':'hint')+'">'+(n?tf(L("{n} nəfərin seansları"),{n:n}):L("yalnız özününkü"))+' ›</span></button>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>';
-  var m=sheet.m||(state.grants||{})[e]||{},others=ks.filter(function(k){return k!==e});
+  var m=sheet.m||(state.grants||{})[e]||{},others=ks.concat(Object.keys(m).filter(function(k){return k in state.staff&&ks.indexOf(k)<0})).filter(function(k){return k!==e});   /* 30.12: a right to the sessions of somebody who is an admin now was counted, not shown, and could not be taken back */
   return '<h2>'+esc(state.staff[e]||L("Adsız"))+CLOSE+'</h2><p class="hint">'+L("Kimlərin yazdığı seansları dəyişə və ləğv edə bilsin:")+'</p>'+
     '<div class="rhlist">'+(others.length?others.map(function(k,i){return '<label class="chkrow"><input type="checkbox" id="gr-'+i+'" data-k="'+esc(k)+'"'+(m[k]?' checked':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span></label>'}).join(""):'<p class="hint">'+L("Heç kim tapılmadı.")+'</p>')+'</div>'+
     '<button class="primary" data-act="grant-save">'+L("Yadda saxla")+'</button><button class="ghost" data-act="grant-back">'+L("Geri")+'</button>'}
@@ -6601,7 +6630,7 @@ function brkGrSave(rid,on,chg){var prev=state.brkGrants,ag=sellers().filter(isAg
   var put=function(v){var n={};if(v&&v.r)Object.keys(v.r).forEach(function(k){n[k]=v.r[k]});var was=brkGrBase(Array.isArray(n[rid])?n[rid]:null),
       l=Object.keys(on).filter(function(k){return chg[k]?on[k]:was.indexOf(k)>=0}).sort();
     if(l.join()===ag)delete n[rid];else n[rid]=l;setBrkGrants({r:n});dataGen++;cacheSoon();render();return n};
-  var cur={r:{}},back=function(){state.brkGrants=prev;dataGen++;render()};Object.keys(prev||{}).forEach(function(k){cur.r[k]=Object.keys(prev[k])});put(cur);
+  var cur={r:{}},back=function(){state.brkGrants=prev;dataGen++;if(sheet&&sheet.type==="brkgr"&&!sheet.ed)byId("sheet").innerHTML=sheetSafe(brkGrSheet);render()};Object.keys(prev||{}).forEach(function(k){cur.r[k]=Object.keys(prev[k])});put(cur);
   setFresh("brk_grants",function(v){var n=put(v);return db(sb.from("app_settings").upsert({id:"brk_grants",value:{r:n}},{onConflict:"id"}).select("id"),back)},back)}
 function brkGrWho(rid){var g=(state.brkGrants||{})[rid];if(!g)return L("bütün satış agentləri");
   var own=brkGrOwn(rid),l=Object.keys(g).filter(function(k){return state.roleSet[k]&&k in state.staff&&own.indexOf(k)<0}).map(function(k){return state.staff[k]||L("Adsız")}).sort(function(a,b){return a.localeCompare(b)});
@@ -6610,7 +6639,7 @@ function brkGrSheet(){var e=sheet.ed,r=e&&reader(e);
   if(!r)return '<h2>'+L("Fasilələri kim dəyişə bilər")+CLOSE+'</h2><p class="hint">'+L("Mütəxəssisi seçin və onun fasilələrini kimlərin dəyişə biləcəyini işarələyin. Admin həmişə, mütəxəssis isə özününkünü dəyişə bilir.")+'</p>'+
     '<div class="rhlist">'+allReaders().map(function(x){var g=(state.brkGrants||{})[x.id];
       return '<button type="button" class="visit grantrow" data-act="brkgr-ed" data-id="'+esc(x.id)+'"><span>'+esc(x.name)+'</span><span class="'+(g?'':'hint')+'">'+esc(brkGrWho(x.id))+' ›</span></button>'}).join("")+'</div>';
-  var g=(state.brkGrants||{})[e],own=brkGrOwn(e),ks=sellers().filter(function(k){return own.indexOf(k)<0}).sort(function(a,b){return (isAgent(a)?0:1)-(isAgent(b)?0:1)});
+  var g=(state.brkGrants||{})[e],own=brkGrOwn(e),ks=sellers().concat(Object.keys(g||{}).filter(function(k){return state.roleSet[k]&&k in state.staff&&sellers().indexOf(k)<0})).filter(function(k){return own.indexOf(k)<0}).sort(function(a,b){return (isAgent(a)?0:1)-(isAgent(b)?0:1)});
   return '<h2>'+esc(r.name)+CLOSE+'</h2><p class="hint">'+L("Bu mütəxəssisin fasilə və istirahət günlərini kimlər əlavə edə, dəyişə və silə bilsin:")+'</p>'+
     '<div class="rhlist">'+own.map(function(k){return '<label class="chkrow"><input type="checkbox" checked disabled> <span>'+esc(state.staff[k])+' <small class="hint">'+L("özü, həmişə")+'</small></span></label>'}).join("")+
     ks.map(function(k,i){return '<label class="chkrow"><input type="checkbox" id="bg-'+i+'" data-k="'+esc(k)+'"'+((g?g[k]:isAgent(k))?' checked':'')+'> <span>'+esc(state.staff[k]||L("Adsız"))+' <small class="hint">'+esc(roleLabel(k))+'</small></span></label>'}).join("")+'</div>'+
@@ -6775,6 +6804,8 @@ function brkSheet(){
   var w0=items[0]?brkWhen(items[0]):"";
   var h='<h2>'+esc(p.slice(2).join("|"))+CLOSE+'</h2><p class="hint num" style="font-size:16px;color:var(--ink)">'+esc(brkTime({start:p[0],end:p[1]}))+'</p><p class="hint">'+esc(w0||L("Hər gün"))+'</p>';
   if(!items.length)return h+'<p class="hint">'+L("Bu fasilə artıq silinib.")+'</p>';
+  items=items.filter(function(b){return canBrk([b.rid])});   /* 30.12: taken away while the window is open */
+  if(!items.length)return h+'<p class="hint">'+L("Bu fasiləni yalnız admin, öz mütəxəssisi və adminin icazə verdiyi şəxslər dəyişə bilər.")+'</p>';
   h+='<button class="primary" data-act="brk-edit-all" data-id="'+esc(items[0].id)+'">'+L("Dəyiş")+'</button>';
   if(items.length>1)h+='<button class="danger" data-act="del-breaks" data-id="'+esc(items.map(function(b){return b.id}).join(","))+'">'+tf(L("Hamısından sil ({n})"),{n:items.length})+'</button>';
   h+='<div class="pay">'+items.map(function(b){var r=reader(b.rid);
@@ -6929,6 +6960,10 @@ function audInfo(x){
       var obr=(o.value&&o.value.r)||{},nbr=(n.value&&n.value.r)||{},bks={};for(k in obr)if(obr.hasOwnProperty(k))bks[k]=1;for(k in nbr)if(nbr.hasOwnProperty(k))bks[k]=1;
       var btx=function(z){return !Array.isArray(z)?L("bütün satış agentləri"):z.length?z.map(audWho).join(", "):L("yalnız özü və admin")};
       Object.keys(bks).forEach(function(q){var y1=btx(obr[q]),y2=btx(nbr[q]);if(JSON.stringify(obr[q])!==JSON.stringify(nbr[q]))d.push([audVal("reader_id",q),y1,y2])});
+    }else if(sid==="svc_ban"){t=L("Mütəxəssislərə hansı xidmətlərin yazılmadığını dəyişdi");   /* 30.12: it was called «Yeni qəbulun müddət və xidmətini dəyişdi», with nothing under it */
+      var osb=(o.value&&o.value.b)||{},nsb=(n.value&&n.value.b)||{},sks={};for(k in osb)if(osb.hasOwnProperty(k))sks[k]=1;for(k in nsb)if(nsb.hasOwnProperty(k))sks[k]=1;
+      var stx=function(z){return Array.isArray(z)&&z.length?z.map(function(q){return L(svcName(q))}).join(", "):"—"};
+      Object.keys(sks).forEach(function(q){var s1=stx(osb[q]),s2=stx(nsb[q]);if(s1!==s2)d.push([audVal("reader_id",q),s1,s2])});
     }else if(sid==="reg_hide"){t=L("Qeydiyyat statistikasında kimlərin görünəcəyini dəyişdi");
       var ids=function(m){return (m&&m.value&&Array.isArray(m.value.ids))?m.value.ids:[]},oi=ids(o),ni=ids(n);
       var hid=ni.filter(function(z){return oi.indexOf(z)<0}).map(audWho),shw=oi.filter(function(z){return ni.indexOf(z)<0}).map(audWho);
@@ -6989,7 +7024,8 @@ function audInfo(x){
     if(op==="UPDATE")d.push([L("Vaxt"),audBrkT(o),audBrkT(n)]);   /* a new / deleted break: the time is in the second row */
   }
   ch.forEach(function(q){var lab=AUD_LAB[q]||q;
-    if(op==="UPDATE")d.push([lab,audVal(q,o[q]),audVal(q,n[q])]);else d.push([lab,audVal(q,v[q])]);
+    var av=function(m){return T==="breaks"&&q==="reader_id"&&!m[q]?L("Hamısı"):audVal(q,m[q])};   /* 30.12: a break of nobody in particular is everybody's, not «—» */
+    if(op==="UPDATE")d.push([lab,av(o),av(n)]);else d.push([lab,audVal(q,v[q])]);
   });
   if(op==="UPDATE"&&!d.length)d.push([L("Dəyişiklik"),L("eyni qaldı")]);
   return {t:t,c:c,d:d,del:op==="DELETE"};
@@ -7190,7 +7226,7 @@ function meForm(){
   }
   if(state.hasRole&&role==="specialist"&&rs.length){
     var cur=rs.filter(function(r){return r.name===nm})[0];
-    h+=L('<div class="field"><label for="m-reader">Təqvimdə hansı mütəxəssissiniz?</label><select id="m-reader">')+
+    h+=L('<div class="field"><label for="m-reader">Təqvimdə hansı mütəxəssissiniz?</label><select id="m-reader">')+(cur?'':'<option value="">'+L("— seçin —")+'</option>')+   /* 30.12: nothing chosen asked for the first specialist's column */
       rs.map(function(r){return '<option value="'+esc(r.name)+'"'+(cur&&cur.id===r.id?" selected":"")+'>'+esc(r.name)+'</option>'}).join("")+'</select></div>'+
       L('<p class="hint">Mütəxəssislərin yazdığı qəbullar satış statistikasına düşmür.</p>');
   }else{
@@ -7280,6 +7316,7 @@ function openSheet(s){
     if(s.dk0)dropDraft();else if(s.dk)dropDraft(s.dk);
   }
   if(s.type==="appt"&&!s.id&&!s.bad){var p0=s.pre||{},rs0=p0.service?"":readerSvc(val("f-reader"));if(rs0&&svcVal()===rs0)s.rsA={v:rs0,from:"Ruqya",dur:String(p0.dur||90)}}   /* 19.12 (c1): the usual service the window opened with can still be given back */
+  if(s.type==="appt"&&!s.id&&!s.bad&&!s.vals){var rp0=readerPreset(val("f-reader"));if(rp0)s.rdA={v:String(rp0[0]),from:String((svcPreset(svcVal())||[90])[0]),svc:svcVal()}}
   if(s.type==="appt"&&!s.bad){banApply(val("f-reader"));svtShow();sumDraw();blkForm()}
   /* owner 22.11: the fields come in one by one only when the window opens, not on every redraw */
   (function(){var d=byId("sheet");/* 24.11 (owner, video): no fields one by one on any phone — the window comes as one piece */playNext([d,byId("overlay")]);clearTimeout(openT);openT=setTimeout(function(){d.classList.remove("opening")},760)})();
@@ -7412,7 +7449,7 @@ function apptForm(){
     '<p class="blkw" role="alert" id="f-blk" hidden></p>'+holdRow(a)+
     '<button type="button" class="fsum" data-act="f-more" id="f-sum" aria-expanded="false"></button><div id="f-more" hidden>'+
     L('<div class="two"><div class="field"><label for="f-reader">Mütəxəssis *</label><select id="f-reader">')+opts+'</select></div>'+
-    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(readerSvc(pre.reader))||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(readerSvc(pre.reader))||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
+    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(svcFor(pre.reader))||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(svcFor(pre.reader))||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
     /* owner 23.11 (late evening): «yeni seans yazanda qiymət yazılmasın, onu sil tamamilə» — no price in the form */
     L('<div class="field"><label for="f-note">Qeyd</label><input id="f-note" type="text" maxlength="300" autocomplete="off" value="')+esc(a?a.note:"")+'"></div>'+
     (state.hasPlace?'<div class="field"><span class="lbl">'+L("Yer *")+'</span><div class="seg place" role="radiogroup">'+PLACES.map(function(x){var cur=a?a.place:(pre.place||"ofis");return '<label class="segb"><input type="radio" name="f-place" value="'+x[0]+'"'+(x[0]===cur?" checked":"")+'><span>'+L(x[1])+'</span></label>'}).join("")+'</div></div>':'')+
@@ -7421,7 +7458,7 @@ function apptForm(){
     '<div class="freebox"><button type="button" class="link" data-act="free-find">'+L("Ən yaxın boş vaxtlar")+'</button><div id="f-free" class="chips" style="flex-wrap:wrap"></div></div>'+
     '<div class="field"><span class="lbl">'+L("Xidmət *")+'</span><div class="seg svc" role="radiogroup">'+SERVICES.concat(a&&OLD_SERVICES.indexOf(svcName(a.service))>=0?[svcName(a.service)]:[]).map(function(x){var cur=a?svcName(a.service):(pre.service||readerSvc(pre.reader)||"Ruqya");return '<label class="segb"><input type="radio" name="f-service" value="'+esc(x)+'"'+(x===cur?" checked":"")+'><span>'+esc(L(x))+'</span></label>'}).join("")+'</div>'+SVCBAN+'</div>'+'</div>'):(
     L('<div class="two"><div class="field"><label for="f-reader">Mütəxəssis *</label><select id="f-reader">')+opts+'</select></div>'+
-    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(readerSvc(pre.reader))||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(readerSvc(pre.reader))||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
+    (state.hasDur?L('<div class="field"><label for="f-dur">Müddət *</label><select id="f-dur">')+(function(){var c0=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(svcFor(pre.reader))||[])[0])||90);return DURS.concat(DURS.indexOf(c0)<0?[c0]:[])})().map(function(d){var cur=a?a.dur:(pre.dur||((readerPreset(pre.reader)||svcPreset(svcFor(pre.reader))||[])[0])||90);return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+(d<60?d+L(" dəq"):(Math.floor(d/60)+L(" saat")+(d%60?" "+d%60+L(" dəq"):"")))+'</option>'}).join("")+'</select></div>':'<div></div>')+'</div>'+
     L('<div class="two"><div class="field"><label for="f-name">Pasiyentin adı *</label><input id="f-name" type="text" maxlength="80" autocomplete="off" value="')+esc(a?a.name:(pre.name||""))+'"></div>'+
     L('<div class="field"><label for="f-phone">Mobil nömrə *</label><input id="f-phone" type="text" maxlength="60" autocomplete="off" placeholder="050 000 00 00" value="')+esc(a?a.phone:(pre.phone||""))+'"></div></div>'+
     '<p class="blkw" role="alert" id="f-blk" hidden></p>'+holdRow(a)+
@@ -7475,8 +7512,10 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+tidyPhone(txt).replace(/[
   /* the time first (14:00; 14.30 with minutes 00/15/30/45 — 10.12 is a date), so its digits never join the number;
      18.12: «15:00-da», «3:30pm», «saat 09:00», «в 15:30», «12.05» next to «sabah» / a weekday */
   re=new RegExp("(^|\\s)(?:(saat|в|во|к)\\s+)?([01]?\\d|2[0-3])(?::([0-5]\\d)|[.,]([0-5]\\d))(?:"+SFX+"|\\s*(am|pm|часов|часа|час))?(?:\\s+(утра|дня|вечера))?(?=\\s)","gi");
+  /* 30.12: «01.03 bazar ertəsi 14:00» — the line has its time already: «01.03» is the day (it was read as 13:03, on the next Monday) */
+  var otherT=function(x){return /\s(?:[01]?\d|2[0-3])(?::[0-5]\d|\.(?:00|15|30|45))(?!\d)|\s(?:saat|в|во|к)\s+\d/i.test(t.replace(x," "))};
   while(!out.time&&(m=re.exec(t))){var mn=m[4]||m[5];
-    if(m[5]&&!/^(00|15|30|45)$/.test(m[5])&&!m[2]){var asD=ymdOk(+m[3],+m[5],0);if(asD&&!(hasDay&&asD>addDays(today,60)))continue}
+    if(m[5]&&!/^(00|15|30|45)$/.test(m[5])&&!m[2]){var asD=ymdOk(+m[3],+m[5],0);if(asD&&!(hasDay&&asD>addDays(today,60)&&!otherT(m[0])))continue}
     out.time=hh(m[3],(m[6]||"")+(m[7]||""))+":"+mn;t=t.replace(m[0]," ")}
   /* an hour alone: «saat 3», «в 10», «saat 3-də», «3 yarımda» (3:30), «14-də», «в 4 дня» */
   if(!out.time){m=new RegExp("(^|\\s)(saat|в|во|к)\\s+([01]?\\d|2[0-3])"+SFX+"?(\\s+yar[ıi]m\\S*)?(?:\\s+(часа|часов|час|ч))?(?:\\s+(утра|дня|вечера))?(?=\\s)","i").exec(t)||
@@ -7565,8 +7604,9 @@ function lineApply(txt){var p=lineParse(txt),info=byId("f-lineinfo"),ls0={},set=
   [["f-service","service"],["f-place","place"]].forEach(function(x){var v=p[x[1]];if(!v&&sheet.ls[x[0]]&&rv(x[0])===sheet.ls[x[0]])rset(x[0],sheet.l0[x[0]]);sheet.ls[x[0]]=v||null});
   F.forEach(function(id,i){var e=byId(id),v=p[K[i]];if(!e)return;if((v==null||v==="")&&sheet.ls[id]!=null&&e.value===sheet.ls[id])e.value=sheet.l0[id];sheet.ls[id]=v!=null&&v!==""?String(v):null});
   set("f-name",p.name);set("f-phone",p.phone);set("f-date",p.date);set("f-time",p.time);
-  if(p.reader){var fr=byId("f-reader");if(fr){if(lc("f-reader",p.reader))fr.value=p.reader;if(!sheet.id&&chg){if(!p.service)rsvcApply(fr.value);putPreset(readerPreset(fr.value))}}}
+  if(p.reader){var fr=byId("f-reader");if(fr){if(lc("f-reader",p.reader))fr.value=p.reader;if(!sheet.id&&chg){if(!p.service)rsvcApply(fr.value);rdurApply(fr.value)}}}
   else if(!p.service&&!sheet.id)rsvcApply(val("f-reader"));   /* 19.12 (c1): the specialist taken out of the line — his usual service goes too */
+  if(!p.reader&&!sheet.id&&lc("f-reader",p.reader))rdurApply(val("f-reader"));
   if(p.service){if(svC)[].forEach.call(document.querySelectorAll('input[name="f-service"]'),function(e){e.checked=e.value===p.service});if(!sheet.id&&chg)putPreset(svcPreset(svcVal()))}
   banApply(val("f-reader"));
   if(p.place&&lc("f-place",p.place)){var pe=document.querySelector('input[name="f-place"][value="'+p.place+'"]');if(pe)pe.checked=true}
@@ -7588,6 +7628,7 @@ function readerForm(){
 /* 28.12: the words about the number stand under the number itself: at the end of the form they were out of sight while the field (and the
    keyboard it opens) was on the screen; every other refusal stands at the end, above the button, as before */
 function errAt(ph){var e=byId("f-err"),w=ph?byId("f-blk"):document.querySelector("#sheet .sticky-save");if(e&&w&&e.nextElementSibling!==w)w.parentNode.insertBefore(e,w)}
+var renLeft={};   /* {column: {account: its old name}} — accounts whose renaming with the column did not reach the server */
 function saveAppt(){
   if(!sheet)return;errAt(0);
   if(sheet.id&&appt(sheet.id)&&!canEdit(appt(sheet.id)))return fail("f-err",L("Bu qəbulu yalnız onu yazan və admin dəyişə bilər."));
@@ -7724,10 +7765,12 @@ function saveReader(){
     /* 30.11: a specialist's account is linked to his column by the name (the database compares without case and spaces
        around): renaming the column alone broke the link without a word — he saw none of his sessions, his notices
        stopped. The linked accounts are renamed with it, once the column is saved. */
-    var nk=function(t){return low(String(t||"").trim())},linked=Object.keys(state.staff).filter(function(k){return state.roles[k]==="specialist"&&state.staff[k]!==name&&nk(state.staff[k])===nk(rold)}),rfail=false;   /* 29.12: «Aydin» → «Aydın» too: the same name here (low), another one for the server */
+    var nk=function(t){return low(String(t||"").trim())},linked=Object.keys(state.staff).filter(function(k){return state.roles[k]==="specialist"&&state.staff[k]!==name&&(nk(state.staff[k])===nk(rold)||(renLeft[rid0]||{})[k]===state.staff[k])}),rfail=false,again=false;delete renLeft[rid0];   /* 29.12: «Aydin» → «Aydın» too: the same name here (low), another one for the server */
     db(sb.from("readers").update({name:name}).eq("id",sheet.id).select("id"),function(){rfail=true;if(r)r.name=rold;render();reopenForm({type:"reader",id:rid0},{"r-name":name})}).then(function(){   /* ST-3 / A5-11 */
       if(rfail)return;linked.forEach(function(k){var was=state.staff[k];state.staff[k]=name;dataGen++;
-        db(sb.from("staff").update({name:name}).eq("id",k).select("id"),function(){state.staff[k]=was;render()})});if(linked.length)render()});
+        db(sb.from("staff").update({name:name}).eq("id",k).select("id"),function(){state.staff[k]=was;render();
+          /* 30.12: the column has the new name, the account not: the next «Yadda saxla» of the same name had nothing to rename and the specialist saw nothing for good */
+          (renLeft[rid0]||(renLeft[rid0]={}))[k]=was;if(!again){again=true;reopenForm({type:"reader",id:rid0},{"r-name":name})}})});if(linked.length)render()});
   }else{
     var id=sheet.nid||uuid();   /* A5-11: a retry after a lost answer is the same specialist, not a second one */
     upsertBy(state.readers,{id:id,name:name,price:0,share:0,archived:false});
@@ -8086,7 +8129,7 @@ document.addEventListener("click",function(e){
   else if(act==="me-role"){if(sheet&&sheet.type==="me"){var keepName=byId("m-name")?val("m-name"):"";sheet.role=id;byId("sheet").innerHTML=meForm();if(keepName&&byId("m-name"))byId("m-name").value=keepName}return}
   else if(act==="save-me"){
     var mrole=isAdmin()?"admin":state.roleSet[auth.user.id]?(state.roles[auth.user.id]||"agent"):(sheet&&sheet.role||state.roles[auth.user.id]||(state.wants||{})[auth.user.id]||"agent"),mn=byId("m-reader")?val("m-reader"):val("m-name");
-    if(!mn)return fail("m-err",L("Adınızı yazın."));
+    if(!mn)return fail("m-err",byId("m-reader")?L("Mütəxəssisi seçin."):L("Adınızı yazın."));
     if(sameName(mn,auth.user.id,mrole))return fail("m-err",L("Bu ad artıq başqa işçidədir. Başqa ad yazın."));
     var up2={id:auth.user.id,name:mn};
     state.staff[auth.user.id]=mn;dataGen++;
@@ -8107,8 +8150,10 @@ document.addEventListener("click",function(e){
     blkOff(id);return}
   else if(act==="repeat"){
     var pp=patients()[id];
+    if(!pp&&sheet&&sheet.type==="view"){var pa=appt(sheet.id);if(pa&&pkey(pa)===id)pp=pa}   /* 30.12: an old cancelled booking whose patient is not loaded: the form opened empty */
     if(!activeReaders().length){closeSheet();ui.tab="readers";byId("top").innerHTML="";render();return}
-    openSheet({type:"appt",id:null,pre:pp?{name:pp.name,phone:pp.phone}:{}});return;
+    openSheet({type:"appt",id:null,pre:{name:pp?pp.name:"",phone:pp?pp.phone:"",
+      /* 30.12: the calendar left on a past day — «Yeni qəbul yaz» in the patient's card wrote the new booking for that day */date:ui.date<today?today:ui.date}});return;
   }
   else if(act==="free-find"){if(sheet)sheet.freeOn=1;freeShow();return}
   else if(act==="free-pick"){var fr=byId("f-reader");if(!fr)return;if(fr.value!==b.dataset.r){fr.value=b.dataset.r;freeSkip=1;fr.dispatchEvent(new Event("change",{bubbles:true}));freeSkip=0}
@@ -8157,7 +8202,7 @@ document.addEventListener("click",function(e){
     if(!id){if(!canBreaks())return;sheet.b.rids={}}else{if(sheet.b.rids[id])delete sheet.b.rids[id];else sheet.b.rids[id]=1}
     brkRedraw();return;
   }
-  else if(act==="save-break"){if(!sheet||sheet.type!=="brk"||!canAddBrk())return;brkSave("",b);render();return}   /* a second tap after the form closed adds nothing */
+  else if(act==="save-break"){if(!sheet||sheet.type!=="brk")return;brkSave("",b);render();return}   /* a second tap after the form closed adds nothing */
   else if(act==="brk-scope"){if(!sheet||!sheet.ask)return;var bk1=sheet.ask;sheet.ask="";if(bk1==="del")brkDelete(id,b);else brkSave(id,b);render();return}
   else if(act==="brk-ask-no"){if(sheet){sheet.ask="";brkRedraw()}return}
   else if(act==="brk-del"){if(!sheet)return;if(sheet.type==="brk")brkKeep();brkDelete("",b);render();return}
@@ -8344,7 +8389,7 @@ document.addEventListener("change",function(e){
   /* owner 18.11: usual length and price of a service / of İlkin — only in a new booking */
   if(sheet&&sheet.type==="appt"&&!sheet.id){
     if(e.target.name==="f-service"){sheet.svcHand=1;sheet.rsA=null;putPreset(svcPreset(e.target.value))}   /* 19.12 (c1): picked by hand — no specialist overwrites it */
-    if(t==="f-reader"){rsvcApply(e.target.value);banApply(e.target.value);putPreset(readerPreset(e.target.value));if(byId("f-sum"))sumDraw()}   /* the summary after the presets (it showed the old length) */
+    if(t==="f-reader"){rsvcApply(e.target.value);banApply(e.target.value);rdurApply(e.target.value);if(byId("f-sum"))sumDraw()}   /* the summary after the presets (it showed the old length) */
   }
   if(t==="f-reader"&&sheet&&sheet.type==="appt"&&sheet.id){banApply(e.target.value);if(byId("f-sum"))sumDraw()}
   if((t==="f-reader"||t==="f-dur")&&sheet&&sheet.type==="appt"&&sheet.freeOn&&!freeSkip)freeShow();
@@ -8496,6 +8541,8 @@ function holdSig(){var nw=Date.now()+skew,n=0,l=state.appts;for(var i=0;i<l.leng
 /* 18.12 (5): the clock part of the minute tick (no network): the day, the reserves that ran out, the sessions that ended */
 function clockTurn(){
   var turned=rollDay(),now1=false;
+  /* 30.12: a card left open over midnight: its «Təsdiq» still wrote «sabah …» of a session that is today; «Kim boşdur» goes on with the clock */
+  if(sheet&&auth.user&&auth.loaded&&(sheet.type==="free"||turned&&(sheet.type==="view"||sheet.type==="patient")))redrawCard();
   /* 11.12: a reserve that ran out frees its time without any change coming in: the calendar, «+», «Kim boşdur» and the
      open card are drawn again in the minute it ends (they kept showing it as held until something else changed) */
   if(auth.user&&auth.loaded){var hs=holdSig();if(hs!==holdS){if(holdS!==null){apIdx=null;dataGen++;turned=true;if(sheet&&(sheet.type==="view"||sheet.type==="patient"))redrawCard()}holdS=hs}}
