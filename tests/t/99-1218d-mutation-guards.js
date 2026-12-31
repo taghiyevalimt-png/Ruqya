@@ -383,7 +383,7 @@ module.exports = async () => {
       const QS = s.db.appts.find((a) => a.name === "Qirx Saniye");
       await closeSheet(p); await L.goDay(p, "2026-12-22"); await p.waitForTimeout(300);
       await p.evaluate((id) => document.querySelector('#cal .ev[data-id="' + id + '"]').click(), QS.id);
-      await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(300);
+      await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(700); await p.click('#sheet [data-act="del-appt"]'); await p.waitForTimeout(600);   // 31.12: sooner at the same place is the second touch of a double tap
       s.ctl.log.length = 0;
       e = await newBk(s, { reader: L.R2, date: "2026-12-22", time: "10:00", dur: 60, name: "Yerine Gelen", phone: "050 555 00 08" });
       await p.waitForTimeout(2500);
