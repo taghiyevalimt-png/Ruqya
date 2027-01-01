@@ -110,7 +110,8 @@ const run = async () => {
         drawn++;
         return g;
       };
-      if (si === 0) check(await p.evaluate(() => [...document.styleSheets].some((sh) => { try { return [...sh.cssRules].some((r) => r.conditionText && /not.*overflow-wrap:\s*anywhere/.test(r.conditionText) && /#cal \.ev b/.test(r.cssText) && /break-word/.test(r.cssText)); } catch (e) { return false; } })),
+      // 01.01.2027: a name is kept whole first (smaller letters); only one that would be under 9 px gets .nbr — «break-word», known to every browser
+      if (si === 0) check(await p.evaluate(() => [...document.styleSheets].some((sh) => { try { return [...sh.cssRules].some((r) => /#cal \.ev\.nbr b/.test(r.selectorText || "") && r.style.overflowWrap === "break-word"); } catch (e) { return false; } })),
         "old browsers without «overflow-wrap:anywhere» break a long name in a block with «break-word»");
       const g0 = await verify("seed " + seeds[si] + " w" + W);
       // the first view of today shows «now» (an hour before it at the top)

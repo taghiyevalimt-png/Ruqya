@@ -43,7 +43,7 @@ module.exports = async () => {
     await p.click('#main [data-act="new-break"]'); await p.locator("#b-title").waitFor();
     const who = await p.evaluate(() => [...document.querySelectorAll('#sheet [data-act="b-who"]')].map((x) => x.dataset.id));
     check(!who.includes("") && !who.includes(R1) && who.includes(R2), "the form offers neither him nor «Hamısı»"); check(await p.locator("#sheet .brkno").count() === 1, "and says why");
-    await p.click('#sheet [data-act="save-break"]'); check(/Mütəxəssisi seçin/.test(await p.textContent("#b-err")), "a specialist must be chosen"); const n = s.db.breaks.length; await p.click('#sheet [data-act="b-who"][data-id="' + R2 + '"]'); await p.fill("#b-title", "Yemək");
+    await p.click('#sheet [data-act="save-break"]'); check(/Mütəxəssisi seçin/.test(await p.textContent("#b-err")), "a specialist must be chosen"); const n = s.db.breaks.length; await p.click('#sheet [data-act="b-who"][data-id="' + R2 + '"]'); await p.fill("#b-title", "Yemək"); await p.fill("#b-start", "12:00"); await p.fill("#b-end", "13:00");   // a set hour: run at 22:00 it stood over «Namaz»
     await p.click('#sheet [data-act="save-break"]'); await p.waitForTimeout(300); if (await p.locator('#sheet [data-act="save-break"]').count()) await p.click('#sheet [data-act="save-break"]'); await p.waitForTimeout(700); check(s.db.breaks.length === n + 1 && s.db.breaks.every((b) => b.title !== "Yemək" || b.reader_id === R2), "saved for the other one");
     // the same «Namaz» of both on the calendar: his is only looked at; the other's is deleted and his stays
     let shut = 0, del = 0;

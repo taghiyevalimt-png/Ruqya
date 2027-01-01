@@ -35,7 +35,9 @@ with rel as (
                             case when x.grantee = 0 then 'public' else quote_ident(pg_get_userbyid(x.grantee)) end)
   from rel r, aclexplode(r.relacl) x where x.grantee <> r.relowner group by r.qn, r.kw, x.grantee
   union all
-  select 3, c.qn, c.attnum, format('grant %s (%I) on table %s to %s;', string_agg(lower(c.privilege_type), ', ' order by c.privilege_type), c.attname, c.qn,
+  -- 01.01.2027: the column stands beside EVERY privilege: «grant insert, update (name)» gives INSERT on the whole table (first met with
+  -- the notes tables: every copy would have been UNVERIFIED, and a restored database wider than the source)
+  select 3, c.qn, c.attnum, format('grant %s on table %s to %s;', string_agg(format('%s (%I)', lower(c.privilege_type), c.attname), ', ' order by c.privilege_type), c.qn,
                                    case when c.grantee = 0 then 'public' else quote_ident(pg_get_userbyid(c.grantee)) end)
   from cols c group by c.qn, c.attname, c.attnum, c.grantee
   union all

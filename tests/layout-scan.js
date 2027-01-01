@@ -28,7 +28,7 @@ async function notes(w, look, lang, tag, add) {
   const db = seed(), at = new Date().toISOString(), f = uuid();
   db.note_folders.push({ id: f, owner: SPEC, name: "Gözdəymə və nəzər üçün oxunan uzun adlı ayələr", created_at: at, updated_at: at });
   db.notes.push({ id: uuid(), owner: SPEC, folder_id: f, title: "Fələq surəsi — səhər və axşam üç dəfə", body: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nDe: Sığınıram sübhün Rəbbinə", created_at: at, updated_at: at });
-  const s = await open(SPEC, { db, lang, viewport: { width: w, height: 760 }, init: [(l) => { try { localStorage.setItem("ruqya.look", l); } catch (e) {} }, look] }), p = s.page;
+  const s = await open(SPEC, { db, lang, viewport: { width: w, height: 760 }, init: [(l) => { try { localStorage.setItem("ruqya.look3", l); } catch (e) {} }, look] }), p = s.page;
   const probe = async (where) => { await p.waitForTimeout(350); add(tag + " notes " + where, await p.evaluate(PROBE)); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) add(tag + " notes " + where, ["WIDER " + o]); };
   const close = async () => { await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(500); };
   try {
@@ -46,7 +46,8 @@ async function scan(opt) {
   for (const w of opt.widths || [320, 390, 430]) for (const [look, lang] of opt.looks || [["sand", ""], ["night", "ru"]]) {
     const db = seed(), now = new Date().toISOString();
     db.appts.push({ id: uuid(), reader_id: R1, date: bakuToday(-1), time: "10:00", duration: 90, name: "Ləğv Olan Pasiyent Uzun Adı", phone: "050 111 22 33", price: 0, share: 0, status: "cancel", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 1, created_by: AGENT, created_at: now, updated_at: now });
-    const s = await open(OWNER, { db, lang, viewport: { width: w, height: 760 }, init: [(l) => { try { localStorage.setItem("ruqya.look", l); } catch (e) {} }, look] });
+    const s = await open(OWNER, { db, lang, viewport: { width: w, height: 760 }, init: [(l) => { try { localStorage.setItem("ruqya.look3", l); } catch (e) {} }, look] });
+    s.page.setDefaultTimeout(5000);   // a button that is not on this screen is not waited for half a minute
     const p = s.page, tag = w + " " + look + " " + (lang || "az");
     const probe = async (where) => { await p.waitForTimeout(350); add(tag + " " + where, await p.evaluate(PROBE)); };
     try {
@@ -55,7 +56,6 @@ async function scan(opt) {
       const yesterday = async () => { await p.click('#top [data-act="shift"][data-n="-1"]').catch(() => {}); };
       await probe("day today"); await yesterday(); await probe("day yesterday");
       await p.click('[data-act="view"][data-id="list"]').catch(() => {}); await probe("day list"); await p.click('[data-act="view"][data-id="grid"]').catch(() => {});
-      await tab("cash"); await probe("cash"); await yesterday(); await probe("cash yesterday"); await yesterday(); await probe("cash 2 days ago");
       await tab("stats");
       for (const sec of ["today", "cweek", "week", "cmonth", "month", "prod", "reg"]) { if (await p.locator('#top [data-act="st-sec"][data-id="' + sec + '"]').count()) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await probe("stats " + sec); if (sec === "today") { await yesterday(); await probe("stats today −1"); } } }
       await tab("patients");

@@ -31,7 +31,7 @@ module.exports = async () => {
     await reset("", 0, 0); await ime("urek"); await ime("❤️"); check(/❤/.test(await V("nt-body")), "a word being composed is not touched"); await p.evaluate(() => document.getElementById("nt-title").focus()); await w(60);
     check(await V("nt-body") === "|0", "a predicted emoji goes at the end of the composition: " + await V("nt-body"));
     await reset("", 0, 0); await ime("ab😀"); await c.send("Input.insertText", { text: "ab😀" }); await w(60); check(await V("nt-body") === "ab|2", "a word with a predicted emoji is not doubled: " + await V("nt-body"));
-    await p.evaluate(() => { const e = document.getElementById("nt-body"); e.focus(); e.value = ""; }); await p.keyboard.insertText("ق".repeat(20001));
+    await p.evaluate(() => { const e = document.getElementById("nt-body"); e.focus(); e.value = ""; }); await p.keyboard.insertText("söz ".repeat(5001));
     check((await V("nt-body")).length > 20001, "a long paste is not cut silently"); await p.click('[data-act="nt-save"]'); await w(200); check(/20000/.test(await err()) && !db.notes.length, "too long: said at saving: " + await err());
     fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"));
     const B = "\n  " + X + "\n\n\tبِسْمِ ٱللَّهِ ۝ می‌خواهم\n" + X; await p.fill("#nt-body", B);
