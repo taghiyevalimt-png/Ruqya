@@ -34,6 +34,14 @@ module.exports = async () => {
     for (const id of await p.$$eval('#main [data-act="st-who"][data-id]', (e) => e.map((x) => x.dataset.id))) { await tick(p, id).click(); await p.waitForTimeout(350); }
     check(/^0/.test(await p.textContent("#main .todaysum")), "everybody off: 0"); check(!a.errors.length && !b.errors.length, "no page errors: " + a.errors.concat(b.errors).join(" | "));
   } finally { await a.close(); await b.close(); }
+  // 16:22 (owner: «ужасно выглядят имена»): nine specialists in the table squeezed the names into columns of letters. A name breaks only
+  // between its words, and with two-digit numbers the whole table fits the phone without moving sideways
+  for (const w of [390, 360, 320]) { const d = copy(), ids = [AGENT]; d.staff.find((x) => x.id === AGENT).name = "İlkin agent"; d.staff.find((x) => x.id === A2).name = "Nurlana"; d.readers = ["İlkin", "Əli", "Loğman", "Zeyd", "Rizvan", "Ruhanə", "Aqşin", "Tahir", "Dr. Günel"].map((n, i) => ({ ...db.readers[0], id: i ? uuid() : R1, name: n }));
+    for (const n of ["Amina", "Asiya", "Nərmin", "Claude Agent"]) { const id = uuid(); ids.push(id); d.staff.push({ ...db.staff.find((x) => x.id === AGENT), id, name: n }); }
+    d.appts = []; for (let i = 0; i < 300; i++) d.appts.push({ ...base, id: uuid(), duration: 60, reader_id: d.readers[i % 9].id, date: bakuToday(1 + i % 30), time: "1" + (i % 10) + ":00", name: "P" + i, phone: "0502345" + (100 + i), status: "wait", created_by: ids[(i * 7 + (i / 9 | 0)) % 5], created_at: t + "T05:00:00Z", updated_at: t + "T05:00:00Z" });
+    const s = await open(OWNER, { db: d, clock, viewport: { width: w, height: 800 } }); try { await start(s); await go(s, "cweek");
+      const r = await s.page.evaluate(() => { const e = document.querySelector('[data-st^="sess-"] .sttw'); return { cols: e.querySelectorAll("th.sp").length, over: e.scrollWidth - e.clientWidth, bad: [...e.querySelectorAll(".whob span")].filter((x) => { const q = document.createRange(); q.selectNodeContents(x); const lines = new Set([...q.getClientRects()].map((c) => Math.round(c.top))).size; return lines > x.textContent.trim().split(" ").length; }).map((x) => x.textContent) }; });
+      check(r.cols === 9 && !r.bad.length, w + " px: no name is broken inside a word: " + JSON.stringify(r)); check(r.over <= 1, w + " px: the table fits: " + JSON.stringify(r)); } finally { await s.close(); } }
   for (const [who, extra] of [[AGENT, {}], [SPEC, {}]]) { const s = await open(who, { db: copy(), clock }); try { const p = s.page; await p.evaluate((w) => localStorage.setItem("ruqya.stwho", JSON.stringify({ [w]: { [w]: 1 } })), who); await p.reload(); await start(s);
     check(!await p.locator('#main [data-act="st-who"]').count() && !await p.locator(".stoffbar").count() && !await p.locator("tr.stoff").count(), "an agent and a specialist have no ticks"); check(!s.errors.length, s.errors.join(" | ")); } finally { await s.close(); } }
 };
