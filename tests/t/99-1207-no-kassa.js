@@ -14,9 +14,9 @@ module.exports = async () => {
       await p.click('#tabs [data-tab="stats"]'); await p.waitForTimeout(700);
       check(await p.locator('[data-act="st-sec"][data-id="prod"]').count() === 0 && !/Məhsul/.test(await p.locator("#main").textContent()), "no «Məhsul» in Statistika");
       await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(500);
-      // the old «+» is placed by the tab after it: next to «Pasiyentlər» now
-      const fab = await p.evaluate(() => { const b = document.querySelector('#tabs [data-tab="patients"]'); return b ? parseFloat(getComputedStyle(b).marginLeft) : -1 });
-      check(fab >= 60 || !(await p.evaluate(() => document.body.classList.contains("withfab"))), "the round «+» has its room before «Pasiyentlər»: " + fab);
+      // the old «+» is placed by the tab after it: next to «Pasiyentlər» now (01.01.2027: a specialist with «Qeydlər» and «Qeydiyyat» has six tabs — before «Ayarlar», in the middle)
+      const fab = await p.evaluate(() => { const v = [...document.querySelectorAll("#tabs button")].filter((x) => !x.hidden), b = v[Math.floor(v.length / 2)]; return b ? parseFloat(getComputedStyle(b).marginLeft) : -1 });
+      check(fab >= 60 || !(await p.evaluate(() => document.body.classList.contains("withfab"))), "the round «+» has its room in the middle of the tabs: " + fab);
       // a sale made on another phone (an old app) — nothing is shown, nothing is reloaded
       const before = s.ctl.log.length;
       await p.evaluate(() => window.__rtEmit && window.__rtEmit({ table: "product_sales", eventType: "INSERT", new: { id: "x1", date: "2026-12-07", amount: 5 } }));

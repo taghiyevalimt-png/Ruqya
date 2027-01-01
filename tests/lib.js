@@ -63,6 +63,7 @@ function seed0() {
       { id: uuid(), reader_id: R1, date: t, time: "10:00", duration: 90, name: "Test Pasiyent", phone: "050 111 22 33", price: 130, share: 0, status: "wait", note: "", settled: false, service: "Ruqya", confirmed: false, place: "ofis", follow: 0, created_by: AGENT, created_at: now, updated_at: now },
     ],
     breaks: [], expenses: [], product_sales: [], products: [], product_shares: [], service_shares: [], stat_edits: [], services: [], audit_log: [{ id: 1 }], app_errors: [],
+    note_folders: [], notes: [],   // 01.01.2027: «Qeydlər»
     blocked_phones: [],   // 22.12: «Qara siyahı» (delete db.blocked_phones = an older database without it)
     registrations: [],   // 28.11 (sql/2026-11-reg-chat.sql); the chat was removed 29.11
   };
@@ -148,6 +149,27 @@ const DBCHECK = {
   app_settings: (r) => (["presets", "reg_hide", "edit_grants", "work", "svc_ban", "brk_grants"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 16000 ? "" : "app_settings_value_check"),
   registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
 };
+// 01.01.2027: «Qeydlər» (sql/2027-01-01-notes.sql), checked against the database by tests/t/99-20270101-notes-db.js
+const NOTE_COLS = { note_folders: { INSERT: ["id", "name"], UPDATE: ["name"] }, notes: { INSERT: ["id", "folder_id", "title", "body"], UPDATE: ["folder_id", "title", "body"] } };
+const NOTE_EMO = /[\u{1F000}-\u{1FBFF}\u{E0000}-\u{E007F}\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u2328\u23CF\u23E9-\u23FA\u25B6\u25C0\u25FB-\u25FE\u3030\u303D\u3297\u3299\u20E3\uFE0F\uFFFC]/u;
+const cpl = (x) => [...String(x)].length, seenSign = (x) => /[^\s\u180E\u200B-\u200F\u2028-\u202F\u205F-\u2064\uFEFF]/.test(x);
+DBCHECK.note_folders = (r) => (cpl(r.name) <= 60 && seenSign(r.name) ? "" : "note_folders_name_len");
+DBCHECK.notes = (r) => (cpl(r.title) <= 120 && seenSign(r.title) ? "" : "notes_title_len") || (cpl(r.body) <= 20000 ? "" : "notes_body_len");
+// ruqya_note_rules: the server's own columns, text only, the limits
+function noteRules(t, op, nw, old, u, db, now) {
+  if (op === "INSERT") { nw.owner = u.uid; nw.created_at = now; nw.updated_at = now; }
+  else { nw.id = old.id; nw.owner = old.owner; nw.created_at = old.created_at; nw.updated_at = cmp(now, String(old.updated_at)) > 0 ? now : pgTs(Math.floor(tsKey(String(old.updated_at)) / 1000) + 1); }
+  if (NOTE_EMO.test(t === "notes" ? nw.title + " " + nw.body : nw.name)) return RAISE(400, "23514", "Qeyd: yalniz metn");
+  const mine = db[t].filter((x) => x.owner === nw.owner && x.id !== nw.id);
+  if (t === "note_folders") { if (op === "INSERT" && mine.length >= 100) return RAISE(413, "54000", "Qeyd: qovluq coxdur"); }
+  else if (mine.length >= 1000 || mine.reduce((n, x) => n + cpl(x.body), 0) + cpl(nw.body) > 1500000) return RAISE(413, "54000", "Qeyd: yer doludur");
+  for (const k of t === "notes" ? ["folder_id", "title", "body"] : ["name"]) if (nw[k] == null) return RAISE(400, "23502", "null value in column \"" + k + "\" of relation \"" + t + "\" violates not-null constraint");
+  return null;
+}
+// the right to write the columns sent; an upsert that merges writes «id» too, which nobody may change
+const noteCols = (t, op, rows, merge) => { const c = NOTE_COLS[t]; return c && (merge || rows.some((r) => Object.keys(r).some((k) => !c[op].includes(k)))) ? DENY(t) : null; };
+// a note stands only in a folder of the same person (notes_folder_fk)
+const noteFk = (t, rows, db) => t === "notes" && rows.some((r) => !(db.note_folders || []).some((f) => f.id === r.folder_id && f.owner === r.owner)) ? RAISE(409, "23503", "insert or update on table \"notes\" violates foreign key constraint \"notes_folder_fk\"") : null;
 const dbRefuse = (route, send, t, rows) => { const f = DBCHECK[t]; if (!f) return null; for (const r of rows) { const c = f(r); if (c) { (route.__ctl && (route.__ctl.refused = route.__ctl.refused || [])) && route.__ctl.refused.push(t + ":" + c + " " + JSON.stringify(r).slice(0, 160)); return send(route, 400, { code: "23514", message: "new row for relation \"" + t + "\" violates check constraint \"" + c + "\"" }); } } return null; };
 // ---------- 19.12 (c3): the server side as the live database has it (checked against a real PostgREST 12.2 on the
 // copy of tests/dbcopy.js, tests/t/99-1219-mock-fidelity.js): row-level security, column rights, the appts triggers,
@@ -165,6 +187,7 @@ const TDEF = (t, now, uid) => t === "appts" ? { phone: "", note: "", status: "wa
   : t === "breaks" ? { reader_id: null, days: null, date_from: null, date_to: null, skip: null, mday: null, created_at: now }
   : t === "app_errors" ? { at: now, uid } : t === "readers" ? { price: 150, share: 50, archived: false, color: null, created_at: now }
   : t === "staff" ? { id: uid, role: null, want: null, hide_stats: false, created_at: now } : t === "app_settings" ? { updated_at: now, updated_by: uid }
+  : t === "notes" || t === "note_folders" ? { owner: uid, created_at: now, updated_at: now, ...(t === "notes" ? { body: "" } : {}) }
   : t === "registrations" ? { created_by: uid, created_at: now } : t === "stat_edits" ? { updated_at: now, updated_by: uid } : {};
 function whoIs(db, uid) {
   const OWN = "bad097d4-5edc-402b-ad59-f633252c35d9", s = (db.staff || []).find((x) => x.id === uid) || null, role = s ? s.role : null;
@@ -187,6 +210,8 @@ const POL = {
   app_settings: { sel: (u) => u.has, ins: (u) => u.admin, upd: (u) => u.admin, del: (u) => u.admin },
   registrations: { sel: (u) => u.has, ins: (u, r) => u.has && r.created_by === u.uid, upd: () => false, del: (u, r, now) => u.admin || (u.has && r.created_by === u.uid && Date.parse(r.created_at) > now - 864e5) },
   blocked_phones: { sel: (u) => u.has, ins: (u) => u.admin, upd: () => false, del: (u) => u.admin },
+  note_folders: { sel: (u, r) => u.role === "specialist" && !u.admin && r.owner === u.uid },
+  notes: { sel: (u, r) => u.role === "specialist" && !u.admin && r.owner === u.uid },
   app_errors: { sel: (u) => u.admin, ins: (u, r) => r.uid === u.uid, upd: () => false, del: (u) => u.admin },
   audit_log: { sel: (u) => u.admin, ins: () => false, upd: () => false, del: () => false },
 };
@@ -264,6 +289,7 @@ function serverRow(t, op, sent, old, u, db, ctl, now) {
   }
   if (t === "blocked_phones" && op === "INSERT") { nw = { id: nw.id, phone: String(nw.phone || ""), name: nw.name || "", note: nw.note || "", k: String(nw.phone || "").replace(/\D/g, "").slice(-9), blocked_by: u.uid, created_at: now };
     if (nw.k.length < 7) return { err: RAISE(400, "23514", "new row for relation \"blocked_phones\" violates check constraint \"blocked_phones_phone_check\"") }; }
+  if (NOTE_COLS[t]) { const e = noteRules(t, op, nw, old, u, db, now); if (e) return { err: e }; }
   if (t === "stat_edits") { nw.updated_by = u.uid; nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at", "updated_by"])) return { skip: true }; }   // ruqya_skip_noop: the row is not touched (and not returned)
   if (t === "appts" && !ctl.noRules) { const e = apptTriggers(op, nw, old, u, db, ctl, now); if (e) return { err: e }; }
   // ruqya_reader_name + the unique index readers_name_norm (archived columns count too)
@@ -271,6 +297,7 @@ function serverRow(t, op, sent, old, u, db, ctl, now) {
     if (!nw.name) return { err: RAISE(400, "23514", "Adi yazin") };
     if (db.readers.some((x) => x.id !== nw.id && x.name.trim().toLowerCase() === nw.name.toLowerCase())) return { err: RAISE(409, "23505", "duplicate key value violates unique constraint \"readers_name_norm\"") }; }
   if (t === "appts" && op === "INSERT") nw.booked_at = ctl.noRules ? (nw.booked_at || null) : null;
+  if (t === "notes" || t === "note_folders") nw.updated_at = now;   // ruqya_note_rules: with every write
   if (HASUPD[t] && t === "appts") { nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at"])) nw.updated_at = old.updated_at; }   // ruqya_z_noop
   if (op === "INSERT" && t !== "product_shares" && t !== "service_shares" && nw.id == null) nw.id = t === "app_errors" ? (db.__errSeq = Math.max(db.__errSeq || 0, db[t].reduce((m, x) => Math.max(m, +x.id || 0), 0)) + 1) : uuid();   // 19.12: a serial — rows of one insert get different ids
   return { row: nw };
@@ -432,6 +459,7 @@ async function attach(context, db, ctl) {
       const same = (x, r) => ks.every((k) => r[k] != null && String(x[k]) === String(r[k]));
       // ON CONFLICT DO UPDATE reads the proposed values: it needs the right to read every column sent (readers.price!)
       if (merge && rls && NOSEL[t] && b.some((r) => Object.keys(r).some((k) => NOSEL[t].includes(k)))) return send(route, 403, DENY(t).body);
+      { const e = rls && noteCols(t, "INSERT", b, merge); if (e) return send(route, e.status, e.body); }
       const plan = [];
       for (const r of b) {
         const ins = serverRow(t, "INSERT", r, null, u, db, ctl, now); if (ins.err) return send(route, ins.err.status, ins.err.body);
@@ -453,6 +481,7 @@ async function attach(context, db, ctl) {
       if (t === "blocked_phones" && plan.some((q) => q.ty === "INSERT" && db[t].some((x) => x.k === q.row.k))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"blocked_phones_k_key\"" });
       // checks after the triggers, as in the database; a refused write changes nothing
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
+      { const e = noteFk(t, plan.map((q) => q.row), db); if (e) return send(route, e.status, e.body); }
       // 18.12 (c5): several phones on one db (opt.hooks shared by their pages): hooks.before may refuse a write as a
       // database trigger would (e.g. the overlap check), hooks.after hears every change (to send it to all live lines)
       const H = ctl.hooks;
@@ -468,9 +497,11 @@ async function attach(context, db, ctl) {
     const reach = (k) => db[t].filter((r) => fl.every((f) => test(r, f)) && seen(r) && (!rls || pol(t, k)(u, r, nowMs)));
     if (m === "PATCH") {
       const b = JSON.parse(req.postData() || "{}"), hit = reach("upd"), plan = [];
+      { const e = rls && noteCols(t, "UPDATE", [b]); if (e) return send(route, e.status, e.body); }
       for (const r of hit) { const up = serverRow(t, "UPDATE", b, r, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body); if (up.skip) continue;
         if (rls && !pol(t, "upd")(u, up.row, nowMs)) return send(route, 403, RLSERR(t).body); plan.push({ ex: r, row: up.row }); }
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
+      { const e = noteFk(t, plan.map((q) => q.row), db); if (e) return send(route, e.status, e.body); }
       if (ctl.hooks && ctl.hooks.before) { const e = ctl.hooks.before(t, "PATCH", plan.map((q) => ({ ...q.row })), plan.map((q) => q.ex), db, uid); if (e) return send(route, e.status, e.body); }
       plan.forEach((q) => { for (const k of Object.keys(q.ex)) delete q.ex[k]; Object.assign(q.ex, q.row); if (ctl.hooks && ctl.hooks.after) ctl.hooks.after("UPDATE", t, { ...q.ex }, { id: q.ex.id }); });
       return rep() ? send(route, 200, out(plan.map((q) => q.ex).filter(seen))) : send(route, 204);
@@ -480,7 +511,8 @@ async function attach(context, db, ctl) {
     if (m === "DELETE") {
       const hit = reach("del");
       if (t === "appts" && rls) for (const r of hit) if (!u.admin && r.created_by !== uid) return send(route, 403, { code: "42501", details: null, hint: null, message: "Yalniz yazan ve admin silir" });   // ruqya_appt_owner
-      db[t] = db[t].filter((r) => hit.indexOf(r) < 0); if (ctl.hooks && ctl.hooks.after) hit.forEach((r) => ctl.hooks.after("DELETE", t, null, { id: r.id }));
+      db[t] = db[t].filter((r) => hit.indexOf(r) < 0); if (t === "note_folders" && db.notes) db.notes = db.notes.filter((n) => !hit.some((f) => f.id === n.folder_id));   // on delete cascade
+      if (ctl.hooks && ctl.hooks.after) hit.forEach((r) => ctl.hooks.after("DELETE", t, null, { id: r.id }));
       return rep() ? send(route, 200, out(hit)) : send(route, 204);
     }
     return send(route, 405);

@@ -79,6 +79,18 @@ const M = {
     UPDATE: ["update public.blocked_phones set note='x' where id='a4000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
     DELETE: ["delete from public.blocked_phones where id='a4000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 1, 1]],
   },
+  note_folders: {   // 01.01.2027 «Qeydlər»: a specialist's own only; the row aimed at belongs to another specialist (spec2)
+    SELECT: ["select id from public.note_folders where id='a5000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+    INSERT: ["insert into public.note_folders (name) values ('Yeni')", [0, 0, 1, 0, 0, 0]],
+    UPDATE: ["update public.note_folders set name='x' where id='a5000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+    DELETE: ["delete from public.note_folders where id='a5000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+  },
+  notes: {
+    SELECT: ["select id from public.notes", [0, 0, 1, 0, 0, 0]],   // his own one row
+    INSERT: ["insert into public.notes (folder_id, title) values ('a5000000-0000-4000-8000-000000000002','Yeni')", [0, 0, 1, 0, 0, 0]],
+    UPDATE: ["update public.notes set title='x' where id='a6000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+    DELETE: ["delete from public.notes where id='a6000000-0000-4000-8000-000000000001'", [0, 0, 0, 0, 0, 0]],
+  },
   audit_log: {
     SELECT: ["select id from public.audit_log where op='DELETE'", [0, 0, 0, 0, 1, 1]],
     INSERT: ["insert into public.audit_log (tbl, op, row_id) values ('appts','DELETE','x')", [0, 0, 0, 0, 0, 0]],

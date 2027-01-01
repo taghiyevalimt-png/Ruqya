@@ -19,6 +19,7 @@ const MUT = [
   ["M-12 rate limit removed", "drop trigger ruqya_zthrottle on public.appts;"],
   ["M-13 journal writable by signed-in users", "grant insert, update, delete on public.audit_log to authenticated; create policy x on public.audit_log for all to authenticated using (true) with check (true);"],
   ["M-14 statistics corrections of others writable", "drop policy ruqya_stat_edits_select on public.stat_edits; drop policy ruqya_stat_edits_insert on public.stat_edits; drop policy ruqya_stat_edits_update on public.stat_edits; drop policy ruqya_stat_edits_delete on public.stat_edits; create policy ruqya_stat_edits_write on public.stat_edits for all to authenticated using (true) with check (true);"],
+  ["M-15 notes of others readable", "drop policy ruqya_notes_own on public.notes; create policy ruqya_notes_own on public.notes for all to authenticated using (true) with check (true);"],
 ];
 async function checks(c) {
   let fail = 0;

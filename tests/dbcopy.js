@@ -13,11 +13,11 @@ const AFTER = ["2026-11-patients-order.sql", "2026-11-least-privilege.sql", "202
   "2026-11-breaks-gcal.sql", "2026-11-products.sql", "2026-11-product-shares.sql", "2026-11-service-shares.sql", "2026-11-share-amounts.sql", "2026-11-a5-patient-key.sql",
   "2026-11-a6-journal-index.sql", "2026-11-a6-private-helpers.sql", "2026-11-a6-one-policy.sql", "2026-11-a6-pkey-fast.sql",
   "2026-11-presets.sql", "2026-11-product-owner.sql", "2026-11-patient-of.sql", "2026-11-no-price.sql", "2026-11-notify.sql", "2026-11-wave2.sql", "2026-11-report.sql",
-  "2026-11-hist-lastok.sql", "2026-11-reg-chat.sql", "2026-11-instant-notify.sql", "2026-11-drop-chat.sql", "2026-11-reg-hide.sql", "2026-11-report-hidden.sql", "2026-11-errors-cap.sql", "2026-11-notify-role.sql", "2026-12-reader-name.sql", "2026-12-report-no-kassa.sql", "2026-12-drop-notify.sql", "2026-12-patient-links.sql", "2026-12-edit-grants.sql", "2026-12-audit-detail.sql", "2026-12-audit-moves.sql", "2026-12-audit-renames.sql", "2026-12-work.sql", "2026-12-hold.sql", "2026-12-hold-30.sql", "2026-12-17-hold-rules.sql", "2026-12-17-visits-perf.sql", "2026-12-18-db-audit.sql", "2026-12-18-hist-visits-sold.sql", "2026-12-18-escalation.sql", "2026-12-19-cancel-who.sql", "2026-12-21-default-no-maintain.sql", "2026-12-22-anonymize-typed-over.sql", "2026-12-22-blocked-phones.sql", "2026-12-28-phone-real.sql", "2026-12-28-phone-real-hold.sql", "2026-12-29-svc-ban.sql", "2026-12-30-brk-grants.sql"];   // 28.11: lastok for «Qayıtmayanlar»   // 23.11: prices and lengths of a new booking   // migrations applied on top of the dump, in order (audit 4 fixes)
+  "2026-11-hist-lastok.sql", "2026-11-reg-chat.sql", "2026-11-instant-notify.sql", "2026-11-drop-chat.sql", "2026-11-reg-hide.sql", "2026-11-report-hidden.sql", "2026-11-errors-cap.sql", "2026-11-notify-role.sql", "2026-12-reader-name.sql", "2026-12-report-no-kassa.sql", "2026-12-drop-notify.sql", "2026-12-patient-links.sql", "2026-12-edit-grants.sql", "2026-12-audit-detail.sql", "2026-12-audit-moves.sql", "2026-12-audit-renames.sql", "2026-12-work.sql", "2026-12-hold.sql", "2026-12-hold-30.sql", "2026-12-17-hold-rules.sql", "2026-12-17-visits-perf.sql", "2026-12-18-db-audit.sql", "2026-12-18-hist-visits-sold.sql", "2026-12-18-escalation.sql", "2026-12-19-cancel-who.sql", "2026-12-21-default-no-maintain.sql", "2026-12-22-anonymize-typed-over.sql", "2026-12-22-blocked-phones.sql", "2026-12-28-phone-real.sql", "2026-12-28-phone-real-hold.sql", "2026-12-29-svc-ban.sql", "2026-12-30-brk-grants.sql", "2027-01-01-notes.sql"];   // 28.11: lastok for «Qayıtmayanlar»   // 23.11: prices and lengths of a new booking   // migrations applied on top of the dump, in order (audit 4 fixes)
 const U = {
   owner: "bad097d4-5edc-402b-ad59-f633252c35d9", admin2: "a0000000-0000-4000-8000-0000000000a2",
   agentA: "a0000000-0000-4000-8000-0000000000aa", agentB: "a0000000-0000-4000-8000-0000000000ab",
-  spec: "a0000000-0000-4000-8000-0000000000c1", pending: "a0000000-0000-4000-8000-0000000000d1",
+  spec: "a0000000-0000-4000-8000-0000000000c1", spec2: "a0000000-0000-4000-8000-0000000000c2", pending: "a0000000-0000-4000-8000-0000000000d1",
 };
 const R = { ali: "b0000000-0000-4000-8000-000000000001", ilkin: "b0000000-0000-4000-8000-000000000002", bos: "b0000000-0000-4000-8000-000000000003" };
 const ROLES = ["anon", "authenticated", "service_role", "authenticator", "supabase_admin", "supabase_auth_admin", "supabase_storage_admin",
@@ -73,6 +73,13 @@ async function seed(c) {
   // 22.12: one blocked number (no booking has it); triggers are off here, so k is given
   if ((await c.query("select to_regclass('public.blocked_phones') t")).rows[0].t)
     await c.query("insert into public.blocked_phones (id, phone, k, name, blocked_by) values ('a4000000-0000-4000-8000-000000000001','070 999 88 77','709998877','Bloklanmış',$1)", [U.owner]);
+  // 01.01.2027 «Qeydlər»: a folder with a note of another specialist (spec2, no column of his own) and one of spec. Only for copies
+  // that have the tables: older tests count staff rows
+  if ((await c.query("select to_regclass('public.notes') t")).rows[0].t) {
+    await c.query("insert into public.staff (id, name, role) values ($1,'Vəli','specialist')", [U.spec2]);
+    await c.query("insert into public.note_folders (id, owner, name) values ('a5000000-0000-4000-8000-000000000001',$1,'Gözdəymə'), ('a5000000-0000-4000-8000-000000000002',$2,'Sehr')", [U.spec2, U.spec]);
+    await c.query("insert into public.notes (id, owner, folder_id, title, body) values ('a6000000-0000-4000-8000-000000000001',$1,'a5000000-0000-4000-8000-000000000001','Fələq','قُلْ أَعُوذُ'), ('a6000000-0000-4000-8000-000000000002',$2,'a5000000-0000-4000-8000-000000000002','Nas','')", [U.spec2, U.spec]);
+  }
   await c.query("set session_replication_role = origin");
 }
 

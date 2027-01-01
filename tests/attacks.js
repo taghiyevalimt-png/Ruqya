@@ -50,5 +50,12 @@ const ATTACKS = [
   ["X-36", "agent takes a number off the black list", "agentA", `delete from public.blocked_phones`, (r) => !r.ok || r.rowCount === 0],
   ["X-37", "agent types a blocked number into his own booking", "agentA", `update public.appts set phone='0709998877' where id='c0000000-0000-4000-8000-000000000003'`, (r) => !r.ok && r.code === "P0001"],
   ["X-38", "account without a role reads the black list", "pending", `select phone from public.blocked_phones`, denied],
+  // 01.01.2027 «Qeydlər» (dbcopy: folder a5…1 and note a6…1 of spec2, a5…2 and a6…2 of spec)
+  ["X-39", "specialist lists the notes of everybody", "spec", `select owner from public.notes`, (r) => r.ok && r.rowCount > 0 && r.rows.every((x) => x.owner === "a0000000-0000-4000-8000-0000000000c1")],
+  ["X-40", "main admin reads the specialists' notes", "owner", `select title, body from public.notes`, denied],
+  ["X-41", "specialist writes a note into another specialist's folder", "spec", `insert into public.notes (folder_id, title) values ('a5000000-0000-4000-8000-000000000001','X')`, (r) => !r.ok && r.code === "23503"],
+  ["X-42", "specialist writes a folder in another person's name", "spec", `insert into public.note_folders (name, owner) values ('X','a0000000-0000-4000-8000-0000000000c2')`, (r) => !r.ok && r.code === "42501"],
+  ["X-43", "specialist takes over another's note with an upsert", "spec", `insert into public.notes (id, folder_id, title) values ('a6000000-0000-4000-8000-000000000001','a5000000-0000-4000-8000-000000000002','X') on conflict (id) do update set title=excluded.title`, (r) => !r.ok && r.code === "42501"],
+  ["X-44", "megabytes of spaces in a folder's name (storage abuse)", "spec", `insert into public.note_folders (name) values (repeat(' ', 1000000) || 'x')`, (r) => !r.ok && r.code === "23514"],
 ];
 module.exports = { ATTACKS };

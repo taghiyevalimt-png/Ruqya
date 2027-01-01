@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-RTajQZLcA++bh0Io465Y3C0G+22mNC5lGi/mH870Wu4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-+IZvITyMy1kAFzJsSa1C3Sgp/pTkybB6zFWNYhQW7gk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -746,6 +746,7 @@ button{-webkit-user-select:none;user-select:none}
 /* 19.12: Statistika service filter — wraps instead of scrolling (every service seen at once, also at 320 px) */
 .stsvc{flex-wrap:wrap;gap:6px;overflow:visible;margin:0 0 2px}.stsvc .chip{padding:6px 12px;font-size:13.5px}
 @media (max-width:359px){.stsvc .chip{padding:6px 10px;font-size:13px}}
+.nthead{display:flex;align-items:center}.top .nthead h1{flex:1;min-width:0;margin:0 10px;word-break:break-word;overflow-wrap:anywhere;font-size:28px;line-height:1.2}.top .nthead h1.ntlong{font-size:18px;line-height:1.3;letter-spacing:0}.top .nthead .icon-btn{width:44px;height:44px}.nthead .ghost{flex:none;width:auto;min-height:44px}@media (max-width:359px){.top .nthead h1{font-size:21px;margin:0 8px}.top .nthead h1.ntlong{font-size:17px}.nthead .ghost{padding-left:11px;padding-right:11px}}.ntnew{width:100%;margin-bottom:12px}.card.ntcard{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;font:inherit;color:inherit}.ntcard .nti{flex:none;width:26px;height:26px;margin-right:12px;color:var(--accent)}.ntcard .nti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.ntt{flex:1;min-width:0}.ntt b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.ntt small{display:block;font-size:14.5px;color:var(--muted);margin-top:3px}.ntt .ntp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.7;text-align:left}.ntt .ntar,.nthead .ntar,.sheet h2 .ntar,.draftbox .ntar{font-size:1.2em;line-height:1.7}.sheet h2.nth{align-items:flex-start;font-size:23px;line-height:1.3}.sheet h2.nth.ntlong{font-size:19px;letter-spacing:0}.sheet h2.nth>bdi{min-width:0;padding-top:5px;overflow-wrap:anywhere}.sheet .sticky-save>p{margin:0 0 8px}.sheet #nt-emo,.sheet #nt-err,.nthint{font-size:15px;line-height:1.4}.nthint{color:var(--ink)}#sheet .danger[data-act^="nt-"]{color:var(--blk);border-color:var(--blk)}.btns .danger[data-sure]{flex:1 1 100%}.nogap .card.ntcard>*+*{margin-top:0}.ntgo{flex:none;margin-left:10px;font-size:22px;color:var(--muted)}.nttext{font-size:20px;line-height:1.65;padding:4px 0 18px;-webkit-user-select:text;user-select:text}.nttext p{margin:0 0 6px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;text-align:left;text-align:start}.nttext .nte{height:14px}.ntar{font-family:"Geeza Pro","Noto Naskh Arabic","Noto Naskh Arabic UI","Traditional Arabic","Times New Roman",serif;font-size:1.45em;line-height:2}.sheet .field .ntin{font-size:19px}.sheet .field textarea.ntbody{font-size:21px;line-height:1.75;min-height:46vh;resize:none;unicode-bidi:-webkit-plaintext;unicode-bidi:plaintext;text-align:left;text-align:start}.sheet .field textarea.ntbody.ntbig{font-size:27px;line-height:1.9}
 .whob{display:flex;align-items:center;width:100%;min-height:42px;margin:-9px 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:none;border-radius:0}.whob i{flex:none;position:relative;width:20px;height:20px;margin-right:9px;border:2px solid var(--accent);border-radius:6px;box-sizing:border-box}.whob[aria-checked="true"] i{background:var(--accent)}.whob[aria-checked="true"] i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(45deg)}.whob span{overflow-wrap:normal;word-break:normal;line-height:1.25}.sesst.tk th.sp,.sesst.tk td.num{padding-left:2px;padding-right:2px}.sesst.tk th:first-child,.sesst.tk td:first-child{padding-left:4px;padding-right:4px}.sesst.tk th:last-child,.sesst.tk td:last-child{padding-right:5px}@media (max-width:430px){.sess .sttw.tkw{margin-left:-9px;margin-right:-9px}.whob i{width:18px;height:18px;margin-right:6px}.whob[aria-checked="true"] i::after{left:4px;top:0}.sesst.tk{font-size:13.5px}.sesst.tk th{letter-spacing:0}.sesst.tk tfoot td{font-size:12.5px;letter-spacing:-.02em}.sesst.tk th.sp,.sesst.tk td.num{padding-left:1px;padding-right:1px}.sesst.tk td:last-child,.sesst.tk th:last-child{padding-left:4px;padding-right:5px}}@media (max-width:374px){.whob i{margin-right:5px}.sesst.tk{font-size:13px}.sesst.tk tfoot td{font-size:11px;letter-spacing:-.03em}.sesst.tk th.sp{font-size:11.5px}.stt.sesst.tk th.sp,.stt.sesst.tk td.num{min-width:0}.sesst.tk th:last-child{font-size:8.5px}.sesst.tk th:first-child,.sesst.tk td:first-child{padding-left:2px;padding-right:2px}.sesst.tk td:last-child,.sesst.tk th:last-child{padding-left:2px;padding-right:3px}}.stt tr.stoff td{color:var(--muted)}.stt tr.stoff .whob span{text-decoration:line-through}.stoffbar{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0}.stoffbar span{min-width:0;overflow-wrap:anywhere;font-weight:600}.stoffbar button{flex:none;width:auto;margin:0 0 0 10px}.stsvcnote{margin:6px 0 0}.stwhy{display:block;margin:0;font-size:13.5px;line-height:1.45;overflow-wrap:break-word}.stwhy ul{margin:4px 0 0;padding-left:18px}.stwhy li{margin:3px 0}.stsvcwhy{margin:4px 0 0;font-size:12.5px}.stpart .small{font-size:12.5px;margin-top:4px}   /* 19.12: the statistics explanations */.cxwhy{display:block;margin:8px 0 12px;font-size:14px;line-height:1.45}.cxwhy p{margin:6px 0}.cxwhy ul{margin:4px 0;padding-left:18px}.cxwhy li{margin:3px 0}.cxwhy .small{font-size:12.5px;color:var(--muted)}
 /* 19.12 (round 10): the explanation notes of the other screens — smaller than «Ləğv olunanlar»'s, always visible */
 .hnote{display:block;font-size:13px;line-height:1.4;margin:6px 0 10px}.hnote ul{margin:2px 0 0;padding-left:18px}.hnote li{margin:2px 0}.sheet .hnote{margin:10px 0 4px}.holdrow .holdhelp{flex-basis:100%;margin:2px 0 0;font-size:12.5px}.fhelp,.folhelp,.sethelp,.reghelp,.freehelp{margin:6px 0;font-size:12.5px}
@@ -1562,6 +1563,7 @@ html.nogap .pbtn>*+*{margin-top:2px}
     <button data-act="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Statistika</button>
     <button data-act="tab" data-tab="patients"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20.5H6z"/><path d="M9.5 12h6M9.5 16h6M9.5 8h3"/></svg>Pasiyentlər</button>
     <button data-act="tab" data-tab="readers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.9"/><path d="M10.4 5.5L10.6 2.9L13.4 2.9L13.6 5.5L15.5 6.3L17.5 4.6L19.4 6.5L17.7 8.5L18.5 10.4L21.1 10.6L21.1 13.4L18.5 13.6L17.7 15.5L19.4 17.5L17.5 19.4L15.5 17.7L13.6 18.5L13.4 21.1L10.6 21.1L10.4 18.5L8.5 17.7L6.5 19.4L4.6 17.5L6.3 15.5L5.5 13.6L2.9 13.4L2.9 10.6L5.5 10.4L6.3 8.5L4.6 6.5L6.5 4.6L8.5 6.3z"/></svg>Ayarlar</button>
+    <button data-act="tab" data-tab="notes" hidden><svg viewBox="0 0 24 24"><path d="M12 6.2C10 4.8 7.2 4.2 3.5 4.4v14c3.7-.2 6.5.4 8.5 1.9 2-1.5 4.8-2.1 8.5-1.9v-14C16.8 4.2 14 4.8 12 6.2z"/><path d="M12 6.2v14M6.5 8.6c1.2 0 2.1.2 3 .6M6.5 12c1.2 0 2.1.2 3 .6M17.5 8.6c-1.2 0-2.1.2-3 .6M17.5 12c-1.2 0-2.1.2-3 .6"/></svg>Qeydlər</button>
     <button data-act="tab" data-tab="reg"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.5-3.6 3.1-5.8 6.5-5.8 1.3 0 2.5.3 3.5.9M18.5 13v7M15 16.5h7"/></svg>Qeydiyyat</button>
   </nav>
 </div>
@@ -1951,6 +1953,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 
 "Rəngi yalnız admin dəyişə bilər.":"Цвет может менять только админ.",
 "Admin rolunuz götürülüb: bu pəncərə yalnız adminlər üçündür.":"Роль админа у вас убрана: это окно только для админов.",
+"Qeydlər":"Заметки","Qovluqlara qayıt":"Назад к папкам","Yadda saxlanmayan qeyd: ":"Несохранённая заметка: ","Qeydləri yeniləmək olmadı. İnterneti yoxlayın.":"Не удалось обновить заметки. Проверьте интернет.","Qeydlər bölməsi hələ işə salınmayıb. Adminə deyin.":"Раздел «Заметки» ещё не включён. Скажите админу.","Qeydləri açmaq üçün internet lazımdır.":"Чтобы открыть заметки, нужен интернет.","Yeni qovluq":"Новая папка","Hələ qovluq yoxdur. Məsələn, «Gözdəymə» adlı qovluq yaradın və içində ayələri yazın.":"Папок пока нет. Например, создайте папку «Сглаз» и пишите в ней аяты.","{n} qeyd":"Заметок: {n}","Yeni qeyd":"Новая заметка","Bu qovluqda hələ qeyd yoxdur.":"В этой папке пока нет заметок.","Qovluqları və qeydləri yalnız siz görürsünüz. Yalnız mətn yazmaq olar: emoji, şəkil və səs yoxdur.":"Папки и заметки видите только вы. Можно писать только текст: без эмодзи, фото и аудио.","Qovluğu dəyiş":"Изменить папку","Qovluğun adı":"Название папки","Emoji yazmaq olmur — yalnız mətn.":"Эмодзи писать нельзя — только текст.","Qovluğu və içindəki qeydləri sil ({n})":"Удалить папку и заметки в ней ({n})","Qovluğu sil":"Удалить папку","Bu qeyd artıq silinib.":"Эта заметка уже удалена.","Mətn yazılmayıb.":"Текста нет.","Qeydi dəyiş":"Изменить заметку","Qovluq":"Папка","Qeydin adı":"Название заметки","Mətn":"Текст","Yer doludur: artıq lazım olmayan qeydləri silin.":"Место закончилось: удалите ненужные заметки.","Bu qovluq artıq silinib. Başqa qovluqda yazın.":"Эта папка уже удалена. Пишите в другой папке.","Bunun üçün icazəniz yoxdur.":"У вас нет на это права.","Yadda saxlanmadı. İnterneti yoxlayın və bir də basın — yazdıqlarınız telefonda qalır.":"Не сохранено. Проверьте интернет и нажмите ещё раз — написанное остаётся в телефоне.","Saxlanılır…":"Сохраняется…","Qovluğun adını yazın.":"Напишите название папки.","Bu adda qovluq artıq var.":"Папка с таким названием уже есть.","Qovluq silindi":"Папка удалена","Qeyd silindi":"Заметка удалена","Silinmədi. İnterneti yoxlayın və bir də basın.":"Не удалено. Проверьте интернет и нажмите ещё раз.","Bu qovluğa başqa telefonda qeyd yazılıb: indi {n} qeyd var. Hamısını silmək üçün bir də basın.":"В эту папку писали на другом телефоне, сейчас заметок в ней: {n}. Чтобы удалить все, нажмите ещё раз.","Rolunuz dəyişib: «Qeydlər» yalnız mütəxəssislər üçündür.":"Ваша роль изменилась: «Заметки» только для специалистов.","Qeydin adını yazın.":"Напишите название заметки.","Mətn çox uzundur: ən çoxu {n} işarə. İki qeydə bölün.":"Текст слишком длинный: не больше {n} знаков. Разделите на две заметки.","Bu qeyd başqa telefonda dəyişdirilib. Bir də basın — sizin yazdığınız qalacaq, oradakı mətn itəcək.":"Эту заметку изменили на другом телефоне. Нажмите ещё раз — останется ваш текст, тот пропадёт.","Bu qeyd başqa telefonda silinib. Bir də basın — yenidən yaradılacaq.":"Эту заметку удалили на другом телефоне. Нажмите ещё раз — она создастся заново.",
 "Ayarlar":"Настройки",
 "Mütəxəssislər":"Специалисты",
 "Fasilələr":"Перерывы",
@@ -2210,7 +2213,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 function L(s){return RUD&&RUD.hasOwnProperty(s)?RUD[s]:s}
 /* The fixed bottom bar and "+" button are written in the page itself; switch their words too. */
 if(RUD)(function(){
-  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки",reg:"Регистрации",msg:"Сообщения"};
+  var tl={day:"Записи",stats:"Статистика",cash:"Касса",patients:"Пациенты",readers:"Настройки",reg:"Регистрации",notes:"Заметки",msg:"Сообщения"};
   var bs=document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){var t=tl[bs[i].getAttribute("data-tab")],cn=bs[i].childNodes;for(var j=0;t&&j<cn.length;j++)if(cn[j].nodeType===3&&/\S/.test(cn[j].nodeValue)){cn[j].nodeValue=t;break}}
   var f=document.getElementById("fab"),ft=f&&f.querySelector(".fabt");if(ft)ft.textContent="+ Записать";if(f)f.setAttribute("aria-label","Записать");   /* 24.11: only the hidden label — the round button keeps its «+» */
@@ -2228,7 +2231,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20270101133549";
+var APP_VERSION="20270101160234";
 var updT=0;
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
@@ -2443,7 +2446,7 @@ function byId(id){return document.getElementById(id)}
 function val(id){var e=byId(id);return e?e.value.trim():""}
 function fail(id,msg){var e=byId(id);if(e){e.textContent=msg;e.hidden=false;
   /* 17.12: the error stands at the end of a long form, under the fixed «Yadda saxla» — the tap looked like nothing happened */
-  try{var sh0=byId("sheet");if(sh0&&sh0.contains(e))e.scrollIntoView({block:"center"})}catch(x){}}}
+  try{var sh0=byId("sheet");if(id==="nt-err"&&byId("nt-body"))ntFit();else if(sh0&&sh0.contains(e))e.scrollIntoView({block:"center"})}catch(x){}}}
 
 /* ---------- state ---------- */
 var today=bk().d;
@@ -2712,7 +2715,7 @@ function sbLock(name,acq,fn){
    loaded again) and tries once more; if it still fails, the session stays in memory for this run. */
 var sbMem={},sbMemOnly={};
 var sbStore={getItem:function(k){if(sbMemOnly[k])return sbMem[k];try{return localStorage.getItem(k)}catch(e){return k in sbMem?sbMem[k]:null}},
-  setItem:function(k,v){sbMem[k]=v;try{localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e){try{localStorage.removeItem(CK);localStorage.removeItem(HK);lastCacheJs="";localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e2){sbMemOnly[k]=1}}},
+  setItem:function(k,v){sbMem[k]=v;try{localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e){try{localStorage.removeItem(CK);localStorage.removeItem(HK);localStorage.removeItem("ruqya.notes.v1");lastCacheJs="";localStorage.setItem(k,v);delete sbMemOnly[k]}catch(e2){sbMemOnly[k]=1}}},
   removeItem:function(k){delete sbMem[k];delete sbMemOnly[k];try{localStorage.removeItem(k)}catch(e){}}};
 var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch},auth:{lock:sbLock,storage:sbStore}}):null;
 function blank(){return{svcBan:{},regHide:{},grants:{},brkGrants:{},wants:{},hasPriv:false,hasConf:false,statEdits:[],hasStatEdits:false,hasUpd:false,hasAudit:false,loadedFrom:"",hist:[],histLoaded:false,roles:{},roleSet:{},hasRole:false,readers:[],appts:[],services:[],expenses:[],staff:{},breaks:[],products:[],catalog:[],hasCatalog:false,shares:{},hasShares:false,svcPct:{},hasSvcPct:false,v2:false,hasDur:false,hasProducts:false,presets:null,hasPresets:false,hasPatOf:true,regs:[],hasRegs:false,regFrom:"",blocks:[],hasBlocks:false}}   /* 28.11: Qeydiyyat */
@@ -3384,6 +3387,7 @@ function refreshNow(){
     state.hasRole=!!res[8];if(rg0!==null&&rg0!==rightsOf())rightsNew();
     /* 31.12: the admin role taken away while a window of the admins is open: its buttons did nothing and the journal stayed on the screen */
     if(sheet&&ADM_SHEET[sheet.type]&&!isAdmin()){closeSheet();flash(L("Admin rolunuz götürülüb: bu pəncərə yalnız adminlər üçündür."))}
+    if(sheet&&/^n(fold|view|edit)$/.test(sheet.type)&&!specMe()){closeSheet();flash(L("Rolunuz dəyişib: «Qeydlər» yalnız mütəxəssislər üçündür."))}
     if(!auth.filterInit){auth.filterInit=true;
       if(isSpec(auth.user.id)){var mine=activeReaders().filter(function(r){return r.name===state.staff[auth.user.id]})[0];if(mine&&!ui.sel.length)ui.sel=[mine.id]}}
     cleanSel();
@@ -3830,7 +3834,7 @@ function authLost(){
 var DK="ruqya.draft.v1";
 /* A5-12: what was typed comes before the offline copy — when the storage is full, the copy (it can always be loaded
    again) is dropped and the draft written */
-function lsPut(k,v){try{localStorage.setItem(k,v)}catch(e){try{localStorage.removeItem(CK);localStorage.removeItem(HK);lastCacheJs="";localStorage.setItem(k,v)}catch(e2){}}}   /* 18.12 (c3, round 6): the patients' history gives way too — it is written again after the copy was dropped and could fill the room alone (the draft was lost) */
+function lsPut(k,v){try{localStorage.setItem(k,v)}catch(e){try{localStorage.removeItem(CK);localStorage.removeItem(HK);localStorage.removeItem("ruqya.notes.v1");lastCacheJs="";localStorage.setItem(k,v)}catch(e2){}}}   /* 18.12 (c3, round 6): the patients' history gives way too — it is written again after the copy was dropped and could fill the room alone (the draft was lost) */
 function placeVal(){var e=document.querySelector('input[name="f-place"]:checked');return e?e.value:""}
 function formVals(){var g=function(i){var e=byId(i);return e?e.value:""};
   return{place:placeVal(),service:svcVal(),readerId:g("f-reader"),dur:g("f-dur"),date:g("f-date"),time:g("f-time"),name:g("f-name"),phone:g("f-phone"),note:g("f-note"),hold:byId("f-hold")&&byId("f-hold").checked?g("f-holdd"):""}}
@@ -3870,8 +3874,8 @@ function dropMyDrafts(){try{var me=auth.user&&auth.user.id,l=draftAll().filter(f
    booking form is kept as a draft each time the app goes to the background (B-05). */
 function avTyped(v){return !!(v&&(v.name.trim()||v.phone.trim()||v.note.trim()))}
 function keepTyping(){try{if(sheet&&sheet.type==="brk"&&auth.user&&avTyped(sheet.av))keepDraft(sheet,sheet.av);if(sheet&&sheet.type==="appt"&&!sheet.saved&&auth.user&&formTouched())keepDraft(sheet,formVals())}catch(e){}}
-document.addEventListener("visibilitychange",function(){if(document.hidden){keepTyping();pdelFlush()}});
-window.addEventListener("pagehide",function(){keepTyping();pdelFlush()});
+document.addEventListener("visibilitychange",function(){if(document.hidden){ntKeep();keepTyping();pdelFlush()}else if(ui.tab==="notes")ntLoad()});
+window.addEventListener("pagehide",function(){ntKeep();keepTyping();pdelFlush()});
 /* 23.12: another tab saved the booking it had on its way: «Yadda saxlanmayan qəbul» goes from this one too */
 /* 23.12: the event comes only from a tab open now — a booking on its way there (w) is not «unsaved»: onWay leaves it out for a minute */
 window.addEventListener("storage",function(e){if(e.key!==DK)return;
@@ -4069,7 +4073,7 @@ function idleOut(){
   var has=false;try{has=!!localStorage.getItem(SB_TOKEN)}catch(e){}
   if(!has||!t||Date.now()-t<IDLE_MS)return false;
   try{sbStore.removeItem(SB_TOKEN);localStorage.removeItem(SEEN)}catch(e){}
-  dropCache();dropDraft();
+  dropCache();dropDraft();try{localStorage.removeItem(NTC)}catch(e){}
   if(sb){try{sb.auth.signOut({scope:"local"}).then(null,function(){})}catch(e){}}
   idled=true;clearTimeout(msgTimer);
   if(auth.user)signedOut();
@@ -4085,7 +4089,7 @@ window.addEventListener("storage",function(e){
 function signedOut(){
   if(!idled)keepTyping();   /* 25.11: the sign-in ran out with a booking form open: its typing is kept (it was lost) */
   marks={};marksT=0;
-  dropCache();tabForget();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;regT=0;
+  ntKeep();ntOut();dropCache();tabForget();myC=null;auth.user=null;auth.provisional=false;state.regs=[];state.hasRegs=false;regT=0;
   ui.q="";ui.pcWeek=null;ui.errsAll=null;undoHide();   /* 18.12 (5): the next account on this phone does not get the previous one's patient search or its «Geri al» */
   wLast="";if(NATIVE){try{var wOut='{"out":1,"l":"'+LANG+'","t":"'+wTheme()+'"}';NATIVE.setWidgetData(wOut);wLast=wOut;wLastT=Date.now()}catch(e){}}   /* 19.12 (c10): with the widget's colour ("t"), as pushWidget sends it — without it a sand widget turned night at sign-out and was handed over a second time 1.5 s later */
   stopSync();hideSheet();auth.msg="";byId("main").innerHTML="";byId("top").innerHTML="";render();
@@ -4478,7 +4482,7 @@ function nowPos(){var ls=document.querySelectorAll("#cal .nowline");if(!ls.lengt
   for(var i=0;i<ls.length;i++){if(ls[i].style.top!==y)ls[i].style.top=y;ls[i].hidden=!(m>DAY0&&m<DAY1)}}
 function render(){
   try{renderScreen();parkSoon()}catch(e){
-    reportErr(e);try{dropCache()}catch(x){}   /* a saved copy that breaks the screen is not used again */
+    reportErr(e);try{dropCache();localStorage.removeItem(NTC)}catch(x){}   /* a saved copy that breaks the screen is not used again */
     var mm=byId("main");if(mm)mm.innerHTML='<div class="empty"><p><b>'+L("Ekranı göstərmək olmadı.")+'</b></p><p>'+L("Səhifəni yeniləyin. Təkrarlansa, adminə deyin.")+'</p><button class="primary" data-act="reload">'+L("Yenilə")+'</button></div>';
     var tb=byId("tabs");if(tb&&auth.user)tb.hidden=false;
   }
@@ -4494,12 +4498,12 @@ function renderScreen(){
   apIdx=null;edIdx=null;pfMemo={};
   if(auth.ready&&(!auth.user||auth.loaded||!sb))appReady();
   if(lp&&Date.now()-lp.t<8000){lpRender=true;return}   /* a finger is holding a block: redraw after it lifts */
-  setTimeout(ensureLoaded,0);setTimeout(ensureHist,0);setTimeout(marksLoad,0);widgetSoon();cacheSoon();if(auth.user&&auth.loaded)fontsSoon();
+  setTimeout(ensureLoaded,0);setTimeout(ensureHist,0);setTimeout(marksLoad,0);setTimeout(ntHist,0);widgetSoon();cacheSoon();if(auth.user&&auth.loaded)fontsSoon();
   var top=byId("top"),main=byId("main"),gate=!auth.user;
   if(document.documentElement.classList.contains("gate")!==gate){if(gate)document.documentElement.classList.add("gate");else document.documentElement.classList.remove("gate")}
   byId("tabs").hidden=gate;
   /* specialists: no statistics and no Kassa; a person still waiting for a role: only Qəbullar (a notice) and Ayarlar */
-  var noTab={stats:pendingMe(),   /* owner 28.11: specialists always see Statistika (who wrote them how many) */cash:true,   /* 07.12 (owner): Kassa removed */patients:pendingMe(),reg:pendingMe()||!regTabMe()};   /* owner 28.11: Qeydiyyat for everyone with a role; 08.12 (owner): only admins and who is in the Qeydiyyat statistic (Ulviyye) */   /* owner 22.11: specialists sell products too */
+  var noTab={stats:pendingMe(),   /* owner 28.11: specialists always see Statistika (who wrote them how many) */cash:true,   /* 07.12 (owner): Kassa removed */patients:pendingMe(),reg:pendingMe()||!regTabMe(),notes:!specMe()};   /* owner 28.11: Qeydiyyat for everyone with a role; 08.12 (owner): only admins and who is in the Qeydiyyat statistic (Ulviyye) */   /* owner 22.11: specialists sell products too */
   if(!gate&&noTab[ui.tab])ui.tab="day";
   var tb0=document.querySelectorAll("#tabs button");for(var ti=0;ti<tb0.length;ti++){var hid=!!noTab[tb0[ti].dataset.tab];if(tb0[ti].hidden!==hid)tb0[ti].hidden=hid}
   byId("fab").hidden=gate||ui.tab!=="day"||!activeReaders().length||pendingMe();
@@ -4541,6 +4545,7 @@ function renderScreen(){
     prowFix();
     return;
   }
+  if(ui.tab==="notes"){main.classList.remove("gridmode");if(putHTML(top,ntTop()))fitNav(top);putHTML(main,banner+ntMain());setTimeout(function(){ntLoad(0,300000)},0);return}
   if(ui.tab==="reg"){if(!byId("reg-phone"))top.innerHTML=regTop();regRefill();putHTML(main,banner+regMain());return}
   var cal=byId("cal"),keep=cal?{t:cal.scrollTop,l:cal.scrollLeft,d:cal.dataset.d}:null;
   var grid=ui.tab==="day"&&ui.view==="grid"&&activeReaders().length>0&&!pendingMe();
@@ -6718,6 +6723,192 @@ function ntfGone(){try{localStorage.removeItem("ruqya.ntok");localStorage.remove
 /* Ayarlar: one section at a time, chosen with the buttons on top (like Statistika) */
 function setSecs(){var x=isAdmin()?[["spec","Mütəxəssislər"]]:[];   /* 08.12 (owner, queue 20): for the others it was only a list of names */if(state.hasBreaks&&!pendingMe())x.push(["breaks","Fasilələr"]);if(isAdmin())x.push(["staff","İşçilər"]);x.push(["view","Görünüş"]);x.push(["acc","Hesab"]);return x}
 function curSetSec(){var ss=setSecs();if(pendingMe()&&!ui.setSecPicked)return "acc";return ss.some(function(x){return x[0]===ui.setSec})?ui.setSec:ss[0][0]}
+/* ===== 01.01.2027 (owner): «Qeydlər» — a specialist's own folders with text notes (ayahs). Only specialists have the tab; the database gives
+   each his own rows only (sql/2027-01-01-notes.sql). Read when the tab is opened: the list, then only the texts changed since. A copy stays on
+   the phone for reading without internet and goes at sign-out. A note is «saved» only after the server's answer; what is being typed is kept
+   on the phone with every stop of the fingers (ruqya.ndraft.v1) until then. Text only: emoji are taken out while typing and refused by the server */
+function ntNew(u){return{u:u,f:[],n:[],ok:false,busy:false,err:"",at:0}}
+var NT=ntNew(""),NTC="ruqya.notes.v1",NTD="ruqya.ndraft.v1",NT_MAX=20000,ntT=0;
+var NT_EMO=/[\uD83C-\uD83F][\uDC00-\uDFFF]|\uDB40[\uDC00-\uDC7F]|[\u00A9\u00AE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u24C2\u25AA\u25AB\u2934\u2935]\uFE0F|[\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u2328\u23CF\u23E9-\u23FA\u25B6\u25C0\u25FB-\u25FE\u3030\u303D\u3297\u3299\u20E3\uFE0F\uFFFC]/g;   /* the database refuses the same signs (ruqya_note_rules): change both, tests/t/99-20270101n4-note-text.js compares them */
+var NT_EMOS=new RegExp("(?:"+NT_EMO.source+")(?:\\u200D[\\u2194\\u2195]?|\\uFE0E|"+NT_EMO.source+")*","g");   /* the joiners inside a family or a heart on fire go with it; a joiner inside a word stays */
+var NT_INV=/[^\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFE00-\uFE0F\uFEFF\uFFA0]/;   /* a name needs one sign that can be seen */
+var NT_AR=/[\u0600-\u06FF\u0750-\u077F\u0870-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC][\u0600-\u06FF\u0750-\u077F\u0870-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC\u200C-\u200F\s]*/g;
+function ntClean(s){return String(s||"").replace(/\r\n?|[\u0085\u2028\u2029]/g,"\n").replace(NT_EMOS,"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,function(c){return c.length>1?c:""})}   /* half a sign (cut by a keyboard) would be refused by the server */
+function ntName(id){var n=ntClean(val(id)).replace(/\n/g," ").trim();return NT_INV.test(n)?n:""}
+/* the copy and the drafts of the person signed in */
+function ntMe(){var me=auth.user&&auth.user.id||"";if(NT.u!==me){NT=ntNew(me);
+    try{var c=JSON.parse(localStorage.getItem(NTC)||"null");if(me&&c&&c.u===me&&Array.isArray(c.f)&&Array.isArray(c.n)){NT.f=c.f;NT.n=c.n;NT.ok=true}}catch(e){}}return NT}
+function ntCopy(){if(!NT.ok||!NT.u)return;try{var js=JSON.stringify({u:NT.u,f:NT.f,n:NT.n});if(js.length>700000)localStorage.removeItem(NTC);else localStorage.setItem(NTC,js)}catch(e){try{localStorage.removeItem(NTC)}catch(e2){}}}
+function ntOut(){try{localStorage.removeItem(NTC)}catch(e){}NT=ntNew("");ui.noteF=""}
+/* a draft that is on the server just as typed (the answer was lost, or came after the window was closed) is no «unsaved» one */
+function ntSettle(){ntMine().forEach(function(d){var x=ntN(d.k);if(x&&!(sheet&&sheet.k===d.k)&&x.t===ntClean(d.title).trim()&&x.b===ntClean(d.body).replace(/\s+$/,""))ntDraftDrop(d.k)})}
+function ntDrafts(){try{var l=JSON.parse(localStorage.getItem(NTD)||"[]");return Array.isArray(l)?l:[]}catch(e){return []}}
+function ntMine(){var me=auth.user&&auth.user.id;return ntDrafts().filter(function(d){return d&&d.u===me&&d.k})}
+function ntDraftPut(d){var l=ntDrafts().filter(function(x){return x.k!==d.k||x.u!==d.u});l.push(d);lsPut(NTD,JSON.stringify(l.slice(-20)))}
+function ntDraftDrop(k,u){var me=u||auth.user&&auth.user.id,l=ntDrafts().filter(function(x){return x.k!==k||x.u!==me});try{if(l.length)localStorage.setItem(NTD,JSON.stringify(l));else localStorage.removeItem(NTD)}catch(e){}}
+function ntKeep(){clearTimeout(ntT);if(!sheet||sheet.type!=="nedit"||sheet.saved||!auth.user)return;var t=byId("nt-title"),x=byId("nt-body");if(!t||!x)return;
+  if(t.value===(sheet.t0||"")&&x.value===(sheet.b0||"")||!t.value.trim()&&!x.value.trim()){ntDraftDrop(sheet.k);return false}
+  ntDraftPut({u:auth.user.id,k:sheet.k,id:sheet.id||"",f:sheet.f,title:ntClean(t.value),body:ntClean(x.value),base:sheet.base||"",at:Date.now()});return true}
+function ntF(id){return ntMe().f.filter(function(x){return x.id===id})[0]||null}
+function ntN(id){return ntMe().n.filter(function(x){return x.id===id})[0]||null}
+function ntSort(k){return function(a,b){return String(a[k]).localeCompare(String(b[k]),LANG==="ru"?"ru":"az",{numeric:true})}}
+/* never while the tab is closed (prerenderOne draws it behind another tab) or the phone sleeps; gap: a redraw of the open tab asks at most every
+   5 minutes, opening the tab or coming back to the app every 30 s */
+function ntLoad(force,gap){var me=ntMe();if(!sb||!specMe()||!auth.loaded||offline||ui.tab!=="notes"||document.hidden||me.busy||(!force&&Math.abs(Date.now()-me.at)<(!me.err&&gap||30000)))return;
+  me.busy=true;me.at=Date.now();
+  var end=function(err){me.busy=false;me.err=err||"";if(NT!==me)return;if(!err){me.ok=true;ntCopy();ntSettle()}if(ui.tab==="notes")render()};
+  var wr=me.w||0;   /* a note saved here while the list was on its way: the older list does not take it off the screen */
+  Promise.all([sb.from("note_folders").select("id,name").order("id"),sb.from("notes").select("id,folder_id,title,updated_at").order("id")]).then(function(r){
+    if(r[0].error||r[1].error){end(noTable(r[0].error||r[1].error)?"t":"x");
+      /* the sign-in ran out: the whole load renews it (once a minute at most), then the notes are asked for again */
+      if(authGone(r[0].error?r[0]:r[1])&&NT===me&&Date.now()-rfAuthAt>60000)refresh().then(function(){if(NT===me){me.at=0;ntLoad()}},function(){});return}
+    var old={},need=[];me.n.forEach(function(x){old[x.id]=x});
+    var list=r[1].data.map(function(x){var o=old[x.id],same=o&&o.u===x.updated_at;if(!same)need.push(x.id);return{id:x.id,f:x.folder_id,t:x.title,u:x.updated_at,b:same?o.b:""}});
+    var parts=[],got={};for(var i=0;i<need.length;i+=40)parts.push(need.slice(i,i+40));
+    return Promise.all(parts.map(function(p){return sb.from("notes").select("id,title,body,updated_at").in("id",p)})).then(function(q){
+      for(var i=0;i<q.length;i++){if(q[i].error)return end("x");q[i].data.forEach(function(x){got[x.id]=x})}
+      if((me.w||0)!==wr){me.busy=false;me.at=0;if(NT===me)ntLoad(true);return}
+      me.f=r[0].data.map(function(x){return{id:x.id,n:x.name}});
+      need.forEach(function(k){if(!got[k])got[k]=0});   /* deleted between the two answers */
+      me.n=list.filter(function(x){return got[x.id]!==0}).map(function(x){var g=got[x.id];if(g){x.b=g.body;x.t=g.title;x.u=g.updated_at}return x});end("")})
+  }).then(null,function(){end("x")})}
+/* Android's «back» (and the browser's, the swipe on iPhone) in an open folder goes to the folders, not out of the app: an open folder has its own
+   history entry, set and taken away here after each redraw; a window opened in the folder has its own on top of it */
+function ntHist(){try{var w=!!(auth.user&&ui.tab==="notes"&&ui.noteF),st=history.state||{};if(backing||sheet||st.sheet)return;
+    if(w&&!st.nf)history.pushState({nf:1},"");
+    else if(!w&&st.nf){backing=true;history.back();setTimeout(function(){backing=false},1500)}}catch(e){backing=false}}
+/* Arabic words get their own bigger font, and every piece between them keeps its own order («— 7 dəfə» after an ayah was shown as «dəfə 7 —»).
+   The line's direction is that of its first letter; written out, as an old WebView does not work it out itself */
+function ntDir(s){var m=/[A-Za-z\u00C0-\u02AF\u0370-\u052F\u0590-\u05F4\u0620-\u064A\u066E-\u06D5\u0750-\u08FF\u1E00-\u1FFF\uFB50-\uFEFC]/.exec(s);return m&&/[\u0590-\u08FF\uFB50-\uFEFC]/.test(m[0])?"rtl":"ltr"}
+function ntRuns(s){s=String(s||"");var h="",i=0,m,x;NT_AR.lastIndex=0;
+  var mid=function(t){var q=/^([\s\u2013\u2014:;,.)\]»”-]*)([\s\S]*?)([\s\u2013\u2014:;,(\[«“-]*)$/.exec(t);return q&&/[^\s!-\/:-@\[-`{-~\u00A0-\u00BF\u2000-\u206F]/.test(q[2])?esc(q[1])+'<bdi>'+esc(q[2])+'</bdi>'+esc(q[3]):esc(t)};
+  while((m=NT_AR.exec(s))){x=m[0].replace(/\s+$/,"");h+=(m.index>i?mid(s.slice(i,m.index)):"")+'<bdi class="ntar" lang="ar" dir="rtl">'+esc(x.replace(/ (?=[\u06D6-\u06DC])/g,"\u00A0"))+'</bdi>';i=m.index+x.length;NT_AR.lastIndex=i}   /* a pause mark never starts a line */
+  return i?h+mid(s.slice(i)):esc(s)}
+/* the folder list, or the notes of one folder */
+function ntTop(){var f=ui.noteF&&ntF(ui.noteF);if(!f)return '<h1>'+L("Qeydlər")+'</h1>';
+  return '<div class="nthead"><button type="button" class="icon-btn" data-act="nt-back" aria-label="'+L("Qovluqlara qayıt")+'">‹</button><h1'+(f.n.length>20?' class="ntlong"':'')+'><bdi>'+ntRuns(f.n)+'</bdi></h1><button type="button" class="ghost" data-act="nt-fold" data-id="'+esc(f.id)+'">'+L("Dəyiş")+'</button></div>'}
+function NT_OFF(){return L("Qeydlər bölməsi hələ işə salınmayıb. Adminə deyin.")}   /* a server without the tables */
+function ntLine(s){var l=String(s||"").split("\n").filter(function(x){return x.trim()})[0]||"";return l.length>140?l.slice(0,140)+"…":l}
+function ntMain(){var me=ntMe(),f=ui.noteF&&ntF(ui.noteF),h="";
+  if(ui.noteF&&!f&&me.ok)ui.noteF="";
+  ntMine().forEach(function(d){if(sheet&&sheet.k===d.k)return;h+='<div class="note warnbox draftbox" role="status"><p>'+L("Yadda saxlanmayan qeyd: ")+'<bdi>'+ntRuns(ntLine(d.title)||ntLine(d.body))+'</bdi></p><div class="btns"><button class="primary" data-act="nt-dopen" data-id="'+esc(d.k)+'">'+L("Geri aç")+'</button><button class="ghost" data-act="nt-ddrop" data-id="'+esc(d.k)+'">'+L("Sil")+'</button></div></div>'});
+  if(me.err)h+='<div class="note warnbox" role="status"><p>'+(me.err==="t"?NT_OFF():L("Qeydləri yeniləmək olmadı. İnterneti yoxlayın."))+'</p><button class="ghost" data-act="nt-again">'+L("Yenidən cəhd et")+'</button></div>';
+  if(!me.ok)return h+(me.err?"":'<div class="empty">'+(offline?L("Qeydləri açmaq üçün internet lazımdır."):L("Yüklənir…"))+'</div>');
+  if(!f){h+='<button class="primary ntnew" data-act="nt-fold" data-id="">+ '+L("Yeni qovluq")+'</button>';
+    var c={};me.n.forEach(function(x){c[x.f]=(c[x.f]||0)+1});
+    if(!me.f.length)return h+'<div class="empty"><p>'+L("Hələ qovluq yoxdur. Məsələn, «Gözdəymə» adlı qovluq yaradın və içində ayələri yazın.")+'</p></div>'+ntWhy();
+    return h+'<div class="ntlist">'+me.f.slice().sort(ntSort("n")).map(function(x){return '<button type="button" class="card ntcard" data-act="nt-open" data-id="'+esc(x.id)+'"><span class="nti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2.5h9v9.5h-17z"/></svg></span><span class="ntt"><b><bdi>'+ntRuns(x.n)+'</bdi></b><small>'+tf(L("{n} qeyd"),{n:c[x.id]||0})+'</small></span><span class="ntgo" aria-hidden="true">›</span></button>'}).join("")+'</div>'+ntWhy()}
+  h+='<button class="primary ntnew" data-act="nt-new">+ '+L("Yeni qeyd")+'</button>';
+  var l=me.n.filter(function(x){return x.f===f.id}).sort(ntSort("t"));
+  if(!l.length)return h+'<div class="empty"><p>'+L("Bu qovluqda hələ qeyd yoxdur.")+'</p></div>';
+  return h+'<div class="ntlist">'+l.map(function(x){var s=ntLine(x.b);return '<button type="button" class="card ntcard" data-act="nt-view" data-id="'+esc(x.id)+'"><span class="ntt"><b><bdi>'+ntRuns(x.t)+'</bdi></b>'+(s?'<small class="ntp" dir="'+ntDir(s)+'">'+ntRuns(s)+'</small>':'')+'</span><span class="ntgo" aria-hidden="true">›</span></button>'}).join("")+'</div>'}
+function ntWhy(){return '<p class="hint nthint">'+L("Qovluqları və qeydləri yalnız siz görürsünüz. Yalnız mətn yazmaq olar: emoji, şəkil və səs yoxdur.")+'</p>'}
+/* a folder: its name; an existing one can be deleted with everything in it */
+function ntFoldSheet(){var f=sheet.id?ntF(sheet.id):null,n=f?ntMe().n.filter(function(x){return x.f===f.id}).length:0;
+  return '<h2>'+(f?L("Qovluğu dəyiş"):L("Yeni qovluq"))+CLOSE+'</h2><div class="field"><label for="nt-name">'+L("Qovluğun adı")+'</label><input id="nt-name" class="ntin" type="text" dir="auto" maxlength="60" autocomplete="off" value="'+esc(f?f.n:"")+'"></div>'+
+    '<p class="hint" id="nt-emo" role="status" hidden>'+L("Emoji yazmaq olmur — yalnız mətn.")+'</p><p class="err" role="alert" id="nt-err" hidden></p><div class="btns"><button class="primary" data-act="nt-fsave">'+L("Yadda saxla")+'</button></div>'+
+    (f?'<button class="danger" data-act="nt-fdel" data-id="'+esc(f.id)+'">'+(n?tf(L("Qovluğu və içindəki qeydləri sil ({n})"),{n:n}):L("Qovluğu sil"))+'</button>':'')}
+/* reading: big letters, the Arabic bigger still, each line in its own direction */
+function ntText(s){return String(s||"").split("\n").map(function(l){return l.trim()?'<p dir="'+ntDir(l)+'">'+ntRuns(l)+'</p>':'<p class="nte"></p>'}).join("")}
+function ntViewSheet(){var x=ntN(sheet.id);if(!x)return '<h2>'+L("Qeydlər")+CLOSE+'</h2><p class="hint">'+L("Bu qeyd artıq silinib.")+'</p>';
+  return '<h2 class="nth'+(x.t.length>40?' ntlong':'')+'"><bdi>'+ntRuns(x.t)+'</bdi>'+CLOSE+'</h2><div class="nttext">'+(x.b.trim()?ntText(x.b):'<p class="hint">'+L("Mətn yazılmayıb.")+'</p>')+'</div><p class="err" role="alert" id="nt-err" hidden></p><div class="btns sticky-save"><button class="primary" data-act="nt-edit" data-id="'+esc(x.id)+'">'+L("Dəyiş")+'</button><button class="danger" data-act="nt-del" data-id="'+esc(x.id)+'">'+L("Sil")+'</button></div>'}
+function ntEditSheet(){var v=sheet.vals||{},f=ntF(sheet.f);
+  return '<h2>'+(sheet.id?L("Qeydi dəyiş"):L("Yeni qeyd"))+CLOSE+'</h2>'+(f?'<p class="hint">'+L("Qovluq")+': <bdi>'+esc(f.n)+'</bdi></p>':'')+
+    '<div class="field"><label for="nt-title">'+L("Qeydin adı")+'</label><input id="nt-title" class="ntin" type="text" dir="auto" maxlength="120" autocomplete="off" value="'+esc(v.title||"")+'"></div>'+
+    '<div class="field"><label for="nt-body">'+L("Mətn")+'</label><textarea id="nt-body" class="ntbody'+(ntBig(v.body)?' ntbig':'')+'" maxlength="'+NT_MAX*10+'">'+esc("\n"+(v.body||""))+'</textarea></div>'+
+    '<div class="sticky-save"><p class="hint" id="nt-emo" role="status" hidden>'+L("Emoji yazmaq olmur — yalnız mətn.")+'</p><p class="err" role="alert" id="nt-err" hidden></p>'+
+    '<div class="btns"><button class="primary" data-act="nt-save">'+L("Yadda saxla")+'</button></div></div>'}
+/* mostly Arabic: the letters of the field are bigger, so that the vowel marks can be read while writing */
+function ntBig(s){s=String(s||"");var a=(s.match(/[\u0620-\u064A\u066E-\u06D3]/g)||[]).length;return a>0&&a>=(s.match(/[A-Za-z\u00C0-\u02AF\u0400-\u052F]/g)||[]).length}
+/* how far down in the field the line with the cursor ends */
+function ntCaret(t){var d=document.createElement("div"),c=getComputedStyle(t);["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","paddingTop","paddingLeft","paddingRight"].forEach(function(k){d.style[k]=c[k]});
+  d.style.cssText+=";position:absolute;visibility:hidden;left:0;top:0;box-sizing:border-box;white-space:pre-wrap;word-wrap:break-word;width:"+t.clientWidth+"px";d.textContent=t.value.slice(0,t.selectionEnd)+"\u200b";document.body.appendChild(d);var h=d.offsetHeight;document.body.removeChild(d);return h}
+/* with the keyboard open only a strip of the window is left: the field takes exactly the place between the top and «Yadda saxla» — it reached
+   under the button, and the line being written was not seen. Given back its height when the keyboard goes */
+function ntFit(){var t=byId("nt-body"),el=byId("sheet");if(!t||!el||!sheet||sheet.type!=="nedit")return;
+  var bar=el.querySelector(".sticky-save"),st=t.scrollTop,c=ntCaret(t),seen=c>st&&c<=st+t.clientHeight+8;t.style.height=t.style.minHeight="";
+  if(document.activeElement===t){var room=Math.floor(bar.getBoundingClientRect().top-el.getBoundingClientRect().top)-38;
+    if(t.offsetHeight>room){t.style.minHeight="0";t.style.height=Math.max(80,room)+"px"}
+    var need=Math.ceil(t.getBoundingClientRect().bottom+8-bar.getBoundingClientRect().top);if(need>0){var sb=el.style.scrollBehavior;el.style.scrollBehavior="auto";el.scrollTop+=need;el.style.scrollBehavior=sb}}
+  t.scrollTop=seen&&c+10>st+t.clientHeight?c+10-t.clientHeight:st}
+window.addEventListener("resize",ntFit);
+document.addEventListener("focusin",function(e){if(e.target.id==="nt-body"){setTimeout(ntFit,0);setTimeout(ntFit,320)}});
+function ntEdit(o){var x=o.id?ntN(o.id):null,d=o.d;openSheet({type:"nedit",id:o.id||"",f:d?d.f:x?x.f:o.f,k:d?d.k:o.id||uuid(),base:d?d.base:x?x.u:"",t0:x?x.t:"",b0:x?x.b:"",vals:d?{title:d.title,body:d.body}:x?{title:x.t,body:x.b}:{}});
+  if(!o.id&&!d)setTimeout(function(){var e=byId("nt-title");if(e&&sheet&&sheet.type==="nedit")e.focus()},350)}
+var ntComp=null;
+function ntIn(el){return !!el&&/^nt-(title|body|name)$/.test(el.id||"")}
+function ntEmo(s){NT_EMO.lastIndex=0;return NT_EMO.test(s)}
+function ntNo(){var w=byId("nt-emo");if(!w)return false;clearTimeout(w._t);w.hidden=false;ntFit();w._t=setTimeout(function(){w.hidden=true;ntFit()},6000);return true}
+/* an emoji is stopped before it gets into the field: «undo» keeps working and the selected text is not lost; what slips through is taken out after (ntTyped) */
+document.addEventListener("beforeinput",function(e){var t=e.inputType,el=e.target,d=e.data,c,ok=false;if(!ntIn(el)||e.isComposing||!e.cancelable||!/^insert(Text|FromPaste|ReplacementText)$/.test(t))return;
+  if(d==null&&e.dataTransfer)d=e.dataTransfer.getData("text/plain");if(!d||!ntEmo(d))return;c=ntClean(d);if(el.tagName==="INPUT")c=c.replace(/\n/g," ");if(c&&t==="insertReplacementText")return;
+  e.preventDefault();ntNo();if(!c)return;try{ok=document.execCommand("insertText",false,c)}catch(x){}
+  if(!ok){var v=el.value,i=el.selectionStart,m=el.maxLength;c=v.slice(0,i)+c;v=c+v.slice(el.selectionEnd);if(m>0&&v.length>m)return;el.value=v;try{el.setSelectionRange(c.length,c.length)}catch(x){}ntTyped({target:el})}});
+/* the notes have their own filter: the one of the other fields (EMOJI) takes the joiner out of Persian words and arrows, and breaks a word being composed.
+   A word being composed by the keyboard is not touched; its end comes without an «input» event */
+document.addEventListener("compositionstart",function(e){if(ntIn(e.target))ntComp=e.target});
+document.addEventListener("compositionend",function(e){ntComp=null;var el=e.target;if(ntIn(el))setTimeout(function(){if(!ntComp&&byId(el.id)===el)ntTyped({target:el})},0)});
+/* a file dropped on the page by mistake: the browser would open it over the note */
+["dragover","drop"].forEach(function(n){document.addEventListener(n,function(e){var d=e.dataTransfer;if(ui.tab!=="notes"||!d||[].indexOf.call(d.types||[],"Files")<0)return;e.preventDefault();d.dropEffect="none"})});
+function ntTyped(e){var el=e.target,er=byId("nt-err");if(er&&!er.hidden)er.hidden=true;
+  if(!e.isComposing&&ntComp!==el&&ntEmo(el.value)){var p=el.selectionEnd,y=el.scrollTop,a=ntClean(el.value.slice(0,p)),z=ntClean(el.value.slice(p));el.value=a+z;try{el.setSelectionRange(a.length,a.length)}catch(x){}el.scrollTop=y;ntNo()}
+  if(el.id==="nt-body"){var bg=ntBig(el.value);if(bg!==el.classList.contains("ntbig")){if(bg)el.classList.add("ntbig");else el.classList.remove("ntbig");ntFit()}}
+  clearTimeout(ntT);ntT=setTimeout(ntKeep,400)}
+function ntFail(r){var e=r&&r.error||{},m=String(e.message||"");
+  return noTable(e)?NT_OFF():/yalniz metn/.test(m)?L("Emoji yazmaq olmur — yalnız mətn."):/qovluq coxdur|yer doludur/.test(m)?L("Yer doludur: artıq lazım olmayan qeydləri silin."):e.code==="23503"?L("Bu qovluq artıq silinib. Başqa qovluqda yazın."):e.code==="42501"?L("Bunun üçün icazəniz yoxdur."):L("Yadda saxlanmadı. İnterneti yoxlayın və bir də basın — yazdıqlarınız telefonda qalır.")}
+/* one request at a time; the window stays open until the server has answered, its fields wait too (letters typed meanwhile would go with it).
+   The answer counts only for the person who pressed the button: by then somebody else may have signed in on this phone */
+function ntSend(b,q,ok,del){var msg=function(r){return del&&!(r&&r.error&&r.error.code==="42501")?L("Silinmədi. İnterneti yoxlayın və bir də basın."):ntFail(r)};
+  if(offline){fail("nt-err",msg());return}var s=sheet,t=b.textContent,u=auth.user.id,fs=[].slice.call(byId("sheet").querySelectorAll("input,textarea")),ro=function(v){fs.forEach(function(e){e.readOnly=v})};
+  b.disabled=true;b.textContent=L("Saxlanılır…");s.wait=true;ro(true);
+  var un=function(){s.wait=false;b.disabled=false;b.textContent=t;ro(false)},mine=function(){return !!auth.user&&auth.user.id===u},
+    back=function(r){un();if(!mine())return;if(r&&authGone(r))authLost();if(r&&r.error&&r.error.code==="23503")ntLoad(true);if(sheet===s)fail("nt-err",msg(r));else{toast(msg(r),6000);render()}};
+  q().then(function(r){if(r.error)return back(r);if(!mine()){un();if(r.data)ntDraftDrop(s.k,u);return}ok(r,s,un)},function(){back()})}
+function ntShut(s){s.saved=true;s.wait=false;if(sheet===s)closeSheet()}
+function ntSaved(r,s){var x=r.data&&r.data[0];if(!x)return;var n={id:x.id,f:x.folder_id,t:x.title,b:x.body,u:x.updated_at},me=ntMe();me.w=(me.w||0)+1;me.n=me.n.filter(function(y){return y.id!==n.id}).concat([n]);ntCopy();ntDraftDrop(s.k);ntShut(s);toast(L("Yadda saxlanıldı"));
+  /* the window was closed while it was being saved and the same note is open again: it goes on from what was saved */
+  if(sheet&&sheet!==s&&sheet.type==="nedit"&&sheet.k===s.k&&!sheet.wait){sheet.id=n.id;sheet.base=n.u;sheet.t0=n.t;sheet.b0=n.b;ntKeep()}
+  render()}
+function ntAct(act,id,b){if(!specMe())return;var me=ntMe(),mn=byId("main");dblArm();
+  var sure=function(txt){if(b.dataset.sure&&Date.now()-b.dataset.sureT<600)return false;if(!b.dataset.sure){b.dataset.sure="1";b.dataset.sureT=Date.now();b.textContent=txt||L("Bir də basın — geri qaytarmaq olmayacaq");return false}return true};
+  if(act==="nt-again"){me.err="";ntLoad(true);render()}
+  else if(act==="nt-open"){ui.noteF=id;mn.scrollTop=0;render()}
+  else if(act==="nt-back"){ui.noteF="";mn.scrollTop=0;render()}
+  else if(act==="nt-fold"){openSheet({type:"nfold",id:id||"",nid:uuid()});if(!id)setTimeout(function(){var e=byId("nt-name");if(e&&sheet&&sheet.type==="nfold")e.focus()},350)}
+  else if(act==="nt-view"){if(ntN(id))openSheet({type:"nview",id:id})}
+  else if(act==="nt-new"){ntEdit({f:ui.noteF})}
+  else if(act==="nt-edit"){var d0=ntMine().filter(function(d){return d.k===id})[0];if(ntN(id))ntEdit({id:id,d:d0})}
+  else if(act==="nt-dopen"){var d1=ntMine().filter(function(d){return d.k===id})[0];if(d1){if(me.ok&&!ntF(d1.f)&&ntF(ui.noteF))d1.f=ui.noteF;   /* its folder is gone: into the one open now */
+    ntEdit({id:d1.id&&(!me.ok||ntN(d1.id))?d1.id:"",d:d1})}}
+  else if(act==="nt-ddrop"){if(!sure(L("Bir də basın")))return;ntDraftDrop(id);render()}
+  else if(act==="nt-fsave"){if(!sheet||sheet.type!=="nfold"||sheet.wait)return;var nm=ntName("nt-name");if(!nm)return fail("nt-err",L("Qovluğun adını yazın."));
+    if(me.f.some(function(x){return x.id!==sheet.id&&low(x.n)===low(nm)}))return fail("nt-err",L("Bu adda qovluq artıq var."));
+    var fid=sheet.id,nid=sheet.nid;
+    ntSend(b,function(){return fid?sb.from("note_folders").update({name:nm}).eq("id",fid).select("id,name"):sb.from("note_folders").insert({id:nid,name:nm}).select("id,name").then(function(r){
+        return r.error&&r.error.code==="23505"?sb.from("note_folders").update({name:nm}).eq("id",nid).select("id,name"):r})},function(r,s,un){
+      if(!r.data.length){un();ntLoad(true);if(sheet!==s)return toast(L("Bu qovluq artıq silinib. Başqa qovluqda yazın."),6000);return fail("nt-err",L("Bu qovluq artıq silinib. Başqa qovluqda yazın."))}
+      me.w=(me.w||0)+1;me.f=me.f.filter(function(x){return x.id!==(fid||nid)}).concat([{id:fid||nid,n:nm}]);ntCopy();if(!fid&&sheet===s){ui.noteF=nid;mn.scrollTop=0}ntShut(s);render()})}
+  else if(act==="nt-fdel"){if(!sheet||sheet.wait||!sure())return;var sn=sheet.seen||me.n.filter(function(x){return x.f===id}).map(function(x){return x.id});
+    /* notes written in it on another phone since are not deleted unseen */
+    ntSend(b,function(){return sb.from("notes").select("id").eq("folder_id",id).then(function(r){if(r.error)return r;if(r.data.some(function(x){return sn.indexOf(x.id)<0}))return{seen:r.data};return sb.from("note_folders").delete().eq("id",id)})},function(r,s,un){
+      if(r.seen){un();s.seen=r.seen.map(function(x){return x.id});ntLoad(true);if(sheet===s)fail("nt-err",tf(L("Bu qovluğa başqa telefonda qeyd yazılıb: indi {n} qeyd var. Hamısını silmək üçün bir də basın."),{n:r.seen.length}));return}
+      me.w=(me.w||0)+1;me.f=me.f.filter(function(x){return x.id!==id});me.n=me.n.filter(function(x){return x.f!==id});ntCopy();if(ui.noteF===id)ui.noteF="";ntShut(s);toast(L("Qovluq silindi"));render()},true)}
+  else if(act==="nt-del"){if(!sheet||sheet.wait||!sure())return;ntSend(b,function(){return sb.from("notes").delete().eq("id",id)},function(r,s){me.w=(me.w||0)+1;me.n=me.n.filter(function(x){return x.id!==id});ntDraftDrop(id);ntCopy();ntShut(s);toast(L("Qeyd silindi"));render()},true)}
+  else if(act==="nt-save"){if(!sheet||sheet.type!=="nedit"||sheet.wait)return;ntKeep();var ti=ntName("nt-title"),bo=ntClean((byId("nt-body")||{}).value||"").replace(/\s+$/,""),sh=sheet,cols="id,folder_id,title,body,updated_at";
+    if(!ti){fail("nt-err",L("Qeydin adını yazın."));byId("nt-title").focus();return}if(bo.length>NT_MAX)return fail("nt-err",tf(L("Mətn çox uzundur: ən çoxu {n} işarə. İki qeydə bölün."),{n:NT_MAX}));
+    if(me.ok&&!ntF(sh.f))return fail("nt-err",L("Bu qovluq artıq silinib. Başqa qovluqda yazın."));
+    if(!sh.id){ntSend(b,function(){return sb.from("notes").insert({id:sh.k,folder_id:sh.f,title:ti,body:bo}).select(cols).then(function(r){
+        /* the first answer was lost on the way: the note is there already */
+        return r.error&&r.error.code==="23505"?sb.from("notes").update({title:ti,body:bo}).eq("id",sh.k).select(cols):r})},ntSaved);return}
+    /* changed on another phone since it was opened: 0 rows. The server's copy tells whether it was our own save whose answer was lost */
+    var put=function(u){return sb.from("notes").update({title:ti,body:bo}).eq("id",sh.id).eq("updated_at",u).select(cols)},last=sh.last;sh.last=[ti,bo];
+    ntSend(b,function(){return put(sh.over||sh.base).then(function(r){if(r.error||r.data.length)return r;
+        return sb.from("notes").select(cols).eq("id",sh.id).then(function(q){var x=q.data&&q.data[0];if(q.error)return q;if(!x)return{gone:1};
+          if(x.title===ti&&x.body===bo)return q;if(last&&x.title===last[0]&&x.body===last[1])return put(x.updated_at);return{other:x.updated_at}})})},function(r,s,un){
+      if(r.data&&r.data.length)return ntSaved(r,s);un();ntLoad(true);if(sheet!==s){toast(L("Yazılanlar saxlanıldı. «Geri aç» ilə qaytarmaq olar."));render();return}
+      if(!r.gone){s.over=r.other||s.over;fail("nt-err",L("Bu qeyd başqa telefonda dəyişdirilib. Bir də basın — sizin yazdığınız qalacaq, oradakı mətn itəcək."))}
+      else{ntDraftDrop(s.k);s.id="";s.k=uuid();s.t0=s.b0="";fail("nt-err",L("Bu qeyd başqa telefonda silinib. Bir də basın — yenidən yaradılacaq."));ntKeep()}})}
+}
 function setSecBar(){var ss=setSecs(),cur=curSetSec();
   return '<div class="chips stsec setsec" role="group">'+ss.map(function(x){return '<button class="chip" data-act="set-sec" data-id="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+L(x[1])+'</button>'}).join("")+'</div>'}
 function readersMain(){
@@ -7290,7 +7481,7 @@ function fontsSoon(){
   if(fontsAsked)return;fontsAsked=true;
   setTimeout(function(){try{if(document.fonts&&document.fonts.load){document.fonts.load('400 16px "Golos Text"',"Ж");document.fonts.load('600 16px "Onest"',"Ж")}}catch(e){}},1500);
 }
-function sheetFns(){return {blk:blkSheet,work:workSheet,reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet,brkgr:brkGrSheet}}
+function sheetFns(){return {nfold:ntFoldSheet,nview:ntViewSheet,nedit:ntEditSheet,blk:blkSheet,work:workSheet,reghide:regHideSheet,month:monthSheet,color:colorSheet,staff:staffForm,audit:auditSheet,view:viewSheet,brk:breakForm,pdf:pdfSheet,regdel:regDelSheet,free:freeSheet,dups:dupSheet,daylist:dayListSheet,appt:apptForm,reader:readerForm,patient:patientSheet,me:meForm,stcopy:stCopySheet,stedit:statEditSheet,brkview:brkSheet,brkone:brkOneSheet,xls:xlsSheet,presets:presetsSheet,pfilter:pfSheet,stone:stOneSheet,grants:grantsSheet,brkgr:brkGrSheet}}
 /* 24.11 «windows without the wait» (owner: smooth even on the oldest Android). Building a window — its markup, styles
    and layout — took about 0.1 s on a slow phone before it could start to move. The two windows opened most often
    (a new booking, «Məhsul satışı») are now built ahead, while the phone is idle, in a second, invisible overlay
@@ -7309,7 +7500,7 @@ function parkBuild(s){
   if(sheet||!byId("overlay"))return;var fn=sheetFns()[s.type];if(!fn)return;
   var keep=sheet,h;sheet=s;try{h=fn()}catch(e){h=""}finally{sheet=keep}
   if(!h||(h===park.html&&s.type===park.type&&park.el&&park.el.parentNode))return;
-  var o=parkHost();if(!o)return;var ps=o.firstChild;ps.innerHTML=pkHtml(h);ps.classList.toggle("tall",s.type==="appt");ps.classList.remove("wide");park.html=h;park.type=s.type}
+  var o=parkHost();if(!o)return;var ps=o.firstChild;ps.innerHTML=pkHtml(h);ps.classList.toggle("tall",s.type==="appt"||s.type==="nedit"||s.type==="nview");ps.classList.remove("wide");park.html=h;park.type=s.type}
 function parkSoon(){
   clearTimeout(parkT);
   parkT=setTimeout(function(){if(sheet||document.hidden||!auth.loaded||!auth.user)return;
@@ -7341,7 +7532,7 @@ function openSheet(s){
      so a change another phone made meanwhile (price, note, time...) is not put back. */
   if(s.type==="appt"&&s.id&&!s.orig){var oa=appt(s.id);if(oa)s.orig={status:oa.status,place:oa.place||"ofis",readerId:oa.readerId,date:oa.date,time:oa.time,name:oa.name,phone:oa.phone||"",price:+oa.price,note:oa.note||"",dur:oa.dur||90,service:svcName(oa.service)}}   /* 17.12: with its service — without it every Hicama/Masaj booking opened in «Dəyiş» and closed untouched became an «unsaved» draft, and each save re-sent the service */
   var f=sheetFns()[s.type],html=sheetSafe(f);
-  if(!unpark(s.type,html))byId("sheet").innerHTML=html;byId("sheet").classList.remove("wide");byId("sheet").classList.toggle("tall",s.type==="appt");byId("overlay").hidden=false;byId("sheet").scrollTop=0;
+  if(!unpark(s.type,html))byId("sheet").innerHTML=html;byId("sheet").classList.remove("wide");byId("sheet").classList.toggle("tall",s.type==="appt"||s.type==="nedit"||s.type==="nview");byId("overlay").hidden=false;byId("sheet").scrollTop=0;
   if(s.type==="appt"&&s.vals&&!s.bad){var dv=s.vals;
     ["reader","date","time","name","phone","note"].forEach(function(k){var e=byId("f-"+k),x=dv[k==="reader"?"readerId":k];
       if(e&&x!=null&&(x!==""||/^(name|phone|note)$/.test(k))&&(e.tagName!=="SELECT"||e.querySelector('option[value="'+String(x).replace(/["\\]/g,"")+'"]')))e.value=x});   /* 28.12: a note cleared before the save failed stays cleared (the old one came back) */
@@ -7369,7 +7560,7 @@ function openSheet(s){
    opens, and a window resting on the bottom edge would jump up with it; so the window keeps the place and height it
    had when it opened, and the keyboard simply covers its lower part. */
 var pinH=0,pinW=0,pinned=false;
-function unpinSheet(){var el=byId("sheet");pinned=false;if(el){el.style.height="";el.style.maxHeight="";el.style.marginBottom=""}}
+function unpinSheet(){var el=byId("sheet");pinned=false;if(el){el.style.height="";el.style.maxHeight="";el.style.minHeight="";el.style.marginBottom=""}}
 /* typing starts: remember where the window is (the keyboard comes a moment later) */
 function pinSheet(){
   var el=byId("sheet");if(!el||pinned)return;
@@ -7406,8 +7597,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){var ae=doc
 function liftSheet(){
   var el=byId("sheet"),vv=window.visualViewport;if(!el)return;if(pinned){keepFieldUp();return}
   var kb=0;if(sheet&&vv&&sheet.type!=="appt"&&!byId("overlay").hidden)kb=Math.round(window.innerHeight-vv.height-(vv.offsetTop||0));
-  if(kb<80){if(el.style.marginBottom){el.style.marginBottom="";el.style.maxHeight=""}return}
-  el.style.marginBottom=kb+"px";el.style.maxHeight=Math.round(vv.height-8)+"px";
+  if(kb<80){if(el.style.marginBottom){el.style.marginBottom="";el.style.maxHeight="";el.style.minHeight="";ntFit()}return}
+  var was=el.style.marginBottom+el.style.maxHeight;el.style.marginBottom=kb+"px";el.style.maxHeight=Math.round(vv.height-8)+"px";el.style.minHeight="0";
+  if(byId("nt-body")){if(was!==el.style.marginBottom+el.style.maxHeight)ntFit();if(document.activeElement===byId("nt-body"))return}
   var ae=document.activeElement;if(ae&&el.contains(ae)&&ae.scrollIntoView)try{ae.scrollIntoView({block:"nearest"})}catch(e){}
 }
 if(window.visualViewport){window.visualViewport.addEventListener("resize",liftSheet);window.visualViewport.addEventListener("scroll",liftSheet)}
@@ -7421,6 +7613,7 @@ document.addEventListener("touchstart",function(e){var q=e.touches[0];tfS=q&&e.t
 document.addEventListener("touchend",function(e){
   var q=e.changedTouches&&e.changedTouches[0];if(!tfS||q&&(Math.abs(q.clientX-tfS[0])>10||Math.abs(q.clientY-tfS[1])>10))return;
   var t=e.target;if(!sheet||!textField(t)||document.activeElement===t||t.disabled||t.readOnly)return;
+  if(t.id==="nt-body"&&!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))return;   /* 01.01.2027: in a long note the cursor goes where the finger is, not to the end */
   try{e.preventDefault();t.focus({preventScroll:true});var n=t.value.length;if(t.setSelectionRange&&t.type!=="number")t.setSelectionRange(n,n)}catch(err){}
 },{passive:false});
 function unscroll(){
@@ -7444,7 +7637,7 @@ function sheetGhost(){try{if(REDUCED)return;var ov=byId("overlay"),sh=byId("shee
   ov.className="ghostout";ov.setAttribute("aria-hidden","true");
   setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},320)}catch(e){}}
 var openT=null;
-function hideSheet(){unpinSheet();
+function hideSheet(){unpinSheet();if(ntKeep()&&!sheet.wait&&specMe())setTimeout(function(){toast(L("Yazılanlar saxlanıldı. «Geri aç» ilə qaytarmaq olar."));render()},0);
   /* what was typed is read before the window slides away (its fields lose their ids then) */
   var dv=null;if(sheet&&sheet.type==="appt"&&!sheet.saved&&auth.user){try{if(formTouched())dv=formVals()}catch(e){}}
   if(sheet&&sheet.type==="brk"&&auth.user&&avTyped(sheet.av))dv=sheet.av;
@@ -7828,8 +8021,9 @@ function saveReader(){
 var EMOJI=/[\uD83C-\uD83E][\uDC00-\uDFFF]|[\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\uFE0F\u200D\u20E3\u3030\u303D\u3297\u3299\u2122\u2139\u24C2\u2934\u2935\u25AA-\u25FE\u2190-\u21FF]/;
 var EMOJI_G=new RegExp(EMOJI.source,"g");
 function hasEmoji(t){return EMOJI.test(String(t||""))}
-function emojiField(el){return el&&!el.readOnly&&el.id!=="q"&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&/^(text|tel|search|)$/.test(el.type||"")))}
+function emojiField(el){return el&&!el.readOnly&&el.id!=="q"&&!ntIn(el)&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&/^(text|tel|search|)$/.test(el.type||"")))}
 function emojiMsg(where){
+  if(ntNo())return;   /* «Qeydlər»: this filter takes the emoji out first; its words went to the error line, which ntTyped hides at once — nothing was said */
   var m=L("Emoji istifadəsi qadağandır. Zəhmət olmasa, emojisiz yazın.");
   var box=where&&where.closest&&where.closest("#sheet"),err=box?box.querySelector("p.err"):null;
   if(err){err.textContent=m;err.hidden=false}else flash(m);
@@ -7956,7 +8150,7 @@ document.addEventListener("click",function(e){
   if(offline&&navigator.onLine!==false){offline=false;refresh()}
   if(offline&&/^(save-|del-|status$|pick-color$|conf$|st-edit-(save|reset)$|restore$|xls$|ps-save$|brk-scope$|unarch-reader$)/.test(act)){flash(L("İnternet yoxdur. Dəyişiklik etmək üçün internetə qoşulun."));return}
   if(act==="tab"){
-    if(ui.tab!==b.dataset.tab){var tabFrom=ui.tab;ui.tab=/^(day|stats|cash|patients|readers|reg)$/.test(b.dataset.tab)?b.dataset.tab:"day";
+    if(ui.tab!==b.dataset.tab){var tabFrom=ui.tab;ui.tab=/^(day|stats|cash|patients|readers|reg|notes)$/.test(b.dataset.tab)?b.dataset.tab:"day";if(ui.tab==="notes")setTimeout(function(){ntLoad()},0);
       var tb1=document.querySelectorAll("#tabs button");for(var t1=0;t1<tb1.length;t1++){if(tb1[t1]===b)tb1[t1].setAttribute("aria-current","page");else tb1[t1].removeAttribute("aria-current")}
       var mm=byId("main");mm.classList.remove("enter");tabStash(tabFrom);
       /* 29.11: a tab seen before comes back at once; the buttons, + and the bar are set now, the content is checked
@@ -8405,6 +8599,7 @@ document.addEventListener("click",function(e){
     closeSheet();
   }
   else if(act==="reload"){location.reload();return}
+  else if(/^nt-/.test(act)){ntAct(act,id,b);return}
   else if(act==="errlog-clear"){try{localStorage.removeItem("ruqya.errlog")}catch(e){}render();return}
   else if(act==="errs-all"){loadAllErrs();return}
   else if(act==="errs-all-clear"){if(!isAdmin()||!Array.isArray(ui.errsAll))return;var eids=ui.errsAll.map(function(x){return x.id});if(!eids.length)return;
@@ -8424,6 +8619,7 @@ document.addEventListener("click",function(e){
   render();
 });
 document.addEventListener("input",function(e){
+  if(ntIn(e.target))ntTyped(e);
   if(e.target.id==="q"){ui.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(function(){var pl=byId("plist");if(pl){pl.innerHTML=plistHtml();byId("main").__h=null}},LITE?300:120)}   /* 18.12 (3): a slow phone (LITE) waits for a short pause in typing — each search there costs ~0.2 s and held up the next letter */
   if(e.target.id==="au-q"&&sheet&&sheet.type==="audit"){sheet.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(audDraw,150)}
   if(e.target.id==="reg-phone"){var re0=byId("reg-err");if(re0&&!re0.hidden){re0.hidden=true;re0.textContent=""}}
@@ -8472,6 +8668,7 @@ function timeDefault(el){
 document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&(e.target.id==="l-mail"||e.target.id==="l-pass")){var lb=document.querySelector('[data-act="login"]');if(lb)lb.click()}
   if(e.key==="Enter"&&e.target.id==="reg-phone"){e.preventDefault();regAdd()}
+  if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229&&!e.repeat){if(e.target.id==="nt-name"){e.preventDefault();var nb=document.querySelector('#sheet [data-act="nt-fsave"]');if(nb)nb.click()}else if(e.target.id==="nt-title"){e.preventDefault();var nx=byId("nt-body");if(nx)nx.focus()}}
   /* 18.12 (5): the phone keyboard's «search» key — the keyboard goes away, so the list found is seen */
   if(e.key==="Enter"&&(e.target.id==="q"||e.target.id==="au-q")&&!e.isComposing){e.preventDefault();try{e.target.blur()}catch(x){}}
   /* a computer: Enter sends, Shift+Enter is a new line; a phone keeps Enter for a new line (the button sends) */
@@ -8569,15 +8766,16 @@ document.addEventListener("touchend",function(e){
 document.addEventListener("touchcancel",function(){if(sw&&sw.mode==="pg")pgEnd(true);else sw=null},{passive:true});
 window.addEventListener("popstate",function(){
   /* Our own "back" after closing a sheet: if another sheet was opened meanwhile, keep it and give it its own history entry. */
-  if(backing){backing=false;if(sheet){try{history.pushState({sheet:1},"")}catch(e){}}return}
-  hideSheet();
+  if(backing){backing=false;if(sheet){try{history.pushState({sheet:1},"")}catch(e){}}else setTimeout(ntHist,0);return}
+  var sh0=sheet;hideSheet();
+  if(!sh0&&ui.tab==="notes"&&ui.noteF&&!(history.state&&history.state.nf)){ui.noteF="";byId("main").scrollTop=0;render()}
 });
 window.addEventListener("offline",function(){offline=true;render()});
 window.addEventListener("online",function(){
   /* 18.12 (5): the database library did not download (no network at the start): with the network back the page loads
      again by itself — it stayed on «Proqram yüklənmədi» until «Yenidən yoxla» was tapped */
   if(!sb&&window.__sbErr){location.reload();return}
-  offline=false;if(/^(İnternet yoxdur|Нет интернета)/.test(auth.msg))auth.msg="";render();refresh()});
+  offline=false;NT.at=0;if(/^(İnternet yoxdur|Нет интернета)/.test(auth.msg))auth.msg="";render();refresh()});
 function rollDay(){
   var t=bk().d;if(t===today)return false;
   if(ui.date===today)ui.date=t;
@@ -8651,7 +8849,7 @@ if(sb){
     if(ev==="SIGNED_IN")idled=false;
     var was=auth.user&&auth.user.id,now=sess&&sess.user&&sess.user.id;
     var prov=auth.provisional,provUser=auth.user;auth.provisional=false;
-    if(!sess&&auth.user&&!idled)keepTyping();   /* 25.11: signed out by the library (renewal refused) with a form open: keep its typing */
+    if(!sess&&auth.user){ntKeep();if(!idled)keepTyping()}   /* 25.11: signed out by the library (renewal refused) with a form open: keep its typing */
     auth.user=sess?sess.user:null;auth.ready=true;
     if(now&&(now!==was||prov)){if(ev==="SIGNED_IN"){seenW=0;touchSeen()}auth.msg="";if(now!==was&&was)stopSync();setTimeout(startSync,0)}
     if(!now&&was){
@@ -8685,7 +8883,7 @@ window.ruqyaOpen=function(d,isNew){
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   var d=m[2]&&okDate(m[2])?m[2]:today;ui.tab="day";ui.date=d;if(m[1]==="new")wantNew=d})();
 /* A page reloaded with a form open would otherwise leave the app on the next "close". */
-try{if(history.state&&history.state.sheet)history.replaceState(null,"")}catch(e){}
+try{if(history.state&&(history.state.sheet||history.state.nf))history.replaceState(null,"")}catch(e){}
 render();
 checkUpdate();
 })();

@@ -45,11 +45,17 @@ module.exports = async () => {
         }
       };
       const close = async () => { await p.keyboard.press("Escape").catch(() => {}); await p.click('#sheet [data-act="close"]', { timeout: 600 }).catch(() => {}); await p.click('[data-act="draft-drop"]', { timeout: 400 }).catch(() => {}); await p.waitForTimeout(350); };
-      const tabs = await p.$$eval("#tabs [data-tab]", (x) => x.map((n) => n.getAttribute("data-tab")));
+      const tabs = await p.$$eval("#tabs [data-tab]:not([hidden])", (x) => x.map((n) => n.getAttribute("data-tab")));
       for (const t of tabs) {
         await p.click('#tabs [data-tab="' + t + '"]'); await p.waitForTimeout(500); await run(t);
         if (t === "stats") for (const sec of await p.$$eval('#top [data-act="st-sec"]', (x) => x.map((n) => n.getAttribute("data-id")))) { await p.click('#top [data-act="st-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(450); await run("stats/" + sec); }
         if (t === "readers") for (const sec of await p.$$eval('#top [data-act="set-sec"], #main [data-act="set-sec"]', (x) => x.map((n) => n.getAttribute("data-id")))) { await p.click('[data-act="set-sec"][data-id="' + sec + '"]'); await p.waitForTimeout(450); await run("readers/" + sec); }
+      }
+      if (r.who === L.SPEC) {   // 01.01.2027: «Qeydlər» — the folder's name, writing, a folder, reading
+        await p.click('#tabs [data-tab="notes"]'); await p.click('[data-act="nt-fold"]'); await p.waitForTimeout(700); await run("notes/folder's name");
+        await p.fill("#nt-name", "Gözdəymə"); await p.click('[data-act="nt-fsave"]'); await p.click('[data-act="nt-new"]'); await p.waitForTimeout(700); await run("notes/writing");
+        await p.fill("#nt-title", "Fələq"); await p.fill("#nt-body", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nDe: Sığınıram"); await p.click('[data-act="nt-save"]'); await p.locator('[data-act="nt-view"]').waitFor(); await p.waitForTimeout(600); await run("notes/folder");
+        await p.click('[data-act="nt-view"]'); await p.waitForTimeout(700); await run("notes/reading"); await close();
       }
       if (r.sheets) {
         await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(500);
