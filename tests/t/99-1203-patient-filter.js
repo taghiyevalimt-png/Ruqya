@@ -24,7 +24,7 @@ module.exports = async () => {
     const list = async () => p.textContent("#plist");
     const tog = async (g, id) => { await p.click('#sheet [data-act="pf-tog"][data-g="' + g + '"][data-id="' + id + '"]'); await p.waitForTimeout(250); };
     const clear = async () => { if (await p.locator('#main [data-act="pf-clear"]').count()) { await p.click('#main [data-act="pf-clear"]'); await p.waitForTimeout(300); } };
-    const filt = async (g, id) => { await clear(); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await tog(g, id); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400); };
+    const filt = async (g, id) => { await clear(); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.waitForTimeout(600); await tog(g, id); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400); };
 
     // the button is in every block
     for (const id of ["all", "mine", "cancel", "conf", "lost"]) {
@@ -37,7 +37,7 @@ module.exports = async () => {
     check(!/Satılan Pasiyent/.test(t) && /Bir Xatır/.test(t) && /İki Xatır/.test(t) && /Sıfır Ləğv/.test(t), "three in Ləğv olunanlar, not the sold one: " + t);
     check(await p.locator("#plist .card.sold").count() === 0, "no gold card");
     // the filter window has the three groups
-    await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips");
+    await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.waitForTimeout(600);
     const sh = await p.textContent("#sheet");
     check(/Mütəxəssislər/.test(sh) && /Satış agentləri/.test(sh) && /Səviyyə/.test(sh) && /Birinci xatırlatma/.test(sh) && /İkinci xatırlatma/.test(sh) && /Satış edildi/.test(sh), "three groups: " + sh);
     check(/Nurlana/.test(sh) && /Leyla/.test(sh) && /İlkin/.test(sh), "agents and specialists listed: " + sh);
@@ -49,7 +49,7 @@ module.exports = async () => {
     check(!/Satılan Pasiyent|Bir Xatır|İki Xatır|Sıfır Ləğv/.test(t) && /Filtrə uyğun heç nə yoxdur/.test(t), "level 3: nothing (the sold one left the list): " + t);
     check(/✅✅✅/.test(await p.textContent(".pfbar")), "the bar says what is chosen");
     // level ✅ and ✅✅ together
-    await filt("l", "1"); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await tog("l", "2"); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400);
+    await filt("l", "1"); await p.click('[data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.waitForTimeout(600); await tog("l", "2"); await p.click('#sheet .btns [data-act="close"]'); await p.waitForTimeout(400);
     t = await list(); check(/Bir Xatır/.test(t) && /İki Xatır/.test(t) && !/Satılan|Sıfır/.test(t), "levels 1+2: " + t);
     // specialist İlkin
     await filt("r", R2); t = await list();

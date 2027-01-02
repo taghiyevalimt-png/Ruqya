@@ -390,7 +390,8 @@ async function owner(clock, db, withPdf) {
       await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(300); await p.evaluate(() => { window.__drawn = []; });
       await p.click('[data-act="pdf"]'); await p.locator('#sheet a.primary[download$=".pdf"]').waitFor({ timeout: 60000 });
       const drawn = await p.evaluate(() => window.__drawn.map((d) => d[1])), cells = names.flatMap((nm) => sheet(nm).cells);
-      let k = 0, bad = 0; for (const c of cells) { const d = drawn[k++]; if (!(d === c || (d && d.endsWith("…") && c.startsWith(d.slice(0, -1))))) { if (bad++ < 3) BAD.push(w0 + "PDF (filter on screen) draws «" + d + "» where the unfiltered Excel has «" + c + "» (#" + k + ")"); } }
+      let k = 0, bad = 0; for (const c of cells) { let d = drawn[k++]; while (/^Keçən dövr: /.test(c) && d && d !== c && c.startsWith(d + " ")) d += " " + drawn[k++];   /* 02.01.2027: a long note goes on in a second line */
+        if (!(d === c || (d && d.endsWith("…") && c.startsWith(d.slice(0, -1))))) { if (bad++ < 3) BAD.push(w0 + "PDF (filter on screen) draws «" + d + "» where the unfiltered Excel has «" + c + "» (#" + k + ")"); } }
       ck(k === drawn.length, w0 + "the PDF has more than the Excel file: " + drawn.length + " vs " + k);
       await p.click('#sheet [data-act="close"]').catch(() => {}); await p.waitForTimeout(300);
     }

@@ -65,7 +65,7 @@ module.exports = async () => {
     else check(false, "no «Nömrəsiz» section shown");
     // 6) moving a reserve into the break
     await p.click('[data-act="p-sec"][data-id="hold"]'); await p.waitForTimeout(400);
-    await p.click('#plist .card.hold:has-text("Ayan Rezerv") [data-act="view-appt"]'); await p.waitForTimeout(400);
+    await p.click('#plist .card.hold:has-text("Ayan Rezerv") [data-act="view-appt"]'); await p.waitForTimeout(700);
     await p.click('#sheet [data-act="edit-appt"]'); await p.waitForTimeout(400);
     await p.fill("#f-time", "13:00"); await p.dispatchEvent("#f-time", "change"); await p.waitForTimeout(100);
     await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(600);

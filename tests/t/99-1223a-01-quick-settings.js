@@ -13,7 +13,7 @@ module.exports = async () => {
     const row = (id) => db.app_settings.find((x) => x.id === id).value;
     await p.click('#tabs [data-tab="readers"]'); await p.click('[data-act="set-sec"][data-id="staff"]'); await p.waitForTimeout(400);
     await p.click('[data-act="grants"]'); await p.waitForTimeout(700);
-    for (const [who, whose] of [[L.AGENT, A2], [A2, L.AGENT]]) { await p.click('#sheet [data-act="grant-ed"][data-id="' + who + '"]'); await p.waitForTimeout(150);
+    for (const [who, whose] of [[L.AGENT, A2], [A2, L.AGENT]]) { await p.click('#sheet [data-act="grant-ed"][data-id="' + who + '"]'); await p.waitForTimeout(500); await p.waitForTimeout(150);
       await p.evaluate((k) => { document.querySelector('#sheet input[data-k="' + k + '"]').click(); }, whose); await p.click('#sheet [data-act="grant-save"]'); await p.waitForTimeout(250); }
     await p.waitForTimeout(7500);
     if (!(row("edit_grants").g[L.AGENT] && row("edit_grants").g[A2])) bad.push("rights of two agents saved one after the other, the server has " + Object.keys(row("edit_grants").g).length + " of 2");

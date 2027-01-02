@@ -13,7 +13,7 @@ module.exports = async () => {
   await run(L.AGENT, db, async (p) => { const t = await txt(p); check(/icazə verdiyi/.test(t) && !/satış agenti/.test(t), "who may change it: " + t); });
   db = mk(null);
   await run(L.OWNER, db, async (p, s) => { const row = '#sheet [data-act="brkgr-ed"][data-id="' + A + '"]';
-    await setts(p); await p.click('#main [data-act="brkgr"]'); await p.click(row); await p.click('#sheet [data-act="brkgr-none"]'); s.ctl.failWrite = { status: 400, body: { code: "XX000", message: "refused" } };
+    await setts(p); await p.click('#main [data-act="brkgr"]'); await p.waitForTimeout(600); await p.click(row); await p.waitForTimeout(600); await p.click('#sheet [data-act="brkgr-none"]'); s.ctl.failWrite = { status: 400, body: { code: "XX000", message: "refused" } };
     await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(1500);
     check(!db.app_settings.some((x) => x.id === "brk_grants"), "refused"); const t = await p.textContent(row); check(/bütün satış agentləri/.test(t), "the list shows what is really kept: " + t); });
 };

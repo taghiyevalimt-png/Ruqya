@@ -12,7 +12,7 @@ module.exports = async () => {
     check(/2 icazə/.test(await p.textContent('#main [data-act="grants"]')), "two on the button"); await p.click('#main [data-act="grants"]');
     for (const k of [T, Z]) {
       const row = '#sheet [data-act="grant-ed"][data-id="' + k + '"]'; check(await p.locator(row).count() === 1 && /1 nəfər/.test(await p.textContent(row)), "listed with the right: " + k);
-      await p.click(row); await p.uncheck('#sheet input[data-k="' + AGENT + '"]'); await p.click('#sheet [data-act="grant-save"]'); await p.waitForTimeout(700);
+      await p.click(row); await p.waitForTimeout(500); await p.uncheck('#sheet input[data-k="' + AGENT + '"]'); await p.click('#sheet [data-act="grant-save"]'); await p.waitForTimeout(700);
       check(!db.app_settings[0].value.g[k], "taken back: " + JSON.stringify(db.app_settings[0].value)); check(await p.locator(row).count() === 0, "and not listed any more");
     }
     check(await p.locator('#sheet [data-act="grant-ed"]').count() === 2 && await p.locator('#sheet [data-act="grant-ed"][data-id="' + SPEC + '"]').count() === 1, "the others as before");

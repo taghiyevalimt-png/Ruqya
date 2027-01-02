@@ -13,7 +13,7 @@ module.exports = async () => {
     const wrong = (t, n) => { const m = new RegExp("(🚫 ?)?" + n + "[^🚫]{0,60}?ləğv edib: (\\d)").exec(t); return !m || m[1] || m[2] !== "1" ? n + " → " + (m ? m[0] : "not in the list") : ""; };
     let t = await list(); check(!wrong(t, A.name) && !wrong(t, B.name) && !wrong(t, C.name), "one cancellation each at first: " + t.slice(-400));
     await p.click('[data-act="p-sec"][data-id="cancel"]'); await p.locator('#main [data-id="' + A.id + '"]').first().waitFor({ timeout: 8000 }); await p.click('#main [data-id="' + A.id + '"]');
-    await p.click('#sheet [data-act="edit-appt"]'); await p.waitForTimeout(400); await p.evaluate(() => { const f = document.getElementById("f-more"); if (f) f.hidden = false; });
+    await p.waitForTimeout(700); await p.click('#sheet [data-act="edit-appt"]'); await p.waitForTimeout(400); await p.evaluate(() => { const f = document.getElementById("f-more"); if (f) f.hidden = false; });
     await p.fill("#f-date", "2027-02-15"); await p.fill("#f-time", "12:00"); await p.click('#sheet [data-act="save-appt"]'); await p.waitForTimeout(900);
     check(db.appts.find((x) => x.id === A.id).date === "2027-02-15", "moved on the server");
     s.ctl.rt("UPDATE", "appts", db.appts.find((x) => x.id === A.id), { id: A.id }); await p.waitForTimeout(700);

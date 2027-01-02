@@ -74,7 +74,7 @@ module.exports = async () => {
     check((await p.inputValue("#f-name")) === "Geri Testi", "name back after reopening");
     await p.click('[data-act="close"]');
     await p.waitForTimeout(300);
-    await p.click('[data-act="draft-drop"]');
+    await p.click('[data-act="draft-drop"]'); await p.waitForTimeout(600);
     check((await draftShown(p)) === 0, "draft can be thrown away");
     // closing an empty form leaves nothing behind
     await p.click("#fab"); await p.waitForSelector("#f-reader"); await p.click('[data-act="close"]'); await p.waitForTimeout(300);
@@ -92,7 +92,7 @@ module.exports = async () => {
     check((await draftShown(p)) === 1, "draft after refusal");
     check(/Bu saat artıq tutulub/.test(await p.textContent("#main")), "refusal reason shown");
     // edit of an existing booking fails: the old name comes back
-    await p.click('[data-act="draft-drop"]');
+    await p.click('[data-act="draft-drop"]'); await p.waitForTimeout(600);
     await p.click("#cal >> text=Test Pasiyent");
     await p.click('[data-act="edit-appt"]');
     await p.fill("#f-name", "Dəyişmiş Ad");

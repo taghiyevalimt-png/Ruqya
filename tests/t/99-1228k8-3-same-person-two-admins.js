@@ -13,12 +13,12 @@ module.exports = async () => {
     await p.selectOption("#wk-s-2", "12:00"); await p.uncheck("#wk-on-5"); await p.check("#wk-on-7"); await p.click('[data-act="work-save"]'); await p.waitForTimeout(1200);
     const w = row("work").value.r[L.R1];
     if (!(w[2][0] === "12:00" && !w[5] && w[7])) bad.push("own days: " + JSON.stringify(w)); if (!(w[1][0] === "14:00" && !w[3])) bad.push("the other admin's days are undone: " + JSON.stringify(w));
-    await p.click('[data-act="set-sec"][data-id="staff"]'); await p.click('[data-act="grants"]'); await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]');
+    await p.click('[data-act="set-sec"][data-id="staff"]'); await p.click('[data-act="grants"]'); await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]'); await p.waitForTimeout(500);
     row("edit_grants").value = { g: { [L.AGENT]: [A2] } };   // the other admin: Nərmin on, Aytən off
     await p.check('#sheet input[data-k="' + L.SPEC + '"]'); await p.click('[data-act="grant-save"]'); await p.waitForTimeout(1200);
     let g = row("edit_grants").value.g[L.AGENT] || []; if (!g.includes(L.SPEC)) bad.push("own tick: " + g); if (!g.includes(A2) || g.includes(A3)) bad.push("the other admin's ticks are undone: " + g);
     // everything taken off is still taken off
-    await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]'); for (const k of [L.SPEC, A2]) await p.uncheck('#sheet input[data-k="' + k + '"]'); await p.click('[data-act="grant-save"]'); await p.waitForTimeout(1200);
+    await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]'); await p.waitForTimeout(500); for (const k of [L.SPEC, A2]) await p.uncheck('#sheet input[data-k="' + k + '"]'); await p.click('[data-act="grant-save"]'); await p.waitForTimeout(1200);
     g = row("edit_grants").value.g[L.AGENT]; if (g && g.length) bad.push("taken off, still there: " + g);
     check(!bad.length, bad.join("; "));
   } finally { await s.close(); }

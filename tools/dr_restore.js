@@ -60,11 +60,13 @@ const ROLES = ["anon", "authenticated", "service_role", "authenticator", "supaba
   let bad0 = 0;
   await c.query("drop schema public cascade;");   /* the dump creates schema public itself */
   await c.query("create schema if not exists extensions; create extension if not exists pgcrypto with schema extensions; create extension if not exists \"uuid-ossp\" with schema extensions;");
-  // pg_dump 17.6+ writes psql-only lines (\restrict / \unrestrict): drop every backslash line
-  const schema = fs.readFileSync(path.join(dir, "schema.sql"), "utf8").split("\n").filter((l) => !/^\\/.test(l)).join("\n");
+  // pg_dump 17.6+ writes psql-only lines (\restrict / \unrestrict <key>): drop these only — a line of a patient's or a
+  // specialist's note may begin with a backslash too (02.01.2027)
+  const psqlOnly = (l) => /^\\(un)?restrict [A-Za-z0-9]+\r?$/.test(l);
+  const schema = fs.readFileSync(path.join(dir, "schema.sql"), "utf8").split("\n").filter((l) => !psqlOnly(l)).join("\n");
   await c.query(schema);
   log("OK   schema loaded (" + schema.length + " chars)");
-  const sql = data.toString("utf8").split("\n").filter((l) => !/^\\/.test(l)).join("\n");
+  const sql = data.toString("utf8").split("\n").filter((l) => !psqlOnly(l)).join("\n");
   await c.query("begin; set local session_replication_role = replica;\n" + sql + "\ncommit;");
   log("OK   data loaded");
   // the app's functions must work on the copy, not only the tables (stage 7 R2-5: ruqya_hist_visits needs schema

@@ -23,16 +23,16 @@ module.exports = async () => {
     await setts(p); check(await p.locator('#main [data-act="brkgr"]').count() === 1, "the button is in Ayarlar → Fasilələr");
     await p.click('#main [data-act="brkgr"]'); const row = '#sheet [data-act="brkgr-ed"][data-id="' + R1 + '"]';
     check(/bütün satış agentləri/.test(await p.textContent(row)), "nothing chosen yet: " + await p.textContent(row));
-    await p.click(row); const st = () => p.evaluate(() => [...document.querySelectorAll("#sheet input")].map((c) => (c.dataset.k || "own") + ":" + c.checked + ":" + c.disabled));
+    await p.click(row); await p.waitForTimeout(500); const st = () => p.evaluate(() => [...document.querySelectorAll("#sheet input")].map((c) => (c.dataset.k || "own") + ":" + c.checked + ":" + c.disabled));
     const s0 = await st(); check(s0.includes("own:true:true") && s0.includes(AGENT + ":true:false") && s0.includes(A2 + ":true:false") && !s0.some((x) => x.startsWith(OWNER)), "agents ticked, himself always, no admins: " + s0);
     await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(300); check(val(s) === undefined, "nothing changed — nothing written");
-    await p.click(row); await p.click('#sheet [data-act="brkgr-none"]'); await p.check('#sheet input[data-k="' + A2 + '"]'); await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(700);
+    await p.click(row); await p.waitForTimeout(500); await p.click('#sheet [data-act="brkgr-none"]'); await p.check('#sheet input[data-k="' + A2 + '"]'); await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(700);
     check(JSON.stringify(val(s)) === JSON.stringify({ [R1]: [A2] }), "saved: " + JSON.stringify(val(s))); check(/Tahirə/.test(await p.textContent(row)), "the list names her: " + await p.textContent(row));
     // another admin meanwhile allowed one more person: only the tick changed here is changed
-    await p.click(row); s.db.app_settings.find((x) => x.id === "brk_grants").value = { r: { [R1]: [A2, SPEC], [R2]: [] } };
+    await p.click(row); await p.waitForTimeout(500); s.db.app_settings.find((x) => x.id === "brk_grants").value = { r: { [R1]: [A2, SPEC], [R2]: [] } };
     await p.uncheck('#sheet input[data-k="' + A2 + '"]'); await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(700);
     check(JSON.stringify(val(s)[R2]) === "[]" && !val(s)[R1].includes(A2), "two admins: " + JSON.stringify(val(s)));
-    await p.click(row); await p.check('#sheet input[data-k="' + A2 + '"]'); await p.check('#sheet input[data-k="' + AGENT + '"]'); await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(700);
+    await p.click(row); await p.waitForTimeout(500); await p.check('#sheet input[data-k="' + A2 + '"]'); await p.check('#sheet input[data-k="' + AGENT + '"]'); await p.click('#sheet [data-act="brkgr-save"]'); await p.waitForTimeout(700);
     check(!(R1 in val(s)), "all agents again = the choice is removed: " + JSON.stringify(val(s)));
     check(/yalnız/.test(await p.textContent('#sheet [data-act="brkgr-ed"][data-id="' + R2 + '"]')), "nobody chosen is told");
   });

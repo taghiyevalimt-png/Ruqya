@@ -321,7 +321,7 @@ async function owner(clock, db, tz, withPdf) {
       await p.click('[data-act="pdf"]'); await p.locator('#sheet a.primary[download$=".pdf"]').waitFor({ timeout: 60000 });
       const drawn = await p.evaluate(() => window.__drawn.map((d) => d[1]));
       const cells = names.flatMap((nm) => sheet(nm).cells);
-      let k = 0; for (const c of cells) { const d = drawn[k++]; check(d === c || (d && d.endsWith("…") && c.startsWith(d.slice(0, -1))), w0 + "PDF draws the Excel cell «" + c + "», got «" + d + "» (#" + k + ")"); }
+      let k = 0; for (const c of cells) { let d = drawn[k++]; while (/^Keçən dövr: /.test(c) && d && d !== c && c.startsWith(d + " ")) d += " " + drawn[k++];   /* 02.01.2027: a long note goes on in a second line */ check(d === c || (d && d.endsWith("…") && c.startsWith(d.slice(0, -1))), w0 + "PDF draws the Excel cell «" + c + "», got «" + d + "» (#" + k + ")"); }
       check(k === drawn.length, w0 + "the PDF has nothing more than the Excel file");
     }
     check(!s.errors.length, w0 + "no page errors: " + s.errors.join(" | "));

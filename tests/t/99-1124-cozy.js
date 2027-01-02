@@ -26,7 +26,7 @@ module.exports = async () => {
         press: cs(document.querySelector(".vsw2 button")).transitionProperty + " / " + cs(document.querySelector(".vsw2 button")).transitionTimingFunction /* 24.11: the week chips are gone */ };
     });
     check(m.theme === "light" && m.bg === "rgb(206, 187, 160)", "sand chosen: the sand look, even with the phone dark and an old «dark» choice: " + JSON.stringify([m.theme, m.bg]));
-    check(m.accent === "rgb(154, 118, 94)", "the brown #9A765E instead of gold: " + m.accent);
+    check(m.accent === "rgb(94, 70, 54)", "brown instead of gold (02.01.2027: darker than #9A765E, which was 2.3:1 on the sand): " + m.accent);
     check(m.blueVar === "#4d5d70" && m.blueText === "rgb(251, 244, 232)", "an old bright blue is shown as rich slate, with cream text: " + JSON.stringify([m.blueVar, m.blueText]));
     check(!m.cancel, "09.12: no cancelled block in the calendar: " + m.cancel);
     check(/transform/.test(m.press) && /1\.56/.test(m.press), "every press squeezes and springs back (transform): " + m.press);

@@ -18,7 +18,7 @@ module.exports = async () => {
     const sel = '#sheet select[data-ps="reader"][data-k="' + L.R1 + '"]';
     await go("spec", '[data-act="presets"]', () => p.selectOption(sel, "60"), '[data-act="ps-save"]', async () => (await p.locator(sel).inputValue(T)) === "60", () => (row("presets").reader[L.R1] || [])[0] === 60, "Yeni qəbul");
     const c1 = '#sheet input[data-k="' + L.SPEC + '"]';
-    await go("staff", '[data-act="grants"]', async () => { await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]'); await p.check(c1); }, '[data-act="grant-save"]', () => p.locator(c1).isChecked(T), () => { const g = row("edit_grants"); return g && (g.g[L.AGENT] || []).includes(L.SPEC); }, "rights");
+    await go("staff", '[data-act="grants"]', async () => { await p.click('[data-act="grant-ed"][data-id="' + L.AGENT + '"]'); await p.waitForTimeout(500); await p.check(c1); }, '[data-act="grant-save"]', () => p.locator(c1).isChecked(T), () => { const g = row("edit_grants"); return g && (g.g[L.AGENT] || []).includes(L.SPEC); }, "rights");
     check(!bad.length, bad.join("; "));
   } finally { await s.close(); }
 };

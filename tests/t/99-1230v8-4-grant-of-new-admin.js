@@ -8,7 +8,7 @@ module.exports = async () => {
   try {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
     await p.click('#tabs [data-tab="readers"]'); await p.click('[data-act="set-sec"][data-id="staff"]'); await p.click('[data-act="grants"]');
-    const row = '#sheet [data-act="grant-ed"][data-id="' + AGENT + '"]'; check(/1 nəfər/.test(await p.textContent(row)), "one is counted"); await p.click(row);
+    const row = '#sheet [data-act="grant-ed"][data-id="' + AGENT + '"]'; check(/1 nəfər/.test(await p.textContent(row)), "one is counted"); await p.click(row); await p.waitForTimeout(500);
     const box = p.locator('#sheet input[data-k="' + T + '"]'); check(await box.count() === 1 && await box.isChecked(), "he is shown, ticked");
     await box.uncheck(); await p.click('#sheet [data-act="grant-save"]'); await p.waitForTimeout(700);
     check(!db.app_settings[0].value.g[AGENT], "taken back: " + JSON.stringify(db.app_settings[0].value)); check(/yalnız özününkü/.test(await p.textContent(row)), "and the list says so");

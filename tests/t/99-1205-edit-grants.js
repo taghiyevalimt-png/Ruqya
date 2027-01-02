@@ -21,7 +21,7 @@ module.exports = async () => {
       await p.click('#main [data-act="grants"]'); await p.locator("#sheet .rhlist").waitFor();
       const people = await p.evaluate(() => [...document.querySelectorAll('#sheet [data-act="grant-ed"]')].map((b) => b.textContent));
       check(people.length === 3 && people.some((x) => /Tahirə/.test(x)) && people.some((x) => /Əli/.test(x)) && !people.some((x) => /^Admin/.test(x)), "specialists and agents are listed, not admins: " + JSON.stringify(people));
-      await p.click('#sheet [data-act="grant-ed"][data-id="' + A2 + '"]'); await p.locator('#sheet input[data-k]').first().waitFor();
+      await p.click('#sheet [data-act="grant-ed"][data-id="' + A2 + '"]'); await p.waitForTimeout(500); await p.locator('#sheet input[data-k]').first().waitFor();
       const boxes = await p.evaluate(() => [...document.querySelectorAll('#sheet input[data-k]')].map((c) => c.dataset.k));
       check(boxes.length === 2 && !boxes.includes(A2), "for Tahirə: everyone else to tick, not herself: " + boxes.length);
       await p.check('#sheet input[data-k="' + AGENT + '"]');
