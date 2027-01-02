@@ -5,7 +5,7 @@
 <!-- read before anything else: the empty page is dark from the first frame (iPhone otherwise shows white while loading) -->
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-0tSVvZ0J5LNthPY9HgFAZ5QGtSVB7lWBOWD6T09YYHk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BXNu8WS8e1YnWAuMf5CzAIS20PA4x+OE6jIYTK2mAZI=' 'sha256-95uchRT4X5miW2bBVxsCZbOKB1Sx+ynUK71La4eRX40=' 'sha256-3L10iypM8CMZUxspZ1fROykZcBOk7DLpyO/mysnSmwk=' 'sha256-HRnxtwYuQvY6Ye6TcHGZqgYyAZqAwPEDChYmqXEE298=' 'sha256-3fmK94fpoI/AljG/eK5wf2fcSiQke+QzlY/3lsZS+Js='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://ldkhdeehrrajvgrtieal.supabase.co wss://ldkhdeehrrajvgrtieal.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#303147">
 <!-- 17.12 (3), S-01: the page stays invisible until the script below has seen it is not inside another site's frame
@@ -382,6 +382,8 @@ h2.kindh{display:flex;align-items:center;gap:10px}h2.kindh .kindsw{flex:1;grid-t
 h2.kindh .kindsw button{font-size:15px;padding:9px 8px}
 .field input.gtitle{font-size:20px;font-weight:600;border-width:0 0 2px;border-radius:0;background:transparent;padding:0 2px}
 .field input.gtitle:focus{border-bottom-color:var(--accent);outline:none}
+.brk .bt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.brk .bt.one{display:block;white-space:nowrap;text-overflow:ellipsis}
+.field input,.search,.ntin{text-overflow:ellipsis}@media (max-width:359px){#f-line::placeholder{font-size:13.5px}.search::placeholder{font-size:14.5px}.field input.gtitle::placeholder{font-size:18px}}   /* 02.01.2027: hints and long names were cut in the middle of a letter with nothing to say there is more («Название перерыва, наприм») */
 .tog{display:flex;align-items:center;gap:10px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:15px;color:var(--ink);width:100%}
 .tog i{position:relative;width:38px;height:22px;border-radius:11px;background:var(--line);flex:none;transition:background .15s}
 .tog i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -970,7 +972,7 @@ h3.sec,.sec{font-size:11.5px;letter-spacing:.17em;color:var(--gold);font-weight:
 .stt tfoot td{border-top:0;background:var(--accent-soft);font-weight:800}
 .stt tfoot tr:first-child td:first-child{border-radius:12px 0 0 12px}.stt tfoot tr:first-child td:last-child{border-radius:0 12px 12px 0}
 /* windows and fields */
-.sheet{border-radius:28px 28px 0 0;padding:20px 18px 24px;gap:16px}
+.sheet{border-radius:28px 28px 0 0;padding:20px 18px 24px;gap:16px}@media (min-width:700px){.sheet{border-radius:24px}}   /* 02.01.2027: on a tablet and a computer the window stands in the middle — its lower corners were square */
 .sheet h2{font-size:24px;font-weight:800;letter-spacing:-.025em}
 .field input,.field select,.field textarea,.search{background:var(--surface2);border:1.5px solid var(--line-soft);border-radius:14px;min-height:50px;font-size:16px}
 .field input:focus,.field select:focus,.field textarea:focus,.search:focus{background:var(--surface);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
@@ -1716,7 +1718,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Yeni fasilə":"Новый перерыв",
 "Fasiləni dəyiş":"Изменить перерыв",
 "Adı":"Название",
-"Fasilənin adı, məsələn: Namaz":"Название перерыва, например: Намаз",
+"Fasilənin adı, məsələn: Namaz":"Название, например: Намаз",
 "Xeyr":"Нет",
 "Başlayır":"Начало",
 "Təkrar":"Повтор",
@@ -2000,6 +2002,7 @@ var RUD=LANG==="ru"?{"«Gəlmədi» qeyd etdi: ":"Отметил(а) «Не пр
 "Bu artıq bərpa olunub.":"Это уже восстановлено.",
 "Bərpa etməyi yalnız admin edə bilər.":"Восстанавливать может только админ.",
 "Bunu bərpa etmək olmur.":"Это нельзя восстановить.",
+"Bu pasiyent artıq siyahıda yoxdur: məlumatı silinib və ya adı dəyişib. Siyahı yeniləndi.":"Этого пациента уже нет в списке: его данные удалены или имя изменено. Список обновлён.",
 "Əvvəlcə silinmiş mütəxəssisi bərpa edin, sonra bunu.":"Сначала восстановите удалённого специалиста, потом это.",
 "Bu adda mütəxəssis artıq var.":"Специалист с таким именем уже есть.",
 
@@ -2238,7 +2241,7 @@ var MON=RU?["января","февраля","марта","апреля","мая"
 var MONN=RU?["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]:MON;
 var WDF=RU?["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 var WD=RU?["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]:["B.e","Ç.a","Ç","C.a","C","Ş","B"];
-var APP_VERSION="20270101190000";
+var APP_VERSION="20270102112239";
 var updT=0;
 function checkUpdate(){
   /* GitHub Pages and the Android WebView cache the page for a few minutes; pick up a new version as soon as it is published. */
@@ -2589,6 +2592,8 @@ var FIT=false,FIT_H=0,FIT_W=0,FIT_FS=0,FIT_FS2=0,FIT_NFS=0,FIT_N=7,FIT0=9*60,FIT
 FIT=false;HOUR=45;COLW=90;
 try{["ruqya.fit","ruqya.hour","ruqya.colw","ruqya.view18"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var PXM=HOUR/60;
+/* 02.01.2027: a break's name takes only the whole lines its time has room for: on 30 minutes the second line was cut through the letters («Namaz və» and dots under it) */
+function brkTx(t,h){var n=Math.max(1,Math.floor((h-4)/13.2));return '<span class="bt'+(n<2?' one"':'" style="-webkit-line-clamp:'+n+'"')+'>'+esc(t)+'</span>'}
 /* One fixed scale everywhere: a 30-minute session (the shortest allowed) is the standard block, about 53 px,
    with room for the name, time and who wrote it; longer sessions are taller in proportion. When a column is
    so narrow that a block's text would not fit, that block alone is drawn tighter (one line each, cut with …). */
@@ -2874,8 +2879,9 @@ function brkKeep(){
   var g=function(i){var e=byId(i);return e?e.value:null};
   if(g("b-title")!=null)b.title=g("b-title").trim();
   if(g("b-date")!=null&&okDate(g("b-date")))b.date=g("b-date");
-  if(g("b-start")!=null&&/^\d{2}:\d{2}/.test(g("b-start")))b.start=g("b-start").slice(0,5);
-  if(g("b-end")!=null&&/^\d{2}:\d{2}/.test(g("b-end")))b.end=g("b-end").slice(0,5);
+  /* 02.01: an hour cleared in the field stays empty and is asked for: the break was saved with the hour that was no longer on the screen */
+  if(g("b-start")!=null)b.start=/^\d{2}:\d{2}/.test(g("b-start"))?g("b-start").slice(0,5):"";
+  if(g("b-end")!=null)b.end=/^\d{2}:\d{2}/.test(g("b-end"))?g("b-end").slice(0,5):"";
   if(g("b-until")!=null)b.until=g("b-until");
   if(g("b-rep")!=null)b.rep=g("b-rep");
 }
@@ -2948,9 +2954,9 @@ function brkCheck(b,btn,scope){
   if(b.rep==="custom"&&!Object.keys(b.days).length)return fail("b-err",L("Həftənin günlərini seçin."));
   if(b.rep!=="none"&&b.until&&(!okDate(b.until)||b.until<b.date))return fail("b-err",L("Son tarix başlanğıcdan sonra olmalıdır."));
   /* 23.12: a new break or days off that ended long ago (the year not changed): it closed nothing in January, without a word */
-  var be=b.rep==="none"?b.date:b.until;if(!sheet.edit&&be&&be<addDays(today,-30)&&sheet.okFar!==be){sheet.okFar=be;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",farDay(be))}
+  var be=b.rep==="none"?b.date:b.until;if(!sheet.edit&&be&&be<addDays(today,-30)&&sheet.okFar!==be){sheet.okFar=be;if(btn)btn.textContent=L("Yenə də yadda saxla");dblArm();return fail("b-err",farDay(be))}   /* 02.01: dblArm — the second tap of a double one went past the warning nobody had read yet */
   /* 29.12: the same year slip in the first day: a break moved to «02.01» went to last January; «02.01.2026 – 05.01.2027» closed the whole year; 31.12: also with no last day: «every week» from 02.01 took last January's week day (Friday, not Saturday) */
-  var bd=b.date;if(bd<addDays(today,-30)&&(!sheet.edit||sheet.b0&&bd!==sheet.b0.date)&&sheet.okFar!==be&&sheet.okFar!==bd){sheet.okFar=bd;if(btn)btn.textContent=L("Yenə də yadda saxla");return fail("b-err",farDay(bd))}
+  var bd=b.date;if(bd<addDays(today,-30)&&(!sheet.edit||sheet.b0&&bd!==sheet.b0.date)&&sheet.okFar!==be&&sheet.okFar!==bd){sheet.okFar=bd;if(btn)btn.textContent=L("Yenə də yadda saxla");dblArm();return fail("b-err",farDay(bd))}
   var rids=state.hasBrkReader?Object.keys(b.rids).filter(function(r){return !!reader(r)}):[];
   /* 30.12: a permission taken away while the form is open: his button is no longer drawn but he stayed chosen — it could not be saved at all */
   var no=rids.filter(function(r){return !canBrk([r])});
@@ -2963,13 +2969,13 @@ function brkCheck(b,btn,scope){
   if(scope==="one"){tmp.days=tmp.mday=null;tmp.from=tmp.to=b.date}
   else if(rp0&&b.rep!=="none"){tmp.skip=o0.skip;if(scope==="all"&&o0.from<tmp.from)tmp.from=o0.from}
   var hit=state.appts.filter(function(a){if(a.date<today||(a.status!=="wait"&&!holdLive(a))||a.sold||ended(a)||!brkOn(tmp,a.date))return false;   /* 11.12: a standing reserve is under the break too; a «Satış edildi» takes no time */if(rids.length&&rids.indexOf(a.readerId)<0)return false;var s1=mins(a.time),e1=s1+(a.dur||90);return s1<mins(tmp.end)&&mins(tmp.start)<e1}).length;
-  var sk=JSON.stringify([brkRowOf(b),rids,scope]),sy=L("Yenə də yadda saxla");if(hit&&sheet.sureS!==sk){sheet.sureS=sk;if(btn&&btn.textContent.indexOf(sy)<0)btn.textContent=(scope?btn.textContent+" — ":"")+sy;return fail("b-err",L("Bu vaxta artıq ")+hit+L(" qəbul yazılıb. Onlar yerində qalacaq, sadəcə yeni qəbul yazmaq olmayacaq."))}
+  var sk=JSON.stringify([brkRowOf(b),rids,scope]),sy=L("Yenə də yadda saxla");if(hit&&sheet.sureS!==sk){sheet.sureS=sk;if(btn&&btn.textContent.indexOf(sy)<0)btn.textContent=(scope?btn.textContent+" — ":"")+sy;dblArm();return fail("b-err",L("Bu vaxta artıq ")+hit+L(" qəbul yazılıb. Onlar yerində qalacaq, sadəcə yeni qəbul yazmaq olmayacaq."))}
   return rids;
 }
 /* local copy first, then the server (one request per kind of change) */
-function brkPut(rows,onFail){if(!rows.length)return Promise.resolve();rows.forEach(function(o){upsertBy(state.breaks,mapBreak(o))});state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)});return db(sb.from("breaks").upsert(rows,{onConflict:"id"}),onFail&&function(){rows.forEach(function(o){removeBy(state.breaks,o.id)});render();onFail(rows)})}
+function brkPut(rows,onFail){if(!rows.length)return Promise.resolve();rows.forEach(function(o){upsertBy(state.breaks,mapBreak(o))});state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)||(x.id<y.id?-1:1)});return db(sb.from("breaks").upsert(rows,{onConflict:"id"}),onFail&&function(){rows.forEach(function(o){removeBy(state.breaks,o.id)});render();onFail(rows)})}
 function brkUpd(ids,up){if(!ids.length)return;ids.forEach(function(id){var o=brkById(id);if(!o)return;var row={id:o.id,title:o.title,start_time:o.start,end_time:o.end,reader_id:o.rid||null,days:o.days,date_from:o.from||null,date_to:o.to||null,skip:o.skip,mday:o.mday};
-  Object.keys(up).forEach(function(k){row[k]=up[k]});upsertBy(state.breaks,mapBreak(row))});state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)});db(sb.from("breaks").update(up).in("id",ids).select("id"))}
+  Object.keys(up).forEach(function(k){row[k]=up[k]});upsertBy(state.breaks,mapBreak(row))});state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)||(x.id<y.id?-1:1)});db(sb.from("breaks").update(up).in("id",ids).select("id"))}
 /* A6-06: a day left out of a repeating break; the database keeps at most 400 such days (CHECK ruqya_breaks_skip), so
    days more than a year back (they no longer matter for work) are dropped and the newest 400 kept */
 function skipAdd(l,d){var lim=addDays(today,-365),seen={};return (l||[]).concat([d]).filter(function(x){if(seen[x]||(x<lim&&x!==d))return false;seen[x]=1;return true}).sort().slice(-400)}   /* the day being left out always stays (review of audit 6) */
@@ -2998,7 +3004,7 @@ function brkSave(scope,btn){
     brkPut(nrows,function(){setTimeout(function(){if(sheet)return;x.nrows=nrows;x.nrowsR=[R,rids];x.ask=null;openSheet(x)},0)});dblArm();closeSheet();return}
   var o=brkById(x.edit);if(!o){closeSheet();flash(L("Bu fasilə artıq silinib."));return}
   var sib=brkSiblings(o),rec=brkRep(o)!=="none"&&!x.whole;
-  if(rec&&!scope){x.ask="save";brkRedraw();return}
+  if(rec&&!scope){x.ask="save";dblArm();brkRedraw();return}
   if(!rec||!scope)scope="all";
   if(scope==="next"&&o.from&&x.occ<=o.from)scope="all";
   /* 22.12: the new break goes first, the old series is cut only once it is saved — a failed second request left the day with
@@ -3027,7 +3033,7 @@ function brkDelete(scope,btn){
   var x=sheet,o=brkById(x.edit||x.id);if(!o){closeSheet();return}
   var sib=brkSiblings(o),ids=sib.map(function(y){return y.id});if(!canBrk(sib.map(function(y){return y.rid}))){flash(L("Bunu etməyə icazəniz yoxdur."));return}
   var rec=brkRep(o)!=="none"&&!x.whole;
-  if(rec&&!scope){x.ask="del";brkRedraw();return}
+  if(rec&&!scope){x.ask="del";dblArm();brkRedraw();return}   /* 02.01: a double tap on «Sil» pressed «İmtina» that came under the finger: the question was gone at once */
   if(!rec&&!x.sure){x.sure=1;if(btn)btn.textContent=L("Bir də basın");return}
   if(scope==="one"&&state.hasBrkSkip)brkCut(ids,{skip:skipAdd(o.skip,x.occ)});
   else if(scope==="next"&&!(o.from&&x.occ<=o.from))brkCut(ids,{date_to:addDays(x.occ,-1)});
@@ -3440,6 +3446,9 @@ function redrawCard(){
   if(!sheet||sheet.bad)return;   /* 18.12 (4): a window that failed to draw is not drawn (and reported) again at each change */
   if(sheet.type==="brkview"){byId("sheet").innerHTML=sheetSafe(brkSheet);return}
   if(sheet.type==="brkone"){byId("sheet").innerHTML=sheetSafe(brkOneSheet);return}   /* a break deleted or added on another phone */
+  /* 02.01.2027: a new specialist's first window stood open while the admin made his column: it was not in the list, only the others' were */
+  if(sheet.type==="me"){var mr=byId("m-reader"),mt=document.createElement("div"),mo=function(e){return [].map.call(e.options,function(o){return o.value}).join("\n")};if(!mr)return;
+    mt.innerHTML=meForm();mt=mt.querySelector("#m-reader");if(mt&&mo(mt)!==mo(mr)){var mv=mr.value;mr.innerHTML=mt.innerHTML;mr.value=mv;if(mr.selectedIndex<0)mr.selectedIndex=0}return}
   if(sheet.type==="appt"){freeLive();return}   /* a booking form being typed in is left alone (31.12: only its free times are renewed) */
   /* owner 22.11: the Excel file follows the statistics at once — a change (a typed WP number, a booking…) while the
      window is open makes the file again, so the file to download is never older than the screen */
@@ -3566,16 +3575,22 @@ function histOld(){histG++;histDrop();state.histLoaded=false;marksT=0}
 function histEdge(){return state.histTo||(histLoading?state.loadedFrom:"")}
 /* 31.12: old bookings deleted while this phone slept or was closed leave no trace in «what changed»: their number is kept beside the history and
    compared on starting from the copy of the day and on coming back (one small request, every 10 minutes at most) */
-var histCT=0;
-function histCnt(to,since){return sb.from("appts").select("id",{count:"exact",head:true}).gte("date",since).lt("date",to).then(function(r){return r&&!r.error&&typeof r.count==="number"?r.count:null},function(){return null})}
+/* 02.01.2027: with the number comes the time of the newest change among them: an old booking cancelled, renamed (names merged) or moved back to an old
+   day while this phone was closed or asleep did not change the number — the patient's visits and 🚫 stayed wrong until the next day. And a check
+   asked for within the 10 minutes is made when they end: it was dropped, and nobody asked again for up to 3 hours */
+var histCT=0,histCW=0;
+function histCnt(to,since){return sb.from("appts").select("updated_at",{count:"exact"}).gte("date",since).lt("date",to).order("updated_at",{ascending:false}).limit(1).then(function(r){return r&&!r.error&&typeof r.count==="number"&&r.data?r.count+"|"+(r.data[0]&&r.data[0].updated_at||""):null},function(){return null})}
 function histCheck(now){
-  if(!sb||!auth.user||offline||!state.histLoaded||!state.histTo||state.histN==null||(!now&&Date.now()-histCT<600000))return;
+  if(!sb||!auth.user||offline||!state.histLoaded||!state.histTo||state.histN==null)return;
+  var hw=600000-(Date.now()-histCT);if(!now&&hw>0&&hw<=600000){if(!histCW)histCW=setTimeout(function(){histCW=0;if(!document.hidden)histCheck()},hw+50);return}
   histCT=Date.now();var to=state.histTo,n0=state.histN,me=auth.user.id;
-  histCnt(to,state.histS).then(function(n){if(n===null||n===n0||!auth.user||auth.user.id!==me||!state.histLoaded||state.histTo!==to||state.histN!==n0)return;histOld();render()})}
+  histCnt(to,state.histS).then(function(n){if(n===null||n===n0||!auth.user||auth.user.id!==me||!state.histLoaded||state.histTo!==to||state.histN!==n0)return;histOld();oxAt=0;
+    if(state.appts.some(function(x){return x.date<to}))refresh();   /* a changed old booking is kept among the loaded ones: deleted since, it stayed in «Ləğv olunanlar» until the next whole copy */
+    render()})}
 function histKeep(to,since,g,n){try{var js=JSON.stringify({u:auth.user.id,a:rightsOf(),d:today,to:to,since:since,n:n,r:g.map(function(x){return [x.k,x.name,x.phone,x.n,x.noshow,x.cancel,x.last,x.first,x.lastok]})});
   if(js.length>1500000){histDrop();return}localStorage.setItem(HK,js)}catch(e){histDrop()}}
 function histFrom(to,since){try{var o=JSON.parse(localStorage.getItem(HK)||"null");
-  if(!o||!auth.user||o.u!==auth.user.id||o.a!==rightsOf()||o.d!==today||o.to!==to||o.since!==since||typeof o.n!=="number"||!Array.isArray(o.r))return null;
+  if(!o||!auth.user||o.u!==auth.user.id||o.a!==rightsOf()||o.d!==today||o.to!==to||o.since!==since||typeof o.n!=="string"||!Array.isArray(o.r))return null;
   state.histN=o.n;state.histS=since;return o.r.map(function(a){return {k:a[0],name:a[1],phone:a[2],n:a[3],noshow:a[4],cancel:a[5],last:a[6],first:a[7],lastok:a[8]}})}catch(e){return null}}
 function ensureHist(){
   if(state.histLoaded||histLoading||!auth.loaded||!sb||!auth.user||offline||!state.loadedFrom||!wantHist()||Date.now()-histFail<20000)return;
@@ -3601,6 +3616,7 @@ function ensureHist(){
     histLoading=false;if(my!==seq||!auth.user){if(auth.user&&auth.loaded)render();return}   /* 29.12: a reload finished before this answer had found «being read»: nobody asked again */
     state.histN=xs[1];state.histS=since;histCT=Date.now();if(x.groups&&xs[1]!==null)histKeep(to,since,x.groups,xs[1]);
     state.hist=x.rows?x.rows.map(mapLite):[];state.histP=x.groups?x.groups.map(mapHistP):[];state.histTo=x.groups?to:"";state.histLoaded=true;vcache=null;pcache=null;dataGen++;
+    if(xs[1]===null&&!state.noHistFn){state.histN="";histCheck()}   /* 02.01.2027: only the number was lost on a weak line: nothing was ever compared again — asked in 10 minutes */
     if(hg!==histG)histOld();   /* 01.01.2027: an old booking changed while the list was on its way: the answer may be from before it, and it was kept for the whole day */
     render();redrawCard();
   },function(){histLoading=false;histFail=Date.now();if(my===seq){render();setTimeout(ensureHist,20500)}});   /* A5-09: said, and tried again by itself */
@@ -3865,8 +3881,15 @@ function draftList(){return draftAll().filter(function(d){return auth.user&&d.u=
 function draftKey(sh){return sh.dk||(sh.dk=uuid())}
 /* 22.12: a booking on its way (w) takes no place among the five and pushes out no other draft of the same booking (a save
    that went well threw away an older unsaved one); it stays its writer's (sh.u) when the next person has signed in meanwhile */
+/* the fields an edit changed (orig — the booking as it was when the form was opened); null — a new booking */
+function draftCh(o,v){if(!o||!v)return null;var c={},t=function(x){return String(x==null?"":x).trim()};
+  ["readerId","date","name","phone","note"].forEach(function(f){if(t(o[f])!==t(v[f]))c[f]=1});if(t(o.time)!==t(v.time).slice(0,5))c.time=1;
+  if(v.dur&&+v.dur!==(o.dur||90))c.dur=1;if(v.service&&o.service&&v.service!==o.service)c.service=1;if(v.place&&v.place!==(o.place||"ofis"))c.place=1;return c}
 function keepDraft(sh,v,w){var me=auth.user&&auth.user.id,u=sh.u||me,k=draftKey(sh),all=draftAll(),n=0;if(!u||(u!==me&&!all.some(function(d){return d.k===k})))return;
-  var l=all.filter(function(d){return d.u===u&&d.k!==k&&(w||d.w===RUN||!(sh.id&&d.id===sh.id)&&!(sh.nid&&d.nid===sh.nid))});
+  /* 02.01.2027: a note not saved, then the same booking moved and not saved either: the second draft replaced the first, and the note was gone although
+     «Yazdıqlarınız itməyib» was said. An older draft gives way only when everything it changed is changed in the newer one too */
+  var c=draftCh(sh.orig,v)||{},own=function(d){var x=draftCh(d.orig,d.v);return !!x&&Object.keys(x).some(function(f){return !c[f]})};
+  var l=all.filter(function(d){return d.u===u&&d.k!==k&&(w||d.w===RUN||!(sh.id&&d.id===sh.id&&!own(d))&&!(sh.nid&&d.nid===sh.nid))});
   l.unshift({k:k,u:u,t:Date.now(),id:sh.id||null,orig:sh.orig||null,nid:sh.nid||null,r:(sh.r==null?sh.nid:sh.r)?1:0,h:sh.svcHand||(sh.ls&&sh.ls["f-service"])?1:0,v:v,w:w||0});
   l=l.filter(function(d){return d.w===RUN||++n<=5});n=0;
   lsPut(DK,JSON.stringify(l.concat(all.filter(function(d){return d.u!==u&&(d.w===RUN||++n<=5)}))))}
@@ -3881,6 +3904,8 @@ function draftSettle(){draftList().forEach(function(d){var a=d.w!==RUN?appt(d.id
   /* 29.12: the first try of a new booking (r 0) that is on the server was saved whole; what differs was changed there later (moved, corrected by
      a colleague) — «Geri aç» + «Yaz» put the old time back over it, without a word */
   if(a&&!d.id&&d.r===0){dropDraft(d.k);return}
+  var c=a&&d.id?draftCh(d.orig,v):null;if(c){if(Object.keys(c).every(function(f){var n=f==="name"?tidyName:f==="phone"?tidyPhone:function(x){return String(x==null?"":x).trim()},y=f==="time"?String(v.time).slice(0,5):v[f];
+    return n(f==="dur"?a.dur||90:f==="service"?svcName(a.service):f==="place"?a.place||"ofis":a[f])===n(y)}))dropDraft(d.k);return}   /* 02.01.2027: only what this edit changed: the hour moved since by another edit does not make a saved note «unsaved» */
   if(a&&tidyName(a.name)===tidyName(v.name)&&tidyPhone(a.phone)===tidyPhone(v.phone)&&a.date===v.date&&a.time===String(v.time).slice(0,5)&&a.readerId===v.readerId&&
     (a.note||"").trim()===String(v.note||"").trim()&&(!v.dur||(a.dur||90)===+v.dur)&&(!v.service||svcName(a.service)===v.service)&&(!v.place||(a.place||"ofis")===v.place))dropDraft(d.k)})}
 function getDraft(k){var l=draftList();if(!k)return l[0]||null;for(var i=0;i<l.length;i++)if(l[i].k===k)return l[i];return null}
@@ -3967,11 +3992,12 @@ function onChange(pl){if(!rtRe&&rfRun&&pl&&/^(appts|breaks|readers|stat_edits)$/
     if(del){removeBy(state.appts,row.id);removeBy(state.hist||[],row.id);removeBy(oxRows||[],row.id)}else{var nr0=mapAppt(row),cu0=rtRe?appt(row.id):null;if(!(cu0&&cu0.upd>nr0.upd))upsertBy(state.appts,nr0);if(oxRows&&oxRows.some(function(x){return x.id===row.id}))upsertBy(oxRows,nr0)}
     /* 30.11: a booking older than the history's edge changed: the history (and its copy on the phone) is read again */
     /* 31.12: dn0 — deleted, and not on this phone (the server sends only its number): it was an old one; the patient stood in the list until tomorrow
-       (a specialist hears of everybody's deletions: his phone compares the number instead, see histCheck) */
+       (a specialist hears of everybody's deletions: his phone compares the number instead, see histCheck; 02.01.2027: it did so only on coming
+       back to the app or with the next whole copy — up to 3 hours with the app open) */
     /* 01.01.2027: un0 — changed there and not on this phone: an old booking moved to these weeks; histEdge — also while the history is on its way */
-    var he0=histEdge(),un0=!del&&pl.eventType==="UPDATE"&&!od0;if(he0&&((dn0&&!specMe())||un0||(od0&&od0<he0)||(nd0&&nd0<he0)))histOld()}   /* 22.12: and the marks (cx): such a booking is outside the loaded weeks */
+    var he0=histEdge(),un0=!del&&pl.eventType==="UPDATE"&&!od0;if(he0&&((dn0&&!specMe())||un0||(od0&&od0<he0)||(nd0&&nd0<he0)))histOld();if(dn0&&specMe())histCheck()}   /* 22.12: and the marks (cx): such a booking is outside the loaded weeks */
   else if(t==="readers"&&!del&&row.name!=null){upsertBy(state.readers,mapReader(row));cleanSel()}   /* 29.12: taken off the list on another phone while chosen here: the list view hid everybody else with no name pressed */
-  else if(t==="breaks"&&!del&&row.start_time!=null){upsertBy(state.breaks,mapBreak(row));state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)})}
+  else if(t==="breaks"&&!del&&row.start_time!=null){upsertBy(state.breaks,mapBreak(row));state.breaks.sort(function(x,y){return mins(x.start)-mins(y.start)||(x.id<y.id?-1:1)})}
   else if(t==="breaks"&&del){removeBy(state.breaks,row.id)}
   else if(t==="stat_edits"){seAt=Date.now();if(del)removeBy(state.statEdits,row.id);else if(row.kind)upsertBy(state.statEdits,mapEdit(row))}
   else if(t==="registrations"){if(del){regEv[row.id]=0;removeBy(state.regs,row.id)}else if(row.phone!=null){var rg=mapReg(row),rx=null;regEv[row.id]=rg;state.regs.forEach(function(y){if(y.id===rg.id)rx=y});if(rx){rx.phone=rg.phone;rx.k=rg.k;rx.at=rg.at;rx.d=rg.d;rx.m=rg.m;rx.by=rg.by;delete rx.st}else{state.regs.push(rg);regSort()}}}
@@ -4391,13 +4417,16 @@ function sendErrs(){
   lg.forEach(function(x){if(!x||x.sent)return;var k=x.m+"|"+String(x.t).slice(0,16);if(seen[k]){x.sent=1;return}seen[k]=1;todo.push(x)});
   todo=todo.slice(-10);
   if(!todo.length){try{localStorage.setItem("ruqya.errlog",JSON.stringify(lg))}catch(x){}return}
+  /* 02.01.2027: a text cut in the middle of an emoji (or with a NUL) is refused by the database (22P02 / 22P05) — and with it all
+     ten of the batch, at every try: no error of this phone reached the admins until the bad one fell out of the list */
+  var whole=function(x){return x.replace(/\u0000/g,"").replace(/[\ud800-\udbff](?![\udc00-\udfff])/g,"").replace(/(^|[^\ud800-\udbff])[\udc00-\udfff]/g,"$1")};
   var ua=String(navigator.userAgent||"").slice(0,200);errBusy=true;
   var done=function(ok,off){errBusy=false;if(off)errOff=true;if(!ok)return;
     var ts={};todo.forEach(function(x){ts[x.t+"|"+x.m]=1});
     var cur=errLog();cur.forEach(function(x){if(x&&(ts[x.t+"|"+x.m]||seen[x.m+"|"+String(x.t).slice(0,16)]))x.sent=1});
     try{localStorage.setItem("ruqya.errlog",JSON.stringify(cur))}catch(x){}
     if(cur.some(function(x){return x&&!x.sent})){clearTimeout(errSendT);errSendT=setTimeout(sendErrs,3000)}};
-  try{sb.from("app_errors").insert(todo.map(function(x){return {v:String(x.v||"").slice(0,40),m:privText(String(x.m||"?")).slice(0,400)||"?",s:privText(String(x.s||"")).slice(0,600),tab:String(x.tab||"").slice(0,20),ua:ua}}))
+  try{sb.from("app_errors").insert(todo.map(function(x){return {v:String(x.v||"").slice(0,40),m:whole(privText(String(x.m||"?")).slice(0,400))||"?",s:whole(privText(String(x.s||"")).slice(0,600)),tab:String(x.tab||"").slice(0,20),ua:ua}}))
     .then(function(r){var e=r&&r.error;done(!e,e&&(e.code==="42P01"||e.code==="PGRST205"))},function(){done(false)})}catch(e){done(false)}
 }
 function loadAllErrs(){
@@ -4861,7 +4890,7 @@ function gridMain(){
   rs.forEach(function(r){
     h+='<div class="col" data-act="newat" data-id="'+esc(r.id)+'" style="background-size:100% '+hEff+'px,100% '+hEff+'px;background-position:0 0,0 '+(hEff/2)+'px">';
     state.breaks.forEach(function(b){if(!brkFor(b,r.id)||!brkOn(b,ui.date))return;var s1=Math.max(mins(b.start),DAY0),e1=Math.min(mins(b.end),DAY1);if(e1<=s1)return;
-      h+='<button type="button" class="brk" data-act="brk-one" data-id="'+esc(b.id)+'" style="top:'+((s1-DAY0)*PXM)+'px;height:'+((e1-s1)*PXM)+'px">'+esc(b.title)+'</button>'});
+      h+='<button type="button" class="brk" data-act="brk-one" data-id="'+esc(b.id)+'" style="top:'+((s1-DAY0)*PXM)+'px;height:'+((e1-s1)*PXM)+'px">'+brkTx(b.title,(e1-s1)*PXM)+'</button>'});
     /* 08.12 (queue 2, 5): the hours outside the schedule grey; the free windows inside it «+ 14:00» (a tap: a booking) */
     var wkC=workOf(r.id,ui.date);
     if(wkC!==null){(wkC===false?[[DAY0,DAY1]]:[[DAY0,wkC[0]],[wkC[1],DAY1]]).forEach(function(o){var s1=Math.max(o[0],DAY0),e1=Math.min(o[1],DAY1);
@@ -4870,11 +4899,11 @@ function gridMain(){
         h+='<button type="button" class="freew" data-act="newfree" data-id="'+esc(r.id)+'" data-t="'+hhmm(g[0])+'" data-e="'+g[1]+'" style="top:'+((g[0]-DAY0)*PXM+1)+'px;height:'+(gt-2)+'px" aria-label="'+esc(L("Yeni qəbul")+": "+r.name+", "+hhmm(g[0]))+'">+ '+hhmm(g[0])+'–'+(g[1]>=24*60?"00:00":hhmm(g[1]))+'</button>'})}
     /* 09.12 (owner): the calendar does not show cancelled sessions («Ləğv» / «Gəlmədi») — they are in Pasiyentlər →
        Ləğv olunanlar; a «Satış edildi» stays */
-    var evs=day.filter(function(a){return a.readerId===r.id&&takes(a)}).sort(function(a,b){return (a.status==="cancel")-(b.status==="cancel")||mins(a.time)-mins(b.time)});
+    var evs=day.filter(function(a){return a.readerId===r.id&&takes(a)}).sort(function(a,b){return (a.status==="cancel")-(b.status==="cancel")||mins(a.time)-mins(b.time)||(a.id<b.id?-1:1)});
     /* 17.12: the blocks share the width only with those they really stand beside. One double time (a patient written on
        the time of a «Satış edildi») made EVERY block of that specialist half-width for the whole day — names cut, numbers gone. */
     var lanes=[],cl=[],clEnd=-1,clDone=function(){cl.forEach(function(x){x._nl=lanes.length});lanes=[];cl=[]};
-    evs.slice().sort(function(a,b){return mins(a.time)-mins(b.time)}).forEach(function(a){
+    evs.slice().sort(function(a,b){return mins(a.time)-mins(b.time)||(a.id<b.id?-1:1)}).forEach(function(a){
       var s1=mins(a.time),e1=s1+(a.dur||90),LN=0;
       if(cl.length&&s1>=clEnd)clDone();
       while(lanes[LN]&&lanes[LN].some(function(x){return s1<x[1]&&x[0]<e1}))LN++;(lanes[LN]=lanes[LN]||[]).push([s1,e1]);a._lane=LN;cl.push(a);if(e1>clEnd)clEnd=e1});
@@ -4982,7 +5011,7 @@ function dayMain(){
   var hrs=activeReaders().filter(function(r){return shown(r.id)});if(!hrs.length)hrs=activeReaders();
   var onl=ui.view==="online";
   var list=state.appts.filter(function(a){return a.date===ui.date&&shown(a.readerId)&&(!onl||a.place==="onlayn")&&(!held(a)||holdLive(a))})
-    .sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0});
+    .sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:a.id<b.id?-1:1});   /* 02.01.2027: two at one hour stood in another order on each phone (the order they came in) */
   /* owner 22.11: the day's breaks in the list too (one row for a break shared by several specialists); a tap opens it */
   var bg={},bl=[];
   if(!onl)state.breaks.forEach(function(b){if(!brkOn(b,ui.date)||(b.rid&&(!shown(b.rid)||!reader(b.rid))))return;var k=b.title+"|"+b.start+"|"+b.end+"|"+brkSched(b);if(!bg[k]){bg[k]=[];bl.push(bg[k])}bg[k].push(b)});
@@ -5425,6 +5454,8 @@ function pdfFromSheets(sheets){
   var put=function(t,x,yy,w,al){/* one cell's text; a cut one ends with … */g.textAlign=al;g.fillText(fit(t,w),al==="right"?x+w:al==="center"?x+w/2:x,yy);g.textAlign="left"};
   try{sheets.forEach(function(sh){
     var MG=pdfMerges(sh),N=sh.rows.length,items=[],ri;
+    /* 02.01.2027: a table asks for the room of the line under it too: with twenty staff «R — Ruqya, H — Hicama…» stood alone on a page of its own, five times in one file */
+    var tbH=function(i){var h=pdfTableH(sh,MG,items[i]),q=items[i+1];if(q&&q.k===11){g.font="italic 400 22px "+FONT;h+=30*wrap(q.t,W0-2*M).length-10}return h};
     /* the sheet's rows → titles and tables (a table: the rows between a title and an empty row) */
     for(ri=0;ri<N;ri++){var r=sh.rows[ri];if(!r||!r.length||!r.some(function(c){return c&&c.v!=null&&c.v!==""||c&&c.s>0}))continue;
       if(r[0]&&r[0].title){items.push({k:r[0].s,t:txt(r[0])});continue}
@@ -5434,7 +5465,7 @@ function pdfFromSheets(sheets){
       if(it.k===7){right=it.t.indexOf(" — ")>0?it.t.slice(it.t.indexOf(" — ")+3):it.t;   /* 28.12: an earlier day's pages were headed «Bugün» (the sheet's name) */
         /* 23.12: the title goes with its first table (only 420 px were asked for: the title stayed alone at the bottom of a page) */
         if(first){newPage();first=false}else{var jj=ii+1;while(items[jj]&&items[jj].k!=="tb"&&items[jj].k!==7)jj++;
-          if(room()<Math.max(420,items[jj]&&items[jj].k==="tb"?Math.min(BOT-160,220+(pdfTiles(sh,MG,items,ii)?176:0)+pdfTableH(sh,MG,items[jj])):0))newPage();else y+=30}
+          if(room()<Math.max(420,items[jj]&&items[jj].k==="tb"?Math.min(BOT-160,220+(pdfTiles(sh,MG,items,ii)?176:0)+tbH(jj)):0))newPage();else y+=30}
         top7=y===160;
         var fs=44;g.font="700 "+fs+"px "+HEAD;while(fs>28&&g.measureText(it.t).width>W0-2*M){fs-=2;g.font="700 "+fs+"px "+HEAD}
         g.fillStyle=INK;g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln,li){if(li)y+=Math.round(fs*1.3);g.fillText(ln,M,y+20)});y+=60;   /* 23.12: a title too long at the smallest size (Russian months of «Регистрации») goes on in a second line — it ran off the page */
@@ -5444,8 +5475,8 @@ function pdfFromSheets(sheets){
           g.fillStyle=INK;g.font="700 54px "+HEAD;g.fillText(String(t[1]),x+20,y+76);g.font="400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(fit(t[0],tw-30),x+20,y+110)})});y+=176}
         return}
       if(first){newPage();first=false}
-      if(it.k===11){if(items[ii-1]&&items[ii-1].k==="tb")y+=12;g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln){if(room()<34)newPage();g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(ln,M,y);y+=30});y+=4;return}   /* 17.12: a long legend ran off the page */
-      if(it.k===12){var nx=items[ii+1],th=nx&&nx.k==="tb"?pdfTableH(sh,MG,nx):0,pv7=items[items[ii-1]&&items[ii-1].k===11?ii-2:ii-1];if(!(top7&&pv7&&pv7.k===7)&&(room()<90+Math.min(th,BOT-160-90)||(th&&th<=BOT-160-90&&room()<90+th)))newPage();
+      if(it.k===11){if(items[ii-1]&&items[ii-1].k==="tb")y+=12;g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.textBaseline="alphabetic";wrap(it.t,W0-2*M).forEach(function(ln){if(room()<8)newPage();g.font="italic 400 22px "+FONT;g.fillStyle="#6b6257";g.fillText(ln,M,y);y+=30});y+=4;return}   /* 17.12: a long legend ran off the page */
+      if(it.k===12){var nx=items[ii+1],th=nx&&nx.k==="tb"?tbH(ii+1):0,pv7=items[items[ii-1]&&items[ii-1].k===11?ii-2:ii-1];if(!(top7&&pv7&&pv7.k===7)&&(room()<90+Math.min(th,BOT-160-90)||(th&&th<=BOT-160-90&&room()<90+th)))newPage();
         y+=20;g.font="700 30px "+HEAD;g.fillStyle=INK;g.textBaseline="alphabetic";g.fillText(it.t,M,y+30);y+=56;return}
       if(it.k==="tb")pdfTable(sh,MG,it)});
   });
@@ -6200,7 +6231,7 @@ function folHelp(a){if(!state.hasFollow||!(gone(a)||a.sold)||held(a))return "";v
    «Təsdiq»: today's (not yet over) and tomorrow's bookings, the ones not confirmed first — the WhatsApp message with
    the time is one tap («Təsdiq»), «Təsdiq aldı» marks the answer. Only 11% of bookings were marked confirmed. */
 function confNeed(){var tm=addDays(today,1);return state.appts.filter(function(a){return (a.date===today||a.date===tm)&&a.status==="wait"&&!ended(a)&&!a.sold&&mineOnly(a.readerId)})
-  .sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)})}
+  .sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)||(a.id<b.id?-1:1)})}
 function confList(){
   var Q=qPrep(ui.q),all0=confNeed().filter(function(a){return qMatch(Q,a.name,a.phone)}),lf=pfSet("l"),pm=lf?patients():null;
   /* 03.12: the level of a booking waiting for «Təsdiq» is its patient's (an earlier cancelled visit with ✅…) */
@@ -6383,7 +6414,7 @@ function cancelList(){
      statistics). The specialist's own (and hidden people's) cancelled bookings are shown apart below, outside «Cəmi». */
   /* 19.12 (c3): a specialist's statistics («Sizə kim neçə seans yazıb») count his own bookings too — for him only the hidden people's go apart */
   var spv=specMe(),outSt=function(a){return (!spv&&isSpec(a.by))||stHidden(a.by)},main=shown.filter(function(a){return !outSt(a)}),aside=shown.filter(outSt);
-  var byNew=function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)},arr=main.slice().sort(byNew);
+  var byNew=function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)||(a.id<b.id?-1:1)},arr=main.slice().sort(byNew);
   var more=arr.length>cxLim;arr=arr.slice(0,cxLim);
   var wait=!oxRows&&!wr?'<p class="hint small">'+(oxFail?L("Köhnə ləğv olunanları yükləmək olmadı. Yenidən cəhd edilir…"):L("Köhnə ləğv olunanlar yüklənir…"))+'</p>':'';
   if(!shown.length)return bar+(all.length?pfNone():any&&(wr||oxRows)?qNone():wr?'<div class="empty">'+L("Seçilən həftədə ləğv olunan qəbul yoxdur.")+'</div>':wait+(oxRows?'<div class="empty">'+L("Ləğv olunan qəbul yoxdur.")+'</div>':''))+cxHow(0,0,wr);
@@ -6564,7 +6595,8 @@ function regNorm(v){var t=tidyPhone(v),d=regDigits(t);
   if(d.length===12&&d.indexOf("994")===0)d="0"+d.slice(3);else if(d.length===9)d="0"+d;
   /* 30.11 (future errors): operators add codes (010 in 2021, 099 in 2020) — a code not known here is asked about once
      (regAdd: a second tap saves it); the city codes (012 Baku, 018 Sumqayıt, 02x regions, 036 Naxçıvan) stay refused */
-  if(d.length===10&&d.charAt(0)==="0"){if(REG_CITY.test(d))return {err:L("Bu mobil nömrə deyil. Məsələn: 050 123 45 67")};return REG_CODES.test(d)?{phone:regFmt(d)}:{phone:regFmt(d),warn:d.slice(0,3)}}
+  /* 02.01: «050 234 56 7» (the last digit missing) got one more «0» in front: asked about «the code 005», written as 005 023 45 67 after a second tap */
+  if(d.length===10&&/^0[1-9]/.test(d)){if(REG_CITY.test(d))return {err:L("Bu mobil nömrə deyil. Məsələn: 050 123 45 67")};return REG_CODES.test(d)?{phone:regFmt(d)}:{phone:regFmt(d),warn:d.slice(0,3)}}
   if(t.charAt(0)==="+"&&d.length>=11&&d.length<=15&&d.indexOf("994")!==0)return {phone:"+"+d};
   return {err:L("Nömrə düzgün deyil. Məsələn: 050 123 45 67")}}
 function mapReg(x){var t=+new Date(x.created_at),b=bk(t);return {id:x.id,phone:x.phone||"",k:regKey(x.phone),by:x.created_by||"",at:t,d:b.d,m:b.m}}
@@ -6606,7 +6638,7 @@ var regKeep=[];
 function regBack(row){regKeep.push([row.by,row.phone])}
 function regRefill(){var ie=byId("reg-phone");if(!ie||ie.value||!regKeep.length||regKeep[0][0]!==auth.user.id)return;ie.value=regKeep.shift()[1]}
 function regTop(){return '<h1>'+L("Qeydiyyat")+'</h1><p class="regsub">Raqiherb</p>'+
-  '<div class="regadd"><input id="reg-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="050 123 45 67" aria-label="'+esc(L("Mobil nömrə"))+'">'+
+  '<div class="regadd"><input id="reg-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="40" placeholder="050 123 45 67" aria-label="'+esc(L("Mobil nömrə"))+'">'+
   '<button class="primary" data-act="reg-add">'+L("Əlavə et")+'</button></div><p class="err" id="reg-err" role="alert" hidden></p>'}
 function regMain(){
   if(!state.hasRegs)return '<div class="empty">'+(regBusy||!regT?L("Yüklənir…"):L("Qeydiyyat bölməsi serverdə hələ qoşulmayıb."))+'</div>';
@@ -6630,13 +6662,13 @@ function regAdd(){
   var inp=byId("reg-phone"),er=byId("reg-err");if(!inp)return;
   var say=function(m){if(er){er.textContent=m;er.hidden=!m}};
   var v=regNorm(inp.value);if(v.err){say(v.err);try{inp.focus()}catch(e){}regSure="";return}
-  if(v.warn&&regSure!==v.phone){regSure=v.phone;say(tf(L("{c} kodu tanış mobil operator kodu deyil. Nömrə düzgündürsə, «Əlavə et» düyməsini bir də basın."),{c:v.warn}));return}
+  if(v.warn&&regSure!==v.phone){regSure=v.phone;dblArm();say(tf(L("{c} kodu tanış mobil operator kodu deyil. Nömrə düzgündürsə, «Əlavə et» düyməsini bir də basın."),{c:v.warn}));return}
   regSure="";
   var k=regKey(v.phone),dup=null;state.regs.forEach(function(x){if(x.k===k)dup=x});
   if(dup){say(tf(L("Bu nömrə artıq qeydiyyatdadır: {who}, {when}."),{who:state.staff[dup.by]||L("Adsız"),when:(dup.d===today?L("bugün"):fmtDayShort(dup.d))+" "+hhmm(dup.m)}));return}
   if(!state.hasRegs){say(L("Qeydiyyat bölməsi serverdə hələ qoşulmayıb."));return}
   say("");var now=Date.now()+skew,b=bk(now),row={id:uuid(),phone:v.phone,k:k,by:auth.user.id,at:now,d:b.d,m:b.m,st:1};
-  state.regs.unshift(row);inp.value="";render();
+  state.regs.unshift(row);inp.value="";dblArm();render();   /* 02.01: a double tap: the number was written and red «Mobil nömrəni yazın» stood under the field, as if it was not */
   pending++;writes++;
   sb.from("registrations").insert({id:row.id,phone:row.phone}).then(function(r){pending--;
     if(r.error){removeBy(state.regs,row.id);
@@ -6655,7 +6687,8 @@ function regDelSheet(){var x=null;state.regs.forEach(function(y){if(y.id===sheet
     '<div class="btns"><button class="danger" data-act="reg-del-go" data-id="'+esc(x.id)+'">'+L("Sil")+'</button><button class="ghost" data-act="close">'+L("Ləğv et")+'</button></div>'}
 function regDel(id){var x=null,i0=-1;state.regs.forEach(function(y,i){if(y.id===id){x=y;i0=i}});if(!x)return;
   closeSheet();state.regs.splice(i0,1);regEv[id]=0;render();
-  db(sb.from("registrations").delete().eq("id",id).select("id"),function(){delete regEv[id];if(!state.regs.some(function(y){return y.id===id})){state.regs.push(x);regSort();render()}})}
+  db(sb.from("registrations").delete().eq("id",id).select("id"),function(){delete regEv[id];if(!state.regs.some(function(y){return y.id===id})){state.regs.push(x);regSort();render()}
+    regLoad(true)})}   /* 02.01.2027: deleted by another admin at the same moment: refresh() does not read the registrations, so the row put back here stood (and was counted) for up to half an hour */
 /* 29.11 (owner): «Qeydiyyat statistikasında bütün satış agentləri görsənməli deyil» — who is left out of THIS
    statistic only (app_settings «reg_hide»: {ids:[…]}); «Statistikada göstərmə» of a person still hides him everywhere.
    As with that one, a person left out is not in the rows and not in «Cəmi» (Excel and PDF too). Admins change it from
@@ -6782,11 +6815,14 @@ function ntKeep(){clearTimeout(ntT);if(!sheet||sheet.type!=="nedit"||sheet.saved
 function ntF(id){return ntMe().f.filter(function(x){return x.id===id})[0]||null}
 function ntN(id){return ntMe().n.filter(function(x){return x.id===id})[0]||null}
 function ntSort(k){return function(a,b){return String(a[k]).localeCompare(String(b[k]),LANG==="ru"?"ru":"az",{numeric:true})}}
+/* 02.01.2027: a note corrected on another phone while it is open for reading here: the window kept the old text though the list behind it had the
+   new one. The place where he reads stays; a note deleted there stays readable until it is closed */
+function ntReread(){var x=sheet&&sheet.type==="nview"&&!sheet.wait&&ntN(sheet.id);if(!x||x.u===sheet.u)return;var el=byId("sheet"),y=el.scrollTop;el.innerHTML=ntViewSheet();el.scrollTop=y}
 /* never while the tab is closed (prerenderOne draws it behind another tab) or the phone sleeps; gap: a redraw of the open tab asks at most every
    5 minutes, opening the tab or coming back to the app every 30 s */
 function ntLoad(force,gap){var me=ntMe();if(!sb||!specMe()||!auth.loaded||offline||ui.tab!=="notes"||document.hidden||me.busy||(!force&&Math.abs(Date.now()-me.at)<(!me.err&&gap||30000)))return;
   me.busy=true;me.at=Date.now();
-  var end=function(err){me.busy=false;me.err=err||"";if(NT!==me)return;if(!err){me.ok=true;ntCopy();ntSettle()}if(ui.tab==="notes")render()};
+  var end=function(err){me.busy=false;me.err=err||"";if(NT!==me)return;if(!err){me.ok=true;ntCopy();ntSettle();ntReread()}if(ui.tab==="notes")render()};
   var wr=me.w||0;   /* a note saved here while the list was on its way: the older list does not take it off the screen */
   Promise.all([sb.from("note_folders").select("id,name").order("id"),sb.from("notes").select("id,folder_id,title,updated_at").order("id")]).then(function(r){
     if(r[0].error||r[1].error){end(noTable(r[0].error||r[1].error)?"t":"x");
@@ -6840,7 +6876,7 @@ function ntFoldSheet(){var f=sheet.id?ntF(sheet.id):null,n=f?ntMe().n.filter(fun
     (f?'<button class="danger" data-act="nt-fdel" data-id="'+esc(f.id)+'">'+(n?tf(L("Qovluğu və içindəki qeydləri sil ({n})"),{n:n}):L("Qovluğu sil"))+'</button>':'')}
 /* reading: big letters, the Arabic bigger still, each line in its own direction */
 function ntText(s){return String(s||"").split("\n").map(function(l){return l.trim()?'<p dir="'+ntDir(l)+'">'+ntRuns(l)+'</p>':'<p class="nte"></p>'}).join("")}
-function ntViewSheet(){var x=ntN(sheet.id);if(!x)return '<h2>'+L("Qeydlər")+CLOSE+'</h2><p class="hint">'+L("Bu qeyd artıq silinib.")+'</p>';
+function ntViewSheet(){var x=ntN(sheet.id);if(!x)return '<h2>'+L("Qeydlər")+CLOSE+'</h2><p class="hint">'+L("Bu qeyd artıq silinib.")+'</p>';sheet.u=x.u;
   return '<h2 class="nth'+(x.t.length>40?' ntlong':'')+'"><bdi>'+ntRuns(x.t)+'</bdi>'+CLOSE+'</h2><div class="nttext">'+(x.b.trim()?ntText(x.b):'<p class="hint">'+L("Mətn yazılmayıb.")+'</p>')+'</div><p class="err" role="alert" id="nt-err" hidden></p><div class="btns sticky-save"><button class="primary" data-act="nt-edit" data-id="'+esc(x.id)+'">'+L("Dəyiş")+'</button><button class="danger" data-act="nt-del" data-id="'+esc(x.id)+'">'+L("Sil")+'</button></div>'}
 function ntEditSheet(){var v=sheet.vals||{},f=ntF(sheet.f);
   return '<h2>'+(sheet.id?L("Qeydi dəyiş"):L("Yeni qeyd"))+CLOSE+'</h2>'+(f?'<p class="hint">'+L("Qovluq")+': <bdi>'+esc(f.n)+'</bdi></p>':'')+
@@ -7560,6 +7596,7 @@ function openSheet(s){
   /* keyboard and screen reader (V-03): remember what opened the window, to give the focus back on close */
   if(!s.opener)s.opener=sheet&&sheet.opener||document.activeElement;
   sheet=s;
+  dblArm();   /* 02.01.2027: and every opening: the second touch on a booking ticked «Təsdiq aldı» / «Ödəniş edib» that came under the finger, or called the patient */
   /* The edit form remembers the booking as it was when opened: saving sends only what was changed in the form,
      so a change another phone made meanwhile (price, note, time...) is not put back. */
   if(s.type==="appt"&&s.id&&!s.orig){var oa=appt(s.id);if(oa)s.orig={status:oa.status,place:oa.place||"ofis",readerId:oa.readerId,date:oa.date,time:oa.time,name:oa.name,phone:oa.phone||"",price:+oa.price,note:oa.note||"",dur:oa.dur||90,service:svcName(oa.service)}}   /* 17.12: with its service — without it every Hicama/Masaj booking opened in «Dəyiş» and closed untouched became an «unsaved» draft, and each save re-sent the service */
@@ -7677,6 +7714,8 @@ function hideSheet(){unpinSheet();if(ntKeep()&&!sheet.wait&&specMe())setTimeout(
   sheetGhost();
   var op=sheet&&sheet.opener;if(op&&op!==document.body&&document.contains(op)&&op.focus)setTimeout(function(){try{op.focus({preventScroll:true})}catch(e){}},0);if(sheet&&(sheet.type==="xls"||sheet.type==="pdf"))dropXlsUrl(sheet);
   if(dv){try{keepDraft(sheet,dv);setTimeout(function(){toast(L("Yazılanlar saxlanıldı. «Geri aç» ilə qaytarmaq olar."));render()},0)}catch(e){}}
+  /* 02.01.2027: behind an open booking form the screen is drawn without «Yadda saxlanmayan qəbul»: an empty form closed left it out until some later change */
+  else if(sheet&&sheet.type==="appt"&&auth.user&&draftList().length)setTimeout(render,0);
   sheet=null;byId("overlay").hidden=true}
 /* 01.01.2027: one 1.5 s limit for our own "back", the newest one's: the limit of an earlier "back" ended a later one still on its way, and the next
    redraw went back a second time — out of the app */
@@ -7689,6 +7728,7 @@ function closeSheet(){
      network profile) */
   var drop=false;try{drop=!!(history.state&&history.state.sheet&&!backing)}catch(e){}
   if(drop)backSet();
+  dblArm();   /* 02.01.2027: every closing (×, outside, «İmtina», a button of the break's question…): the second touch of a double tap opened an empty form or a break of the calendar under it */
   hideSheet();
   if(drop)afterPaint(function(){try{if(history.state&&history.state.sheet)history.back()}catch(e){}backEnd()});
 }
@@ -7757,6 +7797,8 @@ function lineParse(txt){var out={rest:[],bad:[]},t=" "+tidyPhone(txt).replace(/[
     .replace(/(\s\d{1,2}\.\d{1,2}(?:\.\d{4}|\.\d{2})?)-?(?:[dt][aəe]n?|[yn]?[aəe])(?=\s)/gi,function(q,d){var m=/^\s(\d+)\.(\d+)(\..+)?$/.exec(d);return +m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12&&(m[3]||!/^(15|30|45|00)$/.test(m[2]))?d:q});
   /* 01.01.2027: «axşam saat 8», «вечером в 8», «gecə 11-də» — saved for the morning (08:00), with «axşam» in the patient's name. «cümə axşam» is
      left alone (it may be «cümə axşamı»), and «Səhər» is also a woman's name: only a small «səhər» right before a morning hour is the word */
+  /* 02.01.2027: «bu axşam 7-də» — «bu» stayed in the patient's name («Aysel bu») and the day was the one the calendar stood on, not today */
+  t=t.replace(/(\s)bu\s+(?=(?:ax[şs]am(?:[üu]st[üu])?|gec[əe]|g[üu]norta(?:dan)?|s[əe]h[əe]r)\s)/gi,"$1bugün ");
   var dp="";
   t=t.replace(/(^|\s)(ax[şs]am(?:[üu]st[üu])?|gec[əe]|g[üu]norta(?:dan\s+sonra)?|вечером|ночью|ночи|утром|дн[её]м|s[əe]h[əe]r)(?=\s)/gi,function(q,s0,w,at,all){var f=fold(w);
     if(/^ax/.test(f)&&/(^|\s)(cume|cersenbe)$/.test(fold(all.slice(0,at))))return q;
@@ -8122,8 +8164,9 @@ function tapMark(b,act){try{
    By the time of the touch itself, not the clock: a clock set back would have left the place dead, a slow phone handles the second one late */
 var tapP=[0,0,-1e9],dblP=null,paidLast=null;
 function dblArm(){dblP={x:tapP[0],y:tapP[1],t:tapP[2]}}
+document.addEventListener("input",function(){dblP=null},true);   /* 02.01: something typed or chosen in between: the next tap is a new one */
 document.addEventListener("click",function(e){
-  if(dblP&&Math.abs(e.timeStamp-dblP.t)<450&&Math.abs(e.clientX-dblP.x)<40&&Math.abs(e.clientY-dblP.y)<40&&(e.clientX||e.clientY))return;
+  if(dblP&&Math.abs(e.timeStamp-dblP.t)<450&&Math.abs(e.clientX-dblP.x)<40&&Math.abs(e.clientY-dblP.y)<40&&(e.clientX||e.clientY)){if(e.target.closest("a"))e.preventDefault();return}
   tapP=[e.clientX,e.clientY,e.timeStamp];
   if(e.target.id==="overlay"){closeSheet();return}
   var b=e.target.closest("[data-act]");if(!b)return;
@@ -8504,7 +8547,7 @@ document.addEventListener("click",function(e){
   else if(act==="brk-ask-no"){if(sheet){sheet.ask="";brkRedraw()}return}
   else if(act==="brk-del"){if(!sheet)return;if(sheet.type==="brk")brkKeep();brkDelete("",b);render();return}
   else if(act==="brk-one"){if(brkById(id))afterPaint(function(){if(brkById(id))openSheet({type:"brkone",id:id,occ:ui.date})});return}
-  else if(act==="brk-edit"){var be1=sheet&&brkById(sheet.id);if(be1&&canBrk(brkSiblings(be1).map(function(y){return y.rid})))openSheet({type:"brk",edit:be1.id,occ:sheet.occ,whole:sheet.whole,b:brkFromRow(be1,sheet.occ)});return}
+  else if(act==="brk-edit"){var be1=sheet&&brkById(sheet.id);if(be1&&canBrk(brkSiblings(be1).map(function(y){return y.rid}))){dblArm();openSheet({type:"brk",edit:be1.id,occ:sheet.occ,whole:sheet.whole,b:brkFromRow(be1,sheet.occ)})}return}   /* 02.01: a double tap on «Dəyiş» pressed «Yadda saxla» of the form just opened: it closed again */
   else if(act==="kind"){
     if(!sheet)return;
     if(id==="brk"&&sheet.type==="appt"&&!sheet.id&&canAddBrk()){var av=formVals();openSheet({type:"brk",kinds:1,av:av,dk:sheet.dk,nid:sheet.nid,svcHand:sheet.svcHand,b:brkInit({date:av.date,time:av.time,reader:av.readerId})});return}
@@ -8627,9 +8670,12 @@ document.addEventListener("click",function(e){
     if(!b.dataset.sure){b.dataset.sure="1";b.dataset.sureT=Date.now();b.textContent=L("Bir də basın — geri qaytarmaq olmayacaq");return}
     b.disabled=true;
     sb.rpc("ruqya_anonymize",{key:id}).then(function(r){
-      if(r.error){b.disabled=false;if(!(r.error.code==="PGRST202"||r.status===404))refuseLog("rpc ruqya_anonymize",r);flash(r.error.code==="PGRST202"||r.status===404?L("Bunun üçün bazada 2026-11-patients.sql və 2026-11-anonymize.sql fayllarını bir dəfə işə salın."):dbMsg(r.error),true);return}
+      /* 02.01.2027: nobody has this name and number any more — wiped before (the answer was lost, or another admin did it) or renamed:
+         «Yadda saxlanmadı. Yenidən cəhd edin» was said for ever over a card that stood there with the name and the number */
+      var none=r.error&&/Pasiyent yoxdur/.test(r.error.message||"");
+      if(r.error&&!none){b.disabled=false;if(!(r.error.code==="PGRST202"||r.status===404))refuseLog("rpc ruqya_anonymize",r);flash(r.error.code==="PGRST202"||r.status===404?L("Bunun üçün bazada 2026-11-patients.sql və 2026-11-anonymize.sql fayllarını bir dəfə işə salın."):dbMsg(r.error),true);return}
       closeSheet();histDrop();state.histLoaded=false;state.histP=[];state.hist=[];oxRows=null;oxAt=0;   /* 23.12: the older cancelled bookings are read again too — the wiped patient stood in «Ləğv olunanlar» with name and number */
-      toast(tf(L("Pasiyentin məlumatı silindi: {n} qəbul."),{n:+r.data||0}));refresh();
+      toast(none?L("Bu pasiyent artıq siyahıda yoxdur: məlumatı silinib və ya adı dəyişib. Siyahı yeniləndi."):tf(L("Pasiyentin məlumatı silindi: {n} qəbul."),{n:+r.data||0}));refresh();
     },function(){b.disabled=false;unsaved()});
     return;
   }

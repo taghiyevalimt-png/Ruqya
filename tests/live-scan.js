@@ -1,7 +1,7 @@
 // 01.01.2027 (r8): every screen and window of the three roles on a database as big as the real one (live-data.js). The owner saw names broken
 // into columns of letters with nine specialists while the checks had two. Looked for: a word broken inside, a page or a window wider than
 // the phone, text cut without «…», texts on top of each other, Azerbaijani words left in the Russian text.
-//   node tests/live-scan.js [widths=390] [looks=sand,night-ru] [roles=admin,agent,spec] [shots folder]
+//   node tests/live-scan.js [widths=390 or 390x440] [looks=sand,night-ru] [roles=admin,agent,spec] [shots folder]
 const { open, OWNER, AGENT, SPEC } = require("./lib");
 const { live, CLOCK, SPECS, AGENTS, FIRST, LAST } = require("./live-data");
 const PROBE = (arg) => {
@@ -26,6 +26,11 @@ const PROBE = (arg) => {
   for (const e of root.querySelectorAll("*")) { const cs = getComputedStyle(e); if (!e.clientWidth || cs.visibility === "hidden" || e.closest("svg") || e.matches(".vh,.fab,.fabt")) continue;
     if (e.scrollWidth > e.clientWidth + 2) { if (/auto|scroll/.test(cs.overflowX) && e.tagName !== "TEXTAREA") out.push("SCROLLS " + where(e) + " " + (e.id ? "#" + e.id : "") + " +" + (e.scrollWidth - e.clientWidth));
       else if (/hidden|clip/.test(cs.overflowX) && e.textContent.trim() && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) out.push((cs.textOverflow === "ellipsis" ? "ELLIPSIS " : "CUT ") + "«" + e.textContent.trim().slice(0, 30) + "» " + where(e) + " " + e.scrollWidth + ">" + e.clientWidth); } }
+  // 02.01.2027: a hint or a value of a field that does not fit its field; a control of a window out of the phone
+  const cv = document.createElement("canvas").getContext("2d");
+  for (const e of root.querySelectorAll("input,select")) { if (!e.clientWidth || /^pk-/.test(e.id) || /^(checkbox|radio|color|range|date|time|hidden)$/.test(e.type)) continue; const cs = getComputedStyle(e), t = e.tagName === "SELECT" ? (e.selectedOptions[0] || {}).text || "" : e.value || e.placeholder || ""; cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    const wd = cv.measureText(t).width + (parseFloat(cs.letterSpacing) || 0) * t.length, rm = e.offsetWidth - ["borderLeftWidth", "borderRightWidth", "paddingLeft", "paddingRight"].reduce((a, k) => a + parseFloat(cs[k]), 0); if (wd > rm + 1 && cs.textOverflow !== "ellipsis") out.push((e.tagName === "SELECT" ? "SELECT CUT «" : e.value ? "VALUE CUT «" : "HINT CUT «") + t.slice(0, 60) + "» " + where(e) + (e.id ? "#" + e.id : "") + " " + Math.round(wd) + ">" + Math.round(rm)); }
+  if (root.id === "sheet" && !(root.getAnimations && root.getAnimations().length)) { const q = root.getBoundingClientRect(); if (q.top < -1 || q.bottom > innerHeight + 1) out.push("WINDOW OUT top " + Math.round(q.top) + " bottom " + Math.round(q.bottom) + " of " + innerHeight); const x = root.querySelector('[data-act="close"]'); if (x) { const r = x.getBoundingClientRect(); if (r.width && root.scrollTop < 2 && (r.top < 0 || r.bottom > innerHeight)) out.push("CLOSE OUT"); } }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push("PAGE WIDER +" + (document.documentElement.scrollWidth - innerWidth));
   // texts of different elements on top of each other (not the blocks of the calendar, not under fixed bars)
   const fixed = (e) => e.closest("#top,#tabs,#fab,.cal-head,#toast,.nowline,#cal,.primary"); const L = lines.filter((x) => !fixed(x[1])).sort((a, b) => a[0].top - b[0].top);
@@ -39,8 +44,8 @@ const again = async (f) => { for (let i = 0; ; i++) try { return await f(); } ca
 const WHO = { admin: OWNER, agent: AGENT, spec: SPEC };
 async function scan(opt = {}) {
   const found = {}, fs = require("fs");
-  for (const role of opt.roles || ["admin", "agent", "spec"]) for (const w of opt.widths || [390]) for (const look of opt.looks || ["sand", "night-ru"]) {
-    const lang = /ru$/.test(look) ? "ru" : "", h = w > 1000 ? 800 : w > 700 ? 1024 : 760, tag = role + " " + w + " " + look;
+  for (const role of opt.roles || ["admin", "agent", "spec"]) for (const wh of opt.widths || [390]) for (const look of opt.looks || ["sand", "night-ru"]) {
+    const w = parseInt(wh, 10), lang = /ru$/.test(look) ? "ru" : "", h = +String(wh).split("x")[1] || (w > 1000 ? 800 : w > 700 ? 1024 : 760), tag = role + " " + wh + " " + look;
     const s = await again(() => open(WHO[role], { db: live(), lang, clock: CLOCK, viewport: { width: w, height: h }, userAgent: opt.userAgent, init: [(l) => { try { localStorage.setItem("ruqya.look3", l); } catch (e) {} }, look.split("-")[0]] })), p = s.page; p.setDefaultTimeout(60000);
     let num = 0;
     const probe = async (name) => { await p.waitForTimeout(opt.wait || 450); for (const x of await p.evaluate(PROBE.toString().replace(/^/, "(") + ")({ru:" + !!lang + ",names:" + NAMES + "})")) (found[x] = found[x] || []).push(tag + " " + name);
@@ -78,4 +83,4 @@ async function scan(opt = {}) {
   return found;
 }
 module.exports = { scan, PROBE };
-if (require.main === module) { const a = process.argv.slice(2), l = (x) => x && x.split(","); scan({ widths: a[0] && l(a[0]).map(Number), looks: l(a[1]), roles: l(a[2]), shots: a[3] }).then((f) => { for (const k of Object.keys(f).sort()) console.log(k + "\n    " + f[k].length + "×: " + [...new Set(f[k])].slice(0, 4).join(" | ")); }); }
+if (require.main === module) { const a = process.argv.slice(2), l = (x) => x && x.split(","); scan({ widths: a[0] && l(a[0]), looks: l(a[1]), roles: l(a[2]), shots: a[3] }).then((f) => { for (const k of Object.keys(f).sort()) console.log(k + "\n    " + f[k].length + "×: " + [...new Set(f[k])].slice(0, 4).join(" | ")); }); }

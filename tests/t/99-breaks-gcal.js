@@ -42,7 +42,7 @@ module.exports = async () => {
     // 3. change this and the following ones (from next week): 14:00–14:30
     await p.locator("#cal .brk").first().click(); await p.click('#sheet [data-act="brk-edit"]'); await p.locator("#b-start").waitFor();
     check(await p.inputValue("#b-date") === n1, "the form opens on the tapped day");
-    await p.fill("#b-start", "14:00"); await p.fill("#b-end", "14:30"); await p.click('[data-act="save-break"]'); await p.waitForTimeout(200);
+    await p.fill("#b-start", "14:00"); await p.fill("#b-end", "14:30"); await p.click('[data-act="save-break"]'); await p.waitForTimeout(600);
     await p.click('#sheet [data-act="brk-scope"][data-id="next"]'); await p.waitForTimeout(500);
     const all = s.db.breaks.filter((x) => x.title === "Namaz");
     check(all.length === 1 && all[0].start_time === "14:00" && all[0].date_from === n1, "the old part had no day left and is gone; the new part starts next week at 14:00: " + JSON.stringify(all));

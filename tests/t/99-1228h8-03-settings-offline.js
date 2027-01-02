@@ -8,7 +8,7 @@ module.exports = async () => {
     const p = s.page; p.setDefaultTimeout(15000); await p.locator("#tabs:not([hidden])").waitFor(); await p.waitForTimeout(1500);
     const cx = p.context(), off = async (v) => { await cx.setOffline(v); s.ctl.offline = v; await p.waitForTimeout(500); };
     const go = async (sec, open, change, save, kept, saved, name) => {
-      await p.click('#tabs [data-tab="readers"]'); await p.click('[data-act="set-sec"][data-id="' + sec + '"]'); await p.click(open); await change(); await off(true); await p.click(save); await p.waitForTimeout(500);
+      await p.click('#tabs [data-tab="readers"]'); await p.click('[data-act="set-sec"][data-id="' + sec + '"]'); await p.click(open); await p.waitForTimeout(600); await change(); await off(true); await p.click(save); await p.waitForTimeout(500);
       const txt = await p.evaluate(() => document.body.innerText); if (/yadda saxlanıldı/i.test(txt)) bad.push(name + ": «saved» without internet");
       if (!(await kept().catch(() => false))) bad.push(name + ": what was chosen is lost"); await off(false); await p.waitForTimeout(1500);
       if (await p.locator(save).count()) { await p.click(save); await p.waitForTimeout(1200); } if (!saved()) bad.push(name + ": not saved after the internet is back");

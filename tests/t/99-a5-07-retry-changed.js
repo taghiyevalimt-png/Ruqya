@@ -13,7 +13,7 @@ module.exports = async () => {
     const p = s.page; await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
     // (the expense part is gone with Kassa, removed by the owner 07.12)
     // booking: stored, answer lost, «Geri aç», the time is changed, «Yaz» again
-    await lose(p, "appts", { status: "wait", place: "ofis", follow: 0, duration: 90 });
+    await lose(p, "appts", { status: "wait", place: "ofis", follow: 0, duration: 90, settled: false, confirmed: false });
     await p.click('#tabs [data-tab="day"]'); await p.click("#fab"); await p.locator("#f-name").waitFor();
     await p.selectOption("#f-reader", R1); await p.fill("#f-name", "Vaxtı Dəyişən"); await p.fill("#f-phone", "050 123 45 68"); await p.fill("#f-time", "20:00");
     await p.click('[data-act="save-appt"]'); await p.waitForTimeout(1500);

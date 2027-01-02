@@ -19,7 +19,7 @@ async function run(noRpc) {
     s.ctl.log.length = 0;
     await p.click('#tabs [data-tab="patients"]');
     await p.waitForSelector("#plist >> text=Köhnə Xəstə", { timeout: 10000 });
-    const big = s.ctl.log.filter((l) => /^GET \/rest\/v1\/appts/.test(l) && /date=lt\./.test(l));
+    const big = s.ctl.log.filter((l) => /^GET \/rest\/v1\/appts/.test(l) && /date=lt\./.test(l) && !/limit=1$/.test(l))   /* 02.01.2027: limit=1 — only the number and the newest change */;
     if (!noRpc) check(!big.length, "old visits are not downloaded one by one: " + big.join(" | "));
     else check(big.length === 1, "without the SQL file the old way still works");
     const row = await p.textContent("#plist");

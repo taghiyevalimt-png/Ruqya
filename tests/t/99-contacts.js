@@ -64,7 +64,7 @@ module.exports = async () => {
       }, share);
       await p.reload(); await p.locator("#tabs:not([hidden])").waitFor({ timeout: 15000 }); await p.waitForTimeout(3300);
       await p.click('#tabs [data-tab="patients"]'); await p.waitForTimeout(500);
-      await p.click('[data-act="patient"] >> nth=0'); await p.locator('#sheet [data-act="contact-one"]').waitFor();
+      await p.click('[data-act="patient"] >> nth=0'); await p.locator('#sheet [data-act="contact-one"]').waitFor(); await p.waitForTimeout(600);   // 02.01.2027: sooner at the same place is the second touch of a double tap
       if (share) {
         await p.click('#sheet [data-act="contact-one"]'); await p.waitForTimeout(500);
         const sh = await p.evaluate(() => window.__sh);

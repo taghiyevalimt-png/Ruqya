@@ -12,7 +12,7 @@ module.exports = async () => {
       const err = async () => (await p.locator("#reg-err").isVisible()) ? (await p.textContent("#reg-err")) : "";
       const n0 = s.db.registrations.length;
       // a new operator code: asked once, saved on the second tap
-      await p.fill("#reg-phone", "011 234 56 78"); await p.click('[data-act="reg-add"]'); await p.waitForTimeout(200);
+      await p.fill("#reg-phone", "011 234 56 78"); await p.click('[data-act="reg-add"]'); await p.waitForTimeout(700);   // 02.01.2027: a second tap within 0.45 s is the same double tap
       check(s.db.registrations.length === n0 && (lang ? /011.*ещё раз/i : /011.*bir də/i).test(await err()) && await p.inputValue("#reg-phone") === "011 234 56 78",
         lang + " an unknown code: asked, not saved yet, the number stays: " + await err());
       await p.click('[data-act="reg-add"]'); await p.waitForTimeout(500);

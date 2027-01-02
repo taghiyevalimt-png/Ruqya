@@ -119,7 +119,7 @@ function compare(sc, ex, lang, tag) {
 
 const F0 = { r: [], a: [], l: [] };
 async function setFilter(p, f) {
-  await p.click('#main [data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips");
+  await p.click('#main [data-act="pf-open"]'); await p.waitForSelector("#sheet .pfchips"); await p.waitForTimeout(600);   /* 02.01.2027: sooner at the same place is the second touch of a double tap */
   if (await p.locator('#sheet [data-act="pf-clear"]').count()) { await p.click('#sheet [data-act="pf-clear"]'); await p.waitForTimeout(120); }
   for (const g of ["r", "a", "l"]) for (const id of f[g]) { await p.click('#sheet [data-act="pf-tog"][data-g="' + g + '"][data-id="' + id + '"]'); await p.waitForTimeout(60); }
   await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(350);

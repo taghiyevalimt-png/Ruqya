@@ -34,7 +34,8 @@ jobs:
           echo "settings (query apikey) HTTP $code: $(jq -c '{disable_signup, mailer_autoconfirm}' /tmp/s2.json 2>/dev/null)"
       - name: Anonymous access (status and row count only)
         run: |
-          for t in appts readers staff services expenses product_sales breaks stat_edits audit_log; do
+          for t in appts readers staff services expenses product_sales breaks stat_edits audit_log \
+                   products product_shares service_shares app_settings app_errors registrations blocked_phones note_folders notes; do
             body=$(curl -s -w '\n%{http_code}' "$URL/rest/v1/$t?select=*&limit=5" -H "apikey: $KEY")
             code=$(printf '%s' "$body" | tail -1); data=$(printf '%s' "$body" | sed '$d')
             n=$(printf '%s' "$data" | jq 'if type=="array" then length else "n/a" end' 2>/dev/null || echo "n/a")

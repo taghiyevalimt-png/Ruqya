@@ -134,7 +134,7 @@ const len = (x) => String(x == null ? "" : x).length, nn = (x) => x === null || 
 const DBCHECK = {
   appts: (r) => (["wait", "paid", "cancel", "noshow", "hold"].includes(r.status) || nn(r.status) ? "" : "appts_status_check") || (!r.date || (r.date >= "2020-01-01" && r.date <= "2099-12-31") ? "" : "ruqya_appts_date") ||
     (inR(r.duration, 5, 960) ? "" : "ruqya_appts_duration") || (inR(r.follow, 0, 3) ? "" : "ruqya_appts_follow") || (nn(r.place) || ["ofis", "onlayn", "unvan"].includes(r.place) ? "" : "ruqya_appts_place") ||
-    (inR(r.price, 0, 1000000) ? "" : "ruqya_appts_price") || (len(r.service) <= 100 ? "" : "ruqya_appts_service") || (len(r.name) <= 200 && len(r.phone) <= 60 && len(r.note) <= 2000 ? "" : "ruqya_appts_text") ||
+    (inR(r.price, 0, 1000000) ? "" : "ruqya_appts_price") || (len(r.service) <= 100 ? "" : "ruqya_appts_service") || (cpl(r.name) <= 200 && cpl(r.phone) <= 60 && cpl(r.note) <= 2000 ? "" : "ruqya_appts_text") || (r.status === "hold" && nn(r.hold_until) ? "ruqya_appts_hold" : "") || (inR(r.share, 0, 1000000) ? "" : "ruqya_appts_share") ||
     (nn(r.time) || HHMM.test(r.time) ? "" : "ruqya_appts_time"),
   staff: (r) => (len(r.name) <= 60 ? "" : "ruqya_staff_name_len") || (nn(r.role) || ["agent", "specialist", "admin"].includes(r.role) ? "" : "ruqya_staff_role") || (nn(r.want) || ["agent", "specialist"].includes(r.want) ? "" : "ruqya_staff_want"),
   expenses: (r) => (inR(r.amount, 0, 1000000) ? "" : "ruqya_expenses_amount") || (len(r.title) <= 300 ? "" : "ruqya_expenses_text"),
@@ -142,17 +142,62 @@ const DBCHECK = {
   breaks: (r) => (!r.date_from || !r.date_to || r.date_to >= r.date_from ? "" : "breaks_dates_ok") || (nn(r.days) || (Array.isArray(r.days) && r.days.length >= 1 && r.days.length <= 7 && r.days.every((d) => d >= 1 && d <= 7)) ? "" : "breaks_days_ok") ||
     (inR(r.mday, 1, 31) ? "" : "ruqya_breaks_mday") || (nn(r.skip) || r.skip.length <= 400 ? "" : "ruqya_breaks_skip") || (len(r.title) <= 100 && (nn(r.start_time) || HHMMS.test(r.start_time)) && (nn(r.end_time) || HHMMS.test(r.end_time)) ? "" : "ruqya_breaks_text"),
   stat_edits: (r) => (len(r.agent_id) >= 1 && len(r.agent_id) <= 64 ? "" : "stat_edits_agent_id_check") || (["r", "w", "s", "a", "b"].includes(r.col) ? "" : "stat_edits_col_check") || (r.kind === "sales" ? "" : "stat_edits_kind_check") ||
-    (["day", "week", "month"].includes(r.per) ? "" : "stat_edits_per_check") || (+r.value >= 0 && +r.value <= 100000 ? "" : "stat_edits_value_check"),
+    (["day", "week", "month"].includes(r.per) ? "" : "stat_edits_per_check") || (+r.value >= 0 && +r.value <= 100000 ? "" : "stat_edits_value_check") || (!r.period_start || (r.period_start >= "2020-01-01" && r.period_start <= "2099-12-31") ? "" : "stat_edits_period_start_check"),
   products: (r) => (String(r.name || "").trim().length >= 1 && String(r.name || "").trim().length <= 60 ? "" : "products_name_check") || (inR(r.price, 0, 1000000) ? "" : "products_price_check") || (inR(r.sort, -100000, 100000) ? "" : "products_sort_check"),
   product_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "product_shares_rule"),
   service_shares: (r) => ((nn(r.pct) !== nn(r.amt)) && (nn(r.pct) || (+r.pct > 0 && +r.pct <= 100)) && (nn(r.amt) || (+r.amt > 0 && +r.amt <= 1000000)) ? "" : "service_shares_rule") || (len(r.service) >= 1 && len(r.service) <= 100 ? "" : "service_shares_service_check"),
-  app_settings: (r) => (["presets", "reg_hide", "edit_grants", "work", "svc_ban", "brk_grants"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 16000 ? "" : "app_settings_value_check"),
+  app_settings: (r) => (["presets", "reg_hide", "edit_grants", "work", "svc_ban", "brk_grants"].includes(r.id) ? "" : "app_settings_id_check") || (r.value && typeof r.value === "object" && !Array.isArray(r.value) && JSON.stringify(r.value).length <= 200000 ? "" : "app_settings_value_check"),
+  app_errors: (r) => (cpl(r.m) >= 1 && cpl(r.m) <= 400 ? "" : "app_errors_m_check") || (cpl(r.s) <= 600 ? "" : "app_errors_s_check") || (cpl(r.tab) <= 20 ? "" : "app_errors_tab_check") || (cpl(r.ua) <= 200 ? "" : "app_errors_ua_check") || (cpl(r.v) <= 40 ? "" : "app_errors_v_check"),
+  blocked_phones: (r) => (cpl(r.name) <= 100 ? "" : "blocked_phones_name_check") || (cpl(r.note) <= 300 ? "" : "blocked_phones_note_check") || (cpl(r.phone) <= 40 ? "" : "blocked_phones_phone_check"),
   registrations: (r) => { const d = String(r.phone || "").replace(/\D/g, "").length; return len(r.phone) <= 40 && d >= 9 && d <= 15 ? "" : "registrations_phone_check"; },
 };
 // 01.01.2027: «Qeydlər» (sql/2027-01-01-notes.sql), checked against the database by tests/t/99-20270101-notes-db.js
 const NOTE_COLS = { note_folders: { INSERT: ["id", "name"], UPDATE: ["name"] }, notes: { INSERT: ["id", "folder_id", "title", "body"], UPDATE: ["folder_id", "title", "body"] } };
-const NOTE_EMO = /[\u{1F000}-\u{1FBFF}\u{E0000}-\u{E007F}\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u2328\u23CF\u23E9-\u23FA\u25B6\u25C0\u25FB-\u25FE\u3030\u303D\u3297\u3299\u20E3\uFE0F\uFFFC]/u;
-const cpl = (x) => [...String(x)].length, seenSign = (x) => /[^\s\u180E\u200B-\u200F\u2028-\u202F\u205F-\u2064\uFEFF]/.test(x);
+const NOTE_EMO = /[\u{1F000}-\u{1FFFF}\u{E0000}-\u{E007F}\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u2328\u23CF\u23E9-\u23FA\u25B6\u25C0\u25FB-\u25FE\u3030\u303D\u3297\u3299\u20E3\uFE0F\uFFFC]/u;
+const NOTE_SEEN = /[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFE00-\uFE0F\uFEFF\uFFA0]/;
+// 02.01.2027: what PostgreSQL refuses before any trigger: a sign it cannot store (a NUL, half of an emoji), a day that does not
+// exist, half a minute; columns that may not be null; a booking / break of a specialist that is not there
+const PGINT = { appts: ["duration", "follow"], stat_edits: ["value"], breaks: ["mday"] }, PGDATE = { appts: ["date"], stat_edits: ["period_start"], breaks: ["date_from", "date_to"] };
+const NOTNULL = { appts: ["reader_id", "date", "time", "name", "price", "share", "status", "settled", "service", "duration", "confirmed", "place"], breaks: ["title", "start_time", "end_time"], readers: ["name", "price", "share", "archived"], staff: ["name", "hide_stats"],
+  stat_edits: ["kind", "per", "period_start", "agent_id", "col", "value"], app_settings: ["value"], blocked_phones: ["phone", "name", "note"], registrations: ["phone"], app_errors: ["m"] };
+function badValue(t, body) {
+  const js = JSON.stringify(body);
+  if (/(^|[^\\])(\\\\)*\\u0000/.test(js)) return RAISE(400, "22P05", "unsupported Unicode escape sequence");
+  if (/(^|[^\\])(\\\\)*\\ud[89a-f][0-9a-f]{2}/.test(js)) return RAISE(400, "22P02", "invalid input syntax for type json");   // JSON.stringify writes only a half pair as \\udXXX
+  for (const r of [].concat(body)) {
+    for (const k of PGINT[t] || []) if (r[k] != null && !/^-?\d+$/.test(String(r[k]))) return RAISE(400, "22P02", "invalid input syntax for type integer: \"" + r[k] + "\"");
+    for (const k of PGDATE[t] || []) if (r[k] != null) { const d = new Date(r[k] + "T00:00:00Z"); if (isNaN(d) || d.toISOString().slice(0, 10) !== r[k]) return RAISE(400, "22008", "date/time field value out of range: \"" + r[k] + "\""); }
+  }
+  return null;
+}
+// a specialist that is not there; one typed number per cell of the statistics (stat_edits_uniq)
+function fkUniq(t, plan, db) {
+  if ((t === "appts" || t === "breaks") && plan.some((q) => q.row.reader_id != null && (!q.ex || q.ex.reader_id !== q.row.reader_id) && !db.readers.some((x) => x.id === q.row.reader_id))) return RAISE(409, "23503", "insert or update on table \"" + t + "\" violates foreign key constraint \"" + t + "_reader_id_fkey\"");
+  if (t === "readers" && plan.some((q) => (!q.ex || q.ex.name !== q.row.name) && db[t].some((x) => x.id !== q.row.id && lowPg(x.name) === lowPg(q.row.name)))) return RAISE(409, "23505", "duplicate key value violates unique constraint \"readers_name_norm\"");
+  const key = (x) => [x.kind, x.per, x.period_start, x.agent_id, x.col].join("|");
+  if (t === "stat_edits" && plan.some((q) => db[t].some((x) => x.id !== q.row.id && key(x) === key(q.row)))) return RAISE(409, "23505", "duplicate key value violates unique constraint \"stat_edits_uniq\"");
+  return null;
+}
+const nullErr = (t, rows) => { for (const r of rows) for (const k of NOTNULL[t] || []) if (r[k] == null) return RAISE(400, "23502", "null value in column \"" + k + "\" of relation \"" + t + "\" violates not-null constraint"); return null; };
+const digPg = (x) => String(x == null ? "" : x).replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g, (c) => (c.charCodeAt(0) & 15) % 10 || 0).replace(/[^0-9]/g, "");   // private.ruqya_phone_digits
+const lowPg = (x) => String(x == null ? "" : x).replace(/^ +| +$/g, "").replace(/\u0130/g, "i").toLowerCase();   // lower(btrim())
+const nameTidy = (x) => String(x).normalize("NFC").replace(/[\s\u00a0\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]+/g, " ").trim();
+// public.ruqya_staff_guard: nw is changed in place
+function staffGuard(op, nw, old, u, db) {
+  if (nw.name != null && (op === "INSERT" || nw.name !== old.name)) { nw.name = nameTidy(nw.name); if (!nw.name) return RAISE(400, "23514", "Adi yazin"); }
+  if (u.own) return null;
+  const OWN = "bad097d4-5edc-402b-ad59-f633252c35d9", df = (k) => (nw[k] == null ? null : nw[k]) !== (old[k] == null ? null : old[k]);
+  if (!u.admin && (op === "INSERT" ? !!nw.hide_stats : !!nw.hide_stats !== !!old.hide_stats)) return RAISE(403, "42501", "Statistikani admin deyisir");
+  if (op === "UPDATE") { if (df("id")) return RAISE(403, "42501", "Hesab nomresi deyismir"); if (old.id === OWN && (df("name") || df("role"))) return RAISE(403, "42501", "Esas adminin melumati deyismir"); }
+  if (nw.name != null && (op === "INSERT" || df("name") || df("role") || df("want")) && db.staff.some((x) => x.id !== nw.id && lowPg(x.name) === lowPg(nw.name) && !((nw.role || nw.want || "") === "specialist" && x.role === "specialist"))) return RAISE(409, "23505", "Bu ad artiq var");
+  if (op === "INSERT") { if (!u.admin) nw.role = null; }
+  else {
+    if (df("role")) { if (!u.admin) return RAISE(403, "42501", "Rolu admin deyisir"); if (old.id === u.uid && old.role === "admin") nw.role = old.role; }
+    if (!u.admin && old.role === "specialist" && df("name")) return RAISE(403, "42501", "Mutexessisin adini admin deyisir");
+  }
+  return null;
+}
+const cpl = (x) => [...String(x == null ? "" : x)].length, seenSign = (x) => /[^\s\u180E\u200B-\u200F\u2028-\u202F\u205F-\u2064\uFEFF]/.test(x);
 DBCHECK.note_folders = (r) => (cpl(r.name) <= 60 && seenSign(r.name) ? "" : "note_folders_name_len");
 DBCHECK.notes = (r) => (cpl(r.title) <= 120 && seenSign(r.title) ? "" : "notes_title_len") || (cpl(r.body) <= 20000 ? "" : "notes_body_len");
 // ruqya_note_rules: the server's own columns, text only, the limits
@@ -160,6 +205,7 @@ function noteRules(t, op, nw, old, u, db, now) {
   if (op === "INSERT") { nw.owner = u.uid; nw.created_at = now; nw.updated_at = now; }
   else { nw.id = old.id; nw.owner = old.owner; nw.created_at = old.created_at; nw.updated_at = cmp(now, String(old.updated_at)) > 0 ? now : pgTs(Math.floor(tsKey(String(old.updated_at)) / 1000) + 1); }
   if (NOTE_EMO.test(t === "notes" ? nw.title + " " + nw.body : nw.name)) return RAISE(400, "23514", "Qeyd: yalniz metn");
+  { const nm = t === "notes" ? nw.title : nw.name; if (nm != null && !NOTE_SEEN.test(nm)) return RAISE(400, "23514", "Qeyd: ad bosdur"); }
   const mine = db[t].filter((x) => x.owner === nw.owner && x.id !== nw.id);
   if (t === "note_folders") { if (op === "INSERT" && mine.length >= 100) return RAISE(413, "54000", "Qeyd: qovluq coxdur"); }
   else if (mine.length >= 1000 || mine.reduce((n, x) => n + cpl(x.body), 0) + cpl(nw.body) > 1500000) return RAISE(413, "54000", "Qeyd: yer doludur");
@@ -192,12 +238,12 @@ const TDEF = (t, now, uid) => t === "appts" ? { phone: "", note: "", status: "wa
 function whoIs(db, uid) {
   const OWN = "bad097d4-5edc-402b-ad59-f633252c35d9", s = (db.staff || []).find((x) => x.id === uid) || null, role = s ? s.role : null;
   const admin = uid === OWN || role === "admin", all = admin || role === "agent", has = admin || role != null;
-  const low = (x) => String(x == null ? "" : x).trim().toLowerCase();
+  const low = lowPg;
   const mine = role === "specialist" ? (db.readers || []).filter((r) => low(r.name) === low(s.name)).map((r) => r.id) : [];
   // 30.12: private.ruqya_brk_readers / ruqya_brk_all (sql/2026-12-30-brk-grants.sql)
   const bg = (((db.app_settings || []).find((x) => x.id === "brk_grants") || {}).value || {}).r || {};
   const brk1 = (id) => admin || mine.includes(id) || (Array.isArray(bg[id]) ? has && bg[id].includes(uid) : all);
-  const brk = (id) => (id != null ? brk1(id) : admin || (all && (db.readers || []).every((r) => r.archived || brk1(r.id))));
+  const brk = (id) => (id != null ? (db.readers || []).some((r) => r.id === id) && brk1(id) : admin || (all && (db.readers || []).every((r) => r.archived || brk1(r.id))));
   return { uid, own: uid === OWN, admin, all, has, mine, role, brk };
 }
 // per table: may the user see a row (sel), write a new row (ins), change (upd) / delete (del) an existing one
@@ -245,34 +291,36 @@ function apptTriggers(op, nw, old, u, db, ctl, now) {
       }
     }
   }
-  // 22.12: the black list — nobody but an admin writes on a blocked number, brings such a booking back, converts or extends its reserve
-  if (!u.admin && (db.blocked_phones || []).length) {
-    const dg = (x) => String(x || "").replace(/\D/g, ""), hit = (p, b) => b.k.length >= 9 ? dg(p).includes(b.k) : dg(p).slice(-9) === b.k;
-    const now1 = db.blocked_phones.filter((b) => hit(nw.phone, b)), off = (s) => s === "cancel" || s === "noshow";
-    if (now1.length && (op === "INSERT" || now1.some((b) => !hit(old.phone, b)) || (off(old.status) && !off(nw.status)) || (old.status === "hold" && nw.status !== "hold") ||
-      (old.date < bakuToday() && nw.date >= bakuToday()) || (nw.status === "hold" && Date.parse(nw.hold_until) > Date.parse(old.hold_until)))) return RAISE(400, "P0001", "Pasiyent qara siyahidadir");
-  }
   // ruqya_appt_rules
   const ch = (k) => op === "INSERT" || String(nw[k]) !== String(old[k]);
-  if (ch("name") && !String(nw.name || "").trim()) return RAISE(400, "23514", "Qayda: ad bos");
+  if (ch("name") && !String(nw.name || "").replace(/^ +| +$/g, "")) return RAISE(400, "23514", "Qayda: ad bos");
   if (ch("phone") && !String(nw.phone || "").trim() && nw.name !== "Anonim") return RAISE(400, "23514", "Qayda: telefon");
   // 28.12: private.ruqya_phone_real (sql/2026-12-28-phone-real.sql); opts are the same rows as there
   if (!["cancel", "noshow"].includes(nw.status) && (ch("phone") || (old.status === "hold" && nw.status !== "hold")) && !(op === "UPDATE" && nw.name === "Anonim") && !phoneRealSql(nw.phone)) return RAISE(400, "23514", "Qayda: telefon nomre");
   if (ch("place") && !["ofis", "onlayn", "unvan"].includes(nw.place || "")) return RAISE(400, "23514", "Qayda: yer");
   if (ch("service") && !["Ruqya", "Hicama", "Kombo", "Masaj", "Dr.Günel", "Psixoloq"].includes(nw.service || "")) return RAISE(400, "23514", "Qayda: xidmet");
-  // 29.12: private.ruqya_svc_ban (sql/2026-12-29-svc-ban.sql)
-  const ban = (((db.app_settings || []).find((x) => x.id === "svc_ban") || {}).value || {}).b; if (ban && (ch("service") || ch("reader_id")) && (ban[nw.reader_id] || []).includes(nw.service)) return RAISE(400, "23514", "Qayda: xidmet mutexessis");
   if (ch("price") && (nw.price == null || +nw.price < 0)) return RAISE(400, "23514", "Qayda: qiymet");
   if (ch("time") || ch("duration")) { const d = nw.duration == null ? 90 : +nw.duration, s = tmin(nw.time);
     if (d < 30 || d > 180) return RAISE(400, "23514", "Qayda: muddet");
     if (s == null || s < 480 || s + d > 1440) return RAISE(400, "23514", "Qayda: saat"); }
-  // ruqya_no_overlap
+  // 22.12 ruqya_blocked: the black list — nobody but an admin writes on a blocked number, brings such a booking back, converts or extends
+  // its reserve; a cancelled one may get the number; an account without a role is refused by the row rights, not told who is blocked;
+  // the INSERT part of an upsert of a booking that is there already passes (the UPDATE part decides)
+  const offS = (x) => x === "cancel" || x === "noshow";
+  if (!u.admin && u.has && !offS(nw.status) && (db.blocked_phones || []).length && !(op === "INSERT" && db.appts.some((a) => a.id === nw.id))) {
+    const hit = (p, b) => b.k.length === 9 ? digPg(p).includes(b.k) : digPg(p).slice(-9) === b.k, today = new Date(nowMs + 4 * 3600e3).toISOString().slice(0, 10);
+    const fresh = op === "INSERT" || ((offS(old.status) || old.status === "hold") && nw.status !== old.status) || (nw.status === "hold" && old.status === "hold" && Date.parse(nw.hold_until) > Date.parse(old.hold_until)) || (old.date < today && nw.date >= today);
+    if ((fresh || (nw.phone || "") !== (old.phone || "")) && db.blocked_phones.some((b) => hit(nw.phone, b) && (fresh || !hit(old.phone, b)))) return RAISE(400, "P0001", "Pasiyent qara siyahidadir");
+  }
+  // ruqya_no_overlap (reads with the caller's own rights)
   const live = (a) => !["cancel", "noshow"].includes(a.status) && !(a.status === "hold" && a.hold_until && Date.parse(a.hold_until) <= nowMs);
   if (live(nw) && !(op === "UPDATE" && !["cancel", "noshow", "hold"].includes(old.status) && nw.reader_id === old.reader_id && nw.date === old.date && String(nw.time) === String(old.time) && (+nw.duration || 90) === (+old.duration || 90))) {
     const s = tmin(nw.time); if (s == null) return RAISE(400, "23514", "Saat duzgun deyil");
     const e = s + (+nw.duration || 90);
-    if (nw.reader_id && nw.date && db.appts.some((a) => a.id !== nw.id && a.reader_id === nw.reader_id && a.date === nw.date && live(a) && tmin(a.time) < e && tmin(a.time) + (+a.duration || 90) > s)) return RAISE(409, "23505", "Bu saat artiq tutulub");
+    if (nw.reader_id && nw.date && db.appts.some((a) => a.id !== nw.id && (u.all || u.mine.includes(a.reader_id)) && a.reader_id === nw.reader_id && a.date === nw.date && live(a) && tmin(a.time) < e && tmin(a.time) + (+a.duration || 90) > s)) return RAISE(409, "23505", "Bu saat artiq tutulub");
   }
+  // 29.12: private.ruqya_svc_ban (sql/2026-12-29-svc-ban.sql), the last one by name
+  const ban = u.has && (((db.app_settings || []).find((x) => x.id === "svc_ban") || {}).value || {}).b; if (ban && (ch("service") || ch("reader_id")) && (ban[nw.reader_id] || []).includes(nw.service)) return RAISE(400, "23514", "Qayda: xidmet mutexessis");
   return null;
 }
 const sameRow = (a, b, skip) => Object.keys(Object.assign({}, a, b)).every((k) => skip.includes(k) || JSON.stringify(a[k] == null ? null : a[k]) === JSON.stringify(b[k] == null ? null : b[k]));
@@ -287,15 +335,16 @@ function serverRow(t, op, sent, old, u, db, ctl, now) {
     else if (gone(nw.status)) { nw.cancelled_by = old.cancelled_by == null ? null : old.cancelled_by; nw.cancelled_at = old.cancelled_at == null ? null : old.cancelled_at; }
     else { nw.cancelled_by = null; nw.cancelled_at = null; }
   }
-  if (t === "blocked_phones" && op === "INSERT") { nw = { id: nw.id, phone: String(nw.phone || ""), name: nw.name || "", note: nw.note || "", k: String(nw.phone || "").replace(/\D/g, "").slice(-9), blocked_by: u.uid, created_at: now };
-    if (nw.k.length < 7) return { err: RAISE(400, "23514", "new row for relation \"blocked_phones\" violates check constraint \"blocked_phones_phone_check\"") }; }
+  if (t === "blocked_phones" && op === "INSERT") { nw = { id: nw.id, phone: nw.phone, name: nw.name === undefined ? "" : nw.name, note: nw.note === undefined ? "" : nw.note, k: digPg(nw.phone).slice(-9), blocked_by: u.uid, created_at: now };
+    if (nw.k.length < 7) return { err: RAISE(400, "23514", "Qayda: telefon") }; }
+  if (t === "staff" && !ctl.noRules) { const e = staffGuard(op, nw, old, u, db); if (e) return { err: e }; }
   if (NOTE_COLS[t]) { const e = noteRules(t, op, nw, old, u, db, now); if (e) return { err: e }; }
   if (t === "stat_edits") { nw.updated_by = u.uid; nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at", "updated_by"])) return { skip: true }; }   // ruqya_skip_noop: the row is not touched (and not returned)
   if (t === "appts" && !ctl.noRules) { const e = apptTriggers(op, nw, old, u, db, ctl, now); if (e) return { err: e }; }
   // ruqya_reader_name + the unique index readers_name_norm (archived columns count too)
-  if (t === "readers" && nw.name != null && (op === "INSERT" || nw.name !== old.name)) { nw.name = String(nw.name).normalize("NFC").replace(/[\s\u00a0\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]+/g, " ").trim();
+  if (t === "readers" && nw.name != null && (op === "INSERT" || nw.name !== old.name)) { nw.name = nameTidy(nw.name);
     if (!nw.name) return { err: RAISE(400, "23514", "Adi yazin") };
-    if (db.readers.some((x) => x.id !== nw.id && x.name.trim().toLowerCase() === nw.name.toLowerCase())) return { err: RAISE(409, "23505", "duplicate key value violates unique constraint \"readers_name_norm\"") }; }
+  }
   if (t === "appts" && op === "INSERT") nw.booked_at = ctl.noRules ? (nw.booked_at || null) : null;
   if (t === "notes" || t === "note_folders") nw.updated_at = now;   // ruqya_note_rules: with every write
   if (HASUPD[t] && t === "appts") { nw.updated_at = now; if (op === "UPDATE" && sameRow(nw, old, ["updated_at"])) nw.updated_at = old.updated_at; }   // ruqya_z_noop
@@ -368,8 +417,9 @@ async function attach(context, db, ctl) {
       if (fn === "ruqya_hist_patients_page" && ctl.noPage) return send(route, 404, { code: "PGRST202", message: "Could not find the function public.ruqya_hist_patients_page" });
       if (fn === "ruqya_hist_patients" || fn === "ruqya_hist_patients_page") {
         const g = {};
-        old().filter((r) => r.status !== "hold").sort((x, y) => (x.date < y.date ? 1 : -1)).forEach((r) => {   // 11.12: as the server: a reserve is no visit
-          const k = pkey(r), o = g[k] || (g[k] = { k, name: r.name, phone: r.phone, n: 0, noshow: 0, cancel: 0, last: r.date, first: null, lastok: ctl.noLastOk ? undefined : null });
+        old().filter((r) => r.status !== "hold").sort((x, y) => (x.date !== y.date ? (x.date < y.date ? 1 : -1) : x.id < y.id ? -1 : 1)).forEach((r) => {   // 11.12: as the server: a reserve is no visit
+          const k = pkey(r), o = g[k] || (g[k] = { k, name: r.name, phone: null, n: 0, noshow: 0, cancel: 0, last: r.date, first: null, lastok: ctl.noLastOk ? undefined : null });
+          if (!o.phone && r.phone) o.phone = r.phone;   // the newest number; none = null, as the server
           const st = r.status === "cancel" && (+r.follow || 0) >= 3 ? "wait" : r.status;   // «Satış edildi» counts as successful (as on the server)
           if (st === "cancel") o.cancel++; else if (st === "noshow") o.noshow++; else { o.n++; if (!o.first || r.date < o.first) o.first = r.date; if (!ctl.noLastOk && (!o.lastok || r.date > o.lastok)) o.lastok = r.date; }
         });
@@ -380,29 +430,31 @@ async function attach(context, db, ctl) {
         return send(route, 200, all.slice(off, off + lim));
       }
       // owner 18.11: the caller's own patients (name, phone), two years, latest name per patient
-      if (fn === "ruqya_my_contacts") { const g = {}; db.appts.filter((r) => r.created_by === uid && r.date >= a.since && String(r.phone || "").trim()).sort((x, y) => (x.date < y.date ? 1 : -1)).forEach((r) => { const k = String(r.phone).replace(/\D/g, "").slice(-9); /* one contact per number (audit 5: not per patient key) */ if (!g[k]) g[k] = { name: r.name, phone: r.phone }; }); return send(route, 200, rpcPage(Object.values(g).sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0)))); }
+      if (fn === "ruqya_my_contacts") { const g = {}; db.appts.filter((r) => r.created_by === uid && r.date >= a.since && String(r.phone || "").trim()).sort((x, y) => (x.date !== y.date ? (x.date < y.date ? 1 : -1) : x.id < y.id ? -1 : 1)).forEach((r) => { const k = String(r.phone).replace(/\D/g, "").slice(-9); /* one contact per number (audit 5: not per patient key) */ if (!g[k]) g[k] = { name: r.name, phone: r.phone }; }); return send(route, 200, rpcPage(Object.values(g).sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0)))); }
       // 24.11 wave 2 (sql/2026-11-wave2.sql): VIP (≥ min_vip visits not cancelled up to today) and «mine»; merging duplicates
       if (fn === "ruqya_patient_marks" && (ctl.noMarks || db.__noMarks)) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
       // 22.12: cx = cancelled bookings («Satış edildi» is none), rows with cx ≥ 2 come for everyone; ctl.noCx = a database without it
       if (fn === "ruqya_patient_marks") { const g = {}, t = bakuToday(), mu = whoIs(db, uid);   // the read rule of appts, as private.ruqya_marks_rows: a specialist gets the counts of his own column only
         db.appts.filter((r) => r.date >= bakuToday(-800) && r.status !== "hold" && (ctl.noRules || pol("appts", "sel")(mu, r, Date.now()))).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, n: 0, mine: false, cx: 0 }); if (r.status === "cancel" && (+r.follow || 0) < 3) o.cx++; if ((!["cancel", "noshow"].includes(r.status) || (r.status === "cancel" && (+r.follow || 0) >= 3)) && r.date <= t) o.n++; if (r.created_by === uid) o.mine = true; });
         return send(route, 200, rpcPage(Object.values(g).filter((x) => x.n >= (a.min_vip || 5) || x.mine || (x.cx >= 2 && !ctl.noCx)).map((x) => ({ k: x.k, vip: x.n >= (a.min_vip || 5), mine: x.mine, ...(ctl.noCx ? {} : { cx: x.cx }) })))); }
-      if (fn === "ruqya_merge_patients") { if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin birlesdirir" });
-        const nm = String(a.p_name || "").trim().replace(/\s+/g, " "); let n = 0; const now = new Date().toISOString();
+      if (fn === "ruqya_merge_patients") { if (!hu.admin) return send(route, 403, { code: "42501", message: "Yalniz admin birlesdirir" });
+        const nm = String(a.p_name || "").trim().replace(/\s+/g, " "), kl = a.keys || [], bad = !nm || cpl(nm) > 80 ? "Ad duzgun deyil" : kl.length < 1 || kl.length > 20 ? "Acar sayi duzgun deyil" : new Set(kl.map((x) => x.split("|")[0])).size !== 1 || kl.some((x) => !/^p[0-9]{7,9}\|/.test(x)) ? "Yalniz eyni nomre birlesdirilir" : "";
+        if (bad) return send(route, 400, { code: "22023", details: null, hint: null, message: bad }); let n = 0; const now = new Date().toISOString();
         db.appts.forEach((r) => { if (a.keys.includes(pkey(r)) && r.name !== nm) { r.name = nm; r.updated_at = now; n++; } }); ctl.merged = (ctl.merged || 0) + 1; return send(route, 200, n); }
       // 03.12 (sql/2026-12-patient-links.sql): per patient the specialists, authors and reminder levels of two years
       if (fn === "ruqya_patient_links" && ctl.noLinks) return send(route, 404, { code: "PGRST202", message: "Could not find the function" });
       if (fn === "ruqya_patient_links") { ctl.links = (ctl.links || 0) + 1; const g = {};
-        db.appts.filter((r) => r.date >= a.since).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, rids: [], bys: [], fols: [] });
+        db.appts.filter((r) => r.date >= a.since && r.status !== "hold" && (ctl.noRules || pol("appts", "sel")(hu, r, Date.now()))).forEach((r) => { const k = pkey(r), o = g[k] || (g[k] = { k, rids: [], bys: [], fols: [] });
           if (r.reader_id && !o.rids.includes(r.reader_id)) o.rids.push(r.reader_id); if (r.created_by && !o.bys.includes(r.created_by)) o.bys.push(r.created_by);
           const f = +r.follow || 0; if (["cancel", "noshow"].includes(r.status) && f > 0 && !o.fols.includes(f)) o.fols.push(f); });
         return send(route, 200, rpcPage(Object.values(g).map((x) => ({ k: x.k, rids: x.rids.length ? x.rids : null, bys: x.bys.length ? x.bys : null, fols: x.fols.length ? x.fols : null })))); }
-      if (fn === "ruqya_hist_visits") return send(route, 200, old().filter((r) => pkey(r) === a.key).map(({ id, reader_id, date, name, phone, status, created_by, follow }) => {
+      if (fn === "ruqya_hist_visits") return send(route, 200, old().filter((r) => pkey(r) === a.key && r.status !== "hold").sort((x, y) => (x.date !== y.date ? (x.date < y.date ? 1 : -1) : x.id < y.id ? -1 : 1)).slice(0, 500).map(({ id, reader_id, date, name, phone, status, created_by, follow }) => {
         // as sql/2026-12-18-hist-visits-sold.sql: a «Satış edildi» (cancel + follow 3) comes as status wait + sold true
         const sold = status === "cancel" && (+follow || 0) >= 3; return { id, reader_id, date, name, phone, status: sold ? "wait" : status, created_by, sold }; }));
       if (fn === "ruqya_anonymize") {
-        if (uid !== OWNER) return send(route, 403, { code: "42501", message: "Yalniz admin anonimlesdirir" });
+        if (!hu.admin) return send(route, 403, { code: "42501", message: "Yalniz admin anonimlesdirir" });
         const hit = db.appts.filter((r) => pkey(r) === a.key);
+        if (!hit.length) return send(route, 400, { code: "22023", details: null, hint: null, message: "Pasiyent yoxdur" });
         hit.forEach((r) => Object.assign(r, { name: "Anonim", phone: "", note: "" }));
         return send(route, 200, hit.length);
       }
@@ -412,7 +464,11 @@ async function attach(context, db, ctl) {
       if (fn === "ruqya_set_color") { if (!whoIs(db, uid).admin) return send(route, 403, { code: "42501", details: null, hint: null, message: "Rengi admin deyisir" });
         if (!/^#[0-9a-fA-F]{6}$/.test(String(a.c || ""))) return send(route, 400, { code: "23514", details: null, hint: null, message: "Reng duzgun deyil" });
         const r = db.readers.find((x) => x.id === a.rid); if (r) r.color = a.c; return send(route, 204); }
-      if (fn === "ruqya_restore") return send(route, 200, null);
+      if (fn === "ruqya_restore") { if (!hu.admin) return send(route, 403, { code: "42501", details: null, hint: null, message: "Yalniz admin berpa edir" });
+        // the journal's row of the deletion comes back (a journal row without «old» — older tests — only answers)
+        const l = (db.audit_log || []).find((x) => +x.id === +a.aid); if (!l || (l.op && l.op !== "DELETE")) return send(route, 400, { code: "22023", details: null, hint: null, message: "Berpa ucun qeyd yoxdur" });
+        const to = l.tbl && db[l.tbl]; if (to && to.some((x) => String(x.id) === String(l.row_id))) return send(route, 409, { code: "23505", details: null, hint: null, message: "Artiq berpa olunub" });
+        return send(route, 200, "ok"); }
       // a function the database does not have (as PostgREST: 404 PGRST202)
       return send(route, 404, { code: "PGRST202", details: null, hint: null, message: "Could not find the function public." + fn + " in the schema cache" });
     }
@@ -450,6 +506,7 @@ async function attach(context, db, ctl) {
       const cols = url.searchParams.get("columns"); if (cols) { const cl = cols.split(",").map((c) => c.replace(/"/g, "")); b = b.map((r) => { const o = {}; cl.forEach((k) => { o[k] = r[k] === undefined ? null : r[k]; }); return o; }); }
       // 29.11: as the live check app_settings_id_check (sql/2026-11-reg-hide.sql): only these rows exist
       if (t === "app_settings" && ctl.onlyPresets && b.some((r) => r.id !== "presets")) return send(route, 400, { code: "23514", message: "new row for relation \"app_settings\" violates check constraint \"app_settings_id_check\"" });
+      { const e = rls && badValue(t, b); if (e) return send(route, e.status, e.body); }
       if (t === "registrations" && ctl.failReg) { const f = ctl.failReg; ctl.failReg = null; return send(route, f.status, f.body); }
       // upsert (on_conflict=a,b, Prefer resolution=merge-duplicates): a row with the same key gets the columns sent and keeps
       // the rest (created_at, created_by, a note not sent…) — 19.12 (c3): the fake replaced the whole row with a new one;
@@ -470,7 +527,9 @@ async function attach(context, db, ctl) {
           return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"" + t + "_pkey\"" }); }
         if (ex) {
           if (rls && !pol(t, "upd")(u, ex, nowMs)) return send(route, 403, { code: "42501", details: null, hint: null, message: "new row violates row-level security policy (USING expression) for table \"" + t + "\"" });
-          const up = serverRow(t, "UPDATE", r, ex, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body);
+          // «excluded» is the row as the INSERT triggers left it (a tidied name, a role taken away), not as it was sent
+          const exc = {}; Object.keys(r).forEach((k) => { exc[k] = ins.row[k]; });
+          const up = serverRow(t, "UPDATE", exc, ex, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body);
           if (up.skip) continue;
           if (rls && !pol(t, "upd")(u, up.row, nowMs)) return send(route, 403, RLSERR(t).body);
           plan.push({ ty: "UPDATE", ex, row: up.row });
@@ -478,9 +537,11 @@ async function attach(context, db, ctl) {
       }
       // 28.11: one registration per number (the last 9 digits), as the unique index
       if (t === "registrations") { const k9 = (x) => String(x.phone || "").replace(/\D/g, "").slice(-9); if (plan.some((q) => q.ty === "INSERT" && db[t].some((x) => k9(x) === k9(q.row)))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"registrations_pkey_u\"" }); }
-      if (t === "blocked_phones" && plan.some((q) => q.ty === "INSERT" && db[t].some((x) => x.k === q.row.k))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"blocked_phones_k_key\"" });
+      if (t === "blocked_phones" && plan.some((q) => q.ty === "INSERT" && db[t].some((x) => x.k === q.row.k))) return send(route, 409, { code: "23505", details: null, hint: null, message: "duplicate key value violates unique constraint \"blocked_phones_k_u\"" });
       // checks after the triggers, as in the database; a refused write changes nothing
+      { const e = rls && nullErr(t, plan.map((q) => q.row)); if (e) return send(route, e.status, e.body); }
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
+      { const e = rls && fkUniq(t, plan, db); if (e) return send(route, e.status, e.body); }
       { const e = noteFk(t, plan.map((q) => q.row), db); if (e) return send(route, e.status, e.body); }
       // 18.12 (c5): several phones on one db (opt.hooks shared by their pages): hooks.before may refuse a write as a
       // database trigger would (e.g. the overlap check), hooks.after hears every change (to send it to all live lines)
@@ -497,10 +558,13 @@ async function attach(context, db, ctl) {
     const reach = (k) => db[t].filter((r) => fl.every((f) => test(r, f)) && seen(r) && (!rls || pol(t, k)(u, r, nowMs)));
     if (m === "PATCH") {
       const b = JSON.parse(req.postData() || "{}"), hit = reach("upd"), plan = [];
+      { const e = rls && badValue(t, b); if (e) return send(route, e.status, e.body); }
       { const e = rls && noteCols(t, "UPDATE", [b]); if (e) return send(route, e.status, e.body); }
       for (const r of hit) { const up = serverRow(t, "UPDATE", b, r, u, db, ctl, now); if (up.err) return send(route, up.err.status, up.err.body); if (up.skip) continue;
         if (rls && !pol(t, "upd")(u, up.row, nowMs)) return send(route, 403, RLSERR(t).body); plan.push({ ex: r, row: up.row }); }
+      { const e = rls && nullErr(t, plan.map((q) => q.row)); if (e) return send(route, e.status, e.body); }
       { route.__ctl = ctl; const refused = dbRefuse(route, send, t, plan.map((q) => q.row)); if (refused) return refused; }
+      { const e = rls && fkUniq(t, plan, db); if (e) return send(route, e.status, e.body); }
       { const e = noteFk(t, plan.map((q) => q.row), db); if (e) return send(route, e.status, e.body); }
       if (ctl.hooks && ctl.hooks.before) { const e = ctl.hooks.before(t, "PATCH", plan.map((q) => ({ ...q.row })), plan.map((q) => q.ex), db, uid); if (e) return send(route, e.status, e.body); }
       plan.forEach((q) => { for (const k of Object.keys(q.ex)) delete q.ex[k]; Object.assign(q.ex, q.row); if (ctl.hooks && ctl.hooks.after) ctl.hooks.after("UPDATE", t, { ...q.ex }, { id: q.ex.id }); });

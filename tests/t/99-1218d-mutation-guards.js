@@ -233,7 +233,7 @@ module.exports = async () => {
       check(/məşğuldur/.test(e) && A(HL.id).time === "12:00", "B1 a standing reserve moved onto a booking is refused: " + e);
       // S6: a run-out reserve can still get a note (its time is not changed)
       await closeSheet(p); await p.click('#tabs [data-tab="patients"]'); await p.click('[data-act="p-sec"][data-id="hold"]'); await p.waitForTimeout(400);
-      await p.click('#plist .card.hold:has-text("Rezerv Bitib") [data-act="view-appt"]'); await p.click('#sheet [data-act="edit-appt"]'); await p.locator("#f-name").waitFor({ state: "attached" });
+      await p.click('#plist .card.hold:has-text("Rezerv Bitib") [data-act="view-appt"]'); await p.waitForTimeout(600); await p.click('#sheet [data-act="edit-appt"]'); await p.locator("#f-name").waitFor({ state: "attached" });
       await fill(p, { note: "zeng etdi" }); e = await save(p);
       check(!e && A(HX.id).note === "zeng etdi", "B2 a note on a run-out reserve is saved: " + e);
       await closeSheet(p); await p.click('#tabs [data-tab="day"]'); await p.waitForTimeout(300);
